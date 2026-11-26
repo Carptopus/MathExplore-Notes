@@ -32,14 +32,27 @@ Steinberger's 2012 paper for every integer `n>1`, including even integers,
 prime powers, nonsquarefree orders, and orders with arbitrarily many distinct
 prime factors.
 
-## Proof mechanism
+## Quick review guide
 
-The proof constructs an explicit low-frequency trigonometric separation
-certificate. A closed-form sector kernel vanishes precisely at the regular
-`p`-gon positions and has a strict sign at every other exponent below the
-candidate degree. Evaluation at primitive `n`-th roots makes the certificate
-orthogonal to all relevant cyclotomic multiples. A unit-group reduction then
-proves rigidity in the equality case.
+1. **Match the claim.** Compare
+   [Steinberger's Conjecture 1](https://doi.org/10.37236/2755) with
+   [Theorem 1.1 in the PDF](cyclotomic-minimum-degree-all-orders.pdf#page=2).
+   This includes the unique monic minimizer, not just the minimum degree.
+2. **Check the degree bound.** Start at
+   [equation (5.1)](cyclotomic-minimum-degree-all-orders.pdf#page=5) and read
+   [Lemmas 3.1–3.2](cyclotomic-minimum-degree-all-orders.pdf#page=3) for its
+   two inputs. Evaluation at primitive roots gives a zero weighted sum.
+   Up to the candidate degree, the weights are negative off the regular
+   `p`-gon positions and zero on them. Since the coefficients are nonnegative,
+   the polynomial can have nonzero coefficients only at those positions.
+3. **Check equality.** [Lemma 4.2](cyclotomic-minimum-degree-all-orders.pdf#page=4)
+   shows why those remaining coefficients must all be equal, even when
+   `n` is not squarefree.
+
+The written proof establishes the claim for every order. The linked
+verification suite tests selected cases and deliberate failures; it does
+not establish the all-orders quantifier. External mathematical review is
+pending.
 
 ## Relation to the two preceding entries
 

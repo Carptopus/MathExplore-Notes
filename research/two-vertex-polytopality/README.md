@@ -33,6 +33,27 @@ Status: internally verified public Beta v0.1. The proof and full manuscript have
 zero-trust audits, and the PDF and bounded verification package have passed artifact checks. External
 mathematical review remains pending.
 
+## Quick review guide
+
+1. **Match the claim.** [Theorem 1 and the introduction](two-vertex-polytopality.pdf#page=2)
+   distinguish a finite maniplex realization from a finite abstract polytope
+   whose full automorphism group has exactly the prescribed two-orbit quotient.
+   Mochán's construction already handled one or two link colors and interval
+   link sets.
+2. **Check polytopality.** Start at [Proposition 5](two-vertex-polytopality.pdf#page=5):
+   does the endpoint control from [Lemmas 2–4](two-vertex-polytopality.pdf#page=4)
+   give the missing `k=1` path-intersection identity for arbitrary internal
+   link colors? The other intersection cases use the cited results or are
+   immediate.
+3. **Check the full quotient and the finite base cases.**
+   [Corollary 6 and the paragraph after it](two-vertex-polytopality.pdf#page=6)
+   extend the intersection condition to the augmented construction and explain
+   why extra automorphisms cannot merge the two fibers.
+   [Sections 7–8](two-vertex-polytopality.pdf#page=7) supply the two
+   computer-assisted rank-four base types and show how the proof covers
+   all ranks. The bundled checks establish those finite base cases;
+   the general construction and intersection proof are in the manuscript.
+
 ## Reproduction
 
 The rank-four verification requires Python 3, SymPy 1.14, and PowerShell 7. From PowerShell:
