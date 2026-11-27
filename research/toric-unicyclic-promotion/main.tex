@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{First Returns and Orbit Counts for Toric Promotion on Unicyclic Graphs}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be a connected simple unicyclic graph on \(N\) vertices whose cycle
+has length \(v<N\). We determine the least period of every state of
+single-step toric promotion, retaining both the labeling and its active
+pointer. At a state immediately following a jump along a cycle edge, a
+winding number \(W\) read from the cyclic order of the slots occupied by
+cycle vertices gives the least period \(N(N-1)W\). Tree excursions change
+the elapsed time but not the slot motion in the reduced process. An
+off-cycle vertex anchors the slots and rules out shorter returns.
+Counting states on a directed-edge section then gives
+\(\frac{2N(N-2)!}{(v-1)!}\left\langle{v-2\atop w-1}\right\rangle\)
+orbits of period \(N(N-1)w\), where the brackets denote an Eulerian number
+counted by descents.
+\end{abstract}
+
+\section{States and the winding number}
+
+Defant introduced toric promotion as a cyclic analogue of promotion
+\cite{Defant}. His action on labelings is the composition of one sweep of
+the cyclic toggles. Here we count individual toggle steps, using the
+state space of Seekamp \cite[Definition~1]{Seekamp}. With
+\(\mathbb Z_N=\mathbb Z/N\mathbb Z\), a state is a pair \((\sigma,i)\)
+consisting of a bijection \(\sigma:V(G)\to\mathbb Z_N\) and a pointer
+\(i\in\mathbb Z_N\). Write \(\tau_i\) for the operation that swaps labels
+\(i,i+1\) if their vertices are nonadjacent and does nothing otherwise.
+The map is \(F(\sigma,i)=(\tau_i\sigma,i+1)\). Its inverse decrements
+the pointer and applies the toggle at the decremented pointer, since
+\(\tau_i\) is an involution. All periods below are least positive periods
+of \(F\), not of its sweep or a quotient by rotation.
+
+Write \(D=N-1\). The relative queue is
+\[
+  [\,\sigma^{-1}(i),\sigma^{-1}(i+1),\ldots,\sigma^{-1}(i+D)\,].
+\]
+The first vertex is called \emph{held}; the other \(D\) vertices occupy
+the slots of an auxiliary circular tape. A read head marks the slot
+containing the first vertex after the held one. A step reads that slot:
+if its vertex is adjacent to the held vertex, exchange the two; if not,
+leave both in place. In either case advance the head one slot and
+increment \(i\) by one. Thus, with \(a\) held and \(b\) in the slot
+being read, the two updates of the relative queue are
+\[
+\begin{array}{c|c|c}
+ & \text{queue before} & \text{queue after}\\ \hline
+ \{a,b\}\in E(G) & [a,b,c_1,\ldots,c_{D-1}] &
+     [b,c_1,\ldots,c_{D-1},a]\\
+ \{a,b\}\notin E(G) & [a,b,c_1,\ldots,c_{D-1}] &
+     [a,c_1,\ldots,c_{D-1},b].
+\end{array}
+\]
+A change of held vertex from \(a\) to \(b\) is a \emph{jump} along
+the edge \(ab\). The physical slots of the tape are fixed during this
+representation of an orbit; their indices are not the absolute labels
+in \(\mathbb Z_N\). To recover those labels, read the tape starting at
+the head and assign \(i+1,\ldots,i+D\) in that order, assigning \(i\)
+to the held vertex.
+
+Assume now that \(G\) is connected and unicyclic, with cycle length
+\(v\ge 3\) and \(m=N-v\ge 1\) off-cycle vertices. Put \(\ell=v-1\).
+A \emph{section state} is one immediately following a jump along a
+cycle edge. Number the cycle vertices \(c_0,c_1,\ldots,c_\ell\) in
+order along the direction of this jump, so the jump is from \(c_\ell\)
+to \(c_0\). Subscripts on \(c\) are read modulo \(v\).
+For \(1\le j\le\ell\), let \(p_j\) be the physical slot
+containing \(c_j\) at this state. The head points to the successor of
+\(p_\ell\). Set \(p_0=p_\ell\), and let \(d_j\) be the positive
+distance, in the scan direction, from \(p_{j-1}\) to \(p_j\).
+The \emph{section winding number} is
+\begin{equation}\label{eq:winding}
+ W=\frac{d_1+\cdots+d_\ell}{D}.
+\end{equation}
+These distances describe a closed walk on the slot circle, so their
+sum is a positive multiple of \(D\).
+
+\begin{theorem}\label{thm:first}
+Every orbit reaches a section state. For any such state on the orbit,
+the least period of the absolute state \((\sigma,i)\) is \(NDW\), with
+\(W\) given by \eqref{eq:winding}. In one least period there are
+\(v\ell\) jumps along cycle edges, all in the same direction around
+the cycle.
+\end{theorem}
+
+\begin{corollary}\label{cor:counts}
+Write \(\left\langle{b\atop j}\right\rangle\) for the number of
+permutations of \(b\) elements with \(j\) descents. For each
+\(1\le w\le v-2\) there are exactly
+\begin{equation}\label{eq:counts}
+  \frac{2N(N-2)!}{(v-1)!}\left\langle{v-2\atop w-1}\right\rangle
+\end{equation}
+orbits of length \(NDw\), and no other lengths occur. In particular,
+the cycle type of \(F\) depends only on \(N\) and \(v\).
+\end{corollary}
+
+\section{Proof of the first-return theorem}
+
+Deleting the cycle vertices leaves tree components, each joined
+by a single edge to a cycle vertex. We also use the parent and child
+relations in these trees, directed away from the cycle.
+
+\begin{lemma}[Tree excursions; relative form of {\cite[Lemma~12]{Seekamp}}]
+\label{lem:excursion}
+Suppose a bridge \(ub\) separates a tree of \(s\) vertices on the
+\(b\)-side from the rest of \(G\). Starting just before a jump from
+\(u\) to \(b\), stop just after the first jump back from \(b\) to
+\(u\). The total elapsed time is \(1+sD\), including the entering
+and exiting steps. The relative endpoint is that of a single
+nonadjacent read: the held vertex and every slot content are restored,
+and the head advances one slot.
+\end{lemma}
+
+\begin{proof}
+Seekamp's lemma expresses the endpoint as a rotated stone diagram.
+We give the equivalent argument in slot coordinates. Let \(p\) be
+the slot read at entry. After the first step, \(b\) is held, \(p\)
+contains \(u\), and the head is one slot ahead of \(p\). Apply
+induction to the smaller trees incident to \(b\) on the \(b\)-side.
+While \(b\) is held, reading the root of any such tree gives a
+complete excursion that restores the slots and advances the head
+one slot, at cost \(1+s' D\) for a tree of size \(s'\).
+Reads of other vertices before \(u\) are nonadjacent reads. Thus
+the head makes \(D\) effective reads from just after entry up to
+and including the next read of \(p\), processing each child tree
+exactly once. On reading \(p\), it exchanges \(b\) and \(u\).
+This restores every slot and leaves the head at the successor of
+\(p\). The argument includes a leaf, for which there are no child
+trees. The cost is \(1+D+D\sum s'=1+sD\).
+\end{proof}
+
+The lemma does not identify the absolute endpoint with a single
+nonadjacent read: the pointer advances by the actual elapsed time,
+not by the number of effective reads. The tape head nonetheless
+advances by the same amount modulo \(D\), since \(1+sD\equiv 1
+\pmod D\).
+
+\paragraph{Reaching the section.}
+If the held vertex is off the cycle, scan until its parent is
+read. Before this happens, each read either skips a nonneighbor
+or compresses a child excursion by Lemma~\ref{lem:excursion}.
+Both operations advance the head without changing any slot
+content, so within \(D\) effective reads there is a jump to the
+parent. Repeating this argument reaches a held cycle vertex.
+With a cycle vertex held, compress excursions into each attached
+tree in the same way. All reads now skip or compress without
+changing the tape until the first read of a cycle neighbor. That
+read gives a section state. Because \(F\) is a permutation, moving
+to this state does not change the orbit's least period.
+
+\paragraph{Direction and physical slots.}
+Begin at a section state. In the reduced process, a branch
+excursion is a single read of cost \(1+sD\); ordinary reads cost
+one. All off-cycle vertices stay in fixed slots in the reduced
+process. After any cycle jump the previous held vertex is in the
+slot just served, so the next scan encounters the other cycle
+neighbor first. The direction around the cycle therefore stays
+constant: the \(k\)-th subsequent cycle jump is from
+\(c_{k-1}\) to \(c_k\).
+
+The slots served by these jumps are
+\[
+  p_1,p_2,\ldots,p_\ell,\ p_1,p_2,\ldots,p_\ell,\ \ldots.
+\]
+Indeed, the first \(\ell\) targets have not been moved before
+their first use. For \(k>\ell\), the slot used at jump \(k-\ell\)
+received the vertex previously held, namely \(c_{k-\ell-1}\).
+This equals \(c_k\) because \(\ell+1=v\). The intervening
+\(\ell-1\) jumps use other slots by induction, so that slot is used
+again at jump \(k\). Each group of \(\ell\) jumps advances the
+head by \(d_1+\cdots+d_\ell=WD\) effective reads, exactly \(W\)
+full tape revolutions.
+
+\paragraph{A return in real time.}
+After \(v\ell\) cycle jumps the held vertex, head, and all slot
+contents are their initial values. In fact the head makes \(vW\)
+full revolutions and each \(p_j\) has last been used at jump
+\((v-1)\ell+j\), which leaves \(c_{(v-1)\ell+j-1}=c_j\)
+in that slot. The effective reads cost a base of \(vWD\) steps.
+To add the extra costs, fix an attached tree of size \(s\), with
+bridge endpoint \(u\) on the cycle and root \(b\) off the cycle.
+The slot of \(b\) is read \(W\) times per group of \(\ell\) jumps.
+By the repeating slot sequence, at the same read position within
+successive groups the vertex held just before the read advances
+by \(\ell\) in the cyclic numbering. Across the \(v\)
+groups it therefore takes every cycle value exactly once. Hence
+\(W\) reads of \(b\) find \(u\) held and incur the extra \(sD\)
+steps of an excursion. The sizes of the attached trees sum to
+\(m\), giving total elapsed time
+\[
+ vWD+\sum_{\text{attached trees of size }s} WsD
+ = (v+m)WD = NWD.
+\]
+This is a multiple of \(N\), so the absolute pointer returns.
+The returned relative queue then gives the same absolute labeling.
+
+\paragraph{No earlier return.}
+If the absolute state returns at a positive time, its unique
+predecessor must be the same as at the initial section state.
+Thus the returning step is again a jump from \(c_\ell\) to \(c_0\),
+not a skip or part of an excursion. Let \(t>0\) be the
+number of cycle jumps since the initial section state.
+The held vertex is again \(c_0\), so \(v\mid t\).
+The relative queue is also the same. Choose a named off-cycle
+vertex; it occupies a fixed physical slot at all reduced
+states. Its position in the returned queue determines the same
+distance from the head as initially, forcing the head to be
+in its initial physical slot. The slot just served is therefore
+\(p_\ell\). As the \(\ell\) slots used by cycle jumps are distinct
+and repeat in order, \(\ell\mid t\). Since \(v\) and \(\ell\)
+are coprime, \(v\ell\mid t\). The return already constructed at
+the \(v\ell\)-th jump is consequently the first one. This proves
+Theorem~\ref{thm:first}.
+
+\section{The orbit count}
+
+Fix an undirected cycle edge and choose one of its two directions,
+say \(c_\ell\to c_0\). On the corresponding section the pointer
+\(i\) labels \(c_0\), and \(i-1\) labels \(c_\ell\). Conversely,
+every state with these labels belongs to this section: applying
+the inverse step decrements the pointer and leaves the labeling
+unchanged, since the endpoints are adjacent. There are therefore
+\(N(N-2)!\) states in this directed section.
+
+Number slots \(1,\ldots,D\) from the head, so that slot \(1\)
+is the first to be read and \(p_\ell=D\). Then
+\begin{equation}\label{eq:desc}
+ W=1+\operatorname{des}(p_1,\ldots,p_{\ell-1}).
+\end{equation}
+To see this, for each \(j\) write \(d_j=p_j-p_{j-1}\) if
+\(p_j>p_{j-1}\), and add \(D\) to that difference otherwise.
+The ordinary differences telescope. The transition from
+\(p_\ell=D\) to \(p_1\) adds one wrap, and the transition to
+\(p_\ell\) adds none. Each remaining wrap is a descent of the
+displayed list.
+
+The relative order of the \(v-2\) cycle vertices other than the
+two prescribed endpoints is uniform among their \((v-2)!\) possible
+orders. Equivalently, once their unordered subset of slots is
+fixed, each relative order of \(p_1,\ldots,p_{\ell-1}\) is equally
+frequent. By \eqref{eq:desc} the section contains exactly
+\[
+ N(N-2)!\,\frac{\left\langle{v-2\atop w-1}\right\rangle}{(v-2)!}
+\]
+states of winding number \(w\). Each orbit with this direction
+hits the section \(\ell\) times per least period, since it makes
+\(v\ell\) cycle jumps in order. An orbit with the opposite
+direction never hits this directed section. Compute the same count
+for the opposite direction of the fixed edge; no graph reflection
+or other automorphism is required. All orbits are counted, because
+all reach the cycle and traverse every edge in one of the two
+directions. Dividing by \(\ell\) and adding the two directional
+counts gives \eqref{eq:counts}, proving Corollary~\ref{cor:counts}.
+
+As a check, a uniformly chosen permutation of \(v-2\) elements
+has \((v-3)/2\) descents on average: reversing its list exchanges
+descents and ascents. Thus multiplying each count in
+\eqref{eq:counts} by its orbit length and summing gives
+\[
+ \frac{2N(N-2)!}{(v-1)!}\,ND\,(v-2)!\,\frac{v-1}{2}
+ = N\cdot N!,
+\]
+the number of absolute states.
+
+\section{Example and the pure-cycle boundary}
+
+Consider the cycle \(c_0,c_1,c_2,c_3,c_4\) with one leaf \(x\)
+attached to \(c_0\). Start with pointer \(0\) and relative queue
+\([c_0,c_2,x,c_1,c_3,c_4]\). This is a section state for
+\(c_4\to c_0\). In slot numbers from the head,
+\((p_1,p_2,p_3,p_4)=(3,1,4,5)\) and
+\((d_1,d_2,d_3,d_4)=(3,3,3,1)\), so \(W=2\).
+The first scan skips \(c_2\), compresses the leaf excursion at
+\(x\) to a read of cost \(6\), and jumps to \(c_1\).
+Over \(5\cdot 4=20\) cycle jumps there are \(50\) effective reads
+and \(10\) extra steps from the leaf, giving least period \(60\).
+The Eulerian numbers on three elements are \(1,4,1\); the entire
+graph therefore has \(12,48,12\) orbits of lengths \(30,60,90\),
+respectively.
+
+The off-cycle marker is essential to the first-return argument.
+On the pure triangle, every step leaves \(\sigma\) unchanged and
+increments \(i\). There are six orbits of length three, whereas
+the expression \(NDW\) with the section winding \(W=1\) would
+give six as a period. Pure cycles are excluded from the results.
+
+\section{Relation to earlier work}
+
+Adams, Defant, and Striker study forests and pure cycles in their
+more general framework with reflections and refractions
+\cite{ADS}. Their Theorem~1.7, specialized to a pure cycle with
+all edges reflecting, gives the ordinary toric-promotion period
+there. It uses a winding parameter and the least period of a
+cyclic sequence of spacings. Our proof concerns a different graph class
+and obtains the least return from the off-cycle marker and the
+real time of the compressed process. Their cyclic sieving result
+for all-refraction cycles (Corollary~1.9) also concerns a
+different action.
+
+Seekamp's Lemma~12 gives the tree excursion already used above.
+Theorem~5 of \cite{Seekamp} gives tree-shape independence for a single bridge
+with the other graph fixed. Its statement does not separately
+specify the bridge endpoint on that graph, whereas its proof
+works with fixed endpoints. Even if read as allowing reattachment
+of a leaf to other vertices of the same labeled remaining graph,
+so that successive reattachments could concentrate the branches,
+it does not calculate the least period for a general cycle
+length. Theorem~8 of \cite{Seekamp} covers a triangle bridged to
+a single tree; Theorem~10 covers a triangle bridged at each
+vertex to a copy of the same rooted tree. In both cases the
+period is already \(N(N-1)\), and dividing the state count by
+it already gives the orbit count.
+
+Seekamp's Conjecture~17 proposes a winding number times
+\(N(N-1)\) for a single tree bridged to a cycle
+\cite[Section~4.2]{Seekamp}. The surrounding text describes a
+winding number of the cycle, but the displayed definition uses
+vertices on the tree or complete-graph side of the bridge and
+an unbound lower summation index. We use the explicitly defined
+section winding in \eqref{eq:winding}; the result gives the
+proposed form for the single-tree family with this definition,
+without interpreting the conjecture's displayed parameter
+literally. The theorem permits trees of different sizes and
+shapes at arbitrary cycle vertices, and the count describes the
+full distribution, not just an upper bound on orbit lengths.
+Bridge sums introducing additional cycles, including those in
+Conjecture~18 with a complete-graph component of order at least
+three, are outside the scope of this argument.
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex was used to assist with mathematical exploration,
+proof development and checking, and preparation of the manuscript.
+Carptopus is the author and bears responsibility for the work.
+
+\begin{thebibliography}{9}
+\bibitem{ADS}
+A.~Adams, C.~Defant, and J.~Striker,
+\emph{Toric promotion with reflections and refractions},
+\href{https://arxiv.org/abs/2404.03649v2}{arXiv:2404.03649v2}.
+
+\bibitem{Defant}
+C.~Defant,
+\emph{Toric promotion},
+Proc. Amer. Math. Soc. \textbf{151} (2023), 45--57.
+\href{https://arxiv.org/abs/2112.06843}{arXiv:2112.06843}.
+
+\bibitem{Seekamp}
+K.~Seekamp,
+\emph{Orbits of toric promotion on bridge sums},
+\href{https://arxiv.org/abs/2512.00692v1}{arXiv:2512.00692v1}.
+\end{thebibliography}
+\end{document}

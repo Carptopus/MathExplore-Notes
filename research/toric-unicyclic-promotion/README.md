@@ -1,0 +1,9 @@
+# First Returns and Orbit Counts for Toric Promotion on Unicyclic Graphs
+
+Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
+
+For a connected simple unicyclic graph with cycle length v strictly smaller than its vertex count N, the least return time of the labeling and active pointer is N(N−1)W. The cycle-slot winding W determines the period, and Eulerian numbers give the orbit multiplicities. Pure cycles are excluded.
+
+[PDF](main.pdf) · [LaTeX source](main.tex) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
+
+To build, compile main.tex with pdfLaTeX twice. Codex assisted with research and writing; Carptopus is the sole author and takes responsibility for the paper.
