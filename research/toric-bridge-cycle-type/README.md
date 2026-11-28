@@ -2,6 +2,8 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+[Version DOI](https://doi.org/10.5281/zenodo.24631535) · [Concept DOI](https://doi.org/10.5281/zenodo.24631534) · [BibTeX](CITATION.bib)
+
 For two connected simple graphs joined by a single bridge, the cycle type of
 single-step toric promotion is determined by the cycle types of the two
 separate scan permutations. For sides of sizes a and s with N = a + s, a pair
