@@ -7,8 +7,8 @@ the ideal lattice of a circular fence admits a symmetric saturated chain
 decomposition, except when the cyclic list of segment lengths is a cyclic
 shift of $(t,1,t,1)$. That exceptional family, the rank-unimodality
 classification with exactly this exception, and the rank-polynomial
-recurrences were established earlier by Kantarcı Öğüz and Ravichandran, and
-by Kantarcı Öğüz, Özel and Ravichandran; the construction of the chains is
+recurrences were established earlier by Kantarcı Oğuz and Ravichandran, and
+by Kantarcı Oğuz, Özel and Ravichandran; the construction of the chains is
 new.
 
 [PDF](main.pdf) · [LaTeX source](main.tex) · [Verification](verification/README.md) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
