@@ -2,6 +2,8 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+[Version DOI](https://doi.org/10.5281/zenodo.24634000) · [Concept DOI](https://doi.org/10.5281/zenodo.24633999) · [BibTeX](CITATION.bib)
+
 For every positive even number of segments and every positive segment length,
 the ideal lattice of a circular fence admits a symmetric saturated chain
 decomposition, except when the cyclic list of segment lengths is a cyclic
