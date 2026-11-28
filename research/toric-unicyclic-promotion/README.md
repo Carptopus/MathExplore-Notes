@@ -8,4 +8,8 @@ For a connected simple unicyclic graph with cycle length v strictly smaller than
 
 [PDF](main.pdf) · [LaTeX source](main.tex) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
+Related: [The Cycle Type of Toric Promotion on Bridge Sums](../toric-bridge-cycle-type/README.md)
+reads the explicit local cycle counts of this paper and combines several of
+them. It does not replace the per-state winding test given here.
+
 To build, compile main.tex with pdfLaTeX twice. Codex assisted with research and writing; Carptopus is the sole author and takes responsibility for the paper.

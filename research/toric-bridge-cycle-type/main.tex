@@ -1,0 +1,482 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Pro}{Pro}
+
+\title{The Cycle Type of Toric Promotion on Bridge Sums}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the cycle type of single-step toric promotion on the bridge
+sum of two connected simple graphs from the cycle types of their separate
+scan permutations. For sides of sizes \(a,s\) with \(N=a+s\), a pair of
+scan cycles of lengths \(ar,st\) contributes
+\(N\binom{N-2}{a-1}\gcd(r,t)\) orbits of least period
+\(N(N-1)\lcm(r,t)\). A first-return section at the bridge separates the
+two scans and permits exact counting in the labeling-and-pointer state
+space. Iterating the formula gives a least-common-multiple law for the
+components left after all bridges are deleted, and shows that changing
+the way those components are joined by bridges preserves the cycle type.
+Applications include the positive-bridge case of Seekamp's Conjecture~16
+and explicit orbit counts for bridge trees of vertex-disjoint cycles.
+\end{abstract}
+
+\section{The action and the bridge formula}
+
+All graphs are finite and simple, and their vertices are distinguishable.
+For a graph \(G\) on \(N\ge 2\) vertices, an \emph{absolute state} is a
+pair \((\sigma,i)\), with \(\sigma:V(G)\to\mathbb Z/N\mathbb Z\) a
+bijection and \(i\in\mathbb Z/N\mathbb Z\). Let \(\tau_i\) swap labels
+\(i,i+1\) if their vertices are nonadjacent, and act trivially otherwise.
+We use Seekamp's single-step action \cite[Definition~1]{Seekamp},
+\[
+ F_G(\sigma,i)=(\tau_i\sigma,i+1).
+\]
+The inverse decrements the pointer and applies the toggle at that pointer.
+There are \(N\cdot N!\) absolute states. Unless a different permutation
+is specified, an orbit length means a least positive period of \(F_G\).
+
+For a nonempty graph \(H\) on \(k\) vertices, a \emph{layout} is an
+ordered list of its \(k\) vertices. Treat its first vertex as held in a
+hand and put the others in \(k-1\) ordered slots. Read the slots once in
+order, exchanging the held and read vertices precisely when they are
+adjacent in \(H\). At the end, list the held vertex followed by the slots
+in their original order. This defines the \emph{scan permutation}
+\(U_H\) on layouts; each read with a fixed slot is an involution. For
+\(k=1\), the empty scan is the identity. In labeling notation \(U_H\)
+is Defant's \(c\Pro\) \cite[Lemmas~3.1--3.2]{Defant}; we verify the
+identification below. If \(H\) is connected, every \(U_H\)-cycle has
+length divisible by \(k\) (Lemma~\ref{lem:balance}). Let \(c_H(r)\)
+be the number of its cycles of length \(kr\), for \(r\ge 1\).
+
+\begin{theorem}[Bridge sum]\label{thm:bridge}
+Let \(H_L,H_R\) be nonempty connected graphs on disjoint vertex sets of
+sizes \(a,s\), respectively. Join \(u\in V(H_L)\) to \(b\in V(H_R)\)
+by the single new edge \(ub\), obtaining \(G\) with \(N=a+s\).
+Each choice of one \(U_{H_L}\)-cycle of length \(ar\) and one
+\(U_{H_R}\)-cycle of length \(st\) contributes exactly
+\[
+  N\binom{N-2}{a-1}\gcd(r,t)
+\]
+orbits of \(F_G\), all of length \(N(N-1)\lcm(r,t)\). Every
+orbit occurs in exactly one such contribution. In particular the number
+of orbits of least period \(N(N-1)\ell\) is
+\begin{equation}\label{eq:bridge}
+ N\binom{N-2}{a-1}
+ \sum_{\lcm(r,t)=\ell} c_{H_L}(r)c_{H_R}(t)\gcd(r,t),
+\end{equation}
+and no other lengths occur. This cycle type is independent of \(u,b\).
+\end{theorem}
+
+The local input is a cycle type, not merely the order of a permutation.
+Seekamp previously obtained tree and complete-graph excursions
+\cite[Lemmas~12 and~14]{Seekamp}, as well as period dependence on the
+remaining side's labeling when one side is a tree or a complete graph
+\cite[Theorems~5 and~6]{Seekamp}. Seekamp also composes the two excursions
+for a bridge between cliques \cite[proof of Theorem~7]{Seekamp}.
+The bridge theorem uses a first-return
+permutation on each side, allowing both excursions to change their
+internal layouts. Its conclusion is a multiplicity formula, not a
+replacement for those labeling-specific results.
+
+\section{Relative queues and root balance}
+
+Put \(D=N-1\). The relative queue of \((\sigma,i)\) lists the vertices
+with labels \(i,i+1,\ldots,i+D\), in that order. In these coordinates
+\(F_G(q,i)=(V_G(q),i+1)\) for a relative queue \(q\), where \(V_G\)
+sends \([h,x,R]\) to \([x,R,h]\) if \(hx\) is an edge and to
+\([h,R,x]\) otherwise; \(R\) denotes the remaining list. Indeed, if
+\(hx\) is an edge, the labels stay put and \(x\) has the new pointer
+label; if not, the toggle gives \(h\) the new pointer label. Reassigning
+the labels in order starting at \(i\) recovers \(\sigma\) from the queue
+and pointer, so the coordinate change is bijective.
+
+Equivalently, place the first vertex in the hand and the others on an
+auxiliary circular tape of \(D\) slots, whose read head is at the slot of
+the second vertex. Scan one slot per step: exchange the hand and slot
+contents for an edge, then advance the read head regardless of whether
+an exchange occurred. We call an exchange along an edge a \emph{jump}.
+The queue is read from the hand and then from the current head in tape
+order. This is a relative-coordinate version of the stone and coin
+description \cite[Section~4]{ADS}\cite[Section~2.1]{Seekamp}.
+Tape slots are physical coordinates for following an orbit; they
+are not absolute labels. In particular the tape phase is taken modulo
+\(D\) while the absolute pointer advances modulo \(N\). After \(D\)
+steps the head is back at its starting slot, so
+\begin{equation}\label{eq:power}
+ U_G=V_G^{D}.
+\end{equation}
+
+For a graph \(H\) on \(k\ge 2\) vertices, let \(A_H\) be Defant's
+toric promotion on labelings, i.e., one sweep of the cyclic toggles
+\cite[Section~1]{Defant}. Starting at pointer \(1\) with labels
+\(1,\ldots,k\), apply the \(k-1\) toggles on successive pairs
+\((1,2),\ldots,(k-1,k)\); write \(\Pro\) for their composition in that
+order. The pointer ends at \(k\). Reading the resulting relative queue
+as a new labeling, starting at \(1\), adds one to every label cyclically.
+Writing \(c\) for this cyclic increment gives \(U_H=c\Pro\). On taking
+\(k\) consecutive scans, the actual pointer returns after \(k(k-1)\)
+individual steps, which constitute \(k-1\) sweeps starting at \(1\).
+Thus
+\begin{equation}\label{eq:defant}
+ U_H^{k}=A_H^{k-1},
+\end{equation}
+also the \(k\)-vertex instance of the sweep identity in
+\cite[Lemma~3.1]{Defant}. We set \(A_H=\mathrm{id}\) for \(k=1\).
+
+\begin{lemma}[Root balance]\label{lem:balance}
+Let \(H\) be connected on \(k\) vertices. On any \(U_H\)-cycle of
+length \(L\), each vertex is held in exactly \(L/k\) of its layouts.
+In particular, for any chosen root, a cycle of length \(kr\) has \(r\)
+root-held layouts, all on one cycle of the first return to those layouts.
+The sum of the return times on that cycle, measured in scans, is \(kr\).
+\end{lemma}
+
+\begin{proof}
+For \(k=1\) all assertions hold for the single layout. Otherwise orient
+each edge from its smaller to its larger label in a layout. The toggles
+of \(\Pro\) do not change this orientation: exchanging consecutive
+labels changes the relative order only of the two nonadjacent vertices
+involved. The ensuing cyclic increment moves the vertex of label \(k\)
+to label \(1\). All edges incident with this vertex, a sink before the
+increment, reverse; no others do. This is the usual sink-to-source flip
+on induced orientations \cite[Section~2.1]{Defant}, and its flipped
+vertex is the new held vertex. Along any edge, the flips at its two
+endpoints alternate when all other flips are ignored: after either
+endpoint flips, that endpoint cannot be a sink again along this edge
+until the other endpoint flips. On a full layout cycle the edge
+orientation returns, so the number of flips at the two endpoints is
+equal (including the case of no flips). Connectivity gives the same
+count at all vertices, and exactly one flip vertex is counted per scan.
+Hence each count is \(L/k\). The first return just follows the root-held
+layouts in their cyclic order, and its successive positive gaps sum to
+the full cycle length.
+\end{proof}
+
+\section{The directed bridge section}
+
+To prove Theorem~\ref{thm:bridge}, first work with relative queues. Let
+\(\mathcal S\) be the section of queues immediately \emph{before} a jump
+from \(u\) to \(b\), i.e., queues starting \([u,b,\ldots]\).
+
+\paragraph{Every orbit meets the section.}
+From any state with the hand in one side, until the first jump out of
+that side the other side's vertices remain in fixed slots. In particular
+the other endpoint of the bridge is in a fixed slot \(p\). Consider an
+auxiliary continuation that never exchanges at \(p\), even if the jump
+would be permitted. From the first occasion when the head is poised at
+\(p\), sample the layouts just before its read every \(D\) steps. Each
+sample records the hand followed by the slots of the current side in
+their order after \(p\). Those slots remain the same set, and ignoring all
+other slots, the update between samples is exactly one scan of the
+current side. By Lemma~\ref{lem:balance} some sample holds its bridge
+endpoint. The actual trajectory agrees with the continuation until the
+first such sample, when it makes the jump. If that jump is directed
+from \(b\) to \(u\), apply the argument on the new side to obtain a jump
+from \(u\) to \(b\). Thus no orbit is missed by using \(\mathcal S\).
+
+\paragraph{Coding a section state.}
+At a state of \(\mathcal S\), use the slot \(p\) of \(b\), currently
+under the read head, as the origin. The other \(N-2\) slots in order
+after \(p\) hold the nonroot vertices of each side. Record the set of
+\(a-1\) positions belonging to \(H_L\), and record the two layouts
+obtained by listing each root first and then its side's vertices in slot
+order after \(p\). The right root \(b\) is a virtual held vertex in
+this right layout, occupying \(p\) in the actual state. These data are
+bijective with \(\mathcal S\): the recorded positions prescribe where
+to merge the two nonroot lists, with prefix \([u,b]\). There are
+\(\binom{N-2}{a-1}\) choices of the position set.
+
+\paragraph{The return map and its clock.}
+Start at time \(0\) in \(\mathcal S\). The entering jump at the first
+step leaves \(u\) in \(p\) and puts \(b\) in the hand. Until the reverse
+jump, the left side's other slots are unchanged, and only the hand and
+the right side's slots past \(p\) can change. At times \(D,2D,\ldots\)
+the head is poised at \(p\); from just after entry to time \(D\) it
+reads all slots after \(p\) once. With irrelevant slots ignored, this is
+one scan of the right layout. At each visit to \(p\) with the hand not
+holding \(b\), the read does not exchange, so the next \(D\)-step
+interval again effects one right scan. If \(d\) is the positive number
+of scans to the next root-held right layout, time \(dD\) is exactly the
+state immediately before the jump back from \(b\) to \(u\). The right
+layout has advanced by \(U_{H_R}^{d}\). This includes a one-vertex
+right side, where \(d=1\) and no right slots are read.
+
+From the state just before the reverse jump, the analogous calculation
+on the left gives its next root-held layout after \(e\) scans and \(eD\)
+steps. Now the head is again poised at \(p\) with \(u\) held and \(b\)
+in \(p\). The two jumps included in the elapsed time are the entering
+and reverse jumps, not the next jump from \(u\) to \(b\). No earlier
+state belongs to \(\mathcal S\), since crossing directions alternate
+and the two journeys stopped at the first possible crossings. Both use
+the same physical slot \(p\); each side's nonroot slots stay in its own
+position set. Consequently there is no rotation or reindexing of the
+section code: the first return on each fixed position set is the direct
+product of the left and right root-held return maps, with actual time
+\((d+e)D\).
+
+\paragraph{Least periods and multiplicities.}
+Fix one left cycle of length \(ar\) and one right cycle of length \(st\).
+The two root-held return cycles have lengths \(r,t\). Their product
+returns after exactly \(\ell=\lcm(r,t)\) advances and hence has
+\(rt/\ell=\gcd(r,t)\) cycles. In \(\ell\) advances each side completes
+an integral number of its return cycles. By root balance, the total time
+for one product cycle is
+\[
+ D\left(\frac{\ell}{r}\,ar+\frac{\ell}{t}\,st\right)=ND\ell.
+\]
+Any return to the starting relative queue must be a visit to the section
+with exactly the same code. The product cycle cannot return to that code
+in fewer advances. Thus the displayed time is the least relative
+period. Since every relative orbit meets \(\mathcal S\), the cycles of
+the section map count distinct relative orbits and count all of them.
+
+Finally, over each relative orbit of length \(ND\ell\), the absolute
+pointer increments once per step and is unchanged after this length,
+which is a multiple of \(N\). Each of the \(N\) choices of pointer at one
+fixed relative queue on the orbit therefore gives a distinct absolute
+orbit of the same least period. Together with the number of position
+sets and product cycles, this proves Theorem~\ref{thm:bridge}.
+
+\section{Deleting and reconnecting bridges}
+
+For any nonempty connected graph \(H\) on \(k\) vertices, let \(X_H\)
+be the least period under \(U_H\) of a uniformly chosen layout, divided
+by \(k\). Its distribution is
+\begin{equation}\label{eq:mass}
+ p_H(r)=\Pr(X_H=r)=\frac{kr\,c_H(r)}{k!}.
+\end{equation}
+Thus sampling is uniform on layouts, not on cycles.
+
+\begin{corollary}[Least-common-multiple law]\label{cor:law}
+Let \(G\) be a nonempty connected graph.
+If \(B_1,\ldots,B_j\) are the connected components of \(G\) after
+deleting every bridge, the distribution of \(X_G\) is the distribution
+of \(\lcm(X_{B_1},\ldots,X_{B_j})\), with the variables on the right
+sampled independently. A singleton gives \(X_{B_i}=1\). If \(G\)
+has a bridge, the number of absolute orbits of least period
+\(N(N-1)\ell\) is
+\begin{equation}\label{eq:counts}
+ \frac{N!}{(N-1)\ell}\,\Pr(X_G=\ell),
+\end{equation}
+and no other lengths occur.
+\end{corollary}
+
+\begin{proof}
+For a single bridge split as in Theorem~\ref{thm:bridge}, on a relative
+cycle of length \(ND\ell\) the least period under \(V_G^D=U_G\) is
+\(ND\ell/\gcd(ND\ell,D)=N\ell\), so all its layouts have
+\(X_G=\ell\). For fixed \(r,t\), the proportion of relative layouts
+from those pairs of local lengths is
+\[
+ \frac{\binom{N-2}{a-1}c_{H_L}(r)c_{H_R}(t)\gcd(r,t)ND\ell}{N!}
+ =\frac{ar\,c_{H_L}(r)}{a!}\,\frac{st\,c_{H_R}(t)}{s!},
+\]
+using \(\gcd(r,t)\ell=rt\) and \(N!=ND(N-2)!\).
+This proves the law for one split. Repeat on each side, using the
+associativity of least common multiples. A nonbridge belongs to a cycle,
+and that cycle contains no bridge, so no new bridge is created by these
+deletions. The resulting components are exactly the \(B_i\).
+To obtain \eqref{eq:counts}, note that each relative queue with
+\(X_G=\ell\) has \(N\) absolute lifts, all of period \(ND\ell\); divide
+the resulting number of states by that period.
+\end{proof}
+
+Equivalently, write \(f_H(m)=\Pr(X_H\text{ divides }m)\). For \(m\ge 1\) and
+\(k\ge 2\), equation~\eqref{eq:defant} gives
+\[
+ f_H(m)=\frac{\#\Fix\bigl(A_H^{(k-1)m}\bigr)}{k!},
+ \qquad f_G(m)=\prod_{i=1}^{j} f_{B_i}(m).
+\]
+For a singleton \(f_H(m)=1\). The product is the probability that all
+independent local periods divide \(m\). The masses in \eqref{eq:counts}
+can then be recovered as \(\Pr(X_G=\ell)=\sum_{m\mid\ell}\mu(\ell/m)f_G(m)\),
+where \(\mu\) is the number-theoretic M\"obius function.
+
+\begin{corollary}[Reconnection and uniform least periods]\label{cor:uniform}
+For a connected graph with a bridge, its absolute cycle type depends
+only on the components remaining when all bridges are deleted. In
+particular, reconnecting those components along any tree, with arbitrary
+endpoints, preserves the cycle type. Every orbit has least period
+\(N(N-1)\) if and only if each such component \(B\) of size \(k\)
+satisfies \(A_B^{k-1}=\mathrm{id}\), with a singleton automatically
+satisfying the condition. Equivalently, the same identity can be
+required on both sides of any one chosen bridge, using each side's size.
+\end{corollary}
+
+\begin{proof}
+Equations~\eqref{eq:mass} and~\eqref{eq:counts} use only the components.
+Connecting them by one edge per edge of a tree makes these new edges
+precisely the bridges: any such connecting edge separates two groups of
+components when removed, and every original edge still lies in an
+internal cycle. The least common multiple of positive integers is one
+if and only if every integer is one, so concentration at \(1\) in
+Corollary~\ref{cor:law} is equivalent to \(U_B^k=\mathrm{id}\) for all
+\(B\), by Lemma~\ref{lem:balance} and the full support of uniform
+sampling on layouts. Equation~\eqref{eq:defant} gives the identity for
+\(A_B\). The one-bridge law gives the same equivalence for its two sides.
+\end{proof}
+
+\begin{corollary}[Trees of cliques]\label{cor:cliques}
+Suppose \(G\) is obtained from at least two vertex-disjoint nonempty
+cliques by joining them along a tree, with one edge per tree edge and
+arbitrary bridge endpoints. Every orbit has least period \(N(N-1)\),
+and there are \(N(N-2)!\) orbits. This includes the chains of trees and
+complete graphs with at least one bridge sum in
+\cite[Conjecture~16]{Seekamp}.
+\end{corollary}
+
+\begin{proof}
+On a clique of size \(k\), a scan exchanges at every slot and rotates
+the layout by one position, so its least period is \(k\). This includes
+a singleton with its empty scan. Apply the one-bridge law repeatedly
+along the tree joining the cliques. The resulting \(X_G\) is always
+\(1\), and \eqref{eq:counts} gives the stated count. To realize a chain
+from Seekamp's conjecture, replace each tree in the chain by its vertices
+as singleton cliques and keep its internal tree edges as connecting
+edges. On contracting each such internal tree, the resulting connection
+graph is the original chain. It is connected, and the edges internal
+to the trees add exactly one edge for each additional clique vertex of
+the connection graph, so before contraction it too is a tree.
+\end{proof}
+
+The count for ordinary trees recovers the tree period of
+\cite[Theorem~1.3]{Defant} in single-step coordinates; the connected tree
+has sweep period \(N-1\) and a return of the pointer requires a multiple
+of \(N\) steps. Seekamp already treats a bridge between two cliques or
+between a clique and a tree, as well as the corona of a clique with
+copies of one rooted tree \cite[Theorems~7, 8, and~10]{Seekamp}. The bridge
+hypothesis is essential: for example, an isolated complete graph of
+size \(N>2\) has absolute least period \(N\), not \(N(N-1)\), since
+its labeling never changes \cite[Proposition~3]{Seekamp}.
+Corollary~\ref{cor:uniform} reduces the
+problem to the internal actions of the bridgeless components; it does
+not classify their cycle types in general.
+
+\begin{example}[Two copies of a diamond]\label{ex:diamond}
+Let \(H=K_4-e\) and let \(x,y\) be the nonadjacent vertices. The only
+pair that can exchange labels under a cyclic toggle is \(x,y\). If their
+labels are consecutive around the label circle, exactly one toggle in a
+sweep exchanges them. The unordered label pair never changes, so if
+the labels are not consecutive the sweep fixes the layout. The latter
+case has \(2\cdot2!\cdot2!=8\) layouts (two opposite pairs of labels),
+and the former has \(16\). Here \(A_H\) is an involution, so
+\(U_H^4=A_H^3=A_H\) by \eqref{eq:defant}, and \(U_H^8=\mathrm{id}\).
+By root balance the layouts fixed by \(U_H^4\) form two cycles of length
+four, and the other layouts form two cycles of length eight.
+Joining two copies by a bridge gives \(N\binom{N-2}{a-1}=160\).
+The pairs with \((r,t)=(1,1)\) contribute \(640\) orbits of length
+\(56\). The mixed pairs contribute \(1280\) orbits of length \(112\),
+and the pairs with \((r,t)=(2,2)\) contribute another \(1280\) of the
+same length because their greatest common divisor is two. The counts
+hold whether the bridge endpoints have degree two or degree three in
+their respective copies.
+\end{example}
+
+\section{Explicit counts for bridge trees of cycles}
+
+Write \(E(n,j)\) for the Eulerian number counting permutations on
+\(n\) elements with \(j\) descents. We extract the local scan law for
+\(C_v\) using the unicyclic orbit-count theorem in
+\cite[Corollary~2]{Unicyclic}. Attach a single leaf to \(C_v\) to obtain
+a graph of size \(M=v+1\). The cited theorem gives precisely
+\[
+ \frac{2M(M-2)!}{(v-1)!} E(v-2,w-1)
+\]
+absolute orbits of length \(M(M-1)w\) for \(1\le w\le v-2\), and no
+others. Multiply by the orbit length and divide by the number \(M\cdot M!\)
+of absolute states. By Corollary~\ref{cor:law}, the mass so obtained is
+the mass of \(X_{C_v}\) at \(w\), since the leaf contributes \(1\) to the
+least common multiple. Therefore
+\begin{equation}\label{eq:eulerian}
+ \Pr(X_{C_v}=w)=\frac{2w\,E(v-2,w-1)}{(v-1)!}
+ \qquad (1\le w\le v-2),
+\end{equation}
+and the mass is zero otherwise. This uses the scan on a pure cycle as
+local input; it is not the distribution of the \emph{absolute} periods
+on a pure cycle. The latter are given by the all-reflection case of
+\cite[Theorem~1.7]{ADS} and can depend on the spacings of the labeling.
+
+\begin{corollary}[Vertex-disjoint cycles]\label{cor:cycles}
+Suppose \(G\) is connected, has at least one bridge, and its components
+after deleting all bridges are simple cycles of lengths \(v_1,\ldots,v_b\)
+and isolated vertices. Choose independent \(W_i\) with the law
+\eqref{eq:eulerian} for \(v=v_i\), and let \(L=\lcm(W_1,\ldots,W_b)\),
+with \(L=1\) if \(b=0\). The number of absolute orbits of least period
+\(N(N-1)\ell\) is
+\[
+ \frac{N!}{(N-1)\ell}\Pr(L=\ell),
+\]
+and no other lengths occur.
+\end{corollary}
+
+The formula follows from Corollary~\ref{cor:law} and
+\eqref{eq:eulerian}; it requires no enumeration of the layouts of the
+cycles. The cycles must be vertex-disjoint: two cycles sharing a cut
+vertex need not lie in different components after bridge deletion.
+When \(b=1\), substitution recovers the orbit counts of
+\cite{Unicyclic}, but not its winding-number rule for an individual
+initial state. For \(b>1\) the same Eulerian factors combine through
+the least common multiple, independently of the tree of bridges and
+any attached trees.
+
+\begin{example}[A four-cycle and a five-cycle]\label{ex:cycles}
+Join \(C_4\) to \(C_5\) by one bridge. By \eqref{eq:eulerian}, the
+probabilities on the successive positive values are \((1/3,2/3)\) for
+the former and \((1/12,2/3,1/4)\) for the latter. The independent pairs
+give the following counts by Corollary~\ref{cor:cycles}, with \(N=9\):
+\[
+\begin{array}{c|rrrr}
+ \ell & 1 & 2 & 3 & 6 \\ \hline
+ \Pr(L=\ell) & 1/36 & 13/18 & 1/12 & 1/6 \\
+ \text{Least period} & 72 & 144 & 216 & 432 \\
+ \text{Number of orbits} & 1260 & 16380 & 1260 & 1260
+\end{array}
+\]
+In particular, the longest period comes from the local values \(2\)
+and \(3\) together. These counts use the formula, not a traversal of
+the absolute state space.
+\end{example}
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex was used to assist with mathematical exploration, proof
+development and checking, and preparation of the manuscript. Carptopus
+is the sole author and bears responsibility for the work.
+
+\begin{thebibliography}{9}
+\bibitem{ADS}
+A.~Adams, C.~Defant, and J.~Striker,
+\emph{Toric promotion with reflections and refractions},
+\href{https://arxiv.org/abs/2404.03649v2}{arXiv:2404.03649v2}.
+
+\bibitem{Unicyclic}
+Carptopus,
+\emph{First Returns and Orbit Counts for Toric Promotion on Unicyclic Graphs},
+Zenodo, v0.1-beta (2026),
+\href{https://doi.org/10.5281/zenodo.24588219}{doi:10.5281/zenodo.24588219}.
+
+\bibitem{Defant}
+C.~Defant,
+\emph{Toric promotion},
+Proc. Amer. Math. Soc. \textbf{151} (2023), 45--57.
+\href{https://arxiv.org/abs/2112.06843v3}{arXiv:2112.06843v3}.
+
+\bibitem{Seekamp}
+K.~Seekamp,
+\emph{Orbits of toric promotion on bridge sums},
+\href{https://arxiv.org/abs/2512.00692v1}{arXiv:2512.00692v1}.
+\end{thebibliography}
+\end{document}
