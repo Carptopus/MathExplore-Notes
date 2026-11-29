@@ -2,6 +2,8 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+[Version DOI](https://doi.org/10.5281/zenodo.24642604) · [Concept DOI](https://doi.org/10.5281/zenodo.24642603) · [BibTeX](CITATION.bib)
+
 [PDF](main.pdf) · [LaTeX source](main.tex) · [Verification](verification/README.md) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
 For every nonempty finite list of positive segment lengths, the ideal lattice

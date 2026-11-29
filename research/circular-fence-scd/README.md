@@ -25,3 +25,6 @@ of vertices and the number of segments.
 To build, compile main.tex with pdfLaTeX twice. Codex assisted with research
 and writing; Carptopus is the sole author and takes responsibility for the
 paper.
+
+Follow-up: [Nested Chain Decompositions of Fence Ideal Lattices](../open-fence-nested-chains/README.md)
+uses this circular classification as an input for odd-segment fences.
