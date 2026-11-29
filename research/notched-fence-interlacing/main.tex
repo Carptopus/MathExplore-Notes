@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Interlacing for Singly Notched Radii in Punctured Polygons}
+\author{Carptopus}
+\date{}
+
+\setlength{\arraycolsep}{3pt}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a singly notched radius in a once-punctured hexagon whose
+principal-coefficient \(F\)-polynomial, specialized by setting all
+coefficient variables to \(q\), is unimodal but not almost interlacing.
+This disproves the universal almost-interlacing assertion for tagged
+arcs in Kang--Lee--Lim, arXiv:2508.04396v4, Theorem~13. We give
+sharp replacement statements for radii in plain triangulations
+without self-folded triangles, with \(s\) spokes at the puncture.
+If the corners cut
+off between consecutive crossings all lie on the same side of the
+radius, the polynomial is unimodal and is almost interlacing exactly
+when the number of crossings is less than \(s\). If the side changes
+exactly once, the coefficients satisfy the full interlacing
+inequalities, with a direction determined by the two run lengths;
+they are symmetric exactly when the lengths agree. All parameters
+of the one-change theorem occur on punctured polygons.
+\end{abstract}
+
+\section{A counterexample on a once-punctured hexagon}
+
+For a tagged arc \(\gamma\) and an initial triangulation \(T\), write
+\(R(q)=F^T_\gamma(q,\ldots,q)\) for the uniform specialization of
+the principal-coefficient \(F\)-polynomial, obtained by setting
+all coefficient variables to \(q\). Our comparisons concern
+this specialization, not the single-lamination specialization.
+Write \(r_i=[q^i]R\) and \(N=\deg R\). Following
+\cite[\S3.1 and \S4]{KLL}, the sequence is \emph{almost interlacing}
+if it is unimodal and satisfies both inequalities
+\begin{equation}\label{eq:A}
+ r_i\le r_{N-1-i},\qquad r_{N-i}\le r_{i+1}
+ \qquad\left(0\le i\le \left\lfloor\frac{N-2}{2}\right\rfloor\right).
+\end{equation}
+Here unimodality allows a plateau at the maximum.
+The degree \(N\) is denoted \(n+1\) in \cite[\S4]{KLL}.
+Reversing the sequence swaps the two inequalities and preserves
+unimodality.
+
+Theorem~13 of arXiv:2508.04396v4 \cite{KLL} asserts almost interlacing
+for the rank polynomials of arcs in punctured or unpunctured surfaces.
+The public abstract of the journal article \cite{KLL-journal}
+also asserts almost interlacing for arbitrary tagged arcs. We use
+the preprint for the theorem numbering and the precise inequalities.
+The counterexample below uses the geometric poset of that preprint,
+which in this example is also the poset of
+\cite[\S1.2]{PRS}.
+
+\paragraph{The poset rule in the setting used here.}
+Throughout, the surface is a disk with one puncture \(p\) and at
+least three boundary marked points. The initial ideal triangulation
+\(T\) has no self-folded triangles and carries only plain tags.
+Let \(s\ge2\) be the number of spokes (arcs of \(T\) incident to \(p\)).
+We consider a simple radius \(\gamma\) from \(p\) to a boundary
+marked point, notched only at \(p\). Put the underlying arc in
+minimal position with respect to \(T\), and list its interior
+crossings \(E_1,\ldots,E_k\) in order away from \(p\).
+For \(k>0\), the poset has these crossings as elements, with
+\(E_j>E_{j+1}\) if the corner cut off between the two crossings
+lies on the right, and \(E_j<E_{j+1}\) if it lies on the left.
+The notch adds an \(s\)-element chain \(L_1<\cdots<L_s\),
+one element per spoke, and the relations
+\begin{equation}\label{eq:attach}
+ L_1<E_1<L_s.
+\end{equation}
+These and the crossing comparisons generate the order.
+The rule agrees with \cite[\S3.2]{KLL} for these noncoincident
+arcs. By \cite[Corollary~1.2]{PRS}, the contribution of an ideal
+after uniform specialization is \(q\) for each selected element,
+so \(R(q)=\sum_I q^{|I|}\), with \(I\) ranging over lower order
+ideals. When \(k=0\), the underlying arc is a spoke of \(T\);
+the coincident-arc rule is given below.
+We write \([m]=1+q+\cdots+q^{m-1}\) for \(m\ge1\).
+Complementing ideals gives the reversal \(R^*(q)=q^N R(1/q)\)
+for the dual poset.
+
+\begin{theorem}\label{thm:counter}
+There is a singly notched radius in a once-punctured hexagon for
+which
+\[
+ R(q)=1+2q+3q^2+2q^3+2q^4+q^5+q^6.
+\]
+It is unimodal but not almost interlacing.
+\end{theorem}
+
+\begin{proof}
+Label the boundary vertices \(0,\ldots,5\) counterclockwise.
+Take spokes from \(p\) to \(0,4,5\) and the arcs
+\(A=(0,2)\), \(B=(0,3)\), \(C=(0,4)\), each cutting off
+the unpunctured side along the indicated boundary chain
+\(0,1,\ldots,j\) for \((0,j)\).
+These arcs give a triangulation without self-folded triangles.
+The radius to \(1\) starts in \((p,0,4)\) and passes through
+\((0,3,4)\), \((0,2,3)\), and \((0,1,2)\) in that order.
+Indeed, each of \(C,B,A\) separates \(p\) from \(1\), and the
+listed triangle path crosses just these arcs, once each.
+The common corner \(0\) is on the right when traversing the
+radius away from \(p\).
+
+Use \(A,B,C\) also for the crossing elements, and write the spoke
+chain as \(L<M<H\). The generating comparisons are
+\(A<B<C\), \(L<M<H\), and \(L<C<H\).
+If \(C\) is absent from an ideal, \(H\) is absent and the ideal
+can independently take initial segments of \(A<B\) and \(L<M\).
+This contributes \([3]^2\). If \(C\) is present, \(A,B,L,C\)
+are forced and one may take an initial segment of \(M<H\).
+This contributes \(q^4[3]\). The sum is the displayed polynomial.
+With \(N=6\), \(i=2\) is in the range of \eqref{eq:A},
+but \(r_2=3>2=r_3\). The example thus refutes almost interlacing,
+without refuting unimodality.
+\end{proof}
+
+\section{No change of side}
+
+We say there is no change of side if the cut corners between
+successive crossings all lie on the same side of the radius
+as it is traversed away from \(p\). For \(k\le1\) this condition
+is automatic. The condition is local to the crossed triangles;
+other sectors at the puncture need not be triangulated as fans.
+
+\begin{theorem}\label{thm:monotone}
+Under the no-change condition, \(R\) is unimodal and is almost
+interlacing if and only if \(k<s\). When \(k=0\), \(R=[s]\).
+When \(k\ge1\), up to reversal,
+\begin{equation}\label{eq:monotone}
+ R=[s]\bigl([k]+q^{k+1}\bigr),\qquad N=s+k.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If \(k=0\), the underlying arc is in \(T\), since otherwise
+it would be a compatible arc not in a maximal triangulation.
+The notched radius is compatible with its plain counterpart.
+By the coincident-arc rule of \cite[\S1.2, Example~5]{PRS}, the
+poset is just the chain of the other \(s-1\) spokes. Thus \(R=[s]\)
+and \eqref{eq:A} holds.
+
+Suppose \(k\ge1\). The same-side rule makes the crossings a chain
+with \(C=E_1\) at one end. Work up to duality with \(C\) at the
+top. The ideals missing \(C\) choose independent initial segments
+of the remaining \(k-1\) crossings and \(L_1<\cdots<L_{s-1}\).
+The ideals containing \(C\) include all \(k\) crossings and \(L_1\),
+and can then choose an initial segment of \(L_2<\cdots<L_s\).
+This gives \eqref{eq:monotone}.
+
+Let \(g_i\) be the indicator of
+\(\{0,\ldots,k-1\}\cup\{k+1\}\). Taking first differences gives
+\begin{equation}\label{eq:diff}
+ r_i-r_{i-1}=g_i-g_{i-s}.
+\end{equation}
+If \(k<s\), these differences are nonnegative for \(i<s\) and
+nonpositive for \(i\ge s\): the only possible nonzero \(g_i\) in
+the latter range occurs at \(i=k+1=s\), where it cancels \(g_0\).
+If \(k\ge s\), the differences are nonnegative for \(0\le i<k\)
+and nonpositive for \(i\ge k\). In the latter range the only
+possible nonzero \(g_i\) occurs at \(i=k+1\), where
+\(0\le i-s\le k-1\). In both cases \(R\) is unimodal.
+
+For \(0\le i\le N-1\), the reflected difference is
+\begin{equation}\label{eq:reflected}
+ r_i-r_{N-1-i}=\ind_{i=s-1}-\ind_{i=k}.
+\end{equation}
+Here \(\ind_{\mathcal E}\) is \(1\) if \(\mathcal E\) holds and
+\(0\) otherwise. The term \([s][k]\), of degree \(N-2\), contributes its
+first difference at \(i\) by symmetry, namely
+\(\ind_{i<k}-\ind_{i\ge s}\).
+The interval of ranks \(k+1,\ldots,N\) from \(q^{k+1}[s]\)
+contributes \(\ind_{i\ge k+1}-\ind_{i\le s-2}\).
+If \(k\ge s\), then \(i=s-1\) is in the range of
+\eqref{eq:A} and \eqref{eq:reflected} equals \(1\) there.
+Thus the first comparison fails.
+
+If \(k<s\), the range in \eqref{eq:A} ends at or before \(s-2\),
+so \eqref{eq:reflected} gives the first comparison.
+For the second, \(i=0\) gives \(r_N=1\le r_1\). For \(i\ge1\)
+in range, \eqref{eq:reflected} at \(i-1\) gives
+\(r_{N-i}=r_{i-1}+\ind_{i=k+1}\).
+The sequence is nondecreasing up to rank \(s-1\) by
+\eqref{eq:diff}; in particular \(r_{i-1}\le r_{i+1}\).
+In the exceptional case \(i=k+1\), \eqref{eq:diff} gives
+\(r_i-r_{i-1}=1\), so the second comparison holds then as well.
+\end{proof}
+
+\begin{corollary}\label{cor:fans}
+Suppose each sector between consecutive spokes has its unpunctured
+polygon triangulated as a fan based at one of the two spoke
+endpoints. Let \(t_1,\ldots,t_s\) count the intervening boundary
+vertices in these sectors. Among the singly notched radii, exactly
+\[
+ \sum_{j=1}^{s}\max(0,t_j-s+1)
+\]
+fail almost interlacing. In particular, all are almost interlacing
+if and only if \(t_j<s\) for every \(j\).
+\end{corollary}
+
+\begin{proof}
+In a once-punctured polygon there is one radius up to isotopy
+to each boundary vertex.
+In a sector with \(t>0\) intervening vertices, number its boundary
+chain from the fan center \(0\) through \(1,\ldots,t+1\).
+The base arc \((0,t+1)\) separates the unpunctured polygon from
+the triangle containing \(p\) in this sector. For \(1\le j\le t\),
+the radius to \(j\) must cross each \((0,h)\) with \(j<h\le t+1\):
+each separates \(p\) from \(j\).
+Passing successively through the fan triangles realizes precisely
+these crossings, and the common corner \(0\) stays on the same side.
+Hence the crossing numbers in the sector are \(t,t-1,\ldots,1\),
+each once. The \(s\) radii coinciding with spokes all have \(k=0\);
+the sector with \(t=0\) has no other radius. Counting the values
+\(k\ge s\) gives the formula.
+\end{proof}
+
+For any \(s\ge2\) and \(k\ge1\), take an \((s+k)\)-gon with
+one sector of \(k\) intervening vertices, all others empty.
+The radius to the first intervening vertex from the fan center
+has \(k\) crossings. The arc closing the sector is specified by
+the boundary chain on its unpunctured side; this also works for
+\(s=2\), when both sectors have the same two spoke endpoints.
+For \(k=0\), one can choose any spoke in this construction with
+one intervening vertex. Thus all pairs in
+Theorem~\ref{thm:monotone} occur, including both sides of the
+strict threshold.
+
+\section{Exactly one change of side}
+
+For a sequence of degree \(N\), \emph{bottom interlacing} means
+\[
+ r_{N-i}\le r_i\quad(0\le i\le\lfloor N/2\rfloor),
+ \qquad
+ r_i\le r_{N-i-1}\quad(0\le i\le\lfloor (N-1)/2\rfloor).
+\]
+\emph{Top interlacing} means bottom interlacing for the reversed
+sequence, in agreement with \cite[\S3.1]{KLL}. Each gives an
+alternating weakly increasing list of coefficients from the two
+ends toward the middle. Each implies unimodality and both
+comparisons in \eqref{eq:A}.
+
+\begin{theorem}\label{thm:turn}
+Suppose the successive crossing comparisons switch direction
+exactly once. Up to duality, the crossing path descends \(a\)
+steps from \(C=E_1\) to a valley \(V\) and then ascends \(b\)
+steps to its far end, where \(a,b\ge1\). For this valley
+orientation, \(N=s+a+b+1\) and
+\begin{align}
+ R&=[s]\bigl(1+q[b+1]([a]+q^{a+1})\bigr),\label{eq:turn}\\
+ R-R^*&=[s](q^{b+1}-q^{a+1}).\label{eq:mirror}
+\end{align}
+The sequence is bottom interlacing for \(a>b\), top interlacing
+for \(a<b\), and symmetric and unimodal for \(a=b\).
+In the symmetric case it satisfies both full interlacings.
+For the opposite crossing orientation the polynomial is reversed.
+\end{theorem}
+
+\begin{proof}
+If \(V\) is absent from an ideal, no crossing can be present and
+the spoke chain can contribute any initial segment not containing
+\(L_s\). If \(V\) is present but \(C\) is absent, one may choose
+lengths \(0,\ldots,a-1\) and \(0,\ldots,b\) on the near and far
+arms above \(V\), respectively, and again avoid \(L_s\).
+If \(C\) is present, the \(a+1\) crossings from \(C\) to \(V\)
+and \(L_1\) are forced; an initial segment on the far arm and
+another of \(L_2<\cdots<L_s\) can be chosen independently.
+The three contributions are \([s]\), \(q[a][b+1][s]\), and
+\(q^{a+2}[b+1][s]\). Their sum is \eqref{eq:turn}.
+
+Write \(R=[s]H\) and \(D=a+b+2=\deg H\).
+Using \((1-q)[b+1]=1-q^{b+1}\) yields
+\begin{equation}\label{eq:rectangle}
+ H=1+q[a+1][b+1]+q^D-q^{a+1}.
+\end{equation}
+The first three terms together are symmetric about \(D/2\)
+and \([s]\) is reciprocal, so reflection about \(N/2\)
+gives \eqref{eq:mirror}. In particular \(R=R^*\) precisely
+when \(a=b\).
+
+To prove the full interlacing, represent a rank interval
+\([u,v]\) by \(q^u[v-u+1]\). In the rectangle term of
+\eqref{eq:rectangle}, the intervals are
+\[
+ [1+j,D-1-j],\qquad 0\le j\le\min(a,b).
+\]
+Indeed, for \(m,n\ge1\) the product of two intervals starting
+at \(0\) satisfies
+\begin{equation}\label{eq:prod}
+ [m][n]=\sum_{j=0}^{\min(m,n)-1}q^j[m+n-1-2j].
+\end{equation}
+For example, in the grid \(0\le x<m,\ 0\le y<n\), remove the
+row \(y=0\), then the column \(x=m-1\) above that row.
+Their ranks \(x+y\) form one interval \(0,\ldots,m+n-2\);
+the remaining grid has both dimensions reduced by one and its
+lowest rank increased by one. Iteration gives \eqref{eq:prod}.
+
+In \eqref{eq:rectangle}, extend the longest interval to
+\([0,D]\). The term to subtract, \(q^{a+1}\), is at one end
+of the shortest interval \([1+\min(a,b),1+\max(a,b)]\).
+For \(a<b\) it removes the left endpoint, leaving an interval
+with endpoint sum \(D+1\); for \(a>b\) it removes the right
+endpoint, leaving endpoint sum \(D-1\). For \(a=b\) it
+removes a singleton. The other intervals all have endpoint
+sum \(D\).
+Multiplying by \([s]\) preserves the corresponding offsets:
+by \eqref{eq:prod} each interval \([u,v]\) gives intervals with
+endpoint sum \(u+v+s-1\), and \(N=D+s-1\).
+This decomposes the polynomial, without asserting a chain
+decomposition of the ideal lattice.
+
+An interval \([u,v]\) of endpoint sum \(N-1\) or \(N\)
+has a bottom-interlacing indicator sequence on \(0,\ldots,N\).
+If \(N-i\) belongs to the interval and \(i\le N-i\), then
+\(i\ge N-v\ge u\), so \(i\) belongs too.
+If \(i\) belongs to the interval and \(i\le N-i-1\), then
+\(N-i-1\le N-u-1\le v\), so \(N-i-1\) belongs.
+Adding the indicator sequences gives bottom interlacing.
+If the endpoint sums are \(N\) or \(N+1\), reversal gives
+the other direction; if all are \(N\), both apply.
+\end{proof}
+
+\paragraph{Realizing the two run lengths.}
+For arbitrary \(s\ge2\) and \(a,b\ge1\), put \(k=a+b+1\).
+Use an \((s+k)\)-gon with one sector of \(k\) intervening vertices,
+with boundary chain numbered \(0,\ldots,k+1\), and all other
+sectors empty. Start with the sector base \((0,k+1)\).
+Keep the left endpoint \(0\) fixed and decrease the right
+endpoint by one, \(a\) times, until \((0,b+2)\) is reached.
+Then keep \(b+2\) fixed and increase the left endpoint by one,
+\(b\) times, until \((b,b+2)\) is reached. Each step cuts off
+one ear and the last arc bounds the triangle \((b,b+1,b+2)\)
+on its remaining side. This gives a triangulation of the
+unpunctured polygon. All \(k\) listed arcs separate \(p\) from
+\(b+1\); the triangle path to \(b+1\) crosses them successively
+and crosses no other arcs. The common corners are first all \(0\),
+then all \(b+2\), on opposite sides of the radius. Reflection
+realizes the opposite orientation.
+
+For instance, \(s=3\) and \(a=b=1\) give a hexagon with the
+same \(s=k=3\) as in Theorem~\ref{thm:counter}. Here \(R\)
+has coefficients \((1,2,3,3,3,2,1)\) by \eqref{eq:turn}, so
+it is almost interlacing. Thus \(s\) and \(k\) by themselves
+cannot determine almost interlacing for arbitrary triangulations.
+The coefficient vector of the positive example also occurs in
+the six-element singly notched example computed by
+Kantarc{\i} O\u{g}uz and Y{\i}ld{\i}r{\i}m
+\cite[Appendix~A.3, Example~A.1]{KOY}.
+
+\section{Scope and prior work}
+
+The geometric poset rule and the principal-coefficient expansion
+are inputs from \cite{PRS}. The ordinary-fence rank theorem
+\cite[Theorem~1.3]{KR} and the at-most-three-segment chain
+decompositions \cite[Theorem~1.6]{MSS} address unaugmented fences.
+The symmetric part \(1+q[a+1][b+1]+q^D\) in
+\eqref{eq:rectangle} is the known rank polynomial of the
+two-segment circular fence of lengths \(a+1,b+1\)
+\cite[Table~1]{KR}. The point here is the location and effect
+of the one deleted term for the notched geometry.
+The weaker almost-interlacing conclusion was already asserted
+for a larger singly notched family in
+\cite[\S4.1, Theorem~11]{KLL}; our result for one change is the
+full interlacing with its direction and exact reflection defect.
+The earlier open- and circular-fence papers \cite{Open,Circular}
+address saturated chain decompositions in the ideal lattices of
+open and circular fences, respectively; neither is used in the
+present proofs.
+
+We give no classification for two or more changes of side.
+The counterexample and the no-change threshold concern almost
+interlacing, not the general unimodality assertion. Neither
+general theorem is based on finite tests; the following
+exchange check pertains only to the hexagon.
+
+\section*{An optional exchange check for the hexagon}
+
+The specialized polynomial in Theorem~\ref{thm:counter} can
+also be checked directly by tagged flips \cite[\S\S4--5 and 7]{FST}.
+Label the slots of the six-spoke star by \(0,\ldots,5\).
+Mutating at slots \(1,2,3\) produces the triangulation \(T\).
+Start with the star matrix
+\(b_{ij}=\ind_{j=i+1}-\ind_{i=j+1}\) (indices modulo \(6\)),
+and use these three mutations to form \(B_T\). Attach the
+identity block to \(B_T\), so that principal coefficients
+are based at \(T\), not at the star. Set the initial mutable
+variables to \(1\) and keep \(y_0,\ldots,y_5\) as independent
+frozen variables. Mutate at slots \(3,2,1\) to go back to the
+star and then at \(2,3,4,5,0\). Just before the final flip the
+only remaining spokes are \(0,1\); flipping \(0\) produces the notched
+partner of the spoke \(1\).
+
+For mutation at \(j\), negate row and column \(j\) of the
+extended matrix. For the other entries \((i,\ell)\), add
+\((|b_{ij}|b_{j\ell}+b_{ij}|b_{j\ell}|)/2\) using the old
+entries. Exchange the variable by
+\[
+ z'_j z_j=\prod_i z_i^{\max(b_{ij},0)}
+          +\prod_i z_i^{\max(-b_{ij},0)},
+\]
+also using the old entries and including the frozen variables
+in the products. The coefficient vectors of the
+updated variables after \(y_i=q\), in ascending degree, are:
+\[
+\begin{array}{c|cccccccc}
+ \text{slot}&3&2&1&2&3&4&5&0\\ \hline
+ \text{\small coefficient vector (digits)}
+ &11&111&1111&11&111&12211&123221&1232211
+\end{array}
+\]
+For this sign convention the last polynomial before
+specialization has all coefficients \(1\) and squarefree
+supports with binary masks
+\(0,2,6,16,18,22,30,\allowbreak 48,50,54,62,63\), with \(y_i\) at bit \(i\).
+These are the ideal masks in the geometric proof under
+\((A,B,C,L,M,H)\mapsto(1,2,3,4,5,0)\).
+Using the opposite matrix sign gives the reversed vector, which
+fails the other comparison in \eqref{eq:A}.
+
+\paragraph{AI assistance.}
+OpenAI Codex was used as an AI tool in mathematical exploration,
+proof checking, and preparation of the manuscript. Carptopus
+is the sole author and is responsible for the mathematical
+claims and the text.
+
+\begin{thebibliography}{9}
+
+\bibitem{KLL}
+W. Kang, K. Lee, and E. Lim,
+\emph{Unimodality and Cluster Algebras from Surfaces},
+\href{https://arxiv.org/html/2508.04396v4}{arXiv:2508.04396v4}
+(19 November 2026).
+
+\bibitem{KLL-journal}
+W. Kang, K. Lee, and E. Lim,
+\emph{Unimodality and cluster algebras from surfaces},
+European J. Combin. \textbf{136} (2026), 104392.
+\href{https://doi.org/10.1016/j.ejc.2026.104392}{DOI};
+\href{https://www.sciencedirect.com/science/article/pii/S0195669826000600}{public abstract}.
+
+\bibitem{PRS}
+V. Pilaud, N. Reading, and S. Schroll,
+\emph{Posets for \(F\)-polynomials in cluster algebras from surfaces},
+\href{https://arxiv.org/html/2311.06033v4}{arXiv:2311.06033v4}.
+
+\bibitem{KR}
+E. Kantarc{\i} O\u{g}uz and M. Ravichandran,
+\emph{Rank polynomials of fence posets are unimodal},
+Discrete Math. \textbf{346} (2023), no.~2, 113218.
+\href{https://doi.org/10.1016/j.disc.2022.113218}{DOI};
+\href{https://arxiv.org/abs/2112.00518v1}{arXiv:2112.00518v1}.
+
+\bibitem{MSS}
+T. McConville, B. E. Sagan, and C. Smyth,
+\emph{On a rank-unimodality conjecture of Morier-Genoud and Ovsienko},
+Discrete Math. \textbf{344} (2021), 112483.
+\href{https://arxiv.org/abs/2008.13232v1}{arXiv:2008.13232v1}.
+
+\bibitem{KOY}
+E. Kantarc{\i} O\u{g}uz and E. Y{\i}ld{\i}r{\i}m,
+\emph{Cluster expansions: T-walks, labeled posets and matrix calculations},
+\href{https://arxiv.org/abs/2211.08011v2}{arXiv:2211.08011v2}.
+
+\bibitem{Open}
+Carptopus, \emph{Nested Chain Decompositions of Fence Ideal Lattices},
+preprint, v0.1-beta (2026).
+\href{https://doi.org/10.5281/zenodo.24642604}{DOI}.
+
+\bibitem{Circular}
+Carptopus,
+\emph{Symmetric Chain Decompositions of Circular Fence Ideal Lattices},
+preprint, v0.1-beta (2026).
+\href{https://doi.org/10.5281/zenodo.24634000}{DOI}.
+
+\bibitem{FST}
+S. Fomin, M. Shapiro, and D. Thurston,
+\emph{Cluster algebras and triangulated surfaces. Part I:
+Cluster complexes}, Acta Math. \textbf{201} (2008), 83--146.
+\href{https://arxiv.org/abs/math/0608367}{arXiv:math/0608367}.
+
+\end{thebibliography}
+
+\end{document}
