@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+
+\title{A sharp zero region for peak polynomials}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S$ be a nonempty admissible peak set with largest peak $m$.
+We prove that every zero $z$ of its peak polynomial satisfies
+$|z|\le m$ and $\Re z\ge-3$, as conjectured by Billey, Fahrbach,
+and Talmage. The disk bound follows from Li's coefficient concavity
+and Bencs's binomial-basis comparison; the only zero on its boundary
+is $m$. For the half-plane bound, the peak-set recurrence gives a
+sum in the rising-binomial basis with positive nondecreasing
+coefficients and a smaller signed remainder. A uniform lower bound
+for the modulus of this sum excludes zeros on the left, apart from
+the known zero $-3$ for $S=\{2,4\}$, the unique case of equality.
+\end{abstract}
+
+\section{Statement and inputs}
+
+For $\pi\in\mathfrak S_N$, a peak is a position $i$ with
+$1<i<N$ and $\pi_{i-1}<\pi_i>\pi_{i+1}$.
+A finite set of positive integers is admissible if it excludes $1$
+and has no consecutive elements. For a nonempty admissible set $S$
+with $m=\max S$, the peak polynomial $p_S$ has degree $m-1$ and is
+characterized by
+\[
+ \#\{\pi\in\mathfrak S_N:\operatorname{Peak}(\pi)=S\}
+    =2^{N-|S|-1}p_S(N)\qquad(N>m).
+\]
+This is the normalization of Billey, Burdzy, and Sagan
+\cite[Theorem 2.2]{BBS}. The empty set gives $p_\varnothing=1$; it
+has no zeros and no largest peak.
+
+\begin{theorem}\label{thm:region}
+Let $S$ be a nonempty admissible set with $m=\max S$. Every zero $z$
+of $p_S$ satisfies
+\[
+                 |z|\le m,\qquad \Re z\ge-3.
+\]
+The only zero with $|z|=m$ is $z=m$, which occurs for every $S$.
+A zero has real part $-3$ if and only if $S=\{2,4\}$ and $z=-3$.
+In particular, both bounds are sharp.
+\end{theorem}
+
+The two inequalities are Conjecture 6.4 of
+\cite[arXiv version 2]{BFT}. The location of $m$ is part of the
+known peak-root identity \cite[Theorem 1.4]{BFT}, and Fahrbach's
+table \cite[p.~2]{Fahrbach} already gives the factorization with
+the zero $-3$. The main point of the half-plane argument is that
+it applies to every admissible set and excludes every other case
+of equality. The real-rootedness classification in the companion
+paper \cite{Companion} addresses Conjecture 6.5, which asks which
+sets have only real zeros, rather than where the complex zeros
+can lie. Neither that classification nor the last-real-root
+statement of Conjecture 6.6 is an input here.
+
+Use the polynomial convention
+$\binom{x}{j}=x(x-1)\cdots(x-j+1)/j!$ for $j\ge1$ and
+$\binom{x}{0}=1$. Put $B_0(s)=1$, $B_j(s)=\binom{s+j-1}{j}$
+for $j\ge1$, and $B_j=0$ for $j<0$. We use two inputs:
+
+\paragraph{Li's coefficient theorem.}
+For $n=m-1$, reindexing \cite[Theorem 1.1 and (2), version 3]{Li}
+gives
+\begin{equation}\label{eq:Li}
+ p_S(z)=\sum_{j=1}^{n} a_j B_j(z-m),\qquad
+ a_j>0,\qquad a_j=a_{n+1-j},\qquad
+ 2a_j\ge a_{j-1}+a_{j+1}\quad(1\le j\le n),
+\end{equation}
+with $a_0=a_{n+1}=0$.
+
+\paragraph{The peak recurrence.}
+For a nonempty admissible prefix $T$ with $b=\max T$, and
+$S=T\cup\{m\}$ with $m\ge b+2$, the recurrence of
+\cite[Corollary 3.1 and Lemma 3.2]{BFT} is
+\begin{equation}\label{eq:rec}
+ p_S(z)=\sum_{i=b+1}^{m-1}(-1)^{m-1-i}p_T(i)\binom zi
+                  -2\ind_{m-b\ \mathrm{even}}p_T(z).
+\end{equation}
+For a single peak we use
+\begin{equation}\label{eq:single}
+ p_{\{b\}}(z)=\binom{z-1}{b-1}-1
+\end{equation}
+from \cite[Theorem 3.4]{BFT}.
+
+\section{The disk and its boundary}
+
+Fix $S$, put $w=z-m$, and use $n=m-1$ and the coefficients of
+\eqref{eq:Li}. Pascal's identity twice gives
+$B_j(w)=B_j(w+2)-2B_{j-1}(w+2)+B_{j-2}(w+2)$. With
+$d_j=2a_{j+1}-a_j-a_{j+2}\ge0$ for $0\le j<n$, this yields
+\begin{equation}\label{eq:shift}
+ p_S(z)=a_n B_n(w+2)-\sum_{j=0}^{n-1}d_j B_j(w+2).
+\end{equation}
+At $z=m$ the left side vanishes and each $B_j(2)=j+1$.
+Consequently $m a_n=\sum_{j=0}^{n-1}(j+1)d_j$, so at least
+one $d_j$ is positive. Multiplying \eqref{eq:shift} by $w+1$
+puts it in Bencs's basis, since
+$(w+1)B_j(w+2)=(j+1)\binom{z-m+j+1}{j+1}$. The sum of the
+lower coefficients' absolute values then equals the leading
+basis coefficient $m a_n$. Thus the disk bound is a direct
+application of \cite[Lemma 5.2, arXiv version 2]{Bencs} to the
+shifted expansion supplied by Li's theorem.
+
+For the boundary case, we give the underlying factor comparison
+explicitly. For $|z|\ge m$, $B_n(w+2)=\binom zn\ne0$, and
+\begin{equation}\label{eq:ratio}
+ \frac{B_j(w+2)}{B_n(w+2)}
+     =\frac{\binom n{n-j}}{\binom z{n-j}}\qquad(0\le j<n).
+\end{equation}
+For $0\le \ell<n$, $|z-\ell|\ge |z|-\ell\ge m-\ell$.
+For $|z|>m$ all these comparisons are strict. For $|z|=m$
+and $z\ne m$, they are strict whenever $\ell\ge1$, since
+$\Re z<m$ implies $|z-\ell|^2>(m-\ell)^2$. Thus the moduli
+in \eqref{eq:ratio} are bounded above by their positive values
+at $m$, strictly outside the circle, and strictly on the circle
+away from $m$ if $n-j\ge2$. At $m$, the sum of the ratios weighted
+by $d_j$ equals $a_n$. By the triangle inequality the sum has
+modulus less than $a_n$ whenever a ratio with positive weight is
+strictly smaller. In the only remaining case, the sole positive
+weight is $d_{n-1}$, and the equation $p_S(z)=0$ in $|z|\ge m$
+reduces to $a_n=d_{n-1}n/z$. Its only solution is $m$, by the
+same equation at $m$. This also covers $n=1$.
+
+\section{Reflection and control of the lower-degree block}
+
+For every nonempty admissible $T$ with $b=\max T$, write
+\[
+ Q_T(s)=(-1)^{b-1}p_T(-s)=\sum_{i=0}^{b-1} c_i(T) B_i(s),
+ \qquad L_T=c_{b-1}(T)>0.
+\]
+The highest-degree basis coefficient of $p_T$ in \eqref{eq:Li}
+is also $L_T$, since reflection with the displayed sign and
+translation both preserve the leading coefficient. The endpoint
+coefficients $a_1$ and $a_{b-1}$ are equal, so concavity gives
+$a_j\ge L_T$ for $1\le j\le b-1$. Because $B_j(1)=1$, and because
+each $B_j(x-b)$ for $j\ge1$ is positive and increasing for
+real $x\ge b+1$, we obtain
+\begin{equation}\label{eq:values}
+ p_T(b+1)\ge(b-1)L_T,
+ \qquad p_T(x)>0\text{ and is increasing for real }x\ge b+1.
+\end{equation}
+
+For $S=T\cup\{m\}$, put $k=b+1$ and $n=m-1$. Since
+$\binom{-s}{i}=(-1)^i B_i(s)$, \eqref{eq:rec} becomes
+\begin{equation}\label{eq:reflected}
+ Q_S(s)=\sum_{i=k}^n p_T(i)B_i(s)
+                   -2\ind_{m-b\ \mathrm{even}}Q_T(s).
+\end{equation}
+Indeed, when the remainder is present, $(-1)^{m-1}=(-1)^{b-1}$.
+The coefficient at index $b$ is zero, the coefficients of the
+sum are positive and nondecreasing, and
+$L_S=p_T(n)\ge(b-1)L_T$.
+
+\begin{lemma}\label{lem:coeff}
+For every nonempty admissible $T$,
+\[
+ |c_i(T)|\le L_T\ (2\le i\le b-1),\qquad
+ |c_1(T)|\le 2L_T,\qquad |c_0(T)|\le 4L_T.
+\]
+\end{lemma}
+
+\begin{proof}
+For a singleton, \eqref{eq:single} gives
+$Q_{\{b\}}(s)=B_{b-1}(s+1)-(-1)^{b-1}$.
+The identity $B_j(s+1)=B_j(s)+B_{j-1}(s+1)$ gives coefficient
+$1$ at each positive index and constant coefficient
+$1-(-1)^{b-1}$. Now assume the lemma for a prefix $T$ and
+append a peak. The upper block of \eqref{eq:reflected} has
+coefficients at most $L_S$. If $b\ge3$, then $L_S\ge2L_T$,
+so the bounds for all lower indices survive multiplication by
+$-2$ (or by zero). If $b=2$, then $T=\{2\}$ and
+$Q_T(s)=s+2$. The only potentially nonzero lower coefficients
+have absolute values $2$ and $4$, which satisfy the bounds since
+$L_S\ge L_T=1$. This proves the induction.
+\end{proof}
+
+\begin{lemma}\label{lem:remainder}
+If $b=\max T\ge3$, $k=b+1$ and $\Re s\ge3$, then
+\[
+       2|Q_T(s)|<\frac34\,p_T(k)|B_k(s)|.
+\]
+\end{lemma}
+
+\begin{proof}
+Cancelling common rising factors for $0\le i<k$ gives
+$|B_i(s)/B_k(s)|\le B_i(3)/B_k(3)$, because
+$|s+\ell|\ge3+\ell$ for $\ell\ge0$. For $b\ge5$,
+Lemma~\ref{lem:coeff} and $B_i(3)=\binom{i+2}{2}$ give
+\[
+ \frac{2|Q_T(s)|}{|B_k(s)|}
+ \le \frac{2L_T\bigl(\binom{b+2}{3}+6\bigr)}{\binom{b+3}{2}}
+ <\frac34(b-1)L_T\le\frac34 p_T(k).
+\]
+Here $6=3B_0(3)+B_1(3)$ accounts for the two exceptional
+coefficient bounds. The strict inequality, after clearing
+denominators, is $(b+2)(b^2+10b-27)>288$; the left side is
+at least $336$ for $b\ge5$, since both factors are positive
+and increasing there.
+
+For $b=3,4$ the possible $T$ are exactly $\{3\},\{4\}$ and
+$\{2,4\}$. The singleton formula gives the first two
+$Q_T$ below, and \eqref{eq:reflected} with prefix $\{2\}$ gives
+the third. The same comparison of rising factors gives the
+following bounds for $\rho_T(s)=2|Q_T(s)|/(p_T(k)|B_k(s)|)$:
+\[
+\begin{array}{c|l|c|c}
+ T & Q_T(s) & p_T(k) & \text{Upper bound for }\rho_T(s) \\
+ \hline
+ \{3\} & B_2(s)+B_1(s)        & 2 & 18/30 \\
+ \{4\} & B_3(s)+B_2(s)+B_1(s)+2 & 3 & 42/63 \\
+ \{2,4\} & B_3(s)-2B_1(s)-4      & 4 & 40/84
+\end{array}
+\]
+Each ratio is strictly less than $3/4$.
+\end{proof}
+
+\section{A lower bound for the nondecreasing block}
+
+For any $n\ge k\ge1$, put $C_i=B_i(s+1)$ and let
+$R=\sum_{i=k}^n f_iB_i(s)$, where $0<f_k\le\cdots\le f_n$.
+Since $B_i(s)=C_i-C_{i-1}$, summation by parts gives
+\[
+ R=f_n C_n-f_k C_{k-1}-\sum_{i=k}^{n-1}(f_{i+1}-f_i)C_i.
+\]
+The reverse triangle inequality, followed by a telescoping
+rearrangement, gives
+\[
+ |R|\ge f_n|C_n|-f_k|C_{k-1}|-
+               \sum_{i=k}^{n-1}(f_{i+1}-f_i)|C_i|
+       =\sum_{i=k}^n f_i(|C_i|-|C_{i-1}|).
+\]
+In particular, whenever $|C_i|\ge|C_{i-1}|$ for $k\le i\le n$,
+\begin{equation}\label{eq:abel}
+                    |R|\ge f_k(|C_n|-|C_{k-1}|).
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+Let $n\ge k\ge4$, $0<f_k\le f_{k+1}\le\cdots\le f_n$, and
+$\Re s\ge3$. Then
+\begin{equation}\label{eq:block}
+ \left|\sum_{i=k}^n f_i B_i(s)\right|
+     \ge\frac34 f_k|B_k(s)|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the continuous change of argument along the sequence,
+taking the increment from $B_i(s)$ to $B_{i+1}(s)$ to be
+$\arg(s+i)\in(-\pi/2,\pi/2)$. All increments have the same
+sign (or are zero), so the total absolute change is
+$\theta=\sum_{i=k}^{n-1}|\arg(s+i)|$. If $\theta\le\pi/2$,
+projection onto the direction of $B_k(s)$ gives a lower bound
+of $f_k|B_k(s)|$: the first term has this projection and all
+others have nonnegative projection. This includes $n=k$.
+
+Suppose $\theta>\pi/2$. We have
+$|C_i|/|C_{i-1}|=|1+s/i|>1$, as $\Re s\ge3$, so
+\eqref{eq:abel} applies. Since $B_k(s)=(s/k)C_{k-1}$, the
+lower bound divided by $f_k|B_k(s)|$ is $(A-1)/t$, where
+\[
+                  t=|s|/k,\qquad A=\prod_{i=k}^n |1+s/i|.
+\]
+If $t\ge1$, there are at least two factors since $n>k$. Using
+the first two and the Cauchy--Schwarz inequality,
+\[
+ A\ge \sqrt{1+t^2}\sqrt{1+(kt/(k+1))^2}
+       \ge 1+\frac{k}{k+1}t^2\ge 1+\frac45 t.
+\]
+
+For $0<t<1$, use $|\arg(s+i)|\le |s|/i\le t$, so
+$n-k\ge h$, where $h=\lceil\pi/(2t)\rceil$. Write
+$\sigma=\Re s$. For $k\le i\le k+h$,
+\[
+  t^2(i-k)\le\pi t/2+t^2<3\le\sigma,
+ \qquad 2\sigma i\ge t^2(i-k)(i+k).
+\]
+The second inequality implies
+$|1+s/i|^2=1+2\sigma/i+k^2t^2/i^2\ge1+t^2$.
+All remaining factors are at least one, whence
+$A\ge(\sqrt{1+t^2})^{h+1}\ge1+(h+1)(\sqrt{1+t^2}-1)$.
+Consequently
+\[
+ \frac{A-1}{t}\ge\frac{(h+1)t}{1+\sqrt{1+t^2}}
+ \ge\frac{t+\pi/2}{2+t}\ge\frac\pi4>\frac34.
+\]
+Here $\sqrt{1+t^2}\le1+t$, and the penultimate inequality
+uses $\pi/4<1$. Both cases prove \eqref{eq:block}.
+\end{proof}
+
+\section{The left boundary}
+
+For $S=T\cup\{m\}$ with $b=\max T\ge3$, apply
+Lemma~\ref{lem:block} to $f_i=p_T(i)$ using \eqref{eq:values}.
+By Lemma~\ref{lem:remainder} the remainder in \eqref{eq:reflected}
+is smaller in modulus than the lower bound for the sum,
+throughout $\Re s\ge3$. The sum is nonzero there, since
+$f_k>0$ and $B_k(s)\ne0$. It follows that $Q_S(s)$ is nonzero
+throughout this half-plane, or equivalently that $p_S(z)$
+has no zeros with $\Re z\le-3$.
+
+If $S=\{m\}$, then for $\Re z\le-3$ one has
+$|z-j|\ge j+3>j$ for $1\le j\le m-1$. Thus
+$|\binom{z-1}{m-1}|>1$, and \eqref{eq:single} gives no zeros
+there.
+
+The only case left is $S=\{2,m\}$, $m\ge4$. Put $d=m-3$.
+The two-peak formula can be written as
+\begin{equation}\label{eq:twopeak}
+ p_S(z)=(z-2)(H(z)-1),\qquad
+ H(z)=\frac{dz+2}{(d+1)(d+2)}\binom{z-3}{d}.
+\end{equation}
+This is a factorized form of the known two-peak calculation
+\cite[Theorem 3.2 and Proposition 5.4]{BBS}; it can also be obtained directly
+from \eqref{eq:rec}. To see this, use $p_{\{2\}}(i)=i-2$
+and extend the sum to $0\le i\le m-1$. The full alternating
+sum is
+\[
+ \sum_{i=0}^{m-1}(-1)^{m-1-i}(i-2)\binom zi
+       = z\binom{z-2}{m-2}-2\binom{z-1}{m-1},
+\]
+by $i\binom zi=z\binom{z-1}{i-1}$ and Pascal's alternating
+partial-sum identity. The terms at $i=0,1,2$ together equal
+$(-1)^{m-1}(z-2)$. Subtracting them and including the even-gap
+term $-2\ind_{m\ \mathrm{even}}(z-2)$ leaves a net correction
+of $-(z-2)$ in either parity. Factoring $z-2$ and
+$\binom{z-3}{d}$ out of the two binomials in the full sum gives
+\eqref{eq:twopeak}.
+
+All roots of the linear factors in $H$ are real and strictly
+greater than $-3$: they are $-2/d$ and $3,4,\ldots,m-1$.
+For each such root $r$, the distance $|z-r|$ on $\Re z\le-3$
+has its unique minimum at $z=-3$. Hence $|H(z)|\ge|H(-3)|$,
+strictly unless $z=-3$. Using
+$\binom{-6}{d}=(-1)^d\binom{d+5}{5}$ at that point gives
+\[
+ |H(-3)|=\frac{(3d-2)(d+3)(d+4)(d+5)}{120}\ge1,
+\]
+with equality only for $d=1$, since each factor in the numerator
+is positive and strictly increasing for $d\ge1$. For $d=1$,
+$H(-3)=1$. Thus \eqref{eq:twopeak} gives exactly one equality
+case, $S=\{2,4\}$ and $z=-3$. In this case the whole polynomial
+is $(z-2)(z-4)(z+3)/6$, as recorded in \cite[p.~2]{Fahrbach}.
+Together with the disk argument, this proves
+Theorem~\ref{thm:region}. The proof does not rely on computational enumeration of
+peak sets or numerical zero localization.
+
+\section{The odd last-gap case}
+
+\begin{corollary}\label{cor:odd}
+If $S$ has at least two peaks and its two largest elements differ
+by an odd number, then every nonzero zero of $p_S$ has positive
+real part, and $0$ is a zero.
+\end{corollary}
+
+\begin{proof}
+The remainder in \eqref{eq:reflected} vanishes in this case,
+as in \cite[Lemma 3.2]{BFT}; the vanishing at $0$ follows from
+$B_i(0)=0$ for every $i\ge k$. For $\Re s\ge0$ and $s\ne0$
+one has $|1+s/i|^2=1+2\Re s/i+|s|^2/i^2>1$ for $i\ge k$,
+and $C_{k-1}=B_{k-1}(s+1)\ne0$. The summation-by-parts bound
+\eqref{eq:abel} gives
+$|Q_S(s)|\ge p_T(k)(|C_n|-|C_{k-1}|)>0$, without needing
+\eqref{eq:block}. Reflecting back proves the claim.
+\end{proof}
+
+This is a direct consequence of the known odd-gap recurrence
+and the rising-binomial comparison, not an independent ingredient
+of the general half-plane bound. Alternatively, in the
+summation-by-parts expression the leading coefficient is $f_n$
+and the absolute values of all lower coefficients sum to $f_n$.
+Since $C_i=\binom{(s+n)-n+i}{i}$ and $|s+n|>n$ for
+$\Re s\ge0$ and $s\ne0$, Bencs's lemma also gives the
+nonvanishing directly.
+
+\paragraph{AI disclosure.}
+OpenAI Codex assisted with mathematical exploration, proof checking,
+source comparison, and manuscript preparation. Carptopus is the sole
+author and is responsible for the mathematical claims and the text.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bencs}
+F.~Bencs,
+\emph{Some coefficient sequences related to the descent polynomial},
+European Journal of Combinatorics \textbf{98} (2021), 103396.
+Lemma numbering refers to \href{https://arxiv.org/abs/1806.00689v2}{arXiv:1806.00689v2}.
+
+\bibitem{BBS}
+S.~Billey, K.~Burdzy, and B.~E.~Sagan,
+\emph{Permutations with given peak set},
+Journal of Integer Sequences \textbf{16} (2013), Article 13.6.1;
+\href{https://arxiv.org/abs/1209.0693v1}{arXiv:1209.0693v1}.
+Numbering refers to the arXiv version.
+
+\bibitem{BFT}
+S.~Billey, M.~Fahrbach, and A.~Talmage,
+\emph{Coefficients and roots of peak polynomials},
+Experimental Mathematics \textbf{25} (2016), 165--175.
+Numbering refers to \href{https://arxiv.org/abs/1410.8506v2}{arXiv:1410.8506v2}.
+
+\bibitem{Companion}
+Carptopus,
+\emph{Real-rooted peak polynomials: the classification of Billey--Fahrbach--Talmage},
+preprint (2026),
+\href{https://doi.org/10.5281/zenodo.24646744}{doi:10.5281/zenodo.24646744}.
+
+\bibitem{Fahrbach}
+M.~Fahrbach,
+\href{https://sites.math.washington.edu/~reu/papers/2014/matthew/peak_polynomials_and_their_complex_roots.pdf}{\emph{Peak polynomials and their complex roots}},
+University of Washington Mathematics REU, 2013.
+
+\bibitem{Li}
+A.~C.~Li,
+\emph{Reflected Newton transforms and concavity of peak-polynomial coefficients},
+preprint, version 3 (2026),
+\href{https://doi.org/10.5281/zenodo.22832569}{doi:10.5281/zenodo.22832569}.
+
+\end{thebibliography}
+\end{document}
