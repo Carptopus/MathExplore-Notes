@@ -2,6 +2,12 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+Public preprint v0.1-beta, 29 November 2026:
+[version DOI](https://doi.org/10.5281/zenodo.24651509) ·
+[concept DOI](https://doi.org/10.5281/zenodo.24651508) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/e37947a47d08dc7a2b825ad0756816c3097dc884/research/short-spider-domination-modes).
+Not externally peer reviewed.
+
 [PDF](main.pdf) · [LaTeX source](main.tex) ·
 [Computational supplement](verification/short-spider-certificate.zip) ·
 [Verification instructions](verification/README.md) ·
