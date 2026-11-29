@@ -2,6 +2,12 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+Public preprint v0.1-beta, 29 November 2026:
+[version DOI](https://doi.org/10.5281/zenodo.24648477) ·
+[concept DOI](https://doi.org/10.5281/zenodo.24648476) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/1171fdbfd299dc12e29ec4acac45e112af117cab/research/peak-polynomial-zero-region).
+Not externally peer reviewed.
+
 [PDF](main.pdf) · [LaTeX source](main.tex) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
 For every nonempty admissible peak set whose largest peak position is \(m\),
