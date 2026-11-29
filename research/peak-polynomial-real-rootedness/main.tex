@@ -1,0 +1,785 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ii}{\mathrm i}
+
+\title{Real-rooted peak polynomials: the classification of Billey--Fahrbach--Talmage}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Billey, Fahrbach, and Talmage listed the nonempty admissible peak sets
+whose peak polynomials they conjectured to be real-rooted. They proved
+that every polynomial on the list has only integer roots. We prove the
+converse, using Aurantium's last-real-root theorem and integral
+representation as inputs. For short terminal runs of peaks at distance
+two, the proof uses signs on real intervals and a three-point
+log-concavity test. For runs of at least five such peaks, a uniform
+upper-half-plane disk contains exactly one zero, as proved by
+Rouch\'e's theorem with a finite exact rational certificate.
+\end{abstract}
+
+\section{Statement and inputs}
+
+For a permutation $\pi$ of $[n]=\{1,\ldots,n\}$, a peak is a position
+$i$ with $1<i<n$ and $\pi_{i-1}<\pi_i>\pi_{i+1}$. A finite set of
+positive integers is admissible if it excludes $1$ and contains no
+consecutive integers. For a nonempty admissible set $S$ with maximum
+$m$, its peak polynomial $p_S$ is the degree-$m-1$ polynomial
+characterized by
+\[
+ \#\{\pi\in\mathfrak S_n:\operatorname{Peak}(\pi)=S\}
+   =2^{n-|S|-1}p_S(n) \qquad(n>m).
+\]
+We use $p_\varnothing=1$ and set $p_S=0$ for inadmissible $S$
+\cite[Theorem 1.1]{BFT}. For $S=\{s_1<\cdots<s_e\}$, its gaps, in
+order, are $s_{j+1}-s_j$ for $1\le j<e$.
+
+\begin{theorem}\label{thm:classification}
+Let $S$ be nonempty and admissible. Then $p_S$ has only real roots if
+and only if at least one of the following holds:
+\begin{enumerate}
+\item $S$ is one of $\{2\},\{3\},\{2,4\},\{3,5\}$;
+\item $|S|\ge2$ and the last gap is $3$;
+\item $|S|\ge3$ and the last two gaps, read from left to right, are $(3,2)$.
+\end{enumerate}
+In all these cases the roots are integers. Otherwise $p_S$ has a
+nonreal conjugate pair.
+\end{theorem}
+
+This is the nonempty classification in \cite[Conjecture 6.5]{BFT}.
+The empty set is excluded from the statement; its polynomial has no
+roots. The implication from the list to integer roots is already in
+\cite[Section 3.2]{BFT}. We address the reverse implication, not the
+complex root region of their Conjecture 6.4 or the proof of their
+Conjecture 6.6. The latter enters through the result of
+\cite[Theorem 1]{Aur}, a public manuscript cited below at a fixed
+revision.
+
+We use $\binom{x}{j}=x(x-1)\cdots(x-j+1)/j!$ with
+$\binom{x}{0}=1$. If $U$ is admissible, use its auxiliary maximum
+$b=\max U$ for $U\ne\varnothing$ and $b=0$ for $U=\varnothing$.
+The recurrence from \cite[Corollary 3.1 and Lemma 3.2]{BFT} gives,
+for $k\ge2$,
+\begin{equation}\label{eq:rec}
+ p_{U\cup\{b+k\}}(x)
+ =-2\ind_{k\ \mathrm{even}}p_U(x)
+ +\sum_{i=1}^{k-1}(-1)^{k-1-i}p_U(b+i)\binom{x}{b+i}.
+\end{equation}
+For empty $U$ the same iteration starts at the inadmissible set $\{1\}$.
+In particular, appending a peak at distance two from the current
+maximum $r$ changes $p(x)$ to
+$p(r+1)\binom{x}{r+1}-2p(x)$.
+Every peak of $S$ is a root of $p_S$ \cite[Theorem 1.4]{BFT}, and
+for nonempty $U$ one also has
+\begin{equation}\label{eq:iv}
+ p_{U\cup\{b+k\}}(b+l)=-p_U(b+l)\qquad(1\le l<k).
+\end{equation}
+Indeed the single-step recurrence for the added peak $b+k$ subtracts
+the polynomial for the added peak $b+k-1$ and $2p_U$, and adds
+$p_U(b+k-1)\binom{x}{b+k-1}$. At $x=b+k-1$ the subtracted peak
+polynomial vanishes. For $1\le l<k-1$ the binomial term vanishes,
+and induction on $k$ gives \eqref{eq:iv}. For $U=\varnothing$ we will
+use the singleton formula
+$p_{\{a\}}(x)=\binom{x-1}{a-1}-1$ \cite[Theorem 3.4]{BFT};
+thus $p_{\{a\}}(l)=-1$ for $1\le l<a$.
+
+Here are the precise inputs from \cite{Aur}. Put
+\[
+ F_b(x)=\frac{\prod_{j=0}^{b}(x-j)}{b!},\qquad
+ D_U(t)=\sum_{j=0}^{b}(-1)^{b-j}\binom bj p_U(j)t^{b-j}.
+\]
+The transform $D_U$ is symmetric under $t\mapsto1-t$, is positive
+on $(0,1)$, and vanishes at the endpoints if $U$ is nonempty
+($D_\varnothing=1$). For $k\ge2$ it satisfies
+\begin{equation}\label{eq:drec}
+ D_{U\cup\{b+k\}}(t)=\frac{(b+k)!}{b!(k-1)!}
+ \int_0^1 \bigl(u^{k-1}-|u-t|^{k-1}\bigr)D_U(u)\,du.
+\end{equation}
+In particular every $D_U$ is concave, since the subtracted integral
+is convex in $t$. The moment representation is
+\begin{equation}\label{eq:moment}
+ p_U(x)=F_b(x)\int_0^1 t^{x-b-1}D_U(t)\,dt\qquad(x>b).
+\end{equation}
+These are the transform recurrence and positivity lemma and the
+moment lemma (source labels \texttt{lem:D}, \texttt{eq:convex},
+\texttt{lem:moment}). For real $y>0$ let $v=y-1$ and
+$E_\alpha(t)=t^\alpha+(1-t)^\alpha$ for $0<t<1$, and set
+\begin{equation}\label{eq:A}
+ A_k(y,t)=\frac{(-1)^k}{2}
+ \sum_{j=0}^{k-2}(-1)^j\binom vj E_j(t)
+ -\ind_{k\ \mathrm{even}}E_v(t).
+\end{equation}
+The scalar sign lemma and the final integral of \cite{Aur}
+(\texttt{lem:kernel}, \texttt{eq:mainintegral}) give
+\begin{equation}\label{eq:kernel}
+ \frac{p_{U\cup\{b+k\}}(b+y)}{F_b(b+y)}
+     =\int_0^1 D_U(t)A_k(y,t)\,dt,\qquad
+ \sgn A_k(y,t)=\sgn(y-k).
+\end{equation}
+We also use \cite[Theorem 1]{Aur}: the only real root of
+$p_{U\cup\{b+k\}}$ strictly to the right of $b$ is $b+k$, and it is
+simple. Below we cite the source labels for two versions of the
+kernel identity used in the interval estimates.
+
+\section{A three-point test and large last gaps}
+
+If a nonzero polynomial $Q$ is real-rooted, then on any real interval
+containing no root,
+\begin{equation}\label{eq:log}
+ (\log |Q(x)|)''=-\sum_{\rho:Q(\rho)=0}\frac{1}{(x-\rho)^2},
+\end{equation}
+where roots are counted with multiplicity. Thus at three consecutive
+integers in that interval the middle absolute value squared is at least
+the product of the other two, strictly so if $Q$ is nonconstant.
+We apply this both before and after removing known linear factors.
+
+\begin{lemma}\label{lem:ratios}
+If $U$ is nonempty with maximum $b$ and $P_l=p_U(b+l)$ for $l\ge1$,
+then $P_l>0$ and
+\begin{equation}\label{eq:ratio}
+ \frac{P_l^2}{P_{l-1}P_{l+1}}
+ \le \frac{b+l}{b+l+1}\frac{l}{l-1}\qquad(l\ge2).
+\end{equation}
+For $l=2$ the ratio is strictly less than $12/7$.
+\end{lemma}
+
+\begin{proof}
+Positivity follows from the permutation count. From \eqref{eq:moment},
+$b!(l-1)!P_l/(b+l)!$ is the $(l-1)$st moment of the positive
+measure $D_U(t)\,dt$. Cauchy--Schwarz gives \eqref{eq:ratio}.
+
+For the sharper bound, let the first $b$ entries be independent
+uniform draws on $[0,1]$, so their ranks give a uniform permutation.
+Require their internal peaks to be $U\setminus\{b\}$ and their last
+two entries to be ascending. Write $f(h)\,dh$ for the unnormalized
+distribution of the last entry $h$ under this event. The function $f$
+is nonnegative and nondecreasing: for fixed first $b-1$ entries,
+the admissible peak pattern up to position $b-2$ is independent of
+$h$, and the last ascent excludes a peak at $b-1$ and requires only
+that the $(b-1)$st entry be less than $h$.
+
+Append $l$ more independent uniform draws. For a specified sorted
+list of these draws, if none lies below $h$, the required descent
+from position $b$ is impossible. If $q\ge1$ lie below $h$, the
+minimum must be the valley: any subset of the other $q-1$ draws
+below $h$ may be placed before the valley in decreasing order, and
+all remaining draws must be placed after it in increasing order.
+Thus the conditional probability, averaged over the binomial
+variable $q$, is $((1+h)^l-(1-h)^l)/(2l!)$. Writing
+$\beta=(1+h)/2$, $\alpha=(1-h)/2$ and using the counting
+normalization gives
+\[
+ P_l=2^{|U|-b}\frac{(b+l)!}{l!}
+       \int_0^1(\beta^l-\alpha^l)f(h)\,dh.
+\]
+The first two power differences both equal $h$ and the third is
+$h(3+h^2)/4$. Define
+\[
+ \eta=\frac{\int_0^1 h^3f(h)\,dh}{\int_0^1 hf(h)\,dh},
+\]
+whose denominator is positive. Under the probability measure
+$2h\,dh$, the covariance of $f(h)$ and $h^2$ is nonnegative
+(write twice the covariance as the expectation of the product of
+the differences on two independent draws). Hence $\eta\ge1/2$,
+and
+\[
+ \frac{P_2^2}{P_1P_3}
+   =\frac{6}{3+\eta}\frac{b+2}{b+3}<\frac{12}{7}.
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:largegap}
+If the last gap of $S$ is at least $4$, then $p_S$ is not real-rooted.
+\end{proposition}
+
+\begin{proof}
+Write $S=U\cup\{m\}$ with $U$ nonempty and $k=m-b$.
+For odd $k\ge5$, divide \eqref{eq:rec} by $\prod_{j=0}^b(x-j)$.
+For real $x\le b$, each summand in the quotient is strictly negative:
+the $i-1$ remaining linear factors are negative and the sign
+$(-1)^{k-1-i}$ makes the product negative. Consequently the only
+real roots at or below $b$ are $0,\ldots,b$, all simple. The
+last-real-root theorem supplies just one further real root, $m$,
+also simple. This gives $b+2$ real roots of the degree-$b+k-1$
+polynomial (the same argument counts the real roots for any odd
+$k\ge3$).
+
+For $k\ge6$ even, suppose $p_S$ is real-rooted. By the last-real-root
+theorem, $Q=p_S/(x-m)$ has no roots in $(b,\infty)$. At the three
+integers $m-3,m-2,m-1$, its values by \eqref{eq:iv} are
+$P_{k-3}/3,P_{k-2}/2,P_{k-1}$. Hence the ratio at $l=k-2$ must
+be at least $4/3$. This contradicts \eqref{eq:ratio} for $l\ge4$.
+For $k=4$ remove both $x-m$ and $x-b$; the resulting values at
+$b+1,b+2,b+3$ are $P_1/3,P_2/4,P_3/3$. The required ratio
+$16/9$ exceeds $12/7$, again a contradiction.
+\end{proof}
+
+\section{A last gap of two after a larger gap}\label{sec:two}
+
+Let $a=b+k$ with $k\ge2$, and append $a,a+2$ to $U$. Dividing
+by $F_b$ and using \eqref{eq:kernel}, the polynomial for these two
+additions is represented by the integral against $D_U$ of
+\[
+ H_k(y,t)=C_k(t)\binom vk-2A_k(y,t),\qquad
+ C_k=A_k(k+1,t)=\frac{k}{2}E_{k-1}-E_k>0.
+\]
+Here and below the binomial term in a gap-two recurrence at distance
+$h$ from $b$ is normalized using
+$F_b(b+h+1)\binom{b+y}{b+h+1}/F_b(b+y)=\binom vh$.
+The formula for $C_k$ follows from \eqref{eq:A} by completing the
+binomial sum, and its positivity follows from \eqref{eq:kernel}.
+
+\begin{lemma}\label{lem:two}
+For $0<y<k$ one has $H_k(y,t)>0$ for all $0<t<1$.
+The root $a$ of $p_{U\cup\{a,a+2\}}$ is simple.
+\end{lemma}
+
+\begin{proof}
+If $\binom vk\ge0$, the claim about $H_k$ follows from
+\eqref{eq:kernel}. For $k-1<y<k$, put $d=y-k$, $n=k-1$, and let
+$\Phi(u)=\sgn(u-t)|u-t|^{k-2}$; its value at $u=t$ is immaterial.
+In the beta-integral identity of \cite[\texttt{eq:paired},
+\texttt{eq:pairhalf}]{Aur}, put $W(u)=\Phi(u)-\Phi(1-u)$,
+which is nonnegative on $[1/2,1]$. With the beta integral
+$B(n,d+1)=\int_0^1 r^{n-1}(1-r)^d\,dr$, integration by
+parts gives $B(n,d+1)\binom vk=d/[k(k-1)]$. The identity reads
+\[
+ \frac{A_k(y,t)}{\binom vk}
+   =\frac{k(k-1)}2\int_{1/2}^1 W(u)
+                          \frac{u^d-(1-u)^d}{d}\,du.
+\]
+The right side at $d=1$ equals $C_k$. For $-1<d<0$ the quotient
+inside the integral is $\int_{1-u}^u z^{d-1}\,dz\ge 2u-1$.
+As $\binom vk<0$, it follows that $H_k\ge-C_k\binom vk>0$.
+
+To extend this argument, fix a noninteger $y>0$. For an integer
+$h\ge2$ with $h>y$ and $\binom vh<0$, subtraction in \eqref{eq:A}
+gives (equivalently use \cite[\texttt{eq:step}]{Aur})
+\[
+ H_{h+2}-H_h
+   =\binom v{h-1}E_{h-1}\left(1+\frac{h-y}{2}\right)
+     +\binom v{h+2}C_{h+2}.
+\]
+Here $\binom v{h-1}>0$ and
+\[
+ \frac{|\binom v{h+2}|}{\binom v{h-1}}
+ =\frac{(h-y)(h+1-y)(h+2-y)}{h(h+1)(h+2)}.
+\]
+Since $C_{h+2}\le(h+2)E_{h-1}/2$ and
+$(h-y)(h+1-y)<h(h+1)$, the negative term is strictly smaller in
+absolute value than the positive term. For $y>1$, the negative
+binomial coefficients with $h>y$ start at $h=\lceil y\rceil$,
+covered by the first estimate, and occur every two indices. For
+$0<y<1$ they start at $h=3$ among the allowed indices; there
+$A_3=(y-3)/2$, $C_3=1/2$, and $|\binom v3|\le1$, so $H_3>0$.
+Integer $y$ with $0<y<k$ gives a zero binomial coefficient.
+
+Finally, the first estimate gives a lower bound
+$-F_b(b+y)\binom vk\int_0^1 D_U C_k$ for the peak polynomial
+as $y$ tends to $k$ from below. The bound vanishes to order one
+at $k$, with nonzero coefficient, so the polynomial cannot
+vanish there to order two or more. It does vanish by the
+peak-root identity, hence the root is simple.
+\end{proof}
+
+For $k\ge4$, suppose $p_{U\cup\{a,a+2\}}$ is real-rooted.
+The last-real-root theorem and Lemma~\ref{lem:two} allow us to
+remove the simple roots $a,a+2$, leaving no roots in $(b,\infty)$.
+If $U$ is nonempty also remove $x-b$. At $b+l$, $1\le l<k$,
+the gap-two recurrence and \eqref{eq:iv} give the polynomial
+value $2P_l$ with $P_l=p_U(b+l)$ (if $U=\varnothing$, use the
+singleton formula and $P_l=1$). In the nonempty case the resulting
+quotient therefore has value $2P_l/[l(k-l)(k+2-l)]$.
+The test \eqref{eq:log} centered at $b+j$ with $j=k-2$ requires
+\begin{equation}\label{eq:two-middle}
+ \frac{P_j^2}{P_{j-1}P_{j+1}}
+    \ge \frac43\frac{16}{15}\frac{j^2}{j^2-1}.
+\end{equation}
+For $j\ge4$, \eqref{eq:ratio} gives a ratio less than $4/3$.
+For $j=3$ the ratio is less than $3/2$, versus $8/5$ on the
+right; for $j=2$ it is less than $12/7$, versus $256/135$.
+If $U=\varnothing$, omit the last factor on the right, still a
+contradiction to the ratio $1$. Thus no such set with $k\ge4$
+is real-rooted. The cases $k=3$ with nonempty $U$, and $k=2,3$
+with empty $U$, belong to the known positive classes.
+
+\section{Terminal runs of three and four peaks}\label{sec:short-runs}
+
+A useful elementary bound is
+\begin{equation}\label{eq:binombd}
+ |\binom zn|\le\frac{1}{4\binom n{h+1}}
+ \quad (h\le z\le h+1,\ h\in\mathbb Z_{\ge0},\ n\ge h+2).
+\end{equation}
+In the falling product, pair $z-h$ and $z-h-1$; their absolute
+product is at most $1/4$. The product of the absolute values of
+the other factors on each side of this pair is at most $(h+1)!$
+and $(n-h-1)!$, respectively.
+
+\subsection{Three peaks and no prefix}
+
+For $S=\{a,a+2,a+4\}$, two applications of the gap-two
+recurrence give
+\begin{equation}\label{eq:threeempty}
+ p_S(x)=4\binom{x-1}{a-1}-4-2(a-1)\binom{x}{a+1}
+               +c\binom{x}{a+3},
+ \quad c=p_{\{a,a+2\}}(a+3).
+\end{equation}
+Here $c>0$ by the counting formula, and the recurrence gives
+$c=(a-1)(a+3)(a+2)/2-2p_{\{a\}}(a+3)$, so
+$c\le(a-1)(a+3)(a+2)/2$.
+For $a=2,3$ the recurrence gives
+\begin{align*}
+ p_{\{2,4,6\}}(x)&=(x-2)(x-4)(x-6)((x+1)^2+4)/30,\\
+ p_{\{3,5,7\}}(x)&=x(x-3)(x-5)(x-7)(x^2+4)/60.
+\end{align*}
+For $a\ge4$, apply \eqref{eq:binombd} on the two unit intervals of
+$[a-3,a-1]$. The three binomial coefficients in \eqref{eq:threeempty}
+have lower bounds for the denominator factor $\binom n{h+1}$ of
+$a-1$, $\binom{a+1}{2}$, and $\tfrac12\binom{a+3}{4}$,
+respectively. In the last case the alternatives are
+$\binom{a+3}{4}$ and $\binom{a+3}{5}$ with ratio $(a-1)/5$.
+It follows that
+\[
+ |p_S(x)+4|
+ \le \frac{1}{a-1}+\frac{7(a-1)}{a(a+1)}<4.
+\]
+At the three integers the binomial terms vanish, so $p_S=-4$
+at all three. The polynomial is strictly negative on the whole
+interval, and \eqref{eq:log} would give strict midpoint
+log-concavity if it were real-rooted, a contradiction.
+
+\subsection{Window estimates with an entrance gap}
+
+Let $U$ be admissible, possibly empty, with auxiliary maximum
+$b$, and append $a,a+2,a+4$, where $a=b+k$ and $k\ge4$.
+Use $y=x-b$, $v=y-1$ and the notation of Section~\ref{sec:two}.
+The polynomial divided by $F_b$ is the integral against $D_U$ of
+\begin{align}
+ G_k(y,t)&=4A_k(y,t)-2C_k\binom vk+L_k\binom v{k+2},\label{eq:G}\\
+ L_k&=\frac12\binom{k+2}{3}E_{k-1}-(k+2)E_{k+1}+2E_{k+2}.
+ \nonumber
+\end{align}
+Appending $a+6$ as well, the corresponding kernel is
+\begin{align}
+ J_k^*(y,t)&=-2G_k(y,t)+M_k\binom v{k+4},\label{eq:H}\\
+ M_k&=2\binom{k+4}{5}E_{k-1}-\binom{k+4}{3}E_{k+1}
+           +2(k+4)E_{k+3}-4E_{k+4}.\nonumber
+\end{align}
+Indeed, the recurrence gives $L_k=H_k(k+3,t)$ and
+$M_k=G_k(k+5,t)$, in the same normalization as in
+Section~\ref{sec:two}. To evaluate them, complete the sum in
+\eqref{eq:A} at the integer $y=n+1$, using
+$\sum_{j=0}^n(-1)^j\binom nj E_j=E_n$. This gives
+$2A_k(n+1,t)=-E_n+\sum_{j=k-1}^n(-1)^{j-k+1}\binom nj E_j$,
+which gives the displayed formulas at $n=k+2,k+4$.
+Because $E_j$ decreases with $j$, for $k\ge4$ we have
+\begin{equation}\label{eq:CLM}
+ 0<C_k\le \frac{k}2 E_{k-1},\qquad
+ 0<L_k\le \frac12\binom{k+2}{3}E_{k-1},\qquad
+ 0<M_k\le 2\binom{k+4}{5}E_{k-1}.
+\end{equation}
+For $L_k$, the leading coefficient is at least $k+2$, and the
+last two terms have negative sum. For $M_k$, the leading
+coefficient is at least $\binom{k+4}{3}$ and the last two terms
+have positive sum, while $\binom{k+4}{3}\ge2(k+4)$ for the
+upper bound.
+
+\begin{lemma}\label{lem:window}
+For $k\ge4$, on $I=[a-3,a-1]$ the peak polynomial of the three
+added peaks is strictly negative and that of the four added
+peaks is strictly positive.
+\end{lemma}
+
+\begin{proof}
+First suppose $k\ge5$. The Taylor remainder identity of
+\cite[\texttt{eq:TaylorA}]{Aur} reads
+\[
+ 2A_k=(k-1)\binom v{k-1}J-E_v,\qquad
+ J=J_t+J_{1-t}\ \text{with}\ 
+ J_z=\int_0^z(z-u)^{k-2}(1-u)^{y-k}\,du.
+\]
+On the window, $y-k<0$, and $1-u\ge1-u/z$ on each
+integration interval. After substituting $u=zs$ the resulting
+bound is $J\le E_{k-1}/(y-1)\le E_v/(k-4)$.
+For $v\in[k-4,k-2]$, the two unit intervals in \eqref{eq:binombd}
+give lower bounds for $\binom n{h+1}$ of $k-1$, $\binom{k}{2}$,
+and $\tfrac12\binom{k+2}{4}$ when $n$ is $k-1,k,k+2$,
+respectively. Indeed for $n=k+2$ the complementary indices are
+$4,5$ with ratio $(k-2)/5$ for the latter to the former.
+By \eqref{eq:G} and \eqref{eq:CLM},
+\[
+ \frac{G_k}{E_v}\le -2+\frac{1}{2(k-4)}+\frac{3}{2(k-1)}<0 .
+\]
+For $n=k+4$, the complementary indices in \eqref{eq:binombd}
+are $6,7$. Inserting this bound in \eqref{eq:H} yields
+\[
+ \frac{J_k^*}{E_v}\ge
+ 4-\frac{1}{k-4}-\frac{3}{k-1}
+   -\frac{3}{k-1}\max\left(1,\frac{7}{k-2}\right).
+\]
+The right side is $1/2$ at $k=5$ and the subtracted terms are
+nonincreasing thereafter. Integration against $D_U$ preserves
+the signs, and $F_b>0$ on the window.
+
+For $k=4$ the window is $0\le v\le2$. At the three integers all
+correction binomials vanish and $2A_4=-E_v$.
+For $0<v<1$,
+\[
+ A_4=1-v/2+\tfrac12\binom v2 E_2-E_v\le-v/2,
+\]
+since $E_v\ge1$. Both $\binom v4$ and $\binom v6$ are negative,
+and $|\binom v4|\le v/4$ by the falling product. As $C_4\le2$,
+$G_4\le-2v+v<0$. If $1<v<2$, the Taylor identity and
+$\binom v3<0$ give $4A_4\le-2E_v$. Now $\binom v4>0$,
+$L_4\le10E_v$, and $|\binom v6|\le1/[4\binom62]$ by
+\eqref{eq:binombd}, so $G_4<0$. This proves the three-peak
+sign for $k=4$; it also gives $J_4^*>0$ for $1<v<2$, since
+$\binom v8>0$ there.
+
+For the four-peak sign at $0<v<1$, let $\langle\,\cdot\,\rangle$
+denote integration against $D_U$ normalized by $\int_0^1 D_U$.
+On $[0,1/2]$, $D_U$ and $E_v$ are nondecreasing, while $E_3$
+is nonincreasing. By symmetry and the covariance inequality
+with respect to the uniform probability measure on $[0,1/2]$,
+\[
+ \langle E_v\rangle\ge\int_0^1 E_v\,dt=\frac{2}{1+v},\qquad
+ \langle E_3\rangle\le\int_0^1 E_3\,dt=\frac12.
+\]
+The explicit formula for $A_4$ gives $-8A_4\ge8(E_v-1)+4v$.
+In
+$J_4^*=-8A_4+4C_4\binom v4-2L_4\binom v6+M_4\binom v8$,
+the $L_4$ term is positive. Use \eqref{eq:CLM} and the preceding
+averages to bound $\langle C_4\rangle\le1$ and
+$\langle M_4\rangle\le56$. Also $|\binom v8|\le v(1-v)/8$
+by the falling product. Therefore
+\[
+ \langle J_4^*\rangle
+ \ge 8\frac{1-v}{1+v}+3v-7v(1-v)
+ \ge 3-\frac74>0.
+\]
+Here $8(1-v)/(1+v)\ge3(1-v)$ and $v(1-v)\le1/4$.
+Combining this with the integer and $1<v<2$ cases gives the
+strict sign on the closed window.
+\end{proof}
+
+We now apply the same test to either tail length $q=3,4$ under
+the hypotheses of Lemma~\ref{lem:window}. At $b+l$, $1\le l<k$,
+the value after the first addition is $-P_l$ by \eqref{eq:iv},
+or $-1$ by the singleton formula if $U=\varnothing$. Each
+further gap-two addition multiplies this value by $-2$, because
+the relevant binomial term vanishes at these integers.
+Remove the $q$ forced peak factors $x-a-2i$ ($0\le i<q$) and,
+when $U$ is nonempty, the factor $x-b$, once each. If the
+polynomial is real-rooted, the quotient obeys \eqref{eq:log}
+on $I$, where it has no roots. Taking $j=k-2$, the absolute
+values of the known factors at $b+j$ are $2+2i$ (and $j$ for
+$x-b$). Thus at the three test integers, the ratio of the
+middle denominator squared to the other two denominators
+multiplied together is
+\[
+ \frac{j^2}{j^2-1}
+ \prod_{i=0}^{q-1}\frac{(2+2i)^2}{(2+2i)^2-1}
+ \qquad (U\ne\varnothing).
+\]
+Equation \eqref{eq:log} requires $P_j^2/(P_{j-1}P_{j+1})$ to
+be at least this quantity. Already the first two terms of the
+product give \eqref{eq:two-middle}, which contradicts
+Lemma~\ref{lem:ratios}. For $U=\varnothing$ the prefactor is
+absent and the ratio $1$ is less than the product.
+
+\subsection{Entrance gap three and the remaining four-peak sets}
+
+The gap-three factorization \cite[Theorem 3.15]{BFT} says that
+if $b=\max U$ and the next peak is $b+3$, the peak polynomial
+contains the factor $p_R(x-(b+1))$, where $R$ is the entire
+suffix after $b$ translated by $-(b+1)$. Its other factor is
+$p_U(b+1)\prod_{j=0}^b(x-j)/(2(b+1)!)$.
+For a three- or four-peak run this reduces nonreal-rootedness
+to $R=\{2,4,6\}$ or $R=\{2,4,6,8\}$.
+The first was handled above. For no prefix and a four-peak
+run, the remaining cases not covered by Lemma~\ref{lem:window}
+start at $2$ or $3$. The gap-two recurrence gives
+\begin{align*}
+ \frac{p_{\{2,4,6,8\}}(x)}{(x-2)(x-4)(x-6)(x-8)}
+     &=\frac{17x^3-17x^2+87x+105}{2520},\\
+ \frac{p_{\{3,5,7,9\}}(x)}{x(x-3)(x-5)(x-7)(x-9)}
+     &=\frac{17x^3-68x^2+172x-16}{5040}.
+\end{align*}
+The derivatives of the numerator cubics both have discriminant
+$-16592$ and positive leading coefficient. Thus each cubic
+has just one real root, simple, and has a nonreal pair.
+
+\section{A uniform disk for at least five terminal peaks}
+
+\begin{proposition}\label{prop:disk}
+Suppose the last five peaks of $S$ are $m-8,m-6,m-4,m-2,m$.
+Then $p_S$ has exactly one zero, counted with multiplicity, in
+\[
+             \left|x-m+7-\tfrac52\ii\right|<\tfrac12.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $U$ be the initial subset ending at $m-8$, so $U$ is
+nonempty. Let $\mathcal G$ be the inverse of $-d^2/dt^2$ on
+$[0,1]$ with zero Dirichlet boundary values. When $k=2$,
+twice differentiating the integral in \eqref{eq:drec} shows
+that appending a peak applies $\mathcal G$ to the density
+up to a positive factor; indeed the second derivative of
+$\int |u-t|D_U(u)\,du$ is $2D_U(t)$, and the new density
+vanishes at $0,1$. Thus $D_S$ equals a positive constant
+times $\mathcal G^4D_U$.
+
+Write, for $0<u\le1/2$,
+\[
+       T_u(t)=\frac{\min(t,1-t,u)}{u}.
+\]
+Any nonempty prefix density $D_U$ is a positive mixture of
+these functions. To see this, on $[0,1/2]$ a concave polynomial
+$D_U$ with $D_U(0)=0$ equals
+\[
+ D_U'(1/2)t+\int_0^{1/2}\min(t,u)(-D_U''(u))\,du
+\]
+by differentiation and the value at $0$; the coefficient
+$D_U'(1/2)$ is nonnegative by symmetry and concavity. Extend
+by symmetry to all of $[0,1]$. Replacing $\min(t,u)$ by
+$uT_u(t)$ on the half interval gives the mixture. Its mass
+is $D_U(1/2)>0$; we normalize the mixing measure to a
+probability measure, which does not affect any zeros.
+
+For a symmetric function $f$, write
+$\mathcal M_f(z)=\int_0^1 t^{z-1}f(t)\,dt$ initially for
+$\Re z>0$. For $h=\mathcal G f$, symmetry and $h''=-f$
+give $h'(1)=-\tfrac12\int_0^1 f$. Two integrations by parts,
+using the boundary values of $h$, give
+\begin{equation}\label{eq:mellinrec}
+ z(z+1)\mathcal M_{\mathcal G f}(z)
+     =\tfrac12\int_0^1 f(t)\,dt-\mathcal M_f(z+2).
+\end{equation}
+Put $z=x-m$ and $w=z+8$. Four applications of
+\eqref{eq:mellinrec} give the following expression for the
+scaled transform
+$K_u=wz(z+1)\cdots(z+7)\mathcal M_{\mathcal G^4 T_u}(z)$:
+\begin{align}
+ K_u={}&w\bigl[\bigl((a_u(z+2)(z+3)-b_u)(z+4)(z+5)+c_u\bigr)
+                         (z+6)(z+7)-d_u\bigr]
+             +w\mathcal M_{T_u}(w),\label{eq:Ku}\\
+ a_u={}&(u^7-4u^6+14u^4-28u^2+17)/40320,\nonumber\\
+ b_u={}&(-u^5+3u^4-5u^2+3)/720,\nonumber\\
+ c_u={}&(u^3-2u^2+1)/24,\qquad d_u=(1-u)/2.\nonumber
+\end{align}
+For these coefficients,
+$\tfrac12\int_0^1\mathcal G^jT_u=(\mathcal G^{j+1}1)(u)/u$:
+$T_u$ is the sum at sources $u,1-u$ of the Green kernel
+$\min(t,u)(1-\max(t,u))$, divided by $u$. Self-adjointness
+and reflection symmetry give the equality. Integrate each
+successive polynomial twice with a negative sign and zero
+boundary values to obtain the four coefficients
+($j=3,2,1,0$, respectively).
+
+Integration by parts using the slopes of $T_u$ also gives
+\begin{equation}\label{eq:remterm}
+ w\mathcal M_{T_u}(w)
+ =\int_0^1(1-su)^w\,ds-\frac{u^w}{w+1}.
+\end{equation}
+The right side is holomorphic for $\Re w>0$ and has limit $1$
+as $u\to0$ there. In particular the right side of \eqref{eq:Ku}
+and its average over the mixing measure are holomorphic on
+$\Re z>-8$ (on compact subsets the integral expressions
+are uniformly bounded in $u$). On $\Re z>0$ the average is,
+by \eqref{eq:moment}, a positive constant times
+$wz(z+1)\cdots(z+7)p_S(m+z)/F_m(m+z)$. This identification
+extends to the disk by the identity theorem, on the connected
+half-plane with the real poles of the rational expression
+deleted. The factor relating the average and $p_S$ has
+neither pole nor zero on the closed disk, which is strictly
+above the real axis. No convergence of the original
+$\mathcal M_{\mathcal G^4 T_u}(z)$ integral there is needed.
+
+Take as comparison $K_0$, the limit in \eqref{eq:Ku} with
+the last term replaced by $1$. On the disk, $1/2\le\Re w\le3/2$
+and $2\le\Im w\le3$. Hence the magnitude of the second term
+of \eqref{eq:remterm} is at most $\sqrt{1/2}/2$.
+Expand the first term by the binomial theorem through order
+$12$ in $u$:
+\[
+             \sum_{j=0}^{12}\binom wj\frac{(-u)^j}{j+1}.
+\]
+For the tail, $|\binom w3|<11$ since $|w-l|\le4$ for
+$l=0,1,2$, and $|w-j|\le j+1$ for $j\ge3$. Thus
+$|\binom wj|<11$ for all $j\ge3$, and the omitted sum has
+magnitude less than $11\cdot 2^{-12}/14$ by $u\le1/2$.
+The expansion converges uniformly for $0\le s\le1$ in
+$(1-su)^w$ and was integrated term by term. The total
+error in replacing \eqref{eq:remterm} by the displayed
+polynomial is strictly less than $\epsilon=9/25$.
+
+Let $\xi=2(z+7-\tfrac52\ii)$. After this replacement, write
+$K_u-K_0=\sum_{j=0}^{12}d_j(\xi)u^j$ plus error.
+Here $d_0=0$ and all $d_j$ are explicit polynomials over
+$\mathbb Q(\ii)$ from \eqref{eq:Ku} and the binomial sum.
+Writing $r=2u$, the truncated difference in the degree-$12$
+Bernstein basis on $[0,1]$ is $\sum_{i=0}^{12} B_{i,12}(r)
+V_i(\xi)$, where
+\[
+ B_{i,n}(r)=\binom ni r^i(1-r)^{n-i},\qquad
+ V_i=\sum_{j=0}^i d_j\,\frac{\binom ij}{2^j\binom{12}{j}}.
+\]
+The finite certificate in the next section proves the
+following strict inequalities on $|\xi|=1$:
+\begin{equation}\label{eq:cert}
+       |K_0|^2>2|V_i|^2+2\epsilon^2,\qquad 0\le i\le12.
+\end{equation}
+It also proves that the linear term of $K_0$ in $\xi$
+strictly dominates all its other terms combined on the
+circle, hence $K_0$ has exactly one zero inside by Rouch\'e's
+theorem. By $(|V_i|+\epsilon)^2\le2|V_i|^2+2\epsilon^2$,
+every $|V_i|+\epsilon$ is less than $|K_0|$ there. The
+Bernstein weights are nonnegative and sum to one, so for
+each circle point the bound
+\[
+       |K_u-K_0|\le\max_{0\le i\le12}|V_i|+\epsilon<|K_0|
+\]
+is uniform in $u$ and survives averaging over any probability
+mixture. A second application of Rouch\'e's theorem gives
+exactly one zero of the average, and thus of $p_S$,
+inside the disk.
+\end{proof}
+
+\section{The exact circle certificate}\label{sec:certificate}
+
+The companion \texttt{verification/circle\_guard.py} implements
+the following finite algebraic check. It uses Python with SymPy
+for arithmetic in $\mathbb Q$ and $\mathbb Q(\ii)$, not
+floating-point roots or sampling. The degree of $K_0$ in $\xi$
+is at most $7$. For its coefficients $c_j$ it checks
+\[
+ 1000|c_j|<(232,1505,856,221,34,4,1,1)_j
+       \quad(0\le j\le7), \qquad |c_1|>3/2.
+\]
+The comparisons use squared moduli. The sum of the displayed
+upper bounds other than that for the linear coefficient is
+less than $1500$, proving linear dominance. The script constructs
+$d_j$ by advancing $(-1)^j\binom wj$ with the factor
+$-(w-j+1)/j$ and adding the polynomial coefficient of $u^j$
+from the first term of \eqref{eq:Ku}.
+
+For each $q=0,1,2,3$, parametrize the $q$th quadrant by
+$\xi=\ii^q(1+\ii s)/(1-\ii s)$ with $0\le s\le1$.
+For a polynomial $P(\xi)$ of degree at most $12$, set
+\[
+ A_{P,q}(s)=(1-\ii s)^{12}
+              P\!\left(\ii^q\frac{1+\ii s}{1-\ii s}\right).
+\]
+Here the degree bound holds for $K_0$ and every $V_i$:
+each term of $\binom wj$ has degree at most $j$ and the
+other contributions in \eqref{eq:Ku} have degree at most $7$.
+For real $s$, the squared modulus of $A_{P,q}$ is the product
+of $A_{P,q}$ with its coefficientwise conjugate. Clearing the
+positive denominator $(1+s^2)^{12}$ in \eqref{eq:cert} leaves
+the rational polynomial
+\[
+       f_{q,i}=|A_{K_0,q}|^2-2|A_{V_i,q}|^2
+                                    -2\epsilon^2(1+s^2)^{12}
+\]
+of degree at most $24$. If $f_{q,i}=\sum_j a_js^j$, its
+degree-$24$ Bernstein coefficients are
+$\sum_{j=0}^n a_j\binom nj/\binom{24}{j}$ for $0\le n\le24$.
+This exact conversion follows from
+$s^j=\sum_{n=j}^{24}B_{n,24}(s)\binom nj/\binom{24}{j}$,
+by the binomial theorem. Strict positivity of all coefficients
+then proves strict positivity on the entire closed interval,
+including its endpoints. The code tests this criterion for
+each of the $52$ pairs $(q,i)$. It can also use exact de
+Casteljau bisection (affine averaging at the midpoint to get
+the Bernstein coefficients on each half); unresolved cells at
+depth $10$ are errors. All $52$ tests pass without subdivision.
+
+From the directory containing \texttt{verification/}, run
+\begin{verbatim}
+python -B verification/circle_guard.py
+\end{verbatim}
+Use a Python environment with SymPy installed and with
+optimization disabled (no \texttt{-O} or nonzero
+\texttt{PYTHONOPTIMIZE}), so the assertions are executed.
+No network access is needed with those dependencies available.
+The output reports linear dominance as a count of one
+comparison zero, $52$ strict rational arc inequalities, and
+maximum depth $0$. These checks are the finite inequality
+certificate used in the general proof, not enumeration of
+peak sets.
+
+\section{Proof of the classification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+For a single peak $m$, use $p_{\{m\}}(x)=\binom{x-1}{m-1}-1$.
+On $0<x<m$, the binomial has absolute value strictly less
+than $1$: for $0<x<1$, compare the falling factors with
+their absolute values at $x=0$; for $1\le x<m-1$, use
+\eqref{eq:binombd} with $0\le h\le m-3$; and for
+$m-1\le x<m$, each factor is nonnegative and strictly
+smaller than at $x=m$. For $x<0$ its
+absolute value exceeds $1$ by factorwise comparison at $x=0$.
+For $x>m$ all factors are positive and each increases, so
+the binomial exceeds $1$. Thus the real roots are $m$ and,
+if $m$ is odd, $0$. Each is simple: at each endpoint the
+logarithmic derivative of the absolute binomial is a sum of
+reciprocals of factors all of the same sign. Accordingly only
+$\{2\}$ and $\{3\}$ have all their roots real.
+
+For at least two peaks, a last gap $3$ gives an integer-rooted
+polynomial by \cite[Lemma 3.9]{BFT}; Proposition~\ref{prop:largegap}
+excludes gaps at least $4$. If the last gap is $2$, the
+two-peak sets $\{2,4\}$ and $\{3,5\}$ have integer roots
+\cite[Section 3.2]{BFT}, and the two-peak sets starting at
+$4$ or later are excluded by Section~\ref{sec:two} with
+empty prefix. If there are at least three peaks, a preceding
+gap $3$ gives integer roots by \cite[Lemma 3.10]{BFT}, and
+a preceding gap at least $4$ is excluded by
+Section~\ref{sec:two} with nonempty prefix.
+
+The remaining sets have a maximal terminal run of at least
+three peaks at mutual successive distance two. If the run
+has length three or four, it has either empty prefix or an
+entrance gap at least $3$. The window estimates, the gap-three
+factorization and the no-prefix cases in Section~\ref{sec:short-runs}
+exclude every such set. For a run of at
+least five peaks, Proposition~\ref{prop:disk} supplies a
+nonreal zero. The coefficients are real, so any nonreal
+zero comes with its conjugate. This proves the converse and
+completes the classification.
+\end{proof}
+
+\paragraph{AI disclosure.}
+AI tools assisted the research, symbolic checks, and writing.
+The author is responsible for the statements, proofs, and
+accompanying verification material.
+
+\begin{thebibliography}{9}
+
+\bibitem{BFT}
+S.~Billey, M.~Fahrbach, and A.~Talmage,
+\emph{Coefficients and roots of peak polynomials},
+\href{https://arxiv.org/abs/1410.8506v2}{arXiv:1410.8506v2}.
+Conjecture and theorem numbering refer to this version.
+
+\bibitem{Aur}
+Aurantium,
+\emph{The last real root of a peak polynomial},
+public manuscript, 13 October 2026,
+\href{https://github.com/Aurantium-47/peak-polynomial-last-real-root/blob/38e28076280dfbfbbe396d163e509cb67a91890a/proof.tex}{TeX source at revision \texttt{38e28076280dfbfbbe396d163e509cb67a91890a}}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+main.tex -text
+main.pdf binary
+verification/circle_guard.py -text
