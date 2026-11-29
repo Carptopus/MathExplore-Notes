@@ -2,7 +2,9 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
-Version and concept DOI will be inserted after the independent Zenodo record is published. · [BibTeX](CITATION.bib)
+Version DOI: [10.5281/zenodo.24646744](https://doi.org/10.5281/zenodo.24646744) ·
+Concept DOI: [10.5281/zenodo.24646743](https://doi.org/10.5281/zenodo.24646743) ·
+[BibTeX](CITATION.bib)
 
 [PDF](main.pdf) · [LaTeX source](main.tex) · [Verification](verification/README.md) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
