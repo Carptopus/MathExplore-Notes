@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Var}{Var}
+
+\title{Leaf deletion and the modes of domination polynomials\\ of short spiders}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the mode comparison conjectured by Burcroff and O'Brien for
+spiders with all legs of length at most three: after deleting a leaf, one
+can choose a mode of each domination polynomial so that the two indices
+differ by at most one. If the smaller spider has at least \(400\) legs,
+every pair of modes satisfies the stronger directed bound: the mode
+index of the larger graph is equal to or one greater than that of the
+smaller graph. We use Wang's short-spider unimodality theorem and the
+finite base check reported by Burcroff and O'Brien. For the unbounded
+range, an explicit local curvature estimate compares a common Bernoulli
+sum with two choices of one extra Bernoulli parameter. Exact integer
+sign certificates on arithmetic progressions close the remaining cases.
+\end{abstract}
+
+\section{The mode comparison}
+
+A set of vertices of a graph \(G\) is dominating if each vertex belongs
+to the set or has a neighbor in it. Write \(D(G,x)\) for the generating
+polynomial of dominating sets by size. A mode is an index of a largest
+coefficient, with all ties allowed. A sequence is unimodal if it is
+nondecreasing up to a mode and nonincreasing thereafter.
+
+A spider is formed by attaching vertex-disjoint paths at one end to a
+common center by one edge each. The length of a leg is the number of
+vertices of its path, or equivalently its distance from the center to
+its far endpoint. The one-vertex graph has zero legs. A spider is
+\emph{short} if every leg has length at most three.
+
+\begin{theorem}\label{thm:main}
+Let \(S\) be a short spider and let \(T\) be obtained by deleting a leaf
+of \(S\). The polynomials \(D(S,x)\) and \(D(T,x)\) are unimodal, and
+there are modes \(m_S,m_T\) with \(\lvert m_S-m_T\rvert\le 1\).
+If \(T\) has at least \(400\) legs, then
+\[
+                    m_S-m_T\in\{0,1\}
+\]
+for \emph{every} pair of modes \(m_S,m_T\).
+\end{theorem}
+
+The first assertion is Conjecture~3.7 of the arXiv version of
+Burcroff and O'Brien~\cite{bo}, numbered 2.7 in the journal version.
+Wang's Theorem~1~\cite{wang} gives log-concavity of the nonzero
+coefficient sequence of each short spider with at least one leg.
+Since every superset of a dominating set is dominating, the coefficient
+support has no internal zeros. Thus we may use unimodality throughout;
+the one-vertex graph has polynomial \(x\). The assertion proved here
+compares modes of \emph{different} graphs.
+
+We view the operation in the opposite direction, as adding one vertex
+to the smaller graph. Write \((a,b,c)\) for its numbers of legs of
+length \(1,2,3\), respectively, and \(L=a+b+c\). The additions, when
+their resulting counts are nonnegative, are
+\begin{equation}\label{eq:steps}
+(a,b,c)\longrightarrow
+(a+1,b,c),\qquad (a-1,b+1,c),\qquad (a,b-1,c+1),
+\end{equation}
+called steps \(1,2,3\), respectively. If the deleted leaf is the chosen
+center, there was just one leg; one may instead center the path at its
+other endpoint.
+
+\paragraph{The finite prefix \(L<400\).}
+Both spiders have at most \(400\) legs. Remove the affected leg
+entirely and append a path of length \(0,1,2,3\) at the center of this
+base graph. The given pair is consecutive in this chain. In the
+proof of Theorem~3.6 of~\cite[arXiv v1]{bo}, the authors report checking
+both hypotheses of their Lemma~3.3 for the short-spider bases of their
+\(400\)-leg theorem, including the existence of a simultaneous choice
+of modes along this chain with successive increments in \(\{0,1\}\).
+This reported check supplies the required pair. We use that check as
+an external input; the unimodality statement of their Theorem~3.6
+alone would not suffice, and the finite verification below does not
+repeat their check. For the empty-leg base, the four polynomials are
+\(x,\ 2x+x^2,\ x+3x^2+x^3,\ 4x^2+4x^3+x^4\), with compatible modes
+\(1,1,2,2\).
+
+\begin{example}\label{ex:ties}
+The any-pair conclusion does not extend to all \(L\). For the star on
+five leaves the coefficients in increasing degree are
+\((0,1,5,10,10,6,1)\). Extending one leg to length two gives
+\((0,0,2,9,16,16,7,1)\). Thus the modes \(3\) and \(5\) differ by two,
+although \(4\) is a mode of both.
+\end{example}
+
+\section{Reversal and the common Bernoulli sum}
+
+Set \(n=1+a+2b+3c\) and reverse the polynomial at its full degree:
+\(F_{a,b,c}(x)=x^nD(S_{a,b,c},1/x)\). The formula of
+\cite[Lemma 3.4 in arXiv v1]{bo}, also given in
+\cite[Equations (4)--(5)]{wang}, yields
+\begin{equation}\label{eq:reversal}
+\begin{aligned}
+ F_{a,b,c}&=P+Q-E,\\
+ P&=(1+x)^{a+c}(1+2x)^{b+c},\\
+ Q&=x(1+2x)^b(1+3x+x^2)^c,\\
+ E&=\mathbf{1}_{\{a=0\}}\,x^{1+b+c}(1+x)^c .
+\end{aligned}
+\end{equation}
+Here \(P\) counts sets containing the center, while the correction \(E\)
+removes the choices counted by \(Q\) that do not dominate the center.
+For a coefficient sequence \(f_i\), extended by zero outside its
+support, write \(\Delta f_i=f_i-f_{i-1}\). A positive difference at
+index \(i\) of a unimodal sequence forces all modes to be \(\ge i\);
+a negative difference forces all modes to be \(\le i-1\).
+
+Dividing \(P\) and \(Q\) by their respective values at \(1\) makes each
+a probability generating function. For \(P\) the Bernoulli
+parameters are \(1/2\) (with multiplicity \(a+c\)) and \(2/3\)
+(with multiplicity \(b+c\)). For \(Q\) the factor \(x\) shifts by one
+and the quadratic splits as \((1+u x)(1+w x)\) with \(u,w>0\),
+\(u+w=3\) and \(uw=1\). The two Bernoulli variables from one such
+quadratic have total mean \(1\) and total variance \(2/5\), as is also
+seen from the masses \((1,3,1)/5\). Denote the means and variances of
+these two distributions by \(\mu_P,\mu_Q,v_P,v_Q\). Then
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+\mu_P&=(a+c)/2+2(b+c)/3,\qquad \mu_Q-\mu_P=q(a,c):=1-a/2-c/6,\\
+v_P&=(a+c)/4+2(b+c)/9,\qquad v_Q=2b/9+2c/5,\\
+Q(1)/P(1)&=2^{-a}(5/6)^c,\qquad
+E(1)/P(1)=\mathbf{1}_{\{a=0\}}3^{-b-c}.
+\end{aligned}
+\end{equation}
+
+In each step of~\eqref{eq:steps} the normalized \(P\) distributions
+before and after the step have the form \(W+\operatorname{Bernoulli}(p)\)
+and \(W+\operatorname{Bernoulli}(p')\), respectively, with the extra
+variable independent of \(W\). The pairs \((p,p')\) for steps \(1,2,3\)
+are \((0,1/2),(1/2,2/3),(0,1/2)\): the middle step replaces one
+factor, the other two each insert one factor. The common sum \(W\)
+contains at least \(L-1\) variables. Its variance \(v\) is at least
+\(2(L-1)/9\), and hence at least \(80\) for \(L\ge400\). Write \(\mu\)
+for its mean, \(w_i\) for its mass function, \(d_i=\Delta w_i\), and
+\(C_i=d_i-d_{i+1}\).
+
+\begin{lemma}[Local curvature]\label{lem:curvature}
+For a sum \(W\) of independent Bernoulli variables with parameters in
+\(\{1/2,2/3\}\) and variance \(v\ge80\), one has
+\[
+ C_i>\frac{1}{40v^{3/2}}\qquad (|i-\mu|\le3).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\phi(t)=\mathbb{E}(e^{it(W-\mu)})\). Fourier inversion gives
+\[
+ C_i=\frac{1}{\pi}\int_0^\pi
+    4\sin^2(t/2)\,\operatorname{Re}\bigl(\phi(t)e^{-it(i-\mu)}\bigr)\,dt.
+\]
+For \(t\le1\), the derivative of the continuous argument of
+\(1-p+p e^{it}\), less \(p\), is
+\[
+ \frac{p(1-p)(2p-1)(1-\cos t)}{|1-p+p e^{it}|^2}.
+\]
+The denominator is \(1-4p(1-p)\sin^2(t/2)\ge\cos^2(t/2)\).
+Integration, using \(\lvert 2p-1\rvert\le1/3\) and \(1-\cos t\le t^2/2\),
+therefore bounds the centered argument by \(v t^3/(18\cos^2(t/2))\)
+in absolute value. With \(u=t\sqrt v\), the total absolute phase is
+at most \(3t+v t^3/(18\cos^2(t/2))\). For \(0\le u\le3\) this is
+less than \(1.18<\pi/2\), and for \(1\le u\le2\) it is less than
+\(0.73\), so the cosine there is greater than \(0.7\).
+
+On \(1\le u\le2\), apply
+\(\log(1-y)\ge-y/(1-y)\) with
+\(y=4p(1-p)\sin^2(t/2)\le t^2/4\) to the squared modulus of each
+factor. This gives
+\[
+ |\phi(t)|\ge \exp\!\left(-\frac{u^2}{2(1-t^2/4)}\right)>0.12.
+\]
+Also \(4\sin^2(t/2)\ge 0.99t^2\) there, by
+\(\sin z\ge z-z^3/6\) for \(0\le z\le1\).
+Thus after multiplication by \(v^{3/2}\) the integral numerator
+contributes more than \(0.7\cdot0.12\cdot0.99\cdot 7/3>0.19\)
+on that subinterval and is nonnegative elsewhere on \(0\le u\le3\).
+
+For the tail, the product of the moduli is bounded by
+\(\exp(-2v\sin^2(t/2))\). On \(t\le1\), the sine lower bound above
+gives \(2\sin^2(t/2)\ge0.45t^2\); on \(t\le\pi\), concavity of sine
+gives \(2\sin^2(t/2)\ge 2t^2/\pi^2>0.2t^2\) for \(t>0\).
+Since \(4\sin^2(t/2)\le t^2\), the remaining scaled integral numerator
+has absolute value bounded by
+\[
+ \int_3^\infty u^2 e^{-0.45u^2}\,du+
+ \int_{\sqrt{80}}^\infty u^2 e^{-0.2u^2}\,du<0.07+0.001.
+\]
+Indeed \(\int_z^\infty u^2e^{-A u^2}\,du
+\le e^{-A z^2}(z/(2A)+1/(4A^2z))\) by integration by parts.
+This proves the claim since \((0.19-0.071)/\pi>1/40\).
+\end{proof}
+
+\begin{lemma}[Perturbation bound]\label{lem:perturbation}
+If \(g_i\) is the mass function of a translated sum of independent
+Bernoulli variables with mean \(\nu\) and variance \(V\), then
+\[
+                  |\Delta g_i|\le
+             \frac{8(|i-\nu|+3)}{(1+V)^{3/2}}.
+\]
+\end{lemma}
+
+\begin{proof}
+The same Fourier multiplier for the centered second difference and the
+bound \(\exp(-2Vt^2/\pi^2)\) for the modulus show that
+\[
+ |2g_i-g_{i-1}-g_{i+1}|
+ \le \frac{1}{\pi}\int_0^\infty t^2 e^{-2Vt^2/\pi^2}\,dt
+ =\frac{\pi^{5/2}}{8\sqrt{2}\,V^{3/2}}
+ \le \frac{8}{(1+V)^{3/2}}
+ \qquad(V\ge1).
+\]
+For \(0\le V\le1\), use the bound \(2\) instead. By Darroch's mode
+rule~\cite{darroch} there is a mode \(m\) with \(|m-\nu|<1\);
+the deterministic case is immediate. The differences at \(m,m+1\)
+have opposite weak signs, so each has absolute value bounded by
+the second-difference bound. Telescoping from \(m\) and using
+\(|m-\nu|<1\) proves the lemma.
+\end{proof}
+
+\section{The analytic comparison and the finite screen}
+
+Choose a mode \(j\) of \(W\) with \(|j-\mu|<1\) by Darroch's rule.
+The first differences for the two main terms, each normalized by its
+own \(P(1)\), are \(D_i(p)\) and \(D_i(p')\), where
+\[
+                      D_i(p)=(1-p)d_i+p d_{i-1}.
+\]
+Suppose that at each endpoint the absolute error in these first
+differences for \(F/P(1)\), on \(j-1\le i\le j+3\), is strictly less
+than \(1/(480v^{3/2})\). Put \(\kappa=1/(40v^{3/2})\).
+The inequalities \(d_j\ge0\) and \(d_{j+1}\le0\) and
+Lemma~\ref{lem:curvature} give \(D_{j-1}(p)\ge\kappa\) and
+\(D_{j+2}(p)\le-(1-p)\kappa\). Because \(p\le1/2\), these signs
+survive the error. By unimodality an old reversed mode \(i\) must
+belong to \([j-1,j+1]\). Now
+\begin{equation}\label{eq:identities}
+\begin{aligned}
+ D_i(p')-D_i(p)&=(p'-p)C_{i-1},\\
+ D_k(p)-D_{k+1}(p')&=(1-p')C_k+p C_{k-1}.
+\end{aligned}
+\end{equation}
+Use \(k=i+1\). The relevant curvature indices lie in
+\([j-2,j+2]\), within distance \(3\) of \(\mu\). Both gains are
+at least \(\kappa/6\) for the three pairs of parameters. The actual
+first differences of the old reversed polynomial at \(i\) and
+\(i+1\) are nonnegative and nonpositive, respectively. Since the
+combined errors at the two endpoints are less than \(\kappa/6\),
+the new first difference at \(i\) is strictly positive and the one
+at \(i+2\) is strictly negative. Thus \emph{all} new reversed modes
+are in \(\{i,i+1\}\). This comparison applies to each old mode \(i\).
+
+We next specify when the assumed error bound holds. For an endpoint
+with parameters \((\alpha,\beta,\chi)\), write \(H=\alpha+\chi\).
+Its \(\mu_P\) differs from \(\mu\) by at most \(2/3\); in the
+window \(j-1\le i\le j+3\) we have \(|i-\mu_P|+3<8\). Consequently
+\[
+ |i-\mu_Q|+3<8+|q(\alpha,\chi)|\le H+10.
+\]
+If \(E\ne0\), then \(\beta+\chi\ge400\), since every endpoint has at
+least \(400\) legs, and \(v\le v_P\le\beta+\chi\) when \(\alpha=0\).
+Equation~\eqref{eq:moments} bounds the absolute first difference
+contributed by \(E/P(1)\), multiplied by \(v^{3/2}\), by
+\(2(\beta+\chi)^{3/2}3^{-\beta-\chi}<1/10000\).
+
+If the old \(h=a+c\ge100\), then \(H\ge99\) at each endpoint. From
+\eqref{eq:moments},
+\[
+                   v/(1+v_Q)\le 2+\alpha/4.
+\]
+Thus Lemma~\ref{lem:perturbation} bounds the contribution of
+\(Q/P(1)\) to the error, after multiplication by \(v^{3/2}\), by
+\[
+ 8(H+10)(2+\alpha/4)^{3/2}(3/5)^\alpha(5/6)^H
+ \le 24(H+10)(5/6)^H<1/10000.
+\]
+For the middle inequality,
+\((2+\alpha/4)^{3/2}(3/5)^\alpha\) is decreasing for
+\(\alpha\ge0\) by its logarithmic derivative, and its value at zero is
+\(2^{3/2}<3\). For the last inequality, \((H+10)(5/6)^H\) decreases
+from \(H=99\), where the inequality follows by comparing integers.
+The combined error at each endpoint meets the assumed bound.
+
+If \(a+c\le99\) and \(L\ge400\), then \(\alpha\le100\), \(\beta\ge300\)
+at both endpoints. The coefficient of \(\chi\) in \(v_P\) is
+\(17/36\), and so
+\[
+       \frac{v}{1+v_Q}\le \frac{85}{72}+
+                 \frac{\alpha}{4(1+2\beta/9)}<2.
+\]
+By Lemma~\ref{lem:perturbation}, the scaled \(Q\) error is strictly
+less than \(24(8+|q(\alpha,\chi)|)2^{-\alpha}(5/6)^\chi\).
+If this last expression is less than \(1/600\) at both endpoints,
+the comparison applies, since \(1/600+1/10000<1/480\).
+
+This leaves an exact finite screen of \emph{types} of additions.
+For each \(a,c\ge0\) with \(a+c\le99\), consider the three steps in
+\eqref{eq:steps}, omitting step 2 if \(a=0\) (here \(b\ge301\)).
+Retain a step if at the old or the new pair of counts \((\alpha,\chi)\),
+\begin{equation}\label{eq:screen}
+        14400(8+|1-\alpha/2-\chi/6|)\,5^\chi
+                   \ \ge\ 2^\alpha 6^\chi.
+\end{equation}
+By cross multiplication this test uses only integers, after clearing
+the denominator \(6\) in the absolute value. It retains \(1959\)
+step types, \(653\) of each kind, from \(722\) old pairs
+\((a,c)\). There are \(723\) distinct endpoint pairs, including
+the successors. A retained type still contains arbitrarily large
+values of \(b\).
+
+\section{Exact signs on the remaining progressions}\label{sec:exact}
+
+Fix an endpoint pair \((a,c)\) in the screen and write \(b=3t+r\),
+\(0\le r<3\), so that
+\[
+                 t\ge t_0=\left\lceil \frac{400-a-c-r}{3}\right\rceil .
+\]
+Write the positive part \(P+Q=(1+2x)^b H_{a,c}(x)\), with
+\[
+ H_{a,c}(x)=(1+x)^{a+c}(1+2x)^c+x(1+3x+x^2)^c
+             =\sum_{\ell=0}^d H_\ell x^\ell.
+\]
+For a fixed integer offset \(j\) put \(k=2t+j\). In the range
+\(d\le k\le b\), the first difference at \(k\) of the positive part is
+the sum over \(\ell\) of \(H_\ell\) times
+\[
+ 2^{k-\ell}\binom b{k-\ell}
+  -2^{k-\ell-1}\binom b{k-\ell-1}.
+\]
+Here the second summand is zero if \(k-\ell=0\). To see the
+clearing factor, use
+\(\binom b{k-\ell-1}/\binom b{k-\ell}=(k-\ell)/(b-k+\ell+1)\).
+The difference divided by the first summand is
+\((2b-3k+3\ell+2)/(2(b-k+\ell+1))\).
+Multiplying the full difference by the positive factor
+\(2^{d+1-k}\,k!(b-k+d+1)!/b!\) gives the integer polynomial
+\begin{equation}\label{eq:numerator}
+ N_j(t)=\sum_{\ell=0}^d H_\ell\,2^{d-\ell}
+     (k)_{\underline{\ell}}\,(b-k+d+1)_{\underline{d-\ell}}
+     (2r-3j+3\ell+2),
+\end{equation}
+where \((x)_{\underline{\ell}}=x(x-1)\cdots(x-\ell+1)\) and
+\((x)_{\underline{0}}=1\). Its degree in \(t\) is at most \(d\).
+If \(a=0\), also require \(k<1+b+c\) so that \(E\) contributes to
+neither coefficient. The window checks at \(t_0\) suffice for every
+\(t\ge t_0\): \(k\), \(b-k\), and \(1+b+c-k\) are increasing in \(t\).
+
+If \(\nabla N(t)=N(t+1)-N(t)\), Newton's forward formula gives
+\[
+          N_j(t_0+z)=\sum_{\ell=0}^{d}
+                       (\nabla^\ell N_j)(t_0)\binom z\ell
+                \qquad (z=0,1,2,\ldots).
+\]
+Indeed the binomial polynomials are a basis of polynomials of degree
+at most \(d\), and taking successive differences at zero recovers
+the displayed coefficients. If \(N_j(t_0)>0\) and all forward
+differences in the formula are nonnegative, the sign is positive on
+the entire progression. Reversing the signs gives a strictly
+negative certificate. A test that gives neither sign is not used.
+
+For reproducibility, the following specifies the full certificate
+calculation, including the choice of windows. All operations can be
+done with integers and rational numbers.
+
+\begin{enumerate}
+\item Enumerate the directed step types by~\eqref{eq:screen} and
+deduplicate their endpoint pairs. For each endpoint and each
+\(r\in\{0,1,2\}\), use the corresponding \(t_0\) above. Let
+\(\rho=2^{-a}(5/6)^c\) and set
+\[
+ M=\left\lfloor \frac{2r}{3}+\frac a2+\frac{7c}{6}+\frac23+
+                      \frac{q(a,c)\rho}{1+\rho}\right\rfloor .
+\]
+This formula selects candidate offsets only; no estimate is inferred
+from \(M\).
+\item For each \(j=M-1,M,M+1,M+2\), verify the window at \(t_0\),
+evaluate \eqref{eq:numerator} at \(t_0,t_0+1,\ldots,t_0+d\), and
+take successive forward differences by subtracting adjacent entries.
+Apply the sign tests to the leftmost entry at each degree of
+differencing. Define \(\mathrm{lo}\) as the largest \(j\) with a positive
+certificate and \(\mathrm{hi}\) as the smallest \(j-1\) with a negative
+certificate. Check that both exist and \(\mathrm{lo}\le\mathrm{hi}\).
+By unimodality all reversed modes then belong to
+\(2t+[\mathrm{lo},\mathrm{hi}]\) for every \(t\ge t_0\).
+\item For each retained step from \((a,c)\) to \((A,C)\) and each
+old residue \(r\), let \(\delta=0,1,-1\) in steps \(1,2,3\),
+respectively. Write \(r+\delta=3u+R\), \(0\le R<3\): the new
+value of \(b\) is \(3(t+u)+R\). With \(T_0,\mathrm{low},\mathrm{high}\)
+the data for \((A,C,R)\), check
+\begin{equation}\label{eq:compare}
+ t_0+u\ge T_0,\qquad
+ 2u+\mathrm{low}\ge\mathrm{hi},\qquad
+ 2u+\mathrm{high}\le\mathrm{lo}+1 .
+\end{equation}
+The two mode intervals are expressed on the same \(2t\) scale.
+\end{enumerate}
+
+The exact computation produced all \(2169\) endpoint-residue
+intervals and all \(5877\) comparisons in \eqref{eq:compare}
+passed. There were \(653\) comparisons with \(u=-1\), \(653\)
+with \(u=1\), and \(4571\) with \(u=0\).
+The accompanying supplement \texttt{short-spider-certificate.zip}
+gives the verification code and the endpoint data in
+\texttt{reference/residual-batch-v1.json}, with each row
+recording the two counts, the residue, the starting value of \(t\),
+and the two offsets. The endpoint file stores intervals, not all
+forward differences; the differences can be recomputed by
+\eqref{eq:numerator} and the procedure above. These finite checks
+certify signs for infinite progressions, rather than drawing a
+conclusion from sampling finitely many graphs.
+
+\paragraph{Completion of the proof of Theorem~\ref{thm:main}.}
+The analytic comparison and the retained-step certificates cover
+all three additions for \(L\ge400\). In the reversed polynomials,
+every new mode index \(k_{\rm new}\) minus any old mode index
+\(k_{\rm old}\) is in \(\{0,1\}\). The degree increases by one, so
+the corresponding difference in the original polynomials is
+\(1-(k_{\rm new}-k_{\rm old})\), again in \(\{0,1\}\).
+Together with the finite prefix this proves the theorem. \hfill\(\square\)
+
+\section{One arbitrary leg}
+
+\begin{corollary}
+The domination polynomial of a spider with at most one leg of length
+greater than three is unimodal.
+\end{corollary}
+
+\begin{proof}
+For at most \(400\) legs this is part of
+\cite[Theorem 3.6 in arXiv v1]{bo}. Otherwise, remove the entire
+designated leg from the center. The remaining short spider has at
+least \(400\) legs. Append paths of length \(0,1,2,3\) at its center.
+Theorem~\ref{thm:main} gives unimodality for the four resulting
+polynomials and allows any choice of a mode at each stage: every
+successive increment is \(0\) or \(1\). Lemma~3.3 of
+\cite[arXiv v1]{bo} now extends this leg to arbitrary length.
+\end{proof}
+
+The argument does not extend a second long leg: removing it may leave
+a base that is no longer short, so our theorem does not supply
+compatible modes for the next chain of four polynomials.
+
+\paragraph{AI assistance.}
+This work used Codex for AI-assisted research and writing, including
+assistance with proof development, verification code, and preparation
+of the manuscript. Carptopus is the author and is responsible for the
+claims, computations, and text.
+
+\begin{thebibliography}{9}
+\bibitem{bo}
+A. Burcroff and G.~O'Brien,
+\emph{Unimodality and monotonic portions of certain domination
+polynomials}, Discrete Math.\ \textbf{346} (2023), no.~9, 113508.
+\href{https://doi.org/10.1016/j.disc.2023.113508}{doi:10.1016/j.disc.2023.113508}.
+Preprint: \href{https://arxiv.org/abs/2110.00709v1}{arXiv:2110.00709v1}.
+
+\bibitem{darroch}
+J.~N. Darroch,
+\emph{On the distribution of the number of successes in independent
+trials}, Ann. Math. Statist.\ \textbf{35} (1964), no.~3, 1317--1321.
+\href{https://doi.org/10.1214/aoms/1177703287}{doi:10.1214/aoms/1177703287}.
+
+\bibitem{wang}
+X. Wang,
+\emph{Log-concavity of domination polynomials for spiders with legs
+of length at most three}, Zenodo preprint, 2 June 2026.
+\href{https://doi.org/10.5281/zenodo.20513066}{doi:10.5281/zenodo.20513066}.
+\end{thebibliography}
+
+\end{document}
