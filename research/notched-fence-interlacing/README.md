@@ -2,6 +2,8 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+[Version DOI](https://doi.org/10.5281/zenodo.24644524) · [Concept DOI](https://doi.org/10.5281/zenodo.24644523) · [BibTeX](CITATION.bib)
+
 [PDF](main.pdf) · [LaTeX source](main.tex) · [Verification](verification/README.md) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
 We construct a singly notched radius in a once-punctured hexagon whose
