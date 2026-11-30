@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+Public preprint v0.1-beta, 30 November 2026:
+[version DOI](https://doi.org/10.5281/zenodo.24679863) ·
+[concept DOI](https://doi.org/10.5281/zenodo.24679862) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/665c546d7798ae1eec25dd364b6cb0b83395b41c/research/balanced-square-pd-complements).
+
 [PDF](balanced-square-pd-complements.pdf) · [LaTeX source](balanced-square-pd-complements.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
