@@ -1,0 +1,2 @@
+2d8529b0c0462cc9b4b17520e57f44d9d5c5cdcd2595df781508bdfc0a39d1d2  balanced-square-pd-complements.pdf
+9ecb6e7411114d905409ba7b4950907fa98f3e866ab70e51e784d0e844548892  balanced-square-pd-complements.tex

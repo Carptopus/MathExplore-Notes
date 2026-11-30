@@ -1,0 +1,956 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TOne}{\textup{(T1)}}
+\newcommand{\TTwo}{\textup{(T2)}}
+\DeclareMathOperator{\ord}{ord}
+
+\title{Positive-definite weak complements of balanced\\ three-prime square-period tiles}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(p,q,r\) be distinct primes and \(A\) a tile of
+\(\Z/(pqr)^2\Z\) with \(pqr\) elements. We prove that every normalized,
+nonnegative rational positive-definite weak complement of \(A\)
+satisfies the ordinary Coven--Meyerowitz condition \(\TTwo\) whenever
+its polynomial representative satisfies ordinary \(\TOne\).
+The proof uses the known prime-power signature of \(A\) and
+an equality in a positive-definite Fourier bound. Comparison sets
+of the same cardinality, built by controlling orders of
+differences, force zeros of the original weak complement even
+where the character sum of \(A\) itself vanishes.
+\end{abstract}
+
+\section{Statement and scope}
+
+For a nonzero polynomial \(P\in\Q[X]\), let \(S(P)\) be the set of
+all prime powers \(s>1\) for which \(\Phi_s\mid P\), where \(\Phi_s\)
+is the \(s\)-th cyclotomic polynomial. The ordinary conditions of
+Coven and Meyerowitz~\cite{cm} are
+\[
+\begin{split}
+\TOne &\qquad P(1)=\prod_{s\in S(P)}\Phi_s(1),\\
+\TTwo &\qquad \Phi_{s_1\cdots s_k}\mid P
+   \quad\text{if \(s_1,\ldots,s_k\in S(P)\) are powers of distinct primes}.
+\end{split}
+\]
+There is no restriction to divisors of a period in the definition
+of \(S(P)\). Write \(U_M(X)=1+X+\cdots+X^{M-1}\). For a set
+\(A\subseteq G=\Z/M\Z\), use \(A(X)=\sum_{a\in A}X^a\), with
+representatives in \(\{0,\dots,M-1\}\). A set is a \emph{tile} if
+\(A\oplus B=G\) for some set \(B\), where the sum notation means
+that each element of \(G\) has exactly one representation.
+
+For a character \(\chi\) of \(G\), we use
+\(\widehat h(\chi)=\sum_{x\in G}h(x)\chi(x)\) and write
+\(A(\chi)=\widehat{\one_A}(\chi)\). Convolution is unnormalized.
+A normalized, nonnegative positive-definite weak complement is a
+function \(f\) with \(f\geq0\), \(f(0)=1\),
+\(\one_A*f=\one_G\), and \(\widehat f(\chi)\geq0\) at every
+character. The last inequality requires real nonnegative values.
+If \(P\) folds modulo \(X^M-1\) to the coefficients of \(f\), then
+\(P(\chi(1))=\widehat f(\chi)\).
+
+\begin{theorem}\label{thm:main}
+Let \(p,q,r\) be distinct primes, \(N=pqr\), \(M=N^2\), and let
+\(A\subseteq \Z/M\Z\) be a tile with \(|A|=N\).
+Suppose \(P\in\Q[X]\) has nonnegative coefficients, \(P(0)=1\),
+and
+\[
+                         A(X)P(X)\equiv U_M(X)\pmod{X^M-1}.
+\]
+If the function obtained by folding \(P\) modulo \(M\) is
+positive definite and \(P\) satisfies ordinary \(\TOne\), then
+\(P\) satisfies ordinary \(\TTwo\).
+\end{theorem}
+
+The folding in the theorem does not change the mass or the
+character values at this period. It also gives \(f(0)=1\): it is
+at least \(P(0)=1\), while the convolution at any \(a\in A\) gives
+\(f(0)\leq 1\). In particular, the statement applies when \(P\)
+is the canonical mask of a normalized rational weak complement.
+It also applies to any nonnegative polynomial representing the
+same function and satisfying \(\TOne\): normalization of the
+function, rather than the constant coefficient of its
+representative, is all that the argument uses.
+
+The balanced square-period theorems of {\L}aba and Londner
+\cite[Theorem~1.2 in each paper]{llodd,lleven} establish
+\(\TTwo\) for the two factors of a balanced set tiling at this
+period; their \(\TOne\) already follows from \cite{cm}.
+The normalized autocorrelation of a set complement is a
+positive-definite weak complement \cite[Lemma~2.8]{weak}.
+Our argument applies to any specified \(f\) under the stated
+assumptions and does not require a converse representation.
+The result is a restricted instance of the question about
+positive-definite tiling in \cite[Problem~1.2]{klms}. The
+function--function counterexamples in \cite[Section~4]{klms}
+make the distinction from a set factor important. For nonnegative
+weak complements without the positive-definite restriction,
+\cite[Sections~5--7]{weak} gives counterexamples in general,
+as well as positive results for a specific three-prime tile
+and the two-prime setting (\cite[Propositions~6.2,~6.4]{weak}).
+We do not deduce \(\TOne\) from positive definiteness, treat
+arbitrary periods or tile sizes, or infer that a set is a tile
+from the existence of a positive-definite weak complement.
+
+\section{Signatures and the comparison principle}
+
+By prime-power allocation
+\cite[Lemma~6.1]{weak}, the ordinary prime-power factors of
+\(A(X)\) and \(P\) partition the prime-power orders dividing
+\(M\). In this application the argument is as follows. Let \(Q_A\)
+be the product of \(\Phi_s(1)\) over the prime-power \(s\mid M\)
+such that \(\Phi_s\mid A(X)\). The product of these distinct monic
+factors divides \(A(X)\) in \(\Z[X]\), so \(Q_A\mid |A|\).
+Every other prime-power factor dividing \(X^M-1\) is forced into
+\(P\) by the cyclic identity. Its mass \(P(1)=M/|A|\) and
+\(\TOne\) give \(M/|A|\geq M/Q_A\), hence \(Q_A=|A|\).
+Since each prime-power factor contributes its prime at \(1\),
+there are no further such factors in \(P\), whether or not their
+orders divide \(M\). The same integral divisibility at \(1\)
+excludes any additional prime-power factors of \(A(X)\).
+
+Thus \(S(A)\), writing \(S(A)\) for \(S(A(X))\), consists of one
+power (either the prime or its square) for each of \(p,q,r\).
+The set-tiling theorem \cite{llodd,lleven} gives all seven
+nontrivial product zeros of this signature. We can now reason
+under just these zeros and \(|A|=N\). For \(P\) there are four
+product orders still to prove, three involving two primes and
+one involving all three. Every one divides \(M\), so its
+vanishing is testable by Fourier transform. For an integral
+or rational mask, vanishing at one primitive character of an
+order is equivalent to vanishing at all characters of that
+order and to the corresponding ordinary cyclotomic divisibility.
+At any nontrivial \(\chi\) with \(A(\chi)\ne 0\), the convolution
+already gives \(\widehat f(\chi)=0\).
+
+\begin{lemma}[Comparison by orders of differences]\label{lem:comparison}
+Let \(A,T\) be subsets of \(\Z/M\Z\) with the same nonzero
+cardinality. Suppose that for every nonzero \(t-t'\) with
+\(t,t'\in T\), its additive order occurs among differences of
+points of \(A\). If \(f\) is a normalized, nonnegative
+positive-definite weak complement of \(A\), then
+\(\widehat f(\chi)=0\) at every nontrivial character with
+\(T(\chi)\ne0\).
+\end{lemma}
+
+\begin{proof}
+Average the functions \(x\mapsto f(ux)\) over units \(u\) modulo
+\(M\) to obtain \(g\). Each is a weak complement of the same
+set \(A\): on a nontrivial character where \(A\) does not vanish,
+\(A\) does not vanish on the entire unit orbit, by cyclotomic
+divisibility. Thus all the transformed functions vanish in
+Fourier space at that character. They have mass \(M/|A|\)
+and value \(1\) at \(0\), and remain nonnegative and positive
+definite. At any \(a\in A\) the sum defining
+\((\one_A*g)(a)=1\) has its \(g(0)=1\) term and all other terms
+nonnegative. Therefore \(g\) vanishes on nonzero differences
+of \(A\). Unit orbits of elements of a cyclic group are exactly
+the classes of equal additive order, so \(g\) also vanishes
+on nonzero differences of \(T\). Fourier inversion gives
+\[
+|T|=\sum_{t,t'\in T}g(t-t')
+    =\frac1M\sum_\chi\widehat g(\chi)\,|T(\chi)|^2.
+\]
+The trivial-character term is \(|T|^2/|A|=|T|\).
+All other terms are nonnegative, so each term is zero. Finally,
+\(\widehat g(\chi)\) is an average of nonnegative values including
+\(\widehat f(\chi)\), giving the assertion for \(f\) itself.
+\end{proof}
+
+This is the equality argument from positive-definite
+Fourier bounds; see \cite[Section~2]{klms} and the related
+test-set inequality in \cite[Section~3]{mr}. Divisor isometries
+\cite[Definition~3.3 and Lemma~3.4]{llsplit} preserve
+\(\gcd(x-x',M)\) for each pair, and cofiber shifting
+\cite[Lemma~8.7]{llmethods} starts from a cofibered set tiling
+and preserves its set complement. Here each nonzero difference
+order of \(T\) need only be witnessed by some pair in the base
+set \(A\), not by the corresponding pair under a map. This
+comparison forces Fourier zeros of the specified \(f\).
+
+We use CRT coordinates in
+\(\Z/p^2\Z\times\Z/q^2\Z\times\Z/r^2\Z\).
+In a coordinate of modulus \(s^2\), the integer representative
+is written \(i+s u\), with \(i,u\in\{0,\ldots,s-1\}\);
+we call \(i\) and \(u\) the low and high digits, respectively.
+For a difference in this coordinate, distinct low digits give
+order \(s^2\), equal low digits but distinct high digits give
+order \(s\), and equal digits give order \(1\). The coordinate
+orders multiply across the three primes.
+
+\section{A comparison layer}\label{sec:layers}
+
+For \(p<q\) and \(X=\Z/p^2\Z\times\Z/q^2\Z\), consider layers
+of the form
+\begin{equation}\label{eq:layer}
+        L=\{(pu+F(v),qv+J(u)):0\le u<p,\ 0\le v<q\},
+\end{equation}
+with at least one of \(F,J\) constant. Call the layer of type
+\(H\) when \(J\) is constant and of type \(V\) when \(F\) is
+constant, assigning just one type if both are constant.
+A \emph{cell} \((i,j)\) specifies the two low digits. Every
+layer has \(pq\) points. Its character sum is nonzero at
+every character of order dividing \(pq\): in type \(H\) the
+sum is \(p\) times a common phase times a sum of \(q\) roots
+of order dividing \(p\); in type \(V\) exchange \(p,q\).
+A sum of \(q\) roots of order dividing \(p\) could vanish
+only if each of the \(p\) roots occurred equally often,
+which is impossible. Indeed, the minimal polynomial of a
+primitive \(p\)-th root is \(1+X+\cdots+X^{p-1}\).
+
+\begin{lemma}\label{lem:layer}
+Let \(p<q\) and \(r\) be three distinct primes and let
+\(L_0,\dots,L_{r-1}\) have form \eqref{eq:layer}. Suppose
+their total character sum at a horizontal character of order
+\(pq\) is zero. Let \(I\) be the set of orders of differences
+of two points in the same layer, and \(C\) those for points
+in distinct layers. Include order \(1\) for a zero difference.
+There exists a layer \(B\) of form \eqref{eq:layer} whose
+nonzero differences have orders in \(I\) and whose differences
+including zero have orders in \(C\).
+\end{lemma}
+
+\begin{proof}
+First, if an \(H\) and a \(V\) layer use a common cell \((i,j)\),
+that cell contains a full \(u\)-strip in the \(H\) layer and a
+full \(v\)-strip in the \(V\) layer. Choosing \(u\) and \(v\) on
+the strips independently gives \(1,p,q,pq\in C\). If \(F\)
+in this \(H\) layer is nonconstant, take a position with
+\(F(v)\ne i\) and pair it with a point on the \(V\)-strip
+with \(v'\ne v\). This gives \(p^2q\in C\). A difference
+within the \(H\) layer either has the same first low digit
+and order dividing \(pq\), or has order \(p^2q\) (its two
+\(v\)'s then differ). Thus the \(H\) layer itself works as
+\(B\). We may next assume that the two types use disjoint
+sets of cells.
+
+If two \(V\) layers intersect in \(X\), their first low
+digits coincide and their second low functions agree at
+some \(u_0\). Varying \(v\) gives \(1,q\in C\). If both
+functions are constant the layers coincide and either works
+as \(B\). Otherwise, compare an entry at \(u_1\) with a
+different second low value in a nonconstant layer with
+the common entry at \(u_0\) in the other layer. The order
+is \(pq^2\), which also occurs within the nonconstant
+layer. The order \(q\) also occurs within that layer. In
+form \eqref{eq:layer} choose \(F\) constant and \(J\)
+injective, possible since \(p<q\). The only nonzero difference
+orders of this new layer are \(q,pq^2\), so it works as \(B\).
+If no such \(B\) has been found, the \(V\) layers are pairwise
+disjoint in \(X\). Every \(V\) cell then contains at most
+\(pq\) points counted with multiplicity across layers.
+
+If the \(H\) layers are pairwise disjoint in \(X\), the same
+bound holds for their cells. Otherwise, take an intersecting
+pair; it has the same second low digit \(j\) and has a common
+first low value at some \(v_0\). Varying \(u\) gives \(1,p\in C\).
+If both functions are constant, the layers coincide and either
+works as \(B\). Otherwise
+a different first low value at some \(v_1\) in a nonconstant
+layer, paired with the common entry at \(v_0\) in the other,
+gives \(p^2q\in C\). If any two distinct \(H\) layers in any
+one column have equal first low values at different \(v\)
+positions, these positions give \(q,pq\in C\) by choosing
+their \(u\)'s equal or different. We can then use a
+nonconstant layer of the intersecting pair as \(B\).
+
+In the remaining situation, a first low value used
+repeatedly in an \(H\) layer cannot occur in any other
+\(H\) layer of its column: one of the repeated positions
+would differ from the position of the other occurrence.
+Each \(H\) layer has such a value since \(q>p\). So at
+most \(p\) layers occur in a column. If a cell is used by
+only one such layer, it contains at most \(pq\) points;
+if by more, each uses it at most once in the list of
+\(v\)'s, contributing \(p\) points. Its total count is at
+most \(p^2<pq\). We have proved in all remaining cases
+the \(pq\) upper bound for \(H\) cells as well.
+
+Suppose no \(B\) has been found. Let \(W_{ij}\) count
+points in each cell with multiplicity. Then \(0\le W_{ij}\le pq\),
+and each entry is a multiple of either \(p\) or \(q\),
+since only one type can contribute to any cell. The total
+is \(pqr\). Write the low character sum as
+\(\sum_{i,j}W_{ij}\xi^i\eta^j=0\), with \(\xi,\eta\)
+primitive \(p\)-th and \(q\)-th roots. Eliminating the last
+power of each root gives a coefficient
+\[
+                   W_{ij}-W_{i,q-1}-W_{p-1,j}+W_{p-1,q-1}
+\]
+at each basis element \(\xi^i\eta^j\) for \(i<p-1,\ j<q-1\).
+The products form a basis since they span \(\Q(\xi,\eta)\)
+and their number is its degree. All coefficients vanish,
+so \(W\) is additive: the difference of two rows is constant
+across columns and vice versa. Every row sum is divisible
+by \(p\) (strips of \(H\) layers have \(p\) points, and \(V\)
+layers lie in a single row). Every column sum is divisible
+by \(q\) for the reverse reason. It follows by coprimality
+that a row difference is a multiple of \(p\), and a column
+difference is a multiple of \(q\). The additivity and these
+divisibilities are also used in \cite[Theorem~6.1]{tz}.
+
+Modulo \(p\), an entry thus depends only on its column,
+and modulo \(q\) only on its row. If some column had
+nonzero residue modulo \(p\) and some row had nonzero
+residue modulo \(q\), their intersection would violate the
+entrywise divisibility. Hence all entries are multiples of
+\(p\), or all are multiples of \(q\). In the first case,
+each occupied \(V\) cell must contain exactly \(pq\) points.
+Each column sum is then divisible by \(pq\), since each
+\(H\) layer also contributes all its \(pq\) points to a single
+column. If all columns coincide, \(q\mid r\). If two
+columns differ, their constant difference \(d\) is divisible
+by \(p\) since all entries are multiples of \(p\), and by \(q\)
+as shown above. Thus \(pq\mid d\) since the primes are distinct.
+The entry bounds force one column to be entirely zero and
+the other entirely \(pq\).
+Comparing every column with the zero column, all columns
+are entirely zero or entirely \(pq\), so \(p\mid r\).
+If all entries are multiples of \(q\), the same argument
+with rows and columns interchanged applies: each occupied
+\(H\) cell contains \(pq\) points, row sums are multiples
+of \(pq\), and equal or unequal rows give \(p\mid r\) or
+\(q\mid r\), respectively. All are contradictions.
+\end{proof}
+
+In particular, the comparison layer may be newly constructed;
+finding two identical original layers is not required.
+
+\section{Three square levels}\label{sec:three}
+
+Here \(S(A)=\{p^2,q^2,r^2\}\), and \(P\) needs the mixed
+orders \(pq,pr,qr,pqr\).
+First suppose \(A\) vanishes at order \(pqr\), and order
+the primes as \(p<q<r\). By the layer classification of
+Tan and Zhang \cite[Corollary~6.3]{tz}, after translation
+\(A=\{(x,rw):x\in L_w,\ 0\le w<r\}\), where each \(L_w\)
+has form \eqref{eq:layer}. Translation does not affect the
+convolution with a constant right side or Fourier
+vanishing. The \(pqr\)-order zero gives the horizontal
+\(pq\)-order zero for the aggregate of the layers, since
+the order-\(r\) character is trivial on the third coordinates
+\(rw\). Take \(B\) from Lemma~\ref{lem:layer} and put
+\(T=\{(x,rw):x\in B,\ 0\le w<r\}\). Same-layer differences
+of \(T\) are witnessed by same-layer differences of \(A\);
+for distinct layers, both third-coordinate differences
+have order \(r\), and the horizontal order can be witnessed
+by a pair in distinct layers of \(A\). For every character
+of order dividing \(N\), \(T\)'s sum is \(r\) times the
+horizontal sum on \(B\) and is nonzero. Lemma~\ref{lem:comparison}
+forces all four zeros of \(P\).
+
+Now suppose \(A\) does not vanish at order \(N\). If none of
+the three low pair orders is a zero of \(A\), all four zeros
+of \(P\) follow from convolution. Otherwise name a vanishing
+pair \(ab\), with \(a<b\), and call the remaining prime \(c\).
+No order relation with \(c\) is assumed. The square-signature
+normal form \cite[Theorem~3.1]{tz} writes the points as
+\[
+           (au+F(v,w),\, bv+J(u,w),\, cw+K(u,v)),
+\]
+with \((u,v,w)\) ranging over the high digits, and with the
+property that any two distinct high triples have a coordinate
+where the high digits differ but the low digits agree. This
+property and the theorem are invariant under relabeling the
+primes. The low functions \(F,J\) are both nonconstant:
+if one were constant, the \(ab\)-order sum would equal a
+phase times a single-prime sum, which is nonzero by the
+signature. Also \(K\) is nonconstant, as otherwise the
+\(N\)-order sum would equal a phase times the vanishing
+\(ab\)-order sum.
+
+The three-cylinder alternative \cite[Lemma~4.1]{tz} gives
+baseline low digits so that the supports of the deviations
+from baseline are contained in
+\[
+           V_0\times W_F,\qquad U_0\times W_J,
+           \qquad U_1\times V_1
+\]
+for \(F,J,K\), respectively. Here \(U_0,V_0\) are nonempty
+proper subsets of the \(u,v\) digits, \(U_1,V_1\) are
+their complements, and \(W_F,W_J\) are nonempty disjoint
+sets of \(w\) digits. In these coordinates at most one
+low digit deviates from baseline at any point. We use
+baseline subtraction only for low-digit equality and
+low-order character sums; the points and their high digits
+in differences are not changed.
+
+Let \(n_i\) count input pairs \((v,w)\) at which \(F\)
+has deviation \(i\ne0\), and \(m_j\) similarly for \(J\).
+With primitive roots \(\xi,\eta\) of orders \(a,b\), the
+pair-order zero, after removing the baseline phase, gives
+\[
+          0=abc+a\sum_{i=1}^{a-1} n_i(\xi^i-1)
+                    +b\sum_{j=1}^{b-1}m_j(\eta^j-1).
+\]
+The two prime cyclotomic fields intersect in \(\Q\), by
+coprimality of their conductors and the degree of their
+compositum. Thus each sum on an axis is rational. A
+rational value of \(\sum_{i=1}^{a-1}n_i\xi^i\) forces
+all \(n_i\) equal: subtract that value and use the degree
+and coefficients of \(\Phi_a\). Similarly all \(m_j\) are
+equal. Their common values \(n,m\) are positive by
+nonconstancy. Substituting yields
+\[
+          abc=a^2n+b^2m,\qquad n=bs,\quad m=at,\quad
+          c=as+bt,\qquad s,t\in\Z_{\ge1},
+\]
+where the divisibilities follow on reducing the first equality
+modulo \(b\) and \(a\), respectively.
+
+We check that each nontrivial divisor of \(abc\) occurs as a
+difference order. At a nonzero \(F\)-deviation, vary \(u\)
+freely with the same \(v,w\); the other low digits stay at
+baseline and we obtain order \(a\). A nonzero \(J\)- or
+\(K\)-deviation similarly gives order \(b\) or \(c\). Take
+points with high triples in \(U_0\times V_1\times W_F\)
+and \(U_1\times V_0\times W_J\). The low digits are all
+baseline, and all high digits differ, giving order \(abc\).
+For order \(ac\), fix a nonzero \(F\)-deviation. Its
+\(bs\ge b\) occurrences are supported on fewer than \(b\)
+possible \(v\)'s, so some \(v\) is repeated at two different
+\(w\)'s. Choose different free \(u\)'s for these points.
+The corresponding use of a \(J\)-deviation gives order \(bc\).
+
+If order \(ab\) were missing, each fixed nonzero
+\(F\)-deviation could occur at most once at each \(w\), for
+different \(v\)'s at the same \(w\) and different free \(u\)'s
+give order \(ab\). Thus \(|W_F|\ge bs\). All \((b-1)at\)
+nonzero \(J\)-entries fit in \(U_0\times W_J\), and hence
+\[
+              |W_J|\ge\frac{(b-1)at}{a-1}>bt.
+\]
+Disjointness gives \(c\ge |W_F|+|W_J|>bs+bt>as+bt=c\),
+a contradiction. The order-\(N\) subgroup of \(G\) now
+works as \(T\) in Lemma~\ref{lem:comparison}, since all its
+nonzero difference orders are witnessed. All characters of
+order dividing \(N\) are trivial on this subgroup, and so
+the four required sums of \(f\) vanish.
+
+\begin{example}\label{ex:square}
+For \((a,b,c)=(2,3,7)\) take \(U_0=\{0\}\), \(V_0=\{0,1\}\),
+\(W_F=\{0,1,2\}\), and \(W_J=\{3,4,5,6\}\). Set \(F=1\)
+on \(V_0\times W_F\), set \(J(0,w)=1,1,2,2\) in order
+on \(W_J\), and set \(K(1,2)=1\); take all other values zero.
+The converse in \cite[Lemma~4.1]{tz} and the normal form
+\cite[Theorem~3.1]{tz} give a set tiling with the square
+signature. The \(6\)-order sum is \(42-4\cdot6-9\cdot2=0\).
+For a \(42\)-order character with third coordinate a
+primitive seventh root \(\zeta\), the sum is
+\(7(\zeta-1)\ne0\). Thus the pair-order argument is needed
+even outside the class with vanishing \(N\)-order sum.
+The example uses the cylinder template of
+\cite[Remark~5.4]{tz} with different low-digit assignments.
+\end{example}
+
+\section{Two square levels}\label{sec:two}
+
+Suppose \(S(A)=\{p^2,q^2,r\}\), where \(p<q\) and \(r\)
+can be in any position. The required mixed orders are
+\(pq,pr^2,qr^2,pqr^2\). Decompose the third coordinate as
+\(w+rh\), and first slice by \(w\). The zero at order \(r\)
+makes the slices equally large, with \(pq\) points each.
+For each horizontal character of order \(p^2,q^2\), or
+\(p^2q^2\), its product with each character of third-coordinate
+order dividing \(r\) vanishes on \(A\), by the signature
+zeros. Fourier inversion in \(w\) implies that the horizontal
+projection of each slice, counted as a multiset, vanishes
+at those three horizontal orders.
+
+To see its form, fix one slice and take the character
+matrix with \(pq\) columns, one per point of the slice
+(restricting to the horizontal coordinates). Index its rows
+by pairs \((i,j)\), \(0\le i<p,\ 0\le j<q\), with row
+characters \((x,y)\mapsto e^{2\pi\mathrm i(ix/p^2+jy/q^2)}\).
+Two different row characters have ratio of order \(p^2\),
+\(q^2\), or \(p^2q^2\), so the rows are orthogonal. The
+matrix divided by \(\sqrt{pq}\) is unitary. The columns
+are therefore distinct and mutually orthogonal. The inner
+product of two columns is a product of two geometric sums;
+it vanishes exactly when at least one coordinate difference
+is a nonzero multiple of its prime in that coordinate group.
+This is the two-coordinate form of the character matrix
+argument of \cite[Theorem~3.1 and Lemma~3.2]{tz}.
+In particular, no two projected points have the same pair
+of high digits: the two coordinate differences in such a
+pair would have absolute values less than their respective
+primes. Hence every high-digit pair \((u,v)\) occurs once.
+For two points with the same \(v\) and different \(u\),
+the first low digit must agree, since the second coordinate
+cannot furnish a nonzero multiple of \(q\). Similarly, the
+second low digit depends only on \(u\). If both low functions
+are nonconstant, choose \(v,v'\) at which the first differs
+and \(u,u'\) at which the second differs. The corresponding
+pair of points has low digits different in both coordinates,
+contradicting orthogonality. Thus the projection is a set
+\(L_w\) of form \eqref{eq:layer} and the slice has points
+\[
+                           (x,w+r h_w(x)),\qquad x\in L_w,
+\]
+for some arbitrary high-digit function \(h_w\).
+
+\subsection{The orders containing \texorpdfstring{\(r^2\)}{r squared}}
+
+Fix a horizontal character \(\chi\) of order dividing \(pq\)
+and a primitive \(r^2\)-th root \(z\) defining a third-coordinate
+character. If \(A\) is nonzero there, convolution suffices.
+Otherwise write \(K_0=\Q(\zeta_{p^2q^2})\). The character sum
+is
+\begin{equation}\label{eq:rzero}
+                \sum_{w=0}^{r-1}z^w
+                \sum_{x\in L_w}\chi(x)(z^r)^{h_w(x)}=0 .
+\end{equation}
+The powers \(1,z,\ldots,z^{r-1}\) form a basis of
+\(K_0(z)\) over \(K_0(z^r)\), since the extension has degree
+\(r\) by the cyclotomic degree formula. The inner sums vanish
+separately. In a fixed layer put
+\[
+               B_d=\sum_{x\in L_w:\ h_w(x)=d}\chi(x),
+               \qquad d=0,\ldots,r-1 .
+\]
+The minimal polynomial of \(z^r\) over \(K_0\) is \(\Phi_r\);
+thus all \(B_d\) are equal. The sum of the \(B_d\) is
+\(L_w(\chi)\ne0\) by \eqref{eq:layer} and the low-order
+nonvanishing proved in Section~\ref{sec:layers}. In particular,
+every color \(d\) occurs, where color denotes the high digit
+in the third coordinate.
+
+Take a layer of type \(H\); for type \(V\) exchange the
+two horizontal coordinates in the following argument.
+Group its points by the value of the first low function
+\(F(v)\). Each group has a single phase \(\chi(x)\), and
+the phases of nonempty groups are either all identical or
+pairwise distinct. If all are identical, equal color sums
+give equal color counts, which would force \(r\mid pq\).
+So there are at least two groups with distinct phases.
+Across any two groups the horizontal order is \(D=p^2q\):
+the first low digits differ and the second coordinates
+have equal low digits and different \(v\). There must
+be both same-color and different-color pairs across groups.
+If all such pairs had the same color, every point would
+have that color, since the graph connecting points of
+different groups is connected. If all such pairs had
+different colors, each color would be confined to one
+group. Its color sum would be a positive integer times
+that group's phase. The equal nonzero \(B_d\), and the
+distinct unit phases of the occupied groups, exclude this.
+Thus both \(D\) and \(rD\) occur as full difference orders
+in \(A\) (with \(D=pq^2\) for type \(V\)).
+
+In some group two colors have unequal counts, since
+otherwise the total \(pq\) of the layer would be divisible
+by \(r\). Transpose those colors only in that group, keeping
+all horizontal coordinates and all low third digits fixed.
+This gives a set \(T\) of the same size. Differences inside
+the group keep their orders since equality of the colors
+is preserved. Across groups in the changed layer, both
+possible full orders \(D,rD\) already occur in \(A\).
+Between different layers the third order is always \(r^2\)
+and the horizontal difference is unchanged. Hence \(T\)
+has no new difference orders. The change in the character
+sum in \eqref{eq:rzero} is the product of \(z^w\), the
+group phase, a nonzero count difference and the difference
+of two distinct powers of \(z^r\) (up to sign). It is not
+zero, so \(T\) has a nonzero character sum. The comparison
+principle proves the needed vanishing of \(f\). This
+covers \(pr^2,qr^2,pqr^2\) without any order restriction
+on \(r\).
+
+\subsection{The horizontal order \texorpdfstring{\(pq\)}{pq}}
+
+Suppose \(A\) vanishes at this order. If \(r<q\), put the
+same layers in third coordinates \(rw\) to form a new set
+\(A^\#=\{(x,rw):x\in L_w\}\). It has the seven square
+signature zeros: each layer vanishes at horizontal orders
+\(p^2,q^2,p^2q^2\); combining any of these with a third
+character of order \(r^2\) still gives zero; and the pure
+third order \(r^2\) vanishes since all layers have size
+\(pq\) and \(\sum_w(z^r)^w=0\). Its order-\(pqr\) sum is
+the horizontal sum of the layers, zero by assumption.
+Thus \(A^\#\) is in the square-signature class
+\(\mathcal E(p,q,r)\) of \cite{tz}, confined to one residue
+modulo \(r\). Tan and Zhang's confined-support criterion
+\cite[Theorem~6.1]{tz}, which does not require the primes in
+increasing order, gives \(r\in\{mp+nq:m,n\in\Z_{\ge0}\}\).
+This is impossible for the prime \(r<q\) distinct from \(p\).
+So in this case \(A\) is nonzero at \(pq\) and convolution
+suffices.
+
+For \(r>q\), we will instead transfer the weak complement
+to \(A_0=\{(x,w):x\in L_w\}\), erasing the high third
+digits. The required inclusion of zero sets will use
+\emph{every} horizontal character, not just those of
+order dividing \(pq\). Let \(\mathcal O_{K_0}\) be the ring
+of integers in \(K_0\). For any horizontal character \(\chi\),
+\begin{equation}\label{eq:nondiv}
+                      L_w(\chi)\ne0
+        \quad\Longrightarrow\quad L_w(\chi)\notin r\mathcal O_{K_0}.
+\end{equation}
+In a type \(H\) layer, the sum over the free \(u\) is zero
+unless the first character has order dividing \(p\), in
+which case the free sum is \(p\). On taking out \(p\) and
+a root of unity from the fixed second low digit, what
+remains is a sum of \(q\) roots of order dividing \(pq\):
+the \(qv\) part contributes roots of order dividing \(q\).
+For type \(V\), one obtains \(q\) times a unit times a sum
+of \(p\) such roots.
+
+To justify \eqref{eq:nondiv}, write any such short sum
+as \(\sum_{i,j}c_{ij}\xi^i\eta^j\) for primitive \(p\)-th
+and \(q\)-th roots, with \(c_{ij}\ge0\) and \(\sum c_{ij}=m<r\).
+The basis used in Lemma~\ref{lem:layer} is also an
+integral basis for \(\Q(\zeta_{pq})\): putting
+\(\zeta_{pq}=\xi\eta\), the two primitive prime roots are
+powers of it, and the product basis spans
+\(\Z[\xi,\eta]=\Z[\zeta_{pq}]\) over \(\Z\) by reduction
+of powers. The latter is the cyclotomic ring of integers.
+Each basis coefficient is an alternating sum on the
+four entries of a rectangle and has absolute value at most
+\(m\). If the short sum belonged to \(r\mathcal O_{K_0}\),
+its quotient by \(r\) would be an algebraic integer in
+\(\Q(\zeta_{pq})\), so every coefficient would be a multiple
+of \(r\), hence zero. The roots of unity removed above are
+units and the factors \(p,q\) are coprime to \(r\); removing
+them does not affect divisibility by \(r\mathcal O_{K_0}\).
+This proves \eqref{eq:nondiv}.
+
+The character values of \(A\) and \(A_0\) agree for
+third-coordinate orders \(1,r\). At third order \(r^2\),
+if \(A\) vanishes, apply the separation in \eqref{eq:rzero}
+with an arbitrary horizontal character \(\chi\). The color
+sums in each layer are equal as above, whether or not
+the common value is zero. Their sum \(L_w(\chi)\) belongs
+to \(r\mathcal O_{K_0}\), and \eqref{eq:nondiv} gives
+\(L_w(\chi)=0\) for each \(w\). Hence \(A_0\) vanishes
+at the character in question. This proves one-way inclusion
+of the Fourier zero sets. Since \(|A_0|=|A|\), the mass of
+\(f\) is correct for both sets, and \(\one_{A_0}*f=\one_G\)
+follows. No inverse transfer is asserted. The truncation
+procedure of \cite[Section~4]{klmas} also separates
+cyclotomic layers; here the short sums show why zeros
+involving the erased square level are preserved in this
+range of primes.
+
+The \(pq\)-order zero is exactly the hypothesis of the
+comparison layer lemma. Take \(B\) from Lemma~\ref{lem:layer}
+and let \(T=\{(b,w):b\in B,\ 0\le w<r\}\).
+Within-layer differences are witnessed in \(A_0\) by
+within-layer differences; between layers the third order
+is \(r^2\) for both sets, and the horizontal orders can be
+witnessed in \(A_0\) by the choice of \(B\). At a horizontal
+\(pq\)-character, the sum on \(T\) is \(r\) times its
+nonzero sum on \(B\). Apply Lemma~\ref{lem:comparison} to
+\(A_0,T\) and the original \(f\) to get the final
+\(pq\)-order zero of \(P\).
+
+\section{At most one square level}\label{sec:low}
+
+\subsection{The fiber coordinates}
+
+Suppose first that \(S(A)=\{p,q,r^2\}\), with no ordering
+requirement. Slice by the first two low digits \((i,j)\).
+The zeros of \(A\) at \(p,q,pq\) give \(r\) points in
+each fiber by two-dimensional Fourier inversion. The
+zeros at \(r^2,pr^2,qr^2,pqr^2\) give, by the same
+inversion, zero sum at a primitive \(r^2\)-th root \(z\)
+for the multiset of third coordinates of each fiber.
+Expand this sum by the third low digit \(w\), with
+coefficients in \(\Q(z^r)\) at powers \(z^w\).
+Independence of those powers over \(\Q(z^r)\) forces
+each coefficient to vanish. At any given \(w\), the
+counts of the \(r\) high digits are then all equal by
+\(\Phi_r\). There are \(r\) points in all, so exactly
+one low value \(F_{ij}\) occurs and each high value
+occurs once. The set has the form
+\begin{equation}\label{eq:twolow}
+                 (i+p a_{iju},\,j+q b_{iju},\,F_{ij}+ru).
+\end{equation}
+If \(S(A)=\{p,q,r\}\), the seven low-order zeros give,
+by three-dimensional Fourier inversion, exactly one
+point at each low triple. Write these points as
+\begin{equation}\label{eq:alllow}
+                  (i+p a_{iju},\,j+q b_{iju},\,u+r c_{iju}).
+\end{equation}
+In both displays \(i,j,u\) independently range from
+zero to one less than \(p,q,r\), respectively. The
+letters \(a_{iju},b_{iju},c_{iju}\) are high digits in
+the corresponding coordinates and can depend on all
+three indices.
+
+\subsection{Two primitive square components}
+
+Fix a character with first two components primitive of
+orders \(p^2,q^2\); let their values at \(1\) be \(x,y\),
+with \(\alpha=x^p\) and \(\beta=y^q\). The third component
+is trivial or primitive of order \(r\) in \eqref{eq:twolow},
+and trivial in \eqref{eq:alllow}. It contributes a single
+nonzero phase \(d_{ij}\) on each fiber \((i,j)\). If the
+sum on \(A\) at this character is nonzero, convolution
+suffices. Otherwise it is written
+\[
+             \sum_{i,j}x^i y^j d_{ij}
+                       \sum_u\alpha^{a_{iju}}\beta^{b_{iju}}=0.
+\]
+With \(K_1=\Q(\zeta_p,\zeta_q,\zeta_r)\), the \(pq\) products
+\(x^i y^j\) form a basis of \(K_1(x,y)\) over \(K_1\):
+they span by reduction of powers and the extension degree is
+\(pq\) by the cyclotomic degree formula. The phases and
+inner sums belong to \(K_1\), so every inner sum vanishes.
+
+For a fixed fiber let \(n_{ab}\) count the occurrences of
+the color pair \((a,b)=(a_{iju},b_{iju})\). As in
+Lemma~\ref{lem:layer}, vanishing of
+\(\sum_{a,b}n_{ab}\alpha^a\beta^b\) makes this count
+matrix additive. Write \(n_{ab}=s_a+t_b\) with
+nonnegative integers \(s_a,t_b\), by taking \(t_b\) from a
+row of minimum row sum and \(s_a\) as the constant
+offset from that row. This is the two-prime cycle
+decomposition of a vanishing sum of roots of unity (see
+\cite[Theorem~3.3(2)]{lamleung}). Since
+\[
+                       r=q\sum_a s_a+p\sum_b t_b
+\]
+and \(r\) is divisible by neither \(p\) nor \(q\), both
+sums are positive. There is a full row and a full column,
+with at least two occurrences at their intersection. This
+has three consequences:
+
+\begin{enumerate}
+\item Every first color appears, and some first color
+      appears at least twice.
+\item For two distinct \(u\)'s in one fiber, all four
+      patterns of equality or inequality of the two color
+      components occur. Use the repeated intersection,
+      two entries in the full row, two in the full column,
+      and one entry off the intersection from each,
+      respectively.
+\item Between two distinct fibers, one can choose points
+      with different \(u\)'s whose first colors either
+      agree or disagree, as desired: take the repeated
+      color in the first fiber, choose the desired color
+      in the second, and avoid its \(u\) among the repeated
+      occurrences.
+\end{enumerate}
+
+Fix \(i_0,u_0\) and apply the same permutation of the first
+high digits to the points indexed by \((i_0,j,u_0)\) for
+all \(j\), leaving all other digits unchanged. Choose the
+permutation to move the first high digit of one specified
+point \((i_0,j_0,u_0)\). The resulting \(T\) is a set of
+the same cardinality, since the labels \(i,j,u\) are still
+read from the coordinates. If two points have different
+\(i\)'s, their first-coordinate difference has order
+\(p^2\) before and after the permutation. If they have
+equal \(i\)'s and equal \(u\)'s, both first high digits
+are subject to the same permutation (or both are
+unchanged), so difference orders are preserved.
+
+Consider equal \(i\)'s and different \(u\)'s. If \(j\)
+is also equal, the third order is fixed within the
+fiber (\(r\) in \eqref{eq:twolow}, \(r^2\) in
+\eqref{eq:alllow}). All four patterns of equality of
+the two horizontal high digits are available in that
+original fiber, by item~2. If \(j\) differs, the second
+order is \(q^2\), and the third order for the two given
+fibers and distinct \(u\)'s is again fixed: it is \(r\)
+or \(r^2\) according as the \(F\)'s agree or disagree
+in \eqref{eq:twolow}, and \(r^2\) in \eqref{eq:alllow}.
+Item~3 witnesses both possibilities for the first
+order. Thus all nonzero difference orders of \(T\)
+occur in \(A\).
+
+The coefficient at \(x^{i_0}y^{j_0}\) was zero for
+\(A\), but changes by a nonzero amount, because in
+this fiber a single first high digit moves and \(\alpha\)
+is primitive. Independence of the products \(x^i y^j\)
+prevents cancellation with changes in other fibers.
+Hence \(T\) is nonzero at the target character, and
+Lemma~\ref{lem:comparison} applies. For
+\eqref{eq:twolow} this proves the zeros \(p^2q^2,p^2q^2r\).
+For \eqref{eq:alllow} it proves each of the three pair
+zeros after relabeling the primes.
+
+\subsection{One primitive square component and a low component}
+
+For \eqref{eq:twolow} the remaining orders are \(p^2r\)
+and \(q^2r\). Consider \(p^2r\), choosing a primitive
+\(p^2\)-th root \(x\) and a primitive \(r\)-th root \(\eta\);
+write \(\alpha=x^p\). If the sum on \(A\) at this
+character vanishes, independence of the \(p\) powers
+\(1,x,\dots,x^{p-1}\) over \(\Q(\alpha,\eta)\) makes the
+coefficient sum at each first low digit \(i\) vanish.
+For fixed \(i\), group the \(qr\) points by \(F_{ij}\).
+Their group phases are \(\eta^{F_{ij}}\); the colors are
+the first high digits. The total of the phases counted
+with multiplicity is \(r\sum_j\eta^{F_{ij}}\ne0\),
+since \(r\nmid q\). The minimal polynomial of \(\alpha\)
+over \(\Q(\eta)\) is \(\Phi_p\), so vanishing of the
+coefficient at \(x^i\) implies that the \(p\) sums of
+phases by color are equal. They are nonzero, and all
+colors occur. There must be at least two groups, because
+equal counts in a single phase group would force \(p\mid qr\).
+
+As in the argument for orders containing \(r^2\) in
+Section~\ref{sec:two}, there are both same-color and
+different-color pairs across groups. All pairs across
+groups having the same color would yield a single color
+by connectedness; all having different colors would
+confine every color to one phase, impossible by equality
+of the nonzero color sums and distinctness of the group
+phases. In these pairs \(j\) differs and \(F_{ij}\)
+differs, so their second and third orders are \(q^2,r^2\).
+The first order is \(1\) or \(p\) according to the colors.
+
+Some group has two unequal color counts since \(p\nmid qr\).
+At this fixed \(i\) transpose these two colors inside
+that group alone. The result is a set of the same size.
+Across different first low digits the first order is
+\(p^2\), so all difference orders there are unchanged.
+Within the modified group color equality is preserved.
+Across groups at the fixed first low digit, the two
+possible difference orders have both been witnessed
+in \(A\). No other differences change. The change
+of character sum is a product of \(x^i\), a group
+phase, a nonzero count difference, and a nonzero
+difference of powers of \(\alpha\). Thus comparison
+gives the \(p^2r\)-order zero, and interchanging the
+first two coordinates gives the \(q^2r\)-order zero.
+If \(A\) has nonzero sum at either character, the
+corresponding conclusion follows directly from convolution.
+
+\subsection{Three primitive square components}
+
+For \eqref{eq:alllow} only \(p^2q^2r^2\) remains.
+With primitive roots \(x,y,z\) of orders
+\(p^2,q^2,r^2\), the \(N\) products \(x^i y^j z^u\)
+form a basis over \(K_1\) by the same degree argument.
+Each coefficient of the sum on \(A\) in this basis
+is a single root of unity, because each low triple
+has just one point. The sum is nonzero, so convolution
+forces the last zero of \(f\).
+
+This exhausts all signatures, up to permutation of
+the primes, and proves Theorem~\ref{thm:main}.
+
+\begin{example}\label{ex:double}
+In \eqref{eq:twolow}, let \((p,q,r)=(2,3,5)\) and
+\(F_{ij}=i+j\bmod 5\). For all \(i,j\) take the successive
+color pairs at \(u=0,\dots,4\) to be
+\[
+                   (0,0),\ (0,1),\ (0,2),\ (0,0),\ (1,0).
+\]
+This 30-point set tiles with
+\(\{0,2\}\times\{0,3,6\}\times\{0,1,2,3,4\}\).
+For a given sum, the first two low digits determine
+\(i,j\). The third low digit then determines the third
+complement entry and hence \(u\), including any carry
+from low digits. Each remaining complement entry is
+now determined by the first two high digits. The full
+signature zeros for \(\{2,3,25\}\) follow directly: the
+\(25\)-component sums to zero within each fiber, and
+the pure horizontal low sums vanish by uniformity.
+
+At both target orders \(36=4\cdot 9\) and \(180=4\cdot9\cdot5\)
+each fiber has horizontal color sum
+\((1+\beta+\beta^2)+(1-1)=0\) with \(\beta\) primitive
+of order \(3\); for order \(180\) there is an additional
+common phase on the fiber. The sum on \(A\) alone
+does not force a complement zero at either order.
+In the permutation construction above, taking
+\(i_0=u_0=0\) and flipping the two first colors changes
+the horizontal color sum by \(-2\) in each affected
+fiber. Thus the resultant comparison set is nonzero at
+both characters, and the equality argument is applicable.
+\end{example}
+
+The examples exhibit branches of the argument in which a
+comparison set is required by the proof. They are exact
+calculations and do not supply a finite verification step
+for the theorem.
+
+\paragraph{AI assistance.}
+This work used Codex for AI-assisted research and writing,
+including proof development, proof checking, and manuscript
+preparation. Carptopus is the author and is responsible for
+the mathematical claims and the text.
+
+\begin{thebibliography}{99}
+\bibitem{cm}
+E.~M. Coven and A.~Meyerowitz,
+\emph{Tiling the integers with translates of one finite set},
+J. Algebra \textbf{212} (1999), no.~1, 161--174.
+
+\bibitem{klms}
+G.~Kiss, I.~Londner, M.~Matolcsi and G.~Somlai,
+\emph{Functional tilings and the Coven--Meyerowitz tiling conditions},
+Discrete Anal.\ (2025), Paper No.~18.
+\href{https://arxiv.org/abs/2411.03854v3}{arXiv:2411.03854v3}.
+
+\bibitem{klmas}
+G.~Kiss, I.~{\L}aba, C.~Marshall and G.~Somlai,
+\emph{Lower bounds for mask polynomials with many cyclotomic divisors},
+Adv. Math.\ \textbf{494} (2026), 110932.
+\href{https://arxiv.org/abs/2507.11672v2}{arXiv:2507.11672v2}.
+
+\bibitem{weak}
+G.~Kiss, C.~Marshall, M.~Matolcsi and G.~Somlai,
+\emph{Nonnegative weak tilings and the Coven--Meyerowitz condition (T2)},
+\href{https://arxiv.org/abs/2611.13593v1}{arXiv:2611.13593v1}, 2026.
+
+\bibitem{llodd}
+I.~{\L}aba and I.~Londner,
+\emph{The Coven--Meyerowitz tiling conditions for 3 odd prime factors},
+Invent. Math.\ \textbf{232} (2023), 365--470.
+\href{https://doi.org/10.1007/s00222-022-01169-y}{doi:10.1007/s00222-022-01169-y}.
+
+\bibitem{lleven}
+I.~{\L}aba and I.~Londner,
+\emph{The Coven--Meyerowitz tiling conditions for three prime factors:
+the even case},
+Res. Math. Sci.\ \textbf{12} (2025), Article No.~43.
+\href{https://doi.org/10.1007/s40687-025-00509-7}{doi:10.1007/s40687-025-00509-7}.
+
+\bibitem{llmethods}
+I.~{\L}aba and I.~Londner,
+\emph{Combinatorial and harmonic-analytic methods for integer tilings},
+Forum Math. Pi \textbf{10} (2022), e8.
+\href{https://doi.org/10.1017/fmp.2022.3}{doi:10.1017/fmp.2022.3}.
+
+\bibitem{llsplit}
+I.~{\L}aba and I.~Londner,
+\emph{Splitting for integer tilings},
+Int. Math. Res. Not. IMRN (2025), no.~8, rnaf090.
+\href{https://doi.org/10.1093/imrn/rnaf090}{doi:10.1093/imrn/rnaf090}.
+
+\bibitem{lamleung}
+T.~Y. Lam and K.~H. Leung,
+\emph{On vanishing sums of roots of unity},
+J. Algebra \textbf{224} (2000), no.~1, 91--109.
+\href{https://arxiv.org/abs/math/9511209}{arXiv:math/9511209}.
+
+\bibitem{mr}
+M.~Matolcsi and I.~Z. Ruzsa,
+\emph{Difference sets and positive exponential sums I. General properties},
+\href{https://arxiv.org/abs/1207.1781v2}{arXiv:1207.1781v2}.
+
+\bibitem{tz}
+H.~Tan and Y.~Zhang,
+\emph{Unsupported cyclotomic divisors in three-prime integer tilings},
+\href{https://arxiv.org/abs/2609.06677v1}{arXiv:2609.06677v1}, 2026.
+\end{thebibliography}
+\end{document}
