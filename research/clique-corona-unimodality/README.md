@@ -2,6 +2,12 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+Public preprint v0.1-beta, 30 November 2026:
+[version DOI](https://doi.org/10.5281/zenodo.24672310) ·
+[concept DOI](https://doi.org/10.5281/zenodo.24672309) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/d5adaefa4febb143f7e57195801d5d91d27e76fa/research/clique-corona-unimodality).
+Not externally peer reviewed.
+
 [PDF](clique-corona-unimodality.pdf) · [LaTeX source](clique-corona-unimodality.tex) ·
 [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
