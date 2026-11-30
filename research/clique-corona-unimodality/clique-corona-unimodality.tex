@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\corona}{\circ}
+
+\title{The worst-case unimodality threshold for clique coronas}
+\author{Carptopus}
+\date{}
+\hypersetup{
+  pdftitle={The worst-case unimodality threshold for clique coronas},
+  pdfauthor={Carptopus},
+  pdfkeywords={independence polynomial, clique corona, unimodality}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given an $n$-vertex graph $H$, attach a private copy of $K_p$ to each
+vertex, joining that vertex to the entire copy. We prove that the
+independence polynomial of the resulting clique corona is unimodal
+whenever $n+1\le (p+1)p^2$. Conversely, for every sufficiently large
+$n$ there is a connected $n$-vertex base graph whose clique corona is
+not unimodal at an attachment size of order $n^{1/3}$. Thus the least
+size above which unimodality is guaranteed for every $n$-vertex base
+graph has order $n^{1/3}$. The upper bound uses a conditional
+factorial-moment estimate at the end of the coefficient sequence; the
+lower bound separates two concentrated contributions to that sequence.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple. The clique corona $H\corona K_p$
+is formed by introducing, for each vertex $v$ of $H$, a disjoint copy
+of the $p$-vertex complete graph $K_p$ and adding all edges between $v$
+and that copy. The independence polynomial $I(H;x)$ has coefficient
+$i_j(H)$ at $x^j$, where $i_j(H)$ counts the independent sets of
+size $j$; in particular $i_0(H)=1$. A sequence $(a_0,\ldots,a_n)$
+is unimodal if it is nondecreasing up to some index and nonincreasing
+thereafter. Equal consecutive coefficients are allowed.
+
+Hoang, Levit, Mandrescu, and Pham \cite[Theorem~4.6(i)]{hoang-corona}
+proved unimodality for arbitrary $n$-vertex bases when
+$(p+1)(p+2)\ge n+1$, a sufficient condition on the square-root scale.
+Their separate result on log-concavity
+\cite[Corollary~3.10]{hoang-log} gives a sufficient condition on a
+linear scale for that stronger property. The conjecture that every
+clique corona has a unimodal independence polynomial
+\cite[Conjecture~6.1]{hoang-corona} already fails for $p=1$: McBee
+\cite[Introduction and Table~1]{mcbee} records Lucas Baker's
+single-leaf counterexample and gives a smaller one. The question here
+is how large the attachments must be to guarantee unimodality for
+all bases of a given order.
+
+For $n\ge 1$, let $T(n)$ be the least positive integer $t$ such
+that $I(H\corona K_p;x)$ is unimodal for every $n$-vertex graph $H$
+and every integer $p\ge t$. This definition does not assume
+that unimodality for an individual base graph is monotone in $p$.
+
+\begin{theorem}\label{thm:main}
+Let $H$ have $n\ge 1$ vertices and let $p\ge 1$ be an integer.
+\begin{enumerate}
+  \item If $n+1\le (p+1)p^2$, then $I(H\corona K_p;x)$ is unimodal.
+  \item For every $n$ with
+    $d=\left\lfloor (n/(5\cdot1024^2))^{1/3}\right\rfloor\ge 2$,
+    there is a connected $n$-vertex graph $H$ for which
+    $I(H\corona K_{d-1};x)$ is not unimodal.
+\end{enumerate}
+Consequently $T(n)=\Theta(n^{1/3})$ as $n\to\infty$.
+\end{theorem}
+
+The upper bound follows from log-concavity inequalities confined to
+the tail; it does not assert log-concavity of the entire sequence.
+The constants in the two bounds are not claimed to be optimal.
+
+\section{An upper bound from conditional moments}
+
+Set $F(x)=I(H\corona K_p;x)=\sum_{k=0}^{n}a_k x^k$ and write
+$i_j=i_j(H)$. Each base vertex and its attached clique together
+contribute at most one vertex to an independent set. If the chosen
+base vertices form a fixed independent $j$-set, each of the remaining
+$n-j$ attached cliques independently contributes no vertex or one of
+$p$ vertices. Thus
+\begin{equation}\label{eq:corona}
+  F(x)=\sum_{j=0}^{n}i_j x^j(1+px)^{n-j}
+       =(1+px)^n I\!\left(H;\frac{x}{1+px}\right).
+\end{equation}
+The $j=0$ summand alone gives $a_k>0$ for every $0\le k\le n$.
+
+For a fixed $1\le k\le n$, let $J$ denote the number of base
+vertices in a uniformly sampled independent $k$-set of the corona.
+Its probability at $j$ is $w_j/a_k$, where
+\[
+  w_j=i_j\binom{n-j}{k-j}p^{k-j}\qquad(0\le j\le k).
+\]
+These conditional weights, the use of extension counting to control
+the first moment, and the adjacent-coefficient moment identities
+below are the framework used by Levit
+\cite[Section~4.2, proof of Theorem~4.3]{levit}. His transfer theorem
+works under a variance hypothesis on the independent-set size law of
+the base. Here, a direct second factorial-moment bound for $J$ needs
+no graph hypothesis and suffices on the tail.
+
+Counting a $j$-set with one marked element by deleting that element
+gives $j i_j\le(n-j+1)i_{j-1}$: each independent $(j-1)$-set
+has at most $n-j+1$ possible extensions. Multiplying by the completion
+factor and using
+\[
+  (n-j+1)\binom{n-j}{k-j}
+  =(k-j+1)\binom{n-j+1}{k-j+1}
+\]
+gives $p j w_j\le (k-j+1)w_{j-1}$ for $1\le j\le k$.
+Summation and division by $a_k$ give $p\E J\le k-\E J$.
+If we first multiply by $j-1$ and then sum, we get
+\[
+  p\E[J(J-1)]\le \E[(k-J)J]
+  =(k-1)\E J-\E[J(J-1)].
+\]
+With $d=p+1$ and $m=\E(k-J)$, it follows that
+\begin{equation}\label{eq:moments}
+  \E J\le \frac{k}{d},\qquad
+  \E[J(J-1)]\le \frac{k(k-1)}{d^2},\qquad
+  \Var J\le \frac{k^2}{d^2}+\frac{k}{d},\qquad
+  m\ge \frac{kp}{d}.
+\end{equation}
+For the variance we used $\Var J=\E[J(J-1)]+\E J-(\E J)^2$.
+
+Put $q=n-k+1$. Comparing the summands in \eqref{eq:corona}
+at degrees $k-1$ and $k$, and at degrees $k-2$ and $k$ for $k\ge 2$,
+yields
+\begin{equation}\label{eq:ratios}
+  \frac{a_{k-1}}{a_k}=\frac{m}{pq},
+  \qquad
+  \frac{a_{k-2}}{a_k}=
+  \frac{\E[(k-J)(k-J-1)]}{p^2q(q+1)}\quad (k\ge 2).
+\end{equation}
+Indeed, lowering the degree by one replaces the $j$th summand
+at degree $k$ by that summand times $(k-j)/(pq)$; lowering twice
+adds the factor $(k-j-1)/(p(q+1))$. The terms with $j$ beyond the
+lower degree contribute zero to the respective formula.
+Since $\E[(k-J)(k-J-1)]=m^2-m+\Var J$, for $k\ge 2$
+we obtain
+\begin{equation}\label{eq:lc}
+  a_{k-1}^2\ge a_{k-2}a_k
+  \quad\Longleftrightarrow\quad
+  \Var J\le m+\frac{m^2}{q}.
+\end{equation}
+If $q\le p^2$, then \eqref{eq:moments} gives
+$k/d\le m$ and $k^2/d^2\le m^2/q$, proving \eqref{eq:lc}.
+
+For $k\le p(n+1)/d$ we have $k\le pq$, and hence
+$a_{k-1}/a_k\le 1$ by $m\le k$ and \eqref{eq:ratios}.
+For $k>p(n+1)/d$ we have $q<(n+1)/d\le p^2$, the last
+inequality being the hypothesis of Theorem~\ref{thm:main}(1).
+The case $n=1$ is immediate. For $n\ge 2$, all these latter indices
+satisfy $k\ge 2$, so \eqref{eq:lc} gives
+$a_{k-2}/a_{k-1}\le a_{k-1}/a_k$. The consecutive ratios are
+therefore at most one on the initial segment and nondecreasing
+afterward, including at the first comparison across the boundary.
+Once a ratio exceeds one, none of the later ratios can fall below
+one. This proves unimodality.
+
+\section{Connected counterexamples at every sufficiently large order}
+
+McBee's construction with single-leaf attachments
+\cite[proof of Theorem~1.3]{mcbee} uses joined pieces whose
+normalized polynomial contributions concentrate at different
+degrees. We use that mechanism with an attachment size growing with
+the order. Two unions of cliques give contributions of exactly equal
+mass, and an optional further clique lets us prescribe the base
+order.
+
+Fix $n$ and choose $d$ as in Theorem~\ref{thm:main}(2). Put
+\[
+  p=d-1,\qquad k=\left\lfloor\frac{n}{5d}\right\rfloor,\qquad
+  r=n-5dk .
+\]
+Then $0\le r<5d$ and $k\ge (1024d)^2$.
+Take a disjoint union of $2k$ copies of $K_d$ and a disjoint union
+of $k$ copies of $K_{3d}$. Form their join by making every vertex
+in one union adjacent to every vertex in the other. If $r>0$,
+join the resulting graph with one copy of $K_r$. The base $H$ is
+connected, and its order is $2kd+3kd+r=n$.
+Every nonempty independent set lies in one of the joined parts, so
+\[
+  I(H;x)=(1+dx)^{2k}+(1+3dx)^k-1+rx.
+\]
+By \eqref{eq:corona} we have $F(x)=A(x)+B(x)-C(x)+D(x)$, where
+\begin{align*}
+  A(x)&=(1+px)^{n-2k}(1+(p+d)x)^{2k},\\
+  B(x)&=(1+px)^{n-k}(1+(p+3d)x)^k,\\
+  C(x)&=(1+px)^n,\qquad
+  D(x)=rx(1+px)^{n-1}.
+\end{align*}
+At $x=1$ the two main contributions have the same total mass:
+\[
+  M=A(1)=d^{n-2k}(2d)^{2k}
+    =d^{n-k}(4d)^k=B(1)=d^n4^k.
+\]
+Thus $C(1)/M=4^{-k}$ and $D(1)/M=(r/d)4^{-k}$. In particular,
+\begin{equation}\label{eq:mass}
+  \frac{F(1)}{M}=2+\left(\frac{r}{d}-1\right)4^{-k}<3.
+\end{equation}
+The coefficients of $F/M$ are nonnegative, because $F$ counts
+independent sets, and $D$ also has nonnegative coefficients.
+
+The factors of $A/M$ and $B/M$ are Bernoulli probability generating
+functions: a normalized factor $(1+ux)/(1+u)$ has success
+probability $1-1/(1+u)$. Hence $A/M$ and $B/M$ are the
+probability generating functions of sums of $n$ independent
+Bernoulli variables. In $A/M$, $2k$ factors with success
+probability $1-1/(2d)$ replace factors with success probability
+$1-1/d$; in $B/M$, $k$ factors have success probability $1-1/(4d)$
+instead. Their means are
+\[
+  \mu_A=n(1-1/d)+k/d,\qquad
+  \mu_B=n(1-1/d)+3k/(4d).
+\]
+Each variable has failure probability at most $1/d$, so each sum
+has variance at most $n/d<5k+5\le 6k$. Meanwhile
+\[
+  \mu_A-\mu_B=\frac{k}{4d}\ge 256\sqrt{k}.
+\]
+
+Take the windows of indices within $5\sqrt{k}$ of $\mu_B$ and
+$\mu_A$, respectively. Both windows lie within the index range
+from $0$ to $n$: $\mu_B\ge n/2$ and
+$n-\mu_A=(n-k)/d\ge 4k$, and both margins exceed $5\sqrt{k}$
+for the chosen $k$. By Chebyshev's inequality each normalized law
+has mass at least $1-6/25$ in its own window. The negative term
+$-C/M$ can remove at most $4^{-k}$ in either window, so each
+window contains mass strictly greater than $1/2$ from $F/M$.
+There are at most $10\sqrt{k}+1\le 11\sqrt{k}$ integer indices
+per window. Each window therefore contains a coefficient of
+$F/M$ greater than $1/(22\sqrt{k})$.
+
+The gap between the windows contains at least $240\sqrt{k}$
+integer indices: the distance between the facing endpoints is
+at least $246\sqrt{k}$ and rounding to strictly intervening
+integers costs at most two. By \eqref{eq:mass} at least one of
+those coefficients of $F/M$ is at most $3/(240\sqrt{k})$,
+strictly less than the coefficient found in either window.
+An intermediate coefficient strictly below coefficients on both
+sides is impossible in a unimodal sequence. Multiplying by $M$
+does not change this comparison. This proves
+Theorem~\ref{thm:main}(2).
+
+In particular, the failure at $p=d-1$ forces $T(n)\ge d$ for
+every $n$ with $d\ge 2$. The first part of the theorem gives
+$T(n)\le\lceil(n+1)^{1/3}\rceil$ because every $p$ at least
+that large satisfies $n+1\le(p+1)p^2$. These bounds establish
+the claimed order. The same asymptotic order holds if the
+definition of the threshold quantifies only over connected
+base graphs, since the upper bound applies to all base graphs
+and the lower-bound examples are connected.
+
+\paragraph{AI-assisted research and writing.}
+The author used OpenAI Codex to assist with literature organization,
+proof exploration and checking, and manuscript drafting. Carptopus
+is responsible for the mathematical claims and the manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{hoang-corona}
+Do Trong Hoang, Vadim E. Levit, Eugen Mandrescu, and My Hanh Pham,
+\emph{Unimodality of the independence polynomial of clique corona graphs},
+Ars Mathematica Contemporanea, accepted manuscript (2026).
+\href{https://doi.org/10.26493/1855-3974.3383.3c7}{doi:10.26493/1855-3974.3383.3c7}.
+
+\bibitem{hoang-log}
+Do Trong Hoang, Vadim E. Levit, Eugen Mandrescu, and My Hanh Pham,
+\emph{Log-concavity of the independence polynomials of $\mathbf{W}_p$ graphs},
+\href{https://arxiv.org/abs/2409.00827v2}{arXiv:2409.00827v2} (2025).
+
+\bibitem{levit}
+Vadim E. Levit,
+\emph{Variance Bounds and Strict Log-Concavity for Forest Coronas},
+\href{https://arxiv.org/abs/2610.41102v1}{arXiv:2610.41102v1} (2026).
+
+\bibitem{mcbee}
+Jon McBee,
+\emph{Smaller, Bipartite, and Lean 4-Verified Counterexamples to the
+Levit--Mandrescu Conjectures for Very Well-Covered Graphs},
+\href{https://hexagonmath.org/pdf/2611.01250v1}{hexagon:2611.01250v1} (2026).
+
+\end{thebibliography}
+
+\end{document}
