@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+Public preprint v0.1-beta, 2 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.24751240) ·
+[concept DOI](https://doi.org/10.5281/zenodo.24751239) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/cdf5c26d7d737997e9557d914899cf2f0af661fe/research/directed-circular-squares).
+
 [PDF](directed-circular-squares.pdf) · [LaTeX source](directed-circular-squares.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
