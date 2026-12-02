@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Elementary positivity and unimodality for directed circular squares}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G_n\) have vertex set \(\mathbb Z/n\mathbb Z\) and arcs
+\(i\to i+1,i+2\), where \(n\ge 5\). We prove that each elementary
+coefficient of its chromatic quasisymmetric function is a nonnegative
+integer polynomial in the ascent variable \(q\), palindromic and
+unimodal about \(n\). This establishes Ellzey's conjectured
+positivity and unimodality for \(\vec G^c_{n,3}\) with \(n\ge 5\).
+We reduce the
+ordered-color-pair transfer determinant to an anti-reciprocal
+determinant of smaller size. This gives an exact relation between
+coefficients obtained by replacing parts \(1\) by parts \(2\), and a
+common basis in which the remaining coefficient matrices have entries
+that are nonnegative sums of symmetric Laurent intervals.
+\end{abstract}
+
+\section{Introduction}
+
+For \(n\ge 5\), let \(G_n\) be the digraph on the labeled vertices
+\(\mathbb Z/n\mathbb Z\) with the \(2n\) arcs \(i\to i+1\) and
+\(i\to i+2\). A coloring \(\kappa\) by positive integers is
+\emph{proper} if its endpoint colors differ on every arc. Set
+\[
+ X_n(\mathbf x;q)=\sum_{\kappa\text{ proper}}
+ q^{\asc(\kappa)}\prod_{i\in\mathbb Z/n\mathbb Z}x_{\kappa(i)},
+ \qquad
+ \asc(\kappa)=\#\{i\to j:\kappa(i)<\kappa(j)\}.
+\]
+Write \(e_j=e_j(\mathbf x)\) for the elementary symmetric function
+and \(e_\lambda=\prod_j e_{\lambda_j}\) for a partition \(\lambda\).
+The graph \(G_n\) is the member \(\vec G^c_{n,3}\) of the family
+in \cite[Section 6]{Ellzey}: its allowed positive forward steps
+are strictly less than \(3\). It is a circular indifference digraph
+given by the intervals from \(i\) to \(i+2\) in the forward cyclic
+order. Hence \(X_n\) is symmetric by
+\cite[Corollary 5.7]{Ellzey}. Palindromicity about \(n\) also follows
+from the vertex reflection \(i\mapsto-i\), which reverses all arcs:
+the reflected coloring has \(2n-\asc(\kappa)\) ascents and the same
+color monomial.
+
+\begin{theorem}\label{thm:main}
+For \(n\ge 5\) and every partition \(\lambda\vdash n\), write
+\[
+ c_{n,\lambda}(q)=[e_\lambda]X_n(\mathbf x;q)=\sum_{d=0}^{2n} a_d q^d.
+\]
+Then all \(a_d\) are nonnegative integers, \(a_d=a_{2n-d}\), and
+\(a_0\le a_1\le\cdots\le a_n\). The zero polynomial is allowed.
+\end{theorem}
+
+\begin{theorem}\label{thm:switch}
+For \(n\ge 5\), let \(\mu\vdash n\) have \(a\) parts equal to \(1\)
+and \(b\) parts equal to \(2\). Let \(\nu\vdash N=n+a\) be obtained
+from \(\mu\) by replacing every \(1\) by a \(2\). Then
+\[
+ Nq^a c_{n,\mu}(q)
+   =n\binom{a+b}{a} c_{N,\nu}(q).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} is a case of \cite[Conjecture 1.4]{Ellzey},
+with both assertions made for individual shapes \(\lambda\).
+Ellzey's directed cycle formula applies to \(r=2\), not to the
+square considered here \cite[Theorem 6.1 and Corollary 6.2]{Ellzey}.
+The cases \(n=3,4\) with \(r=3\) lie in the previously treated
+ranges \(r=n,n-1\) \cite[Theorem 6.4]{Ellzey}. For the square
+family with \(n\ge5\), the finite checks in the long version of
+Ellzey's paper cover \(n\le8\) \cite[Section 6]{Ellzey}; those
+in the conference version cover \(n\le9\) \cite[p.~9]{EllzeyShort}.
+The positivity of the sum of elementary coefficients over partitions
+of a fixed length \cite[Theorem 6.5]{Ellzey} does not imply
+positivity for each partition. Alexandersson and Panova also study
+elementary positivity and unimodality for circular arc digraphs
+\cite[Section 5]{AP}; their directed cycle formula is
+\cite[Theorem 38]{AP} in the arXiv version.
+
+At \(q=1\) the directions no longer affect the coloring sum.
+Vailaya's trace and tableau formulas for proper circular arc graphs
+already give elementary positivity in this specialization
+\cite[Theorems 1 and 21]{Vailaya}. The assertions here keep the
+ascent weight, and the proof requires a weighted transfer determinant
+and control of the entire coefficient sequence, not only its sum.
+We do not determine which coefficients are nonzero or make claims
+for other step sets or for all circular indifference digraphs.
+
+\section{The weighted transfer determinant}\label{sec:transfer}
+
+Fix a finite number \(m\ge 3\) of colors, with variables \(x_1,\ldots,x_m\).
+Until we discuss stabilization we use \(e_j\) for the elementary
+polynomial in these \(m\) variables, and let \(X_n^{(m)}\) denote
+the corresponding specialization of \(X_n\). The matrix \(M\)
+is indexed by ordered pairs of distinct colors. Its only nonzero
+entries are
+\[
+ M_{(a,b),(b,c)}=x_c q^{\ind_{a<c}+\ind_{b<c}-1}
+ \qquad(a,b,c\text{ distinct}),
+\]
+where \(\ind_P\) is \(1\) if \(P\) holds and \(0\) otherwise.
+The entries have color degree \(1\). For \(n\ge 5\), the
+closed walks contributing to \(\tr(M^n)\) have states
+\((\kappa(i),\kappa(i+1))\) at successive positions \(i\).
+The distinctness test on each triple is equivalent to properness,
+and the transition counts the ascents on the two arcs entering
+vertex \(i+2\). Each labeled coloring corresponds to one term
+of the walk sum, with no division by its period. Thus
+\(\tr(M^n)=q^{-n}X_n^{(m)}\).
+Let \(D=\det(I-M)\); its constant term in the color variables is \(1\).
+For any matrix \(A\) of positive formal degree,
+\[
+ -\log\det(I-A)=\sum_{\ell\ge 1}\frac{\tr(A^\ell)}{\ell}.
+\]
+Indeed, with an auxiliary variable \(t\), logarithmic differentiation
+of \(\det(I-tA)\) gives \(-\tr(A(I-tA)^{-1})\); integration
+and the constant term at \(t=0\) give the formula at \(t=1\).
+Consequently, denoting the homogeneous color-degree \(n\) part
+by a subscript \(n\), we have
+\begin{equation}\label{eq:trace}
+ (-\log D)_n=\frac{X_n^{(m)}}{nq^n}\qquad(n\ge 5).
+\end{equation}
+The manipulation of determinants below is over the rational function
+field in \(q,x_1,\ldots,x_m\); formal logarithms are taken at zero
+color variables.
+
+\subsection{Eliminating the ordered pairs}
+
+For \(i<j\) let \(S_{ij}\) act as the identity on all but coordinates
+\(i,j\), on which it acts by the block
+\begin{equation}\label{eq:block}
+ \frac{1}{1-qx_ix_j}
+ \begin{pmatrix}
+ 1-x_ix_j &(1-q)x_j\\
+ (q^{-1}-1)x_i&1-x_ix_j
+ \end{pmatrix}.
+\end{equation}
+Let \(S\) be the map obtained by applying these blocks in lexicographic
+order of \((i,j)\), with the first block acting first. We claim
+\begin{equation}\label{eq:Dnetwork}
+ D=\prod_{i<j}(1-qx_ix_j)\frac{\det(I-qS)}{(1-q)^m}.
+\end{equation}
+To see this, let \(f(a,b)\) denote a component of a column
+vector on ordered pairs, and use the linear forms
+\(h_c^b=x_c q^{\ind_{b<c}-1}f(b,c)\) for \(c\ne b\), with \(h_b^b=0\).
+Introduce one variable \(g_0^b\) per color \(b\) and consider the
+augmented system
+\begin{align*}
+ f(a,b)+q h_a^b-(1-q)\sum_{c<a}h_c^b-g_0^b&=0
+       &&(a\ne b),\\
+ g_0^b-q\sum_c h_c^b&=0 &&(1\le b\le m).
+\end{align*}
+Eliminating the \(g_0^b\) using the second group has determinant
+factor \(1\) and leaves the system \((I-M)f=0\): the coefficients
+of \(h_c^b\) become \(-1\) for \(c<a\), \(0\) for \(c=a\), and
+\(-q\) for \(c>a\).
+
+Alternatively, define \(g_t^b=g_0^b+(1-q)\sum_{c\le t}h_c^b\)
+and view these as the successive values along coordinate \(b\).
+Each coordinate encounters its partners in increasing order,
+as follows from the lexicographic order of the pairs. At pair
+\((i,j)\) the incoming values \(u_i=g_{j-1}^i\),
+\(u_j=g_{i-1}^j\) depend only on \(g_0\) and variables already
+eliminated. The two equations are
+\[
+ f(i,j)+x_i f(j,i)=u_j,\qquad
+ f(j,i)+q x_j f(i,j)=u_i.
+\]
+Their determinant in the indicated order is \(1-qx_ix_j\).
+Solving and updating \(g_j^i=u_i+(1-q)x_j f(i,j)\) and
+\(g_i^j=u_j+(1-q)q^{-1}x_i f(j,i)\) gives exactly
+\eqref{eq:block}. Thus the final values satisfy \(g_m=Sg_0\)
+when the ordered-pair equations are eliminated. The remaining
+equations have left-hand sides \((g_0^b-qg_m^b)/(1-q)\).
+Multiplying their determinant by the successive pair determinants
+proves \eqref{eq:Dnetwork}.
+
+\subsection{Two branches of propagation}\label{sec:propagation}
+
+Let \(k\) be an indeterminate, \(l=q/k\), and set
+\begin{align*}
+ \alpha_k(x)&=\frac{1+kx/q}{1+kx}, & \beta_k(x)&=\frac{k+x}{k+qx},\\
+ F_k(x)&=\frac{1}{1+kx}, & G_k(x)&=\frac{1}{k+qx}.
+\end{align*}
+Write \(P_\gamma(i)=\prod_{t<i}\gamma(x_t)\) for any one of the
+functions \(\gamma\) above. At pair \((i,j)\), \(i<j\), assign the
+\(k\)-branch incoming values
+\[
+ P_{\alpha_k}(i)P_{\beta_k}(j) F_k(x_i), \qquad
+ P_{\alpha_k}(i)P_{\beta_k}(j) G_k(x_j)
+\]
+to coordinates \(i,j\), respectively. The outgoing values are
+the respective incoming values multiplied by \(\beta_k(x_j)\)
+and \(\alpha_k(x_i)\). Indeed, after dividing out the common
+prefactor, the two rows of \eqref{eq:block} reduce to
+\begin{align*}
+ \big((1-qxy)\beta_k(y)-(1-xy)\big)F_k(x)&=(1-q)y G_k(y),\\
+ \big((1-qxy)\alpha_k(x)-(1-xy)\big)G_k(y)&=(q^{-1}-1)x F_k(x),
+\end{align*}
+by substitution, with \(x=x_i\) and \(y=x_j\).
+
+Along coordinate \(i\), these local assignments match between
+partners on either side of \(i\): for partners \(t<i\) they accrue
+the successive factors \(\alpha_k(x_t)\), and for \(t>i\) they
+accrue \(\beta_k(x_t)\). At the boundary between these two lists,
+the value from the first list minus the value required by the
+second, divided by \(P_{\alpha_k}(i)P_{\beta_k}(i)\), equals
+\[
+ G_k(x_i)-\beta_k(x_i)F_k(x_i)
+   =\frac{(1-k)(1-x_i)}{(k+qx_i)(1+kx_i)}.
+\]
+An empty list at an endpoint is interpreted by its value with no
+successive factors. There is no block for a coordinate paired
+with itself. Since \(\alpha_k=\beta_l\) and \(\alpha_l=\beta_k\),
+the prefactor is the same for the \(l\)-branch. Also
+\((l+qx)(1+lx)=(q/k^2)(k+qx)(1+kx)\). Thus adding the
+\(l\)-branch times
+\(\rho=q(k-1)/(k(k-q))\) cancels the mismatch on every coordinate.
+This gives an actual propagation from the initial to the final
+vector. In fact, writing
+\[
+ u_i(k)=\frac{\prod_{t<i}(k+x_t)}{\prod_{t\le i}(k+qx_t)},
+ \qquad
+ b(k)=\prod_{t=1}^m\frac{k+x_t}{k+qx_t},
+\]
+the \(k\)-branch begins with \(P_{\beta_k}(i)G_k(x_i)=u_i(k)\)
+and ends with \(P_{\alpha_k}(i)b(k)F_k(x_i)=l u_i(l)b(k)\).
+The endpoint identifications still hold for the combined branches
+when one list is empty. Thus
+\begin{equation}\label{eq:propagation}
+ \begin{aligned}
+ v &=u(k)+\rho u(l),\\
+ Sv&=l u(l)b(k)+\rho k u(k)b(l).
+ \end{aligned}
+\end{equation}
+
+\subsection{An anti-reciprocal determinant}
+
+Define
+\begin{align*}
+ H(k)&=\prod_t(k+qx_t), & T(k)&=\prod_t(k+x_t),\\
+ B_0(k)&=(k-1)H(k), & B(k)&=B_0(k)-q(k-q)T(k),
+\end{align*}
+and put \(E=\prod_t(1+x_t)\).
+For \(\deg C\le m+1\) define the linear map on polynomials
+\(p\) of degree at most \(m-1\) by
+\begin{equation}\label{eq:LC}
+ L_C(p)(k)=q C(k) k^{m-1}p(q/k)-k^{m+1}C(q/k)p(k).
+\end{equation}
+Its output \(R\) has degree at most \(2m\) and satisfies
+\(k^{2m}R(q/k)=-q^mR(k)\). This output space has dimension \(m\):
+coefficients in degrees \(d\) and \(2m-d\) are paired, and the
+coefficient in degree \(m\) is zero.
+
+The polynomials \(p_i(k)=H(k)u_i(k)\) form a basis of the input
+space. In fact \(p_i\) contains \(\prod_{t<i}(k+x_t)\) and
+\(\prod_{t>i}(k+qx_t)\), so the evaluation matrix at \(k=-x_j\)
+is triangular with nonzero diagonal. Multiply the \(i\)th
+components of \(v\) and \((I-qS)v\) in \eqref{eq:propagation}
+by the common factor \(k^m(k-q)H(k)H(l)\). They become,
+respectively, \(L_{B_0}(p_i)\) and \(L_B(p_i)\).
+For example, the scaled \(v_i\) is the sum of
+\(q(k-1)k^{m-1}H(k)p_i(l)\) and
+\(k^m(k-q)H(l)p_i(k)\), the latter using
+\(-k^{m+1}(l-1)=k^m(k-q)\).
+The scaled \((qSv)_i\) has the same pattern with
+\(B_0(k)\) replaced by \(q(k-q)T(k)\) in \eqref{eq:LC},
+using \(b=T/H\).
+Comparing these polynomial lists in any fixed output basis shows
+\begin{equation}\label{eq:Lratio}
+ \det(I-qS)=\frac{\det L_B}{\det L_{B_0}},
+\end{equation}
+once the denominator is shown nonzero. In this comparison, the
+change from the list \(L_{B_0}(p_i)\) to \(L_B(p_i)\) uses the
+entries of \(I-qS\); writing the lists as columns rather than rows
+transposes that matrix without changing its determinant.
+
+\begin{lemma}[Root-product determinant]\label{lem:root}
+For monic \(C(k)=\prod_{j=1}^{m+1}(k-z_j)\), and fixed input and
+output bases in \eqref{eq:LC},
+\[
+ \det L_C=\gamma_m(q)\prod_{i<j}(z_i z_j-q)
+\]
+with \(\gamma_m(q)\ne 0\) independent of the roots.
+\end{lemma}
+
+\begin{proof}
+This is a scaled form of Uray's determinant with pairwise products
+of roots \cite[Lemma 3.5(3)]{Uray}. In fact, for \(C(k)=\sum_j c_j k^j\),
+the \(k^{m-i}\)-coefficient of \(L_C(k^{j-1})\) is
+\(q^j(c_{j-i}-q^i c_{i+j})\) for \(1\le i,j\le m\), with missing
+coefficients set to zero. This is the matrix in Uray's lemma
+at scale \(\sqrt q\), after rescaling columns in its
+coefficient form. We give the root-product argument in our
+normalization. The determinant has degree at most \(m\) in
+each root because each entry is linear in the coefficients of
+\(C\). On \(z_i z_j=q\), set \(J(k)=(k-z_i)(k-z_j)\) and
+\(p=C/J\). Then \(k^2J(q/k)=q J(k)\), so \(L_C(p)=0\) with
+\(p\ne 0\). Hence the polynomial determinant is divisible by
+\(z_i z_j-q\): this factor is irreducible, and the vanishing
+holds over the fraction field of its quotient. The factors for
+distinct pairs are nonassociate primes, and their product already
+has degree \(m\) in each root. The quotient is thus independent
+of the roots. For \(C=k^{m+1}\), the output's part of degree
+less than \(m\) is \(-q^{m+1}p(k)\), proving nonvanishing.
+\end{proof}
+
+In \(B_0\) the roots are \(1,-qx_1,\ldots,-qx_m\). Lemma~\ref{lem:root}
+gives \(\det L_{B_0}\) as a nonzero scalar depending only on \(m,q\)
+times \(E\prod_{i<j}(1-qx_ix_j)\). Combining
+\eqref{eq:Dnetwork} and \eqref{eq:Lratio} therefore gives
+\begin{equation}\label{eq:normalized}
+ D=\frac{\det L_B}{E\det L_{B_*}},\qquad
+ B_*(k)=B(k)\big|_{x_1=\cdots=x_m=0}
+        =(1-q)k^m(k-1-q).
+\end{equation}
+Indeed the constants are fixed by \(D|_{\mathbf x=0}=E|_{\mathbf
+x=0}=1\), and in particular \(\det L_{B_*}\ne 0\).
+
+\section{Switching parts 1 to parts 2}\label{sec:switch}
+
+The determinant in \eqref{eq:normalized} is symmetric in the
+color variables, as are \(H,T,E\). Since \(D\) is a polynomial
+in the color variables by its definition, it belongs to
+\(\mathbb Q(q)[e_1,\ldots,e_m]\) by the fundamental theorem of
+symmetric polynomials. Under the formal translation
+\(e_1\mapsto e_1+z,\ e_2\mapsto e_2-z\), the changes in \(T,H\)
+are respectively \(zk^{m-2}(k-1)\) and \(qzk^{m-2}(k-q)\).
+They cancel in \(B\), and \(E=1+\sum_{j=1}^m e_j\)
+is unchanged as well. Therefore \(D\) depends on \(e_1,e_2\)
+only through their sum (take \(z=-e_1\)).
+Its formal logarithm has the same property, since this
+substitution preserves the ideal generated by the \(e_j\).
+We can complete in that ideal or in color degree
+\(\deg e_j=j\): for fixed \(m\) the two filtrations give the same
+formal series.
+
+In any sufficiently large \(m\), \eqref{eq:trace} identifies the
+coefficient of \(e_\mu\) in \(-\log D\) with
+\(c_{n,\mu}(q)/(nq^n)\), and that of \(e_\nu\) with
+\(c_{N,\nu}(q)/(Nq^N)\). Here and below the coefficients of
+an elementary monomial with all parts at most \(m\) are
+unchanged by finite-color specialization: all \(e_j\) with
+\(j>m\) become zero, and \(e_1,\ldots,e_m\) are algebraically
+independent. Thus it suffices to take \(m\ge 3\) at least the
+largest part of either partition. The binomial expansion of
+\((e_1+e_2)^{a+b}\), with the factors of index at least \(3\)
+fixed, gives
+\[
+ \frac{c_{n,\mu}(q)}{nq^n}
+   =\binom{a+b}{a}\frac{c_{N,\nu}(q)}{Nq^N}.
+\]
+This proves Theorem~\ref{thm:switch}. It is a polynomial
+identity after clearing the displayed monomial denominators;
+no substitution into a denominator of the transfer factorization
+is needed at \(q=1\) or at any other special value.
+
+\section{A common basis for the coefficient matrices}\label{sec:basis}
+
+We now set \(e_1=0\) in \(D\); this keeps precisely the terms
+needed to extract coefficients indexed by partitions without
+parts \(1\). This is a substitution in algebraically independent
+elementary generators, not a restriction on the allowed colors.
+Use the field \(\mathbb Q(s)\) with \(q=s^2\), and abbreviate
+\[
+ h=s+s^{-1},\qquad [a]=\frac{s^a-s^{-a}}{s-s^{-1}}
+ \quad(a\in\mathbb Z).
+\]
+In particular \([0]=0\) and \([2]=h\).
+Set \(k=sy\), and write \(C(y)=B(sy)/((1-q)s^{m+1})\)
+in the form \(C(y)=y^{m+1}c(1/y)\). Expanding \(H,T\) gives
+\begin{equation}\label{eq:c}
+ c(z)=1-hz+\sum_{j=2}^m e_j\big(-[j-1]z^j+[j-2]z^{j+1}\big).
+\end{equation}
+For instance, before replacing \(k\) by \(sy\), the coefficient
+of \(e_j\) in \(B(k)\) is
+\((q^j-q)k^{m-j+1}+(q^2-q^j)k^{m-j}\).
+
+Under \(k=sy\) the terms of \eqref{eq:LC} for \(L_B\) have
+the common scalar \((1-q)s^{2m+2}\) and, writing \(P(y)=p(sy)\),
+the remaining output is
+\[
+ C(y)y^{m-1}P(1/y)-y^{m+1}C(1/y)P(y).
+\]
+Use \(P(y)=y^{m-2}f(1/y)\), which identifies the input with
+\(V=\operatorname{span}\{y^{-1},1,y,\ldots,y^{m-2}\}\).
+Dividing the output by \(y^m(y-y^{-1})\) gives the map
+\[
+ A_c f=\frac{\Alt\!\left(y^2c(1/y)f(y)\right)}{y-y^{-1}},
+\]
+where \(\Alt(g)=g(y)-g(1/y)\).
+The result is a polynomial of degree at most \(m-1\) in
+\(w=y+y^{-1}\): the alternating numerator has powers between
+\(-m\) and \(m\), and each \(y^j-y^{-j}\) gives a polynomial
+in \(w\) upon division by \(y-y^{-1}\). This output
+identification is an isomorphism, since it is injective on
+the \(m\)-dimensional anti-reciprocal output space after scaling.
+Denote by \(A_*\) the map for \(c(z)=1-hz\). All the input
+and output identifications and the common scalar cancel in
+the determinant ratio in \eqref{eq:normalized}. Thus \(A_*\)
+is invertible and \(D=\det(A_*^{-1} A_c)/E\) at \(e_1=0\).
+
+\subsection{Removing the scalar factor}
+
+For integers \(a\) write
+\[
+ U_a(w)=\frac{y^a-y^{-a}}{y-y^{-1}}.
+\]
+Then \(U_0=0\), \(U_{-a}=-U_a\), and \(U_1=1\).
+The recurrence \(U_{a+1}=wU_a-U_{a-1}\) shows that
+\(U_a\) is monic of degree \(a-1\) for \(a\ge1\), and
+\(U_a(h)=[a]\).
+Let \(W=\{f\in V:f(s)=f(1/s)\}\), of dimension \(m-1\).
+At \(y=s\) one has \(s^2c(1/s)=s^{-2}c(s)=-E\).
+Indeed the constant contributions are \(-1\); each
+\(e_j\) has contribution \(-1\) in both evaluations by
+\([j-1]u^{2-j}-[j-2]u^{1-j}=1\) for \(u=s\) or \(s^{-1}\).
+Therefore for every \(f\in V\) one has
+\[
+ (A_c f)(h)=-E\frac{f(s)-f(1/s)}{s-s^{-1}}=E(A_* f)(h).
+\]
+It follows that \(A_*^{-1} A_c\) preserves \(W\) and acts by
+the scalar \(E\) on \(V/W\). Its determinant on \(W\)
+is precisely \(D|_{e_1=0}\).
+
+For \(0\le i\le m-2\), set
+\[
+ v_i(y)=y^i+\sum_{r=0}^{i-1} h^{i-1-r}y^{r-1}.
+\]
+These vectors lie in \(W\) since \(v_0=1\) and
+\(v_{i+1}=hv_i+(w-h)y^i\). In fact
+\begin{equation}\label{eq:v}
+ A_*v_i=(w-h)U_{i+1}(w).
+\end{equation}
+For \(i=0\), this is \(U_2-hU_1=w-h\). For the induction,
+\(A_*y^i=U_{i+2}-hU_{i+1}\) and the factor \(w-h\) is
+unchanged by \(y\mapsto y^{-1}\), so it commutes with \(A_*\)
+on the terms of the recurrence. This proves \eqref{eq:v}.
+Since the images are linearly independent, the \(v_i\) form
+a basis of \(W\). With respect to this basis, write
+\begin{equation}\label{eq:positiveD}
+ D\big|_{e_1=0}=\det\!\left(I-\sum_{j=2}^m e_j K_j\right).
+\end{equation}
+Here \(K_j\) is the matrix of \(-A_*^{-1}A_{c_j}|_W\)
+and \(c_j(z)=-[j-1]z^j+[j-2]z^{j+1}\) is the
+coefficient of \(e_j\) in \eqref{eq:c}. Thus the same
+basis is used for all \(K_j\) at a fixed \(m\).
+
+\subsection{Entries and their parities}
+
+For \(d\ge1\) and \(k\in\mathbb Z\), let \(g_d(k)\)
+be the coefficient of \(U_d(w)\) in
+\((U_k(w)-U_k(h))/(w-h)\), expanded in the basis
+\(U_1,U_2,\ldots\). If \(k>0\), the generating series
+\(\sum_{k\ge1}U_k(w)t^{k-1}=1/(1-wt+t^2)\) gives
+\[
+ \sum_{k\ge1}\frac{U_k(w)-U_k(h)}{w-h}t^{k-1}
+     =\frac{t}{(1-wt+t^2)(1-ht+t^2)}.
+\]
+Taking coefficients, then using \(U_{-k}=-U_k\), yields
+\[
+ g_d(k)=
+ \begin{cases}
+  \operatorname{sgn}(k)[|k|-d],& |k|>d,\\
+  0,&|k|\le d.
+ \end{cases}
+\]
+For a monomial \(y^r\) in \(v_i\), its contribution to
+\(-A_{c_j}v_i\), per unit coefficient, is
+\([j-1]U_{r+2-j}(w)-[j-2]U_{r+1-j}(w)\).
+The entire output vanishes at \(w=h\), by the invariance
+of \(W\) and \eqref{eq:v}. We may therefore subtract
+each monomial's contribution at \(h\) before dividing by
+\(w-h\). Using \eqref{eq:v} to read off the result, define
+\(F_{j,d}(k)=[j-1]g_d(k)-[j-2]g_d(k-1)\); then
+\begin{equation}\label{eq:entry}
+ (K_j)_{d,i+1}=F_{j,d}(i+2-j)
+        +\sum_{r=0}^{i-1}h^{i-1-r} F_{j,d}(r+1-j).
+\end{equation}
+Here \(1\le d\le m-1\), \(0\le i\le m-2\), and \(2\le j\le m\).
+Direct substitution in \(F_{j,d}\) gives
+\begin{equation}\label{eq:branches}
+ F_{j,d}(k)=
+ \begin{cases}
+ [j+k-d-2],& k\ge d+1,\\
+ 0,&-d<k\le d,\\
+ [j-2+k+d],&k\le-d.
+ \end{cases}
+\end{equation}
+For the first branch use
+\([a][b]-[a-1][b-1]=[a+b-1]\) with \(a=j-1\) and
+\(b=k-d\); for the last use
+\([j-2][u+1]-[j-1][u]=[j-2-u]\) with \(u=-k-d\ge0\).
+Both identities follow by expanding the definition of the
+brackets. At \(k=d+1\) the factor \([b-1]=[0]\) vanishes,
+leaving \(F_{j,d}(d+1)=[j-1]\). At \(k=-d\) the factor
+\([u]=[0]\) vanishes, leaving \(F_{j,d}(-d)=[j-2]\).
+
+In the first branch the bracket index is at least \(j-1\).
+For the actual calls in \eqref{eq:entry}, the last branch
+yields indices \(i+d\) and \(r+d-1\), respectively, both
+nonnegative. Thus every nonzero summand in \eqref{eq:entry}
+is a product of brackets with positive indices. A bracket
+\([a]\) of positive index is \(s^{a-1}+s^{a-3}+\cdots+s^{1-a}\).
+In each nonzero branch of \eqref{eq:branches} its powers are
+congruent to \(j+k+d-3\) modulo \(2\). For the first term
+in \eqref{eq:entry} this is \(i+d-1\); for a term of the
+sum one adds the parity \(i-1-r\) of the power of \(h\),
+obtaining \(i+d-3\). Both are congruent to \((i+1)-d\).
+In particular a nonzero entry is a sum of products of
+brackets with a single parity, determined by its row and
+column, independent of \(j\).
+
+\section{Closed traces and the main theorem}\label{sec:conclusion}
+
+The nonnegative span of the brackets is closed under multiplication,
+by the elementary interval identity
+\begin{equation}\label{eq:interval}
+ [a][b]=\sum_{t=0}^{\min(a,b)-1}[a+b-1-2t]\qquad(a,b\ge1).
+\end{equation}
+For \(a\le b\), multiplying the right-hand side by
+\(s-s^{-1}\) gives
+\(\sum_{t=0}^{a-1}(s^{a+b-1-2t}-s^{-(a+b-1-2t)})
+ =[a](s^b-s^{-b})\), which proves the identity.
+All summands in \eqref{eq:interval} have the parity of
+the product on the left.
+
+For a word \(j_1,\ldots,j_\ell\) with all \(j_t\ge2\),
+each summand of \(\tr(K_{j_1}\cdots K_{j_\ell})\) is a
+product of entries around a closed path of indices. The
+sum of the column-minus-row parities along such a path
+is zero modulo \(2\). By \eqref{eq:entry}--\eqref{eq:interval},
+each product, and then the trace, is a nonnegative sum of
+brackets of even exponent parity, namely the intervals
+\([2a+1]=q^{-a}+q^{1-a}+\cdots+q^a\) for \(a\ge0\).
+It follows from \eqref{eq:positiveD} that every elementary
+monomial coefficient in
+\[
+ -\log D\big|_{e_1=0}
+   =\sum_{\ell\ge1}\frac{1}{\ell}
+       \tr\!\left(\left(\sum_{j=2}^m e_j K_j\right)^\ell\right)
+\]
+is a nonnegative rational sum of those intervals: only
+words of length equal to the number of parts of the monomial
+contribute. For \(\lambda\vdash n\) without parts \(1\),
+take \(m\ge\max(3,\lambda_1)\). By \eqref{eq:trace},
+multiplication by \(nq^n\) gives \(c_{n,\lambda}(q)\),
+so the coefficient sequence is nonnegative and symmetric
+unimodal about \(n\).
+
+For a partition \(\mu\) with parts \(1\), apply
+Theorem~\ref{thm:switch} and the result for \(\nu\) at
+length \(N=n+a\). The positive scalar \(n\binom{a+b}{a}/N\)
+and the shift \(q^{-a}\) preserve nonnegativity and
+unimodality, moving the center from \(N\) to \(n\).
+Finally, the coloring sum is symmetric with coefficients
+in \(\mathbb Z[q]\) and \(q\)-degrees between \(0\) and
+\(2n\). The fundamental theorem of symmetric polynomials
+over \(\mathbb Z[q]\) (for example, specializing to
+\(m\ge n\) colors) gives each \(c_{n,\mu}(q)\) in the
+same ring and degree range. In particular the rational
+factors in the trace formula do not require termwise
+divisibility. This completes Theorem~\ref{thm:main}.
+
+\paragraph{Example.}
+For \(m=5\), \eqref{eq:entry} gives the only nonzero entries
+of \(K_2\) as \((K_2)_{1,3}=1\), \((K_2)_{1,4}=h\),
+and \((K_2)_{2,4}=1\). The corresponding transposed positions
+of \(K_5\) have entries \([3],0,[3]\), respectively.
+Thus \(\tr(K_2K_5)=2[3]\); the two words of length two
+cancel the divisor \(2\) in the logarithm. At length \(7\)
+this gives \(c_{7,(5,2)}(q)=14q^7(q^{-1}+1+q)\).
+Theorem~\ref{thm:switch} then gives
+\(c_{6,(5,1)}(q)=12q^6(q^{-1}+1+q)\).
+For instance, at \(q=2\) the coefficients are \(6272\)
+and \(2688\), respectively.
+As a zero example, at \(m=3\) one gets \(K_2=0\) in
+\eqref{eq:entry}, so \(c_{6,(3,2,1)}(q)=0\) upon switching
+to \((3,2,2)\) at length \(7\).
+These examples illustrate the formulas; the proof does not
+rely on enumeration or finite checks.
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex was used to assist with mathematical exploration,
+proof checking, and preparation of the manuscript. The author
+is responsible for the proofs and the text.
+
+\begin{thebibliography}{9}
+
+\bibitem{AP}
+P.~Alexandersson and G.~Panova,
+\emph{LLT polynomials, chromatic quasisymmetric functions and graphs with cycles},
+Discrete Math.\ \textbf{341} (2018), 3453--3482.
+\href{https://arxiv.org/abs/1705.10353v2}{arXiv:1705.10353v2}.
+
+\bibitem{Ellzey}
+B.~Ellzey,
+\emph{A directed graph generalization of chromatic quasisymmetric functions},
+2017. \href{https://arxiv.org/abs/1709.00454v2}{arXiv:1709.00454v2}.
+
+\bibitem{EllzeyShort}
+B.~Ellzey,
+\emph{Chromatic quasisymmetric functions of directed graphs},
+S\'em.\ Lothar.\ Combin.\ \textbf{78B} (2017), Article \#74.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2017/74\%20Ellzey.pdf}
+     {Conference version}.
+
+\bibitem{Uray}
+M.~J.~Uray,
+\emph{Characterization of expansive polynomials by special determinants},
+Publ.\ Math.\ Debrecen \textbf{98} (2021), 379--399.
+\href{https://arxiv.org/abs/1910.13702v3}{arXiv:1910.13702v3}.
+
+\bibitem{Vailaya}
+A.~Vailaya,
+\emph{Proper circular arc graphs are \(e\)-positive},
+2026. \href{https://arxiv.org/abs/2609.33124v3}{arXiv:2609.33124v3}.
+
+\end{thebibliography}
+\end{document}
