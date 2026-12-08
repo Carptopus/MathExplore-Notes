@@ -1,0 +1,4 @@
+cube-layers.tex -text
+cube-layers.pdf binary
+verification/local_words.py -text
+verification/companion.py -text

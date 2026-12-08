@@ -1,0 +1,787 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\qint}[1]{[#1]_q}
+\newcommand{\ind}[1]{[#1]}
+\title{Elementary positivity and unimodality in two families\\ for directed circular cubes}
+\author{Carptopus}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(C_n^{(3)}\) be the digraph on a circular order with arcs one, two,
+and three steps forward. For \(n=4m+2\) with \(m\ge2\) we prove coefficientwise
+nonnegativity and unimodality of the elementary coefficients of its
+chromatic quasisymmetric function in two families of partitions of
+length \(m\): those with no part \(1\), and those of the form
+\((3m+1-k,3,2^k,1^{m-2-k})\) with \(0\le k\le m-2\).
+In both families the coefficients are
+symmetric about \(3n/2\). For the first family a finite certificate for
+five local matrices is extended to arbitrary alphabet size by an
+interval recurrence. The second proof uses a source-restricted
+recursion on acyclic orientations and does not need a computation.
+\end{abstract}
+
+\section{Statements and setting}\label{sec:intro}
+
+For a digraph \(G\) with reference arcs \(u\to v\), put
+\[
+ X_G(\mathbf x;q)=\sum_{\kappa\ \mathrm{proper}}
+   q^{\#\{u\to v:\ \kappa(u)<\kappa(v)\}}\prod_{u\in V(G)}x_{\kappa(u)} .
+\]
+Properness is with respect to the underlying graph. For a partition
+\(\lambda\), write \(e_\lambda=\prod_i e_{\lambda_i}\), with \(e_0=1\).
+The notation \([e_\lambda]\) means coefficient in the elementary basis.
+We use \(\qint{a}=1+q+\cdots+q^{a-1}\) for positive \(a\).
+For a proposition \(P\), the Iverson bracket \(\ind{P}\) is \(1\)
+if \(P\) is true and \(0\) otherwise.
+The center of symmetry refers to the entire coefficient sequence,
+padded by zeros, and the zero polynomial is allowed.
+
+Use residues modulo \(n\) for \(C_n^{(3)}\), with the arcs \(i\to i+d\)
+for \(d=1,2,3\). In the digraphs used below every arc is directed forward
+along a circular interval with all pairs joined by the forward
+arc in that interval. Taking those intervals, together
+with singleton intervals, realizes the digraphs as circular
+indifference digraphs; the property passes to induced subdigraphs
+by intersecting intervals with the retained order. Ellzey's symmetry
+theorem therefore applies \cite[Definition 5.1 and Corollary 5.7]{Ellzey}.
+Color reversal on a finite alphabet gives the following consequence
+of symmetry in the variables \cite[Proposition 2.7]{Ellzey}:
+\(X_G(\mathbf x;q)=q^{|E(G)|}X_G(\mathbf x;q^{-1})\). We may take an
+alphabet at least as large as the total degree when comparing elementary
+coefficients. In particular every coefficient for \(C_n^{(3)}\) is
+symmetric about \(3n/2\).
+
+\begin{theorem}\label{thm:noone}
+Let \(m\ge2\) and \(n=4m+2\). If \(\lambda\vdash n\) has length \(m\)
+and every part is at least \(2\), then \([e_\lambda]X_{C_n^{(3)}}\) has
+nonnegative coefficients and is symmetric and unimodal about \(3n/2\).
+\end{theorem}
+
+\begin{theorem}\label{thm:second}
+Let \(m\ge2\), \(n=4m+2\), and \(N=3m+2\). For
+\(0\le k\le m-2\), set \(b=N-2-k\). Then
+\([e_{(b+1,\,3,\,2^k,\,1^{m-2-k})}]X_{C_n^{(3)}}\)
+has nonnegative coefficients and is symmetric and unimodal about \(3n/2\).
+\end{theorem}
+
+These results concern individual \(q\)-coefficients within two
+families. The endpoint \(k=m-2\) of Theorem~\ref{thm:second}
+is also in Theorem~\ref{thm:noone}; the other members of the
+second family contain a part \(1\). Neither theorem concerns the
+full length-\(m\) layer or resolves Ellzey's general
+conjecture \cite[Conjecture 1.4]{Ellzey}. Ellzey's directed-cycle
+formula concerns the one-step cycle \cite[Theorem 6.1]{Ellzey};
+the full directed-square result \cite{Square} concerns the two-step
+cycle without extra arcs. Its all-partitions theorem does not include
+either the three-step graph here or a square with the two extra arcs
+used in the second proof. Vailaya's proper circular arc result
+\cite[Theorem 21]{Vailaya} gives the unweighted specialization, not
+the coefficientwise statements in \(q\).
+
+\section{Deleting colors of maximum multiplicity}\label{sec:deletion}
+
+Every color class in \(C_n^{(3)}\) is spaced by at least four around
+the circle, so has at most \(m\) vertices. To see that the elementary
+expansion has length at most \(m\), separate one color \(Y\) from the
+other variables \(Z\). In \(e_j(Z+Y)=e_j(Z)+Y e_{j-1}(Z)\), a term of
+maximal length \(\ell\) contributes \(e_{\lambda-1}(Z)\) to \([Y^\ell]\),
+where the subtracted partition is sorted with zeros deleted. Distinct
+partitions of a given length have distinct images: pad with zeros to
+that length and add \(1\) to each part. Thus the maximal length equals
+the maximal degree in \(Y\). In particular
+\([Y^m]X_{C_n^{(3)}}\) extracts exactly the length-\(m\) terms by this
+map. Likewise, for two distinguished colors \(Y_1,Y_2\),
+\([Y_1^mY_2^m]X_{C_n^{(3)}}\) extracts exactly the length-\(m\) terms
+with all parts at least \(2\), each mapped to \(e_{\lambda-2}(Z)\).
+Indeed, a factor must supply \(Y_1Y_2 e_{j-2}(Z)\), which requires
+\(j\ge2\), and the map is again injective at fixed length.
+
+\subsection{Two largest colors}
+
+Fix the union \(P\) of two color classes of size \(m\), taking these
+colors to be the largest. Let \(d_i\) be the successive clockwise
+distances between its \(2m\) vertices. A necessary condition for a
+proper assignment of the two colors is \(d_i+d_{i+1}\ge4\), since
+otherwise three marked vertices form a triangle. Conversely this
+condition implies that the marked graph has only arcs between
+successive marked vertices, present exactly when \(d_i\le3\).
+Alternating around the circle gives a balanced coloring.
+
+The nonnegative integers \(\delta_i=d_i+d_{i+1}-4\) sum to \(2\)
+on each parity of \(i\), since each parity uses each gap once.
+In particular \(d_i\le5\). Gaps \(d_i\ge4\) are not adjacent; each
+uses at least one unit from each of \(\delta_{i-1},\delta_i\).
+Thus there are \(r\le2\) such gaps, and the marked graph has
+\(s=2m-r\) arcs. It is a cycle for \(r=0\), or the union of \(r\)
+directed paths for \(r>0\), allowing paths with one vertex.
+The two-color weight \(W_P\) restricted to the marked arcs is
+\[
+\begin{array}{c|c}
+\text{marked components} & W_P\\ \hline
+\text{cycle} & 2q^m\\
+\text{one even path} & q^{m-1}(1+q)\\
+\text{two odd paths} & 2q^{m-1}\\
+\text{two even paths} & q^{m-2}(1+q)^2 .
+\end{array}
+\]
+Here path parity refers to the number of vertices. On an even path
+both alternating assignments are balanced and differ by one ascent;
+on two odd paths the two color excesses must be opposite, and each
+path has equally many edges of either ascent status. The table has
+center \(s/2\) in every row. Exactly \(6m-s\) mixed arcs enter \(P\),
+and these, and no mixed arcs leaving \(P\), are ascents. Therefore
+\begin{equation}\label{eq:two}
+ [Y_1^mY_2^m]X_{C_n^{(3)}}=\sum_P q^{6m-s}W_P X_{C_n^{(3)}-P}.
+\end{equation}
+Each admissible labelled set \(P\) occurs once.
+
+Let \(F=C_n^{(3)}-P\). No three consecutive original vertices are
+marked, so \(F\) contains its entire successor cycle on \(2m+2\)
+vertices. It has \(3n-(12m-s)=6+s\) arcs, of which \(4-r\)
+are additional. All additional arcs advance either two or three
+free positions. A three-position advance requires four consecutive
+free vertices, hence a marked gap of size \(5\). This uses both
+parity budgets, so it is the unique gap \(\ge4\); the four free
+vertices use all three additional arcs, forming a forward \(K_4\).
+Otherwise, group successive starts of two-position arcs into maximal
+circular runs. A run of \(a\) starts uses exactly \(a+1\) successor
+edges and \(a\) short chords on that interval. The runs, including
+ones across the original seam, yield blocks with disjoint edge
+intervals, except that successive blocks may share an endpoint.
+Here \(1\le a\le4<2m+2\), and the unused successor edges give ordinary
+one-edge blocks. This covers all \(F\) without identifying any
+labelled sets in \eqref{eq:two}.
+
+\subsection{One largest color}
+
+For a single largest color the \(m\) gaps have sizes \(4\) plus
+a total excess of \(2\). On deleting its class, every one- and
+two-position arc on the \(N=3m+2\) free vertices is retained: two
+free steps cross at most one marked position. The only additional
+arcs advance three free positions, across four originally consecutive
+free vertices. One gap of size \(6\) gives two such arcs with adjacent
+starts; two gaps of size \(5\) give one arc each.
+
+Write \(H_D\) for the square on \(\mathbb Z/N\mathbb Z\) with extra
+arcs \(0\to3\) and \(D\to D+3\), and set \(D=3a+1\) for
+\(0\le a\le m\). In the two-gap case root at a marked vertex
+immediately before a size-\(5\) gap. If the second such gap is \(a\)
+gaps later, there are \(4+3(a-1)\) free positions from the first
+extra start to the second. There are \(n\) choices for the root,
+and each class is counted twice. In the one-gap case there are \(n\)
+classes and \(H_1\) is a rotation of \(H_{N-1}\), represented by the
+two end values of \(a\). Exactly three incoming arcs per marked
+vertex are ascents. Thus
+\begin{equation}\label{eq:one}
+[Y^m]X_{C_n^{(3)}}=\frac n2 q^{3m}\sum_{a=0}^m X_{H_{3a+1}} .
+\end{equation}
+
+\section{Local matrices for the blocks}\label{sec:matrices}
+
+For \(R\) ordered colors put
+\[
+ T_{\alpha\beta}=\ind{\alpha\ne\beta}q^{\ind{\alpha<\beta}}x_\beta,
+ \qquad J_{\alpha\beta}=x_\beta .
+\]
+A block matrix sums over its internal colors, weighted by its arcs
+and by the vertex variables except at its first vertex. The first
+and last colors index its row and column. On closing a chain of
+blocks, its coloring polynomial is the trace of their product:
+every arc is checked once and each vertex variable is included once.
+Let \(B,D,G,H\) denote the blocks with respectively \(1,2,3,4\)
+consecutive short-chord starts, and \(K\) the forward \(K_4\) block.
+In this section \(H\) is a block name, not \(H_D\) of \eqref{eq:one}.
+Write \(L\) for the number of successor steps and \(E\) for the number
+of block arcs.
+
+For each of these five blocks, the color matrix is the polynomial
+\(\sum_{\sigma,w} c_{\sigma,w}(q)e_\sigma w(T,J)\) given in
+Appendix~\ref{app:words}. Here \(w\) is a nonempty word of length at
+most \(L\). These finite identities can be checked on \(L+1\) ordered
+colors: after removing the common last-color factor each monomial
+uses \(L-1\) variable factors, so its colors together with specified
+end colors involve at most \(L+1\) distinct colors. Relabel them
+in order. Unused colors cannot contribute to that monomial. On each
+side the degree in \(q\) is at most \(E\); on the right this follows
+by adding the degree of the scalar to the number of \(T\)'s. The
+coefficient comparison for each pair of endpoints and each internal
+multiset, at \(q=0,1,\ldots,E\), is therefore an exact verification,
+not interpolation in the alphabet size. The appendix gives the
+comparison algorithm.
+
+\subsection{A change of representation for closed traces}
+
+Use states \(0,\ldots,R-1\). Define \(S\) by its transitions
+\(i\to i-1\) of weight \(1\) for \(i>0\), and \(0\to j-1\) of
+weight \(a_j e_j\) for \(2\le j\le R\), with \(a_j=q\qint{j-1}\).
+Define \(I\) with its only nonzero row at \(0\), having transition
+\(0\to j-1\) of weight \(\qint{j} e_j\) for \(1\le j\le R\).
+Then for every nonempty word \(w\),
+\begin{equation}\label{eq:trace}
+\tr w(T,J)=\tr w(S,I).
+\end{equation}
+For pure powers of \(T\) this follows from the ordinary directed
+cycle series \cite[Theorem 6.1]{Ellzey}: the series of traces of
+positive powers is \(-z\,d\log(1-\sum_{j\ge2}a_j e_j z^j)/dz\),
+with first trace zero. For \(S\) the determinant of \(1-zS\) is
+exactly \(1-\sum_{j\ge2}a_j e_j z^j\), by the countdown transitions
+and the single nontrivial row, and the trace logarithmic derivative
+gives the same series. For words containing \(J\), its rank-one
+form \(\mathbf 1\,\mathbf x^t\) factors the cyclic trace at each
+\(J\); a segment \(JT^a\) gives \(\mathbf x^t T^a\mathbf 1\), the
+ordinary path polynomial on \(a+1\) vertices. On the other side each
+segment starting with \(I\) is a composition of \(a+1\): the first
+part \(j\) contributes \(\qint{j}e_j\) and later parts \(h\)
+contribute \(a_h e_h\), as seen by counting down to state \(0\)
+before the next departure. This is the same path formula
+\cite[Eq.~(6.7)]{Ellzey}. The argument includes \(a=0\).
+
+Endpoint gluing, ordinary edge matrices, and the complete and
+near-complete blocks used here have antecedents in
+Tom--Vailaya \cite[Propositions 23, 29, 37]{TV}. Davis's written
+proof of their weighted trace conjecture gives a general trace
+identity but does not assert entrywise positivity for arbitrary
+blocks \cite{Davis}. The work here is to verify the local interval
+property, in particular for the two larger overlap blocks \(G,H\),
+and to apply it to all marked layouts above. We give the trace
+argument to make the representation used for the certificate explicit.
+
+\subsection{The interval certificate and its all-rank extension}
+
+In a block polynomial replace \(T,J\) by \(S,I\). For every entry
+\(i\to j\), and each elementary monomial, the scalar coefficient is
+a nonnegative combination of intervals
+\begin{equation}\label{eq:interval}
+ q^u\qint{E+j-i-2u+1}, \qquad 0\le 2u\le E+j-i.
+\end{equation}
+The same holds for a single edge \(S\) with \(E=1\), directly from
+its two types of transition. The following argument is the
+finite-to-infinite part of the block certificate.
+
+First, a starting state \(i\ge L\) can only count down in a word
+of length at most \(L\); any occurrence of \(I\) then makes it zero.
+All such rows are translates of the row \(i=L\) because the claimed
+center depends only on \(j-i\). For \(i<L\), compute temporarily
+with no rank cap. For fixed endpoints and finitely many steps,
+all intermediate heights are bounded: a large jump must either
+reach a similarly large final state or count down to zero within
+the remaining steps. Specializing \(e_a=0\) for \(a>R\) removes
+all paths with a jump above state \(R-1\), so the untruncated
+calculation proves every finite-rank case.
+
+For \(i<L\) and \(j\ge L\), the last departure from state \(0\)
+has a part of size \(j+c\), \(1\le c\le L\), and is followed only
+by countdowns. All earlier parts and all exterior factors in the
+word formula are at most \(L\). Hence for each multiset of other
+parts and offset \(c\) the coefficient as a function \(v_j\) of
+the last state is a fixed linear combination, over
+\(\mathbb Z[q]\), of \(a_{j+c}\) and \(\qint{j+c}\). In particular
+\begin{equation}\label{eq:tail}
+ v_{j+2}=(1+q)v_{j+1}-qv_j.
+\end{equation}
+For these tail states the large part is unique, so the indexing by
+multiset and offset does not merge different keys.
+
+The finite verification checks \eqref{eq:interval} for
+\(0\le i\le L\), \(0\le j\le16\) and compares all tail keys at
+\(j=17\) to those at \(j=16\), with the right endpoint of each
+interval extended by one and with its left endpoint and
+multiplicity unchanged. At \(j=16\) a scalar with twice-center
+\(s_0=E+16-i\) is decomposed by taking its successive coefficient
+differences up to \(\lfloor s_0/2\rfloor\), with coefficient
+zero at exponent \(-1\); the check also compares the two halves
+and checks the degree. The two verified values start the recurrence
+\eqref{eq:tail}; each interval extended on the right at every
+step satisfies exactly that recurrence. Thus the extension proves
+\eqref{eq:interval} for every terminal state. A rank sufficient
+for the finite comparisons is \(23\): any last part in them
+has size at most \(17+L\), and any earlier part at most \(L\).
+The nonzero coefficient counts are
+\[
+\begin{array}{c|rrrrr}
+\text{block}&B&D&G&K&H\\ \hline
+0\le j\le16&33&50&117&48&213\\
+\text{tail keys at }j=16&2&3&7&3&13
+\end{array}
+\]
+(counts summed over tested starting states). The update rules and
+finite checks in Appendix~\ref{app:words} specify how to reproduce
+the certificate in exact integer arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:noone}]
+Use \eqref{eq:trace} after expanding the trace of the colored block
+product for \(F\) into words. In the resulting sum over closed
+state paths, each elementary monomial coefficient is a sum of
+products of intervals \eqref{eq:interval}. The product of
+nonnegative symmetric unimodal polynomials is symmetric unimodal
+about the sum of their centers: by decomposing into intervals it
+suffices to convolve two constant interval sequences, which gives
+an increasing ramp, a plateau, and a decreasing ramp. The
+\((j-i)/2\) shifts telescope on a closed state path. Thus every
+elementary coefficient for \(F\) has the interval property with
+center \((6+s)/2\). Taking \(R\) at least the total degree gives
+the stable coefficient, since the elementary generators up to
+that degree are algebraically independent in \(R\) variables.
+In \eqref{eq:two}, the factor \(q^{6m-s}W_P\) adds \(6m-s+s/2\)
+to the center, making it \(6m+3=3n/2\) for every labelled union.
+Adding at this common center and using the two-color extraction
+proves the claim.
+\end{proof}
+
+\section{An orientation formula for the second family}\label{sec:orientation}
+
+Fix one of the digraphs \(H_D\) in \eqref{eq:one}, and abbreviate
+it by \(H_*\). Write \(M=2N+2\) for its number of arcs. An orientation
+means a choice of direction for every edge of its underlying graph;
+\(\asc(\mathcal D)\) counts the edges oriented as in \(H_*\).
+For any nonempty induced subgraph \(J_*\), write \(U(J_*)\) for
+the sum of \(q^{\asc}\) over its acyclic orientations with a unique
+sink, relative to its inherited reference arcs. By
+\cite[Corollary 6.6]{Ellzey}, \(U(J_*)=[e_{|V(J_*)|}]X_{J_*}\).
+
+For such a single-sink orientation \(\mathcal D\) of \(H_*\), let
+\(S\) be its source set and \(A\) the source set after deleting \(S\).
+Thus \(A\) consists of nonsources whose in-neighbors are all sources.
+A vertex of \(A\) has one or two in-neighbors: \(S\) is independent,
+and the reference in-neighbors and reference out-neighbors of any
+vertex each form a clique (they are on their respective sides at
+offsets at most three). Let \(h\) be the number of sources having
+at least one child whose only in-neighbor is that source, and
+let \(j_2\) be the number of vertices of \(A\) with two in-neighbors.
+
+\begin{lemma}\label{lem:orientation}
+For \(0\le k\le m-2\) and \(b=N-2-k\),
+\[
+[e_b e_2 e_1^k]X_{H_*}
+=\sum_{\substack{\mathcal D\ \mathrm{acyclic,\ one\ sink}\\s=|S|\ge2}}
+   q^{\asc(\mathcal D)}(h+j_2-1)\binom{s-2}{k}.
+\]
+All summands have nonnegative weights.
+\end{lemma}
+
+\begin{proof}
+Separate the two smallest colors, with variables \(\alpha,\beta\),
+and put \(w=\alpha+\beta,\ u=\alpha\beta\). The remaining alphabet
+is \(Z\). Make the formal specialization of its elementary generators
+given by
+\[
+ E_Z(z)=\sum_{\ell\ge0}e_\ell(Z)z^\ell
+ =1+v\frac{\sum_{\ell\ge2}x^\ell z^\ell}{1+wz+uz^2},
+ \qquad u^2=v^2=0 .
+\]
+This is an algebraic substitution in the ring of symmetric functions,
+not an assignment of actual colors to \(Z\). The total elementary
+series is \(1+wz+uz^2+v\sum_{\ell\ge2}x^\ell z^\ell\). Since
+\(b>2\), the coefficient of \(uvx^b w^k\) is exactly the elementary
+coefficient in the lemma.
+
+Choose the vertex set \(T_0\) receiving the two smallest colors.
+If \(|T_0|=r\le k+2\), then the complement is nonempty and the
+specialization on it, to first order in \(v\), keeps only its
+one-part elementary term. This contributes \(U(H_*-T_0)\) times
+the formal factor from \(E_Z\). Every arc from \(T_0\) to its
+complement contributes \(q\), and no arc in the other direction
+does. In the factor for \(x^b\), the necessary inverse-series
+coefficient has index \(\ell=k+2-r\). For \(\ell\ge2\) it is
+\[
+ [z^\ell](1+wz+uz^2)^{-1}
+ =(-1)^\ell\bigl(w^\ell-(\ell-1)u w^{\ell-2}\bigr);
+\]
+the first two coefficients are \(1,-w\). Values \(r>k+2\)
+cannot contribute.
+
+If \(T_0\) is independent, its color contribution is \(w^r\).
+Otherwise its linear term in \(u\) comes from giving the larger
+color to exactly one vertex \(v_0\): one can use
+\(\alpha=w-u/w,\ \beta=u/w\bmod u^2\) in the ring with \(w\) inverted.
+Each such choice contributes \(uw^{r-2}\) times its ascent
+weight, and every edge of \(T_0\) must touch \(v_0\).
+Orient those edges from the smaller to the larger color,
+orient the cut out of \(T_0\), and use the single-sink
+orientation on the complement. The resulting orientation
+is acyclic and has the same unique sink. In the independent
+case every vertex in \(T_0\) has an outgoing edge since
+\(H_*\) has no isolated vertices. In the nonindependent case,
+the smaller-color vertices are sources, and \(v_0\) cannot be a
+sink, since its two ordinary forward neighbors are adjacent and
+cannot both be its source in-neighbors. All orientation weights
+are preserved.
+
+Conversely, for a fixed \(\mathcal D\), the independent choices are
+exactly the subsets of its \(s\) sources. A nonindependent choice
+consists of a distinguished \(v_0\in A\), its \(d\) in-neighbors,
+and an arbitrary subset of the remaining sources. In both cases
+the chosen set is downward closed in the reachability order.
+Its complement contains the original sink and the directed paths
+from its own vertices to that sink. This proves the correspondence
+in both directions, including the markings.
+
+Collect the signed multipliers of this fixed orientation using a
+formal variable \(y\), with \([y^k]\) giving the desired multiplier.
+The independent sets give
+\(- (1+y)^s/(1+y)^2\): for a subset of size \(r\) the contribution
+is the coefficient of \(y^{k-r}\) in \(-1/(1+y)^2\).
+For a distinguished vertex with \(d\) in-neighbors and \(r-d-1\)
+additional sources the sign is \((-1)^{k+2-r}\); summing gives
+\(y^{d-1}(1+y)^{s-d}/(1+y)\) per distinguished vertex.
+Thus, if \(a_1\) is the number of vertices of \(A\) with one
+in-neighbor, the signed generating factor is
+\[
+ (a_1-1)(1+y)^{s-2}+j_2 y(1+y)^{s-3}.
+\]
+All expressions with negative powers of \(1+y\) here are interpreted
+as formal power series; only the asserted \(k\)'s are used.
+
+Each source has at most two children for which it is the only
+in-neighbor: such children are independent, and the same-side
+neighbor sets of the source are cliques. Let \(p\) count those
+sources with two such children, so \(a_1-p=h\). For a chosen
+source counted by \(p\), reverse its two edges to these children.
+The three vertices form a downward-closed set, all cut edges
+pointing out. Reversal within this set preserves acyclicity and
+the unique sink: the set has no incoming cut edge, and its
+vertices have degree at least four and thus have outgoing cut
+edges. The children lie on opposite reference sides of the
+source, so reversing the pair preserves the ascent count.
+The resulting orientation has \(s+1\) sources and the old
+source is now a distinguished vertex counted by \(j_2\).
+Conversely, a vertex counted by \(j_2\) and its two independent
+source parents form just such a downward-closed triple. Reversing
+the two edges gives the original marked source and its two
+children. These operations are inverse and preserve the weight.
+
+Now write \(y(1+y)^{s-3}=(1+y)^{s-2}-(1+y)^{s-3}\).
+Over all orientations, the negative marked \(j_2\) term becomes
+\(-p(1+y)^{s-2}\) by the bijection. The net factor is
+\((h+j_2-1)(1+y)^{s-2}\).
+The set \(A\) is nonempty, since \(S\) is independent and cannot
+be the whole graph. Hence \(h+j_2\ge1\). When \(s=1\), one has
+\(h=1,j_2=0\) and the term vanishes; otherwise the binomial
+expansion proves the formula.
+\end{proof}
+
+\section{Differences for source-restricted orientations}\label{sec:diff}
+
+In an induced circular order, call a gap \emph{open} if no
+reference arc crosses it along its forward interval. In a connected
+graph with an open gap, cut there to get a linear order; the interval
+clique property then holds on this line. If the graph has no open
+gap, call it closed. In an orientation counted below, only sources
+in an allowed set \(B_0\) may appear; vertices of \(B_0\) need
+not be sources.
+
+\begin{lemma}\label{lem:diff}
+Let \(J_*\) be a nonempty graph with one reference arc per edge
+of a simple underlying graph, satisfying the circular interval
+clique property, and let \(P\) count its
+single-sink acyclic orientations with all sources in \(B_0\),
+with weights \(q^{F+\asc}\) for an integer \(F\ge0\). If \(J_*\)
+is closed, or is connected and cut open with both endpoints in
+\(B_0\), then
+\[
+ (1-q)P=L_0-H_0,\qquad
+ L_0,H_0\in\mathbb Z_{\ge0}[q],\qquad
+ \deg L_0\le F+e-v+1,\quad
+ \min\deg H_0\ge F+v,
+\]
+where \(e,v\) are the numbers of edges and vertices of \(J_*\).
+Bounds on a zero polynomial's support are vacuous.
+\end{lemma}
+
+\begin{proof}
+First use the open linear order, say \(1,\ldots,t\). Let \(P_l,P_r\)
+be the two counts restricted to the first and last vertex as sink.
+Without a source restriction, the count with sink at \(b_0\),
+before the shift \(q^F\), is \(q^{b_0-1}D_0\), where
+\[
+ D_0=\prod_{i<t}\qint{d_i^+}
+\]
+and \(d_i^+\) is the number of reference successors of vertex \(i\).
+The unrestricted product is the unit interval calculation of
+\cite[Lemma 62 and Proposition 63]{AP}. Here is a direct derivation
+of the fixed-sink version. Delete the first vertex when it is
+not the designated sink. Its later neighbors form a nonempty
+clique and their acyclic orientation orders them totally.
+Inserting the deleted vertex in a non-last position of that order
+gives respectively \(1,\ldots,d_1^+\) agreeing edges. This induces
+no cycle: a directed path of old vertices from a later neighbor
+to an earlier one would already contradict their clique edge.
+It leaves the old sink statuses unchanged, since each incoming
+neighbor of the inserted vertex already points to some outgoing
+neighbor. Deleting that vertex inverts the construction.
+After \(b_0-1\) such deletions the sink is first in the remaining
+interval. Build this interval from its first vertex by inserting
+right endpoints instead. At each step the same insertion rule
+gives \(0,\ldots,d_i^--1\) agreeing edges, where \(d_i^-\) is the
+number of left neighbors. Every retained contiguous interval is
+connected, and the positive counts of left and right neighbors
+form the same multiset on it: the number of counts at least \(a\)
+on either side equals the number of adjacent pairs at distance
+\(a\) in the linear vertex order. This proves the formula,
+including an empty product. Consequently
+\((1-q)P=P_l-qP_r\) in the unrestricted case.
+
+For the restricted case apply inclusion--exclusion to the
+forbidden sources. Any subset forced to be sources must be
+independent, and deleting it shifts all weights by the fixed
+exponent for its forced outgoing edges. In the connected case
+with at least two vertices none of the forced sources is a sink,
+and deleting them does not change sink status for the remaining
+vertices. The endpoints are never deleted and remain the endpoints
+of the induced line. If the remainder is disconnected all three
+single-sink counts vanish. Otherwise apply the unrestricted
+identity and sum with the inclusion--exclusion signs to recover
+\((1-q)P=P_l-qP_r\). For a singleton it holds directly with
+\(P_l=P_r=P\), whether or not the orientation is allowed.
+The restricted endpoint counts are nonnegative subcounts of the
+unrestricted ones on the original graph. Its first-sink count
+has maximum degree at most \(F+e-v+1\), since
+\(\deg D_0=e-(v-1)\); its last-sink count starts at degree at
+least \(F+v-1\). Thus \(L_0=P_l,H_0=qP_r\) have the required
+bounds.
+
+For a closed graph, fix an arbitrary priority order on vertices
+and partition the counted orientations by their first source \(x\)
+in that order. Necessarily \(x\in B_0\). All arcs incident to \(x\)
+must be oriented outwards. In the inherited graph after deletion
+of \(x\), the new allowed sources are exactly
+\[
+ B_x=\{y\in B_0:\ y\text{ follows }x\text{ in priority}\}
+           \ \cup\ N_{J_*}(x).
+\]
+Indeed, upon restoring \(x\), its neighbors cease to be sources,
+and all other vertices keep their source status. This gives a
+bijection per branch, preserving acyclicity and the unique sink;
+the weight shift increases by \(f=d^+_{\rm ref}(x)\).
+Every consecutive pair around a closed graph has the forward
+arc between it, because a crossing arc forces the interval
+clique. So \(x\) has at least one reference out-neighbor and
+one reference in-neighbor, i.e., \(f,g=d^-_{\rm ref}(x)\ge1\).
+Deleting \(x\) leaves a connected graph via the other successive
+arcs. If a gap opens, it must be where \(x\) was; both endpoints
+are its former neighbors and are in \(B_x\). The closed graph
+cannot have just one or two vertices under the simple reference
+arc hypothesis, and the process strictly decreases vertex count.
+Thus each branch terminates in a proved open case.
+
+For the smaller graph \(F,e,v\) become \(F+f,e-f-g,v-1\).
+The low support bound therefore changes by \(1-g\le0\);
+the high support bound changes by \(f-1\ge0\). Induction and
+summing these disjoint branches give the required decomposition
+for the original graph.
+\end{proof}
+
+\section{The common peak for the second family}\label{sec:second-proof}
+
+Group the orientations in Lemma~\ref{lem:orientation} by their
+exact sets \(S,A\). These sets are independent individually.
+They determine \(h,j_2\): the in-neighbors of a vertex in \(A\)
+are precisely its neighbors in \(S\). Keep only groups of
+positive multiplier; \(h+j_2\ge2\) then gives \(|A|\ge2\).
+Set \(U=S\cup A\), \(u_0=|U|\ge4\), and take \(J_*=H_*-U\).
+Every independent set has at most \(m\) vertices by the two-step
+arcs, so \(v=|V(J_*)|\ge m+2\).
+
+All edges incident with \(U\) are forced out of \(S\) and then
+out of \(A\) (towards \(J_*\)); let \(F\) be the number agreeing
+with the reference. These forced vertices are not sinks:
+a vertex of \(A\) has at most two in-neighbors but degree at
+least four. After removing \(U\) the orientations are exactly
+the single-sink acyclic orientations of \(J_*\) in which each
+source is adjacent to \(A\). The latter condition is precisely
+that no vertex outside \(A\) becomes a source on deleting
+only \(S\). This gives both directions, since the forced edges,
+together with the condition that every vertex of \(A\) is
+adjacent to \(S\), give the original two layers when the
+vertices are restored. If \(J_*\) is disconnected there are
+no contributions. If it is connected but has an open gap,
+that gap contains at least two deleted vertices, by the square
+arcs; it cannot contain three consecutive deleted vertices
+since these would form a triangle in \(U\). Thus its two deleted
+vertices are split between \(S\) and \(A\), and both retained
+endpoints are adjacent to \(A\). Lemma~\ref{lem:diff} applies,
+with the allowed set consisting of vertices adjacent to \(A\),
+whether the remaining reference graph is closed or open.
+
+It remains to compare its bounds to the \emph{original} center
+\(M/2=N+1\) of \(H_*\). Put \(e=|E(J_*)|\) and
+\(\delta=2F-(M-e)\). Let \(e_U^0\) count ordinary square edges
+inside \(U\) and \(c_R\) count extra arcs inside \(J_*\).
+The ordinary square has degree four at each vertex, so
+\[
+ e=2N-4u_0+e_U^0+c_R,\qquad
+ 2(v-1)-e=2u_0-2-e_U^0-c_R.
+\]
+The contribution to \(\delta\) from the \(U,J_*\) cut is the
+net reference outflow of \(U\). It vanishes on ordinary arcs,
+since the ordinary reference digraph is balanced at every
+vertex, and its absolute value is at most \(2-c_R\) on the
+extra arcs. The remaining contribution is the signed difference
+between reference arcs \(S\to A\) and \(A\to S\) inside \(U\).
+Every vertex of \(H_*[U]\) has reference indegree and outdegree
+at most one: its neighbors on each side are a clique in an
+independent set. Its components are directed paths, directed
+cycles, or isolated vertices. The signed difference has
+absolute value at most one on each path and zero on each cycle
+or isolate, by alternation between \(S,A\). Adding \(e_U^0\) to
+this absolute-value bound gives at most \(u_0\), since a path
+with \(t\) vertices has only \(t-1\) edges and a cycle has
+exactly \(t\). It follows that
+\[
+ |\delta|+e_U^0+c_R\ \le\ u_0+2\ \le\ 2u_0-2.
+\]
+Equivalently, \(|\delta|\le 2(v-1)-e\), which gives exactly
+\[
+ F+e-v+1 \ \le\ M/2\ \le\ F+v-1 .
+\]
+The coefficient of degree \(a\) in \((1-q)P\) is the difference
+between the coefficients of \(P\) at \(a\) and \(a-1\). The
+two support bounds in Lemma~\ref{lem:diff} therefore show these
+differences are nonnegative for \(a\le M/2\) and nonpositive
+for \(a>M/2\). There is no claim that each fixed group is itself
+symmetric.
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+For every \(H_*\) the positive groups just considered have the
+same peak position \(N+1\); their nonnegative integer multipliers
+are independent of \(q\). Hence the coefficient in
+Lemma~\ref{lem:orientation} is nonnegative and unimodal at \(N+1\).
+Now take the layout sum \eqref{eq:one} and extract:
+subtracting \(1\) from each part of the asserted partition gives
+\((b,2,1^k)\) after removing zeros. The factor \(q^{3m}\) shifts
+the peak to \(N+1+3m=3n/2\). The symmetry in Section~\ref{sec:intro}
+supplies the stated center of symmetry. The proof has not restricted
+the locations of the two additional arcs in the residual argument.
+\end{proof}
+
+\appendix
+\section{Word formulas and finite checks}\label{app:words}
+
+Write \(d=1+q\), \(h_0=q^2+q+1\), and \(b_0=q^2+3q+1\).
+In the following formulas matrix products are words and \(e_i\)
+are scalar factors:
+\begin{align*}
+B={}&dT^2+qe_1T-q(TJ+JT),\\
+D={}&d^2T^3+qde_1T^2-qd(JT^2+TJT+T^2J)+q^2de_2J,\\
+K={}&dh_0T^3+qd^2e_1T^2-qd^2(JT^2+TJT+T^2J)
+             +q^2d^2e_2J+q^2de_2T,\\
+G={}&d^3T^4+qb_0e_1T^3+q^2de_2T^2+q^2dh_0e_3J\\
+ &\quad+q^2d^2e_2(TJ+JT)-qd^2(JT^3+T^3J)
+             -qb_0(TJT^2+T^2JT).
+\end{align*}
+The last block is given by
+\begin{align*}
+H={}&d^4T^5+qd(q^2+4q+1)e_1T^4+
+       (q^3e_1^2+q^2d^2e_2)T^3\\
+ &\quad+(q^4e_1e_2+q^2h_0b_0e_3)(JT+TJ)\\
+ &\quad+(q^4de_1e_3+q^2d^3(q^2+1)e_4)J\\
+ &\quad+q^2de_2\bigl(d^2(JT^2+T^2J)+b_0TJT\bigr)\\
+ &\quad-q^3e_1\sum_{i=0}^3T^iJT^{3-i}\\
+ &\quad-qd\biggl(d^2(JT^4+T^4J)+b_0\sum_{i=1}^3T^iJT^{4-i}\biggr).
+\end{align*}
+
+\paragraph{Checking the word identities.}
+Use colors \(1,\ldots,L+1\) for each block, with \((L,E)\) given by
+\[
+ B:(2,3),\quad D:(3,5),\quad G:(4,7),\quad K:(3,6),\quad H:(5,9).
+\]
+Use a dictionary keyed by the two endpoint colors and the
+sorted multiset of all variable factors after removal of the
+last-color factor. At each \(q=0,1,\ldots,E\) build and compare
+the following two dictionaries (missing keys have value zero).
+\begin{enumerate}
+\item Enumerate all \(L+1\) vertex colors of the block, rejecting
+      equality on any of its arcs. Add \(q^{\asc}\) at the key
+      from the endpoints and the internal colors.
+\item For each displayed term \(c(q)e_\sigma w(T,J)\), enumerate
+      the \(|w|+1\) colors along the word. Reject equality at a
+      \(T\)-step; multiply by \(q\) at each increasing \(T\)-step.
+      A \(J\)-step imposes no test or \(q\)-weight. For each part
+      of \(\sigma\), independently choose a subset of colors of
+      that size. Append those subsets to the internal multiset
+      and add the resulting weight times \(c(q)\) at the key.
+\end{enumerate}
+The dictionaries agree in all five cases. The \texttt{certify}
+routine in \texttt{local\_words.py} performs this check.
+Both scripts are in the accompanying verification directory.
+
+\paragraph{Checking interval coefficients.}
+For each displayed term, initialize the given starting state
+with its scalar elementary multiset and its polynomial \(c(q)\).
+Follow the word using the transitions for \(S,I\), appending a
+part for each jump out of state \(0\), and add weights at identical
+state/multiset keys after each step. Sum the final dictionaries
+over the terms of the block. For any ending state \(j\le16\),
+with \(s_0=E+j-i\), compare the resulting scalar to its reversal
+with respect to \(s_0\) and check that all differences in the
+first half are nonnegative. For each \(i<L\) compare the
+dictionary for \(j=17\) to the extended intervals from \(j=16\).
+Use the key obtained by replacing the unique largest part by
+its offset from \(j\), and compare over the union of keys. The
+comparisons are equalities of \(q\)-polynomials; their outcomes
+and counts are in Section~\ref{sec:matrices}.
+
+These steps can use ordinary integer coefficient arrays.
+The script \texttt{companion.py} instead encodes a scalar
+polynomial in base \(Q=2^{72}\) and decodes
+with balanced digits. At the verification rank \(R=23\)
+there are at most \(23^5\) paths per displayed word and each
+path's transition weight has coefficient sum at most \(23^5\).
+The sum of the absolute coefficient sums of the displayed
+scalars in a block is less than \(2^{15}\), so every scalar
+coefficient has absolute value below \(23^{10}2^{15}<2^{61}\).
+Balance decoding is therefore exact. Extending intervals on
+the right keeps the same interval multiplicities and the same
+peak value, so the tail comparison is also within this bound.
+These are checks of finitely many identities and interval
+coefficients, not tests at finitely many sizes of the original
+circular cube.
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted with mathematical exploration, proof
+checking, and manuscript preparation. The author is responsible
+for the proofs and the text.
+
+\begin{thebibliography}{9}
+\bibitem{AP}
+P.~Alexandersson and G.~Panova,
+\emph{LLT polynomials, chromatic quasisymmetric functions and graphs with cycles},
+Discrete Math.\ \textbf{341} (2018), 3453--3482.
+\href{https://arxiv.org/abs/1705.10353v2}{arXiv:1705.10353v2}
+(numbering as in this version).
+
+\bibitem{Square}
+Carptopus, \emph{Elementary positivity and unimodality for directed
+circular squares}, version 0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.24751240}{doi:10.5281/zenodo.24751240}.
+
+\bibitem{Davis}
+C.~Davis, \emph{Proof of Tom--Vailaya's weighted trace conjecture},
+\href{https://itsdavis.com/solved-conjectures/results/tom-vailaya-weighted-trace/proof/}
+{Solved Conjectures, written proof}.
+
+\bibitem{Ellzey}
+B.~Ellzey, \emph{A directed graph generalization of chromatic
+quasisymmetric functions}, 2017.
+\href{https://arxiv.org/abs/1709.00454v2}{arXiv:1709.00454v2}.
+
+\bibitem{TV}
+F.~Tom and A.~Vailaya,
+\emph{The chromatic symmetric function of graphs glued at a single vertex},
+Electron.\ J.\ Combin.\ \textbf{33}(2) (2026), \#P2.9.
+\href{https://doi.org/10.37236/14403}{doi:10.37236/14403}.
+
+\bibitem{Vailaya}
+A.~Vailaya, \emph{Proper circular arc graphs are \(e\)-positive},
+2026. \href{https://arxiv.org/abs/2609.33124v3}{arXiv:2609.33124v3}.
+\end{thebibliography}
+\end{document}
