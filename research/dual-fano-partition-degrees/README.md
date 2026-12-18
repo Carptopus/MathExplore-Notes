@@ -56,9 +56,27 @@ Matúš classified the $M(K_4)$ group slice and the degree set of $F_7$; Abbe an
 Spirkl and later Chen, Cheng, and Bai established the degree-three obstruction
 for $F_7^*$. A recent degree-four characterization uses the same adjacent group
 slice. The manuscript distinguishes these ingredients from its propagation
-argument and global consequences. The public-source comparison found no direct
-statement of the three results above; this is not a claim of absolute global
-priority.
+argument and global consequences. The literature comparison in the manuscript
+reflects the sources checked at the time of the August release.
+
+## Concurrent work (18 December 2026)
+
+Amos Beimel, Aner Ben-Efraim, Oriol Farràs, and Adriana Moya obtain the
+same degree spectrum in [Theorems 1.17 and 4.3 of *Ideal Secret Sharing Schemes over Small Domains*](https://opencryptology.org/2026/1794/versions/20260907T011348Z.pdf#page=14).
+The paragraph following Theorem 1.17 also gives the equivalence between
+6-entropicity and regularity for matroids. Both proofs use the $M(K_4)$
+group representation. Their [Section 4.2](https://opencryptology.org/2026/1794/versions/20260907T011348Z.pdf#page=29)
+compares selected rows of the array. [Sections 3–4 here](dual-fano-partition-degrees.tex#L232-L481)
+derive identities valid across all fibres. Corollary 1.3 here makes the
+uniqueness of $v=6$ explicit using the Fano matroid for $v=2$ and
+orthogonal Latin squares for every $v\geq 3$ other than six.
+
+The [first Zenodo version](https://doi.org/10.5281/zenodo.22083136) of
+this manuscript and the [ePrint submission](https://eprint.iacr.org/2026/1794)
+both date to 24 August 2026. Beimel and coauthors
+[report in footnote 5](https://opencryptology.org/2026/1794/versions/20260907T011348Z.pdf#page=6)
+that they submitted their paper to TCC on 19 May 2026 without making it
+public at that time. These dates do not establish priority of discovery.
 
 ## AI-assisted research disclosure
 
