@@ -43,6 +43,9 @@ and therefore
 wsat(K_n,Q3) <= floor((7n+2)/4)  for every n >= 9.
 ```
 
+A [follow-up paper](../exact-weak-saturation-of-the-cube/README.md) proves that this upper bound
+is exact for every `n >= 9`.
+
 Combined with a prior lower bound, this places the asymptotic constant between `11/7` and `7/4`.
 
 ## Reproduction
