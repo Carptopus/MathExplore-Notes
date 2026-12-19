@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 19 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 19 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25411511) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25411510) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/008f3b7212521ef001f45c15fa074c5d2a32b708/research/four-branch-tree-csf).
+
 [PDF](four-branch-tree-csf.pdf) · [LaTeX source](four-branch-tree-csf.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
