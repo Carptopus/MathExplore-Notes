@@ -1,0 +1,2283 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\msum}{\mathbin{\uplus}}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\emergencystretch}{3em}
+
+\title{Trees with four branch vertices are determined by their chromatic symmetric functions}
+\author{Carptopus}
+\date{19 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the ordinary chromatic symmetric function of a tree with
+exactly four vertices of degree at least three determines the tree
+among all finite simple graphs. The minimal subtree connecting the
+branch vertices reduces to a path or a star after suppressing its
+vertices that have degree two in the original tree. A two-state
+expression for the generalized
+degree polynomial allows us to compare the attachments at the
+branch vertices. Counts of one- and two-edge deletions and marked
+components then distinguish the remaining assignments and separate
+the two possible shapes. All branch degrees and all path lengths
+are allowed. Together with the result for at most three branch
+vertices, this gives identification for all trees with at most six
+leaves.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple graph \(G\), its chromatic symmetric function is
+\[
+ X_G=\sum_{\kappa}\prod_{v\in V(G)} x_{\kappa(v)},
+\]
+where the sum runs over proper colorings by positive integers.
+Stanley asked whether this invariant distinguishes nonisomorphic
+trees \cite{stanley}. Known positive results include spiders
+\cite{mmw}, trees with exactly two branch vertices \cite{wyz},
+and trees with exactly three branch vertices \cite{three}.
+Here a \emph{branch vertex} is a vertex of degree at least three.
+
+\begin{theorem}\label{thm:main}
+Let \(T\) be a finite tree with exactly four branch vertices.
+If \(G\) is a finite simple graph with \(X_G=X_T\), then
+\(G\cong T\).
+\end{theorem}
+
+\begin{corollary}\label{cor:six}
+Every finite tree with at most four branch vertices, and in
+particular every finite tree with at most six leaves, is determined
+by its chromatic symmetric function among finite simple graphs.
+\end{corollary}
+
+Crew recovered the order of the trunk and the multiset of twig
+lengths from \(X_T\) \cite[Theorem 3]{crew}. Aliste-Prieto, Martin,
+Wagner, and Zamora showed that \(X_T\) linearly determines the
+generalized degree polynomial \cite[Theorem 2]{apmwz}. The
+lengths between consecutive branch vertices can also be recovered
+using the degree-two path data of Liu and Tang
+\cite[Theorem 3.4(iv) and Proposition 4.7]{liutang}.
+One subtracts the paths belonging to arms and uses the number of
+gaps to account for those of length one.
+We give a two-state derivation of the length multisets because the
+same expression yields the local information needed here. Tang's
+thesis develops nested cut counts and leaf-number extraction
+\cite[Lemma 6.29 and Corollary 6.30]{tang}, and Wang, Yu, and Zhang
+use marked components in their treatment of two branch vertices
+\cite[Lemma 2.1 and Section 3]{wyz}. Related subdivision results in
+the research notes of the Solved conjectures project impose hypotheses
+on lengths, genericity, or the branch attachments \cite{davis}.
+Atwell's cut-size
+criteria give other sufficient conditions, using a unique largest
+smaller side and a specified order relation, or a multiplicity
+bound on that side \cite{atwell2,atwell4,atwell5,atwellmult}.
+Our comparison concerns
+arbitrary lengths and degrees with exactly four branch vertices.
+
+Section~\ref{sec:data} develops the common data from \(X_T\).
+Sections~\ref{sec:path} and~\ref{sec:star} compare trees with the
+same reduced shape. Section~\ref{sec:cross} compares a path with
+a star and finishes the proof.
+
+\section{Data from the chromatic symmetric function}\label{sec:data}
+
+\subsection{Trees, lengths, and the two-state sum}
+
+Principal specialization yields the chromatic polynomial. Its
+degree is the vertex count and its coefficient one degree below
+the leading term is minus the edge count. The multiplicity of
+the zero root is the number of connected components. For the last
+fact, a connected graph has a nonzero linear coefficient of sign
+\((-1)^{n-1}\): this holds for trees by their chromatic polynomial,
+and deletion--contraction at any nonbridge edge gives the induction
+on edges, with parallel edges after contraction simplified.
+Multiplication over connected components gives the assertion.
+Thus a graph with the same \(X\) as a tree is a connected graph
+with one fewer edge than vertices, hence a tree.
+
+For a tree with at least two branch vertices, take their minimal
+connecting subtree, called the trunk. Suppress its degree-two
+vertices other than branch vertices to obtain a tree \(H\) on the
+branch vertices. Write \(g_e\) for the original length of an edge
+of \(H\) and call such a length a \emph{gap}. All maximal off-trunk paths
+from a branch vertex end at leaves. We call these \emph{arms} and
+write \(M_i\) for the multiset of their lengths at \(i\) and
+\(\Lambda\) for their multiset union. Lengths are measured in
+edges, including the edge from the branch vertex. Write
+\(t_i=\deg_H(i)\) and \(w_i=\deg_T(i)-2=t_i+|M_i|-2\).
+Thus \(w_i>0\); a terminal vertex of \(H\) has \(w_i+1\)
+arms. A terminal \emph{block} consists of that vertex and its
+arms. Its order is \(1+\sum_{\ell\in M_i}\ell\).
+When \(H\) has four vertices it is a path or a star.
+
+For a vertex subset of order \(a\), with \(b\) boundary edges and
+\(c\) internal edges, the generalized degree polynomial counts
+the tuple \((a,b,c)\). In particular, its terms of vertex order one
+give the degree multiset. To use this polynomial, let \(p,x,v\)
+be independent variables and put \(\lambda=p^2\). Assign a state
+in \(\{0,1\}\) to every vertex. State \(0\) at vertex \(i\) has
+weight \((pv)^{\deg_T(i)-2}\); state \(1\) has weight \(1\).
+Assign the following matrix of weights to every edge:
+\[
+ K=\frac{1}{1+\lambda}
+ \begin{pmatrix}1+\lambda x&p(1-x)\\
+                 p(1-x)&\lambda+x\end{pmatrix}.
+\]
+The sum \(Z\) of the products of the weights is determined
+linearly by the generalized degree polynomial for fixed tree
+order. Indeed if the state-zero set has tuple \((a,b,c)\), its
+vertex weight is \((pv)^{2c+b-2a}\), and the three edge counts
+are \(c,b,n-1-b-c\), where \(n=|T|\).
+
+The vectors \((1,p)\) and \((p,-1)\) are orthogonal eigenvectors
+of \(K\), with eigenvalues \(1\) and \(x\). Summing over the
+internal states of a degree-two path of length \(\ell\) therefore
+replaces \(x\) by \(x^\ell\) in \(K\). In each resulting edge
+matrix remove the common \(1/(1+\lambda)\) and remove \(p\)
+for each incident state-one endpoint. The remaining entries are
+\(1+\lambda x^\ell,\ 1-x^\ell,\ 1+x^\ell/\lambda\).
+At a branch vertex remove the common \(p^{\deg_T(i)}\).
+The residual factors for its states \(0,1\) are
+\(v^{w_i}/\lambda,1\). At a leaf remove the common \(1/(pv)\);
+the residual factors there are \(1,\lambda v\). Thus summing a
+leaf state gives, for branch state \(1\) and \(0\) respectively,
+\[
+ I_\ell=1-x^\ell+v(\lambda+x^\ell),\qquad
+ O_\ell=1+\lambda x^\ell+\lambda v(1-x^\ell).
+\]
+Write \(I_M,O_M\) for the products over a multiset \(M\).
+The common factor removed from \(Z\) depends only on the
+degree multiset. For \(S\subseteq V(H)\) let \(M_S\) be the union
+of its arm multisets and \(w(S)=\sum_{i\in S}w_i\). The normalized
+sum is
+\begin{align}
+ F={}&\sum_{S\subseteq V(H)}
+ \lambda^{-|S|}v^{w(S)}O_{M_S}I_{\Lambda\setminus M_S}
+ \prod_{e\subseteq S}(1+\lambda x^{g_e}) \notag\\[-2pt]
+ &\hspace{18mm}\cdot\prod_{e\in\partial S}(1-x^{g_e})
+ \prod_{e\subseteq V(H)\setminus S}(1+x^{g_e}/\lambda).
+ \label{eq:state}
+\end{align}
+Taking \(v=0\) leaves
+\[
+ \prod_{\ell\in\Lambda}(1-x^\ell)\prod_{e\in E(H)}
+ (1+x^{g_e}/\lambda).
+\]
+Factorization in \(1/\lambda\) over \(\mathbb Q(x)\) gives the
+gap multiset; the constant term then gives \(\Lambda\).
+Products of \(1-x^\ell\) encode length multisets uniquely:
+after common lengths are cancelled, the smallest remaining
+length is detected by its coefficient at zero. For a spider
+(one branch vertex), the same derivation has no gap factors
+and recovers its arms.
+
+Divide \eqref{eq:state} by its entire \(S=\varnothing\) term.
+After subtracting the terms for all subsets of branch vertices
+already matched between two candidates, the lowest remaining
+\(v\)-degree is the least weight of the unmatched vertices.
+Only individual vertices of that weight contribute there, since
+all weights are positive. The contribution at \(i\) is
+\begin{equation}
+ J_i=\lambda^{t_i-1}\prod_{e\ni i}T_{g_e}\,P_{M_i},\qquad
+ T_g=\frac{1-x^g}{\lambda+x^g},\quad
+ P_M=\prod_{\ell\in M}\frac{1+\lambda x^\ell}{1-x^\ell}.
+ \label{eq:single}
+\end{equation}
+The pole multiset of a single term gives its incident gaps
+with multiplicity, since the numerator is nonzero at those
+poles. This then gives \(P_M\), hence \(M\).
+For any \(s>0\), \(P_M|_{\lambda=-x^s}\) also encodes \(M\):
+each factor is \((1-x^{\ell+s})/(1-x^\ell)\), and after
+cancelling common factors the first difference is the smallest
+length with unequal multiplicity. For a sum \(P_M+P_N\),
+the derivative at \(\lambda=-1\) gives
+\(\sum_{\ell\in M\msum N}x^\ell/(1-x^\ell)\).
+Its first unmatched term recovers the multiset union, which gives
+the product \(P_MP_N\). The sum and product give the unordered
+pair. More generally that derivative gives the union for any
+number of summands.
+
+There is a second extraction from \eqref{eq:state}. Subtract the
+term \(S=V(H)\), multiply by \(\lambda^{|V(H)|-1}\), and take
+the constant term in \(\lambda\). For \(R=V(H)\setminus S\ne
+\varnothing\) the lowest possible exponent is
+\(|R|-1-|E(H[R])|\). It is zero exactly when \(R\) is connected.
+The result is
+\begin{equation}
+ L_T=\sum_{\substack{\varnothing\ne R\subseteq V(H)\\H[R]\ \mathrm{connected}}}
+ v^{w(V(H)\setminus R)} x^{\sum_{e\subseteq R}g_e}
+ \prod_{e\in\partial R}(1-x^{g_e})
+ \prod_{\ell\in M_R}(1-(1-v)x^\ell).
+ \label{eq:connected}
+\end{equation}
+The term with \(R=V(H)\) is known from the full length data.
+For a path \(H\), the first term in \(v\) after its subtraction
+comes from deleting a terminal vertex of minimum terminal
+weight. A deletion involving an internal vertex must also
+delete a terminal vertex and has greater weight. Normalizing
+this first coefficient by \(x^{\sum g_e}\prod_\Lambda(1-x^\ell)\)
+gives the sum of \(f(g,M)\) over the lightest terminal vertices,
+where
+\begin{equation}
+ D_M=\prod_{\ell\in M}(1-x^\ell),\qquad
+ f(g,M)=\frac{x^{-g}-1}{D_M}.
+ \label{eq:f}
+\end{equation}
+Each \(f\) is positive on \(0<x<1\), has first term \(x^{-g}\)
+at zero, and for \(d=|M|\), \(i=1+\sum M\), first term
+\((-1)^{d+1}x^{1-i}\) at infinity. It satisfies
+\begin{equation}
+ f(g,M)(1/x)=(-1)^{d+1}x^{i+g-1} f(g,M)(x).
+ \label{eq:inv}
+\end{equation}
+Here and below \(\sum M\) denotes the sum with multiplicity.
+
+\subsection{Two cut tables}\label{sec:cuts}
+
+Let \(U_T\) be the sum, over all edge deletion sets, of the
+products \(\prod_C y_{|C|}\) over the resulting components \(C\).
+Stanley's power-sum expansion \cite[Theorem 2.5]{stanley}
+shows that \(U_T\) and \(X_T\) are equivalent: a term indexed
+by a partition with \(r\) parts has sign \((-1)^{n-r}\) in
+\(X_T\). We use \([a]\) for unit mass at integer \(a\), put
+\(m=n+1\), and define \(R[a]=[m-a]\).
+
+On a gap, mark one of the two sides of a cut. In a fixed
+orientation the orders of these sides occupy an integer interval
+\([a,b)\) of length equal to the gap, and all have the same
+number \(l\) of original leaves. The reverse interval is
+\([m-b,m-a)\). Let \(N_s\) count oriented one-edge cuts of
+order \(s\) on the trunk. Subtract the known arm cuts from the
+oriented one-cut counts in \(U_T\) to obtain \(N_s\). Marking a
+side of an equal split counts both choices.
+
+Let \(K_s\) count two cuts with component orders \(1,s,n-1-s\)
+and a marked side of order \(s\), for \(2\le s\le n-3\).
+Again an equal split of the two non-singletons counts both
+choices. The isolated vertex is a leaf or a degree-two
+vertex. Subtract the cases where it is a leaf and the other
+cut is on an arm, and those where it is an internal degree-two
+vertex of an arm. For the first subtraction a cut along an
+arm splits off a side with one original leaf and a side with
+all the other leaves. If the far side has order one, the
+same edge cannot also be counted as a leaf cut. For the
+second subtraction the two orders are obtained from the
+position of the isolated vertex on the arm. Thus both
+subtractions use only \(\Lambda,n\), and the total leaf
+count \(b_0\). Call the result \(K'_s\).
+
+For an oriented interval let \(I_s=\ind{a\le s<b}\).
+In \(K'_s\) that interval contributes
+\((b_0-l)I_s+lI_{s+1}+I_sI_{s+1}\): the leaf can be on
+the unmarked side, on the marked side before isolation, or
+the singleton can be between two adjacent cuts on that gap.
+No degree-two trunk vertex can be isolated by cuts in two
+different gaps. Hence the two tables
+\[
+ (N_z-N_{z-1})_z,\qquad (K'_{z-1}-(b_0+1)N_{z-1})_z
+\]
+receive from this interval exactly
+\begin{equation}
+ [a]-[b],\qquad l[a]-(l+1)[b].
+ \label{eq:cuts}
+\end{equation}
+Every endpoint is in \(3\le z\le m-3\), since on either side
+of a gap there is at least a terminal block with two arms.
+Thus the stated range of \(K_s\) reads all these coefficients.
+We will describe a start as the pair \((1,l)\) and an end as
+\((-1,-l-1)\). Concurrent contributions are added.
+
+For a star let \(a_s\) be the order of the terminal block at
+gap \(s\) (use separate summands for repeated gaps) and
+\(b_s=a_s+s\) its forward end. If \(O\) is the central arm
+multiset then
+\begin{equation}
+ m=\sum_s b_s+\sum O-1.
+ \label{eq:starorder}
+\end{equation}
+In particular any two forward ends sum to strictly less than
+\(m\); a reverse start is later than both other forward ends.
+For a path use the terminal arm bags \(A,E\), the inner bags
+\(B,C\), and gaps \(g,k,h\) in that order. Throughout the path
+comparisons use
+\begin{equation}
+ \begin{gathered}
+ A\xleftrightarrow{\ g\ } B\xleftrightarrow{\ k\ } C
+    \xleftrightarrow{\ h\ } E,\\
+ i=1+\sum A,\quad j=1+\sum E,\quad
+ p_0=i+g,\quad q_0=j+h,\\
+ u=p_0+\sum B,\qquad z_0=q_0+\sum C,\qquad m=u+z_0+k.
+ \end{gathered}
+ \label{eq:pathorder}
+\end{equation}
+The inner bags are nonempty. The six oriented starts are
+\(i,j,u,z_0,m-p_0,m-q_0\); the ends respectively are
+\(p_0,q_0,m-z_0,m-u,m-i,m-j\).
+In particular \(m-q_0=u+k+\sum C>u\) and
+\(m-p_0=z_0+k+\sum B>z_0\).
+The smallest start in either topology is a terminal start,
+strictly before any end. Its coefficient gives its
+multiplicity and the sum of the numbers of arms there.
+
+We also fold a table by summing coefficients in each reflection
+class \(a\sim m-a\), counting the fixed point only once.
+Write \(\overline{[a]}\) for the class mass. The negative of
+the folded second table from a gap with forward leaf count \(l\)
+is
+\begin{equation}
+ (b_0-2l+1)\overline{[a]}-(b_0-2l-1)\overline{[b]}.
+ \label{eq:fold}
+\end{equation}
+If a signed table is reflection symmetric, its folded entries
+away from the fixed point are even; its entry there is also even
+if its total mass is even.
+
+\subsection{Marked components and truncation}\label{sec:mark}
+
+Give \(y_s\) weight \(s\) and put \(U_{\mathrm{path}(0)}=1\),
+\[
+ Q_\ell=\sum_{r=0}^{\ell}U_{\mathrm{path}(r)},\qquad
+ Q_M=\prod_{\ell\in M}Q_\ell .
+\]
+These expressions have constant term one, and \(Q_\ell\)
+has linear term \(y_1\) for \(\ell\ge1\).
+In degree \(s\), \(\partial U_T/\partial y_{n-s}\) counts
+a chosen component of order \(n-s\), with its complement
+counted by the product of the \(U\)'s of the complete
+components beyond its boundary. Any such complement is cut
+arbitrarily after the boundary cuts. This follows directly
+by choosing the distinguished component in each monomial of
+\(U_T\). In particular this counts any multiplicity of
+equal-size components.
+
+For a path, if \(s\le\min(p_0,q_0)\), the marked component
+must contain both internal branch vertices. On removing the
+left internal vertex, the largest possible pieces for it have
+orders bounded by \(p_0-1\), the longest arm at that vertex,
+or \(n-u\). All are strictly smaller than \(n-s\): for the
+first two bounds use \(s\le q_0\), and for the last use
+\(s\le p_0<u\). The right internal vertex is identical with
+left and right interchanged. For a star, if \(s\) is at most
+its first forward end \(b=\min_s b_s\), the marked component
+must contain the center. Beyond any one end direction there
+are the center and two entire other directions, of total
+order at least \(2b-1>b\). Beyond any one central arm there
+are at least as many vertices. We use the same argument at
+the earliest terminal order of a star, which is less than
+the first end.
+
+In either range, sum the marked component counts through the
+specified degree and divide by \(Q_\Lambda\). An included
+terminal vertex permits independent pruning of its arms. An
+excluded terminal vertex loses its complete terminal block
+extended by \(r\) edges, for \(0\le r<g\) at a gap \(g\).
+Let \(A^r\) denote the vertex with its arms \(A\) and the
+additional arm of length \(r\), with \(r=0\) meaning no
+additional arm. The remaining series is the product, over
+terminal directions, of the factors
+\begin{equation}
+ 1+\frac{\sum_{r=0}^{g-1}U_{A^r}}{Q_A}.
+ \label{eq:marked}
+\end{equation}
+The degree of the first nonconstant term is \(i=1+\sum A\).
+The terms in degrees \(i\) and \(i+1\) of this factor are
+\begin{equation}
+ U_{A^0},\qquad \ind{g>1}U_{A^1}-|A|y_1 U_{A^0}.
+ \label{eq:extend}
+\end{equation}
+We recover \(A\) from the first for \(|A|\ge3\), and from
+the extension for \(|A|=2\) when that extension is visible.
+For two arms \(A^0\) is a path, so its \(U\) depends only on
+its order. At a common first order, the sum of the \(U\)'s
+of equal-order spiders with equally many arms also determines
+the sum of their \(D_A\)'s. Indeed the maps from \(U\) to
+\(X\), to the generalized degree polynomial, and to \(Z\) are
+linear on each fixed order. The normalization of \(Z\) for
+these spiders is common, so taking \(v=0\) gives the desired
+sum. In a sum of spiders of the same order with differing
+leaf numbers, the coefficient of \(v^{-d}\) in unnormalized
+\(Z\) for the largest leaf number \(d\) detects only those
+spiders. For such a spider it equals \(D_A/(1+\lambda)^d\):
+the lowest \(v\)-power takes every leaf in state zero and its
+center in state one, yielding this coefficient directly.
+We use this to compare a pair of high-leaf terms in the
+presence of lower-leaf terms.
+
+A wider truncation for a path will be needed once. Let
+\(\ell_{\max}\) be its longest arm. For \(s<n-\ell_{\max}\)
+the marked component meets the trunk, because a component
+entirely outside it has order at most \(\ell_{\max}\).
+Its intersection with the trunk is a nonempty interval.
+Outside that interval there is a complete left prefix, a
+complete right suffix, or both. Here a complete prefix or
+suffix is a side of a single trunk cut, with every arm
+at an included vertex retained. After division by \(Q_\Lambda\),
+we obtain the product of a left and right series, each of
+the form
+\begin{equation}
+ 1+\sum_{W}\frac{U_W}{Q_{M(W)}} ,
+ \label{eq:wide}
+\end{equation}
+where the sum ranges over all nonempty complete prefixes or
+suffixes on that side and \(M(W)\) consists of arms incident
+to the branch vertices of \(W\). The summands start in weight
+\(|W|\). The division cancels the pruning factors of precisely
+the branches inside the marked interval. Terms of the product
+in which the prefix and suffix cover the entire tree have
+weight at least \(n\), so they do not affect the stated range.
+All proofs using these series may equivalently use power-sum
+variables on the complement by applying \(U\mapsto X\) to
+each homogeneous component. This map is multiplicative on
+forest polynomials because the signs \((-1)^{n-r}\) multiply
+on disjoint unions. In that version use weight \(\deg p_s=s\)
+and replace \(y_1\) by \(p_1\) in the linear denominator terms.
+
+\section{Two path shapes}\label{sec:path}
+
+\begin{lemma}\label{lem:place}
+Suppose two four-vertex path shapes give the same \(X\), the
+three gaps agree in order, and their terminal arm multisets have
+been matched with their gaps. Then the two trees are isomorphic.
+Also, if the left terminal and its adjacent internal vertex have
+been matched, the two remaining vertices can be recovered.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:single} after subtracting all terms involving
+only matched vertices. If the two remaining weights differ,
+the smaller gives a single term. Its poles and arm multiset
+locate it whenever the two positions have different gap
+multisets. The other arm multiset is then the complement.
+For equal weights at the two internal vertices, remove the
+common \(\lambda T_k\). If \(g\ne h\), the pole at
+\(-x^g\) reads the left internal bag by evaluation there.
+For equal weights at the right internal vertex and terminal
+vertex remove the common \(T_h\). The pole of the remaining
+\(\lambda T_k\) reads the internal bag. These removals work
+also when the removed factors have poles at the same place.
+
+The only remaining ambiguity is interchange of the internal
+bags for \(g=h\). Their unordered pair is known, by the
+derivative and product argument following \eqref{eq:single}
+if the weights are equal, or by the single lighter term and
+the complement if they differ. Put
+\(V_i=(v^{w_i}O_{M_i}/\lambda,I_{M_i})^{\mathsf T}\).
+Sum the left terminal state conditionally on \(B\)'s state
+to obtain the two-vector \(L\), and the right terminal state
+conditionally on \(C\)'s state to obtain \(R'\).
+Interchanging \(B,C\) in \eqref{eq:state} changes only the
+terms in which their states differ, with difference
+\[
+ (1-x^k)\det(V_B,V_C)(L_0R'_1-L_1R'_0).
+\]
+Each conditional vector is its terminal vector multiplied
+by the same edge matrix with entries
+\(1+\lambda x^g,1-x^g,1+x^g/\lambda\), whose determinant is
+\(x^g(2+\lambda+\lambda^{-1})\). The component ratio of any
+\(V_i\) has initial \(v\)-degree \(w_i\) and initial coefficient
+\(P_{M_i}/\lambda\), so two such vectors are proportional only
+if the corresponding vertex data agree. Thus an interchange
+of distinct internal bags with distinct terminal data changes
+\(F\). With equal terminal data the interchange is the reversal
+of the path.
+\end{proof}
+
+\subsection{Unequal terminal weights in each tree}
+
+Orient each path so the two terminal weights are \(a<e\), and
+let \(b,c\) be its internal weights in order. Write
+\(\alpha,\gamma,\beta\) for the gaps and \(H_0=\alpha+\gamma+\beta\).
+The first missing vertex in \eqref{eq:connected} gives
+\(f(\alpha,A)\) and hence \(\alpha,A\). Subtract also the
+entire term for deleting just this terminal. The next degree
+in \(v\) is \(r=\min(e,a+b)\), since the minimum possibilities
+are to delete just the right terminal or to delete the left
+terminal and its neighbor. Deleting both terminals has
+weight \(a+e>e\); deleting more from either end gives a
+strict increase. At degree \(r\), normalized as for
+\eqref{eq:f}, the contributions are
+\[
+ \begin{array}{ccl}
+ e=r &:& f(\beta,E),\\
+ a+b=r &:& x^{-\alpha}f(\gamma,A\msum B).
+ \end{array}
+\]
+Both terms are present in the case of equality. Their leading
+exponents are \(-\beta\) and \(-(H_0-\beta)\), respectively,
+with coefficient one. If the right gaps in the two trees are
+distinct, say \(s,t\), the negatives of the possible initial
+exponents belong to the disjoint sets
+\(\{s,\alpha+t\}\), \(\{t,\alpha+s\}\). Thus \(\beta\) and
+\(\gamma\) agree.
+
+If both trees contribute only the first term, it gives \(E\).
+If both contribute only the second, it gives \(B\) by
+subtracting \(A\) from the resulting arm bag. Apply
+Lemma~\ref{lem:place}. If both terms occur in each tree, put
+\(b=r-a<e=r\); \(c\) is then known from the weight multiset.
+For \(b<c\) the next single term after removing \(A\) reads
+\(B\). For \(c<b\) read \(C\) first and then \(B\), subtracting
+the subsets of matched vertices at each step. If \(b=c\),
+the combined term reads both internal bags by the pole
+argument of Lemma~\ref{lem:place}, or their unordered pair
+when \(\alpha=\beta\). Then \(E\) is the complement and the
+same lemma settles the order.
+
+For the mixed cases put \(b_\star=r-a\).
+If one tree contributes only the first term and the other
+only the second, equality of initial exponents gives
+\(\beta=\alpha+\gamma\). In the first tree \(e=r\) and
+\(b>b_\star\); in the second \(b=b_\star\) and \(e>r\).
+Equality of the three remaining weights gives \(c=b_\star\)
+in the first tree and \(c=r\) in the second. The first
+unmatched term of \eqref{eq:single} after removing \(A\)
+therefore compares the first tree's right internal vertex
+to the second tree's left internal vertex. Its poles give
+\(\alpha=\beta\), a contradiction.
+If both terms occur in one tree and only the first in the
+other, the same comparison at \(b_\star\) gives
+\(\alpha=\beta\). But then \(H_0-\beta>\beta\) and the
+extra second term in the tree with both terms begins
+strictly earlier. Finally, if both terms occur in one
+tree and only the second in the other, in both trees
+\(b=b_\star\) is the unique least remaining weight: the
+second tree has \(e>r,c=r\) and the first has \(e=r,c>r\).
+Thus \(B\) is common, and the common second term cannot
+account for the extra first term.
+
+\subsection{Equal terminal weights}
+
+Use \eqref{eq:pathorder}, orient by \(i\le j\), and write
+\(H_f\) for the sum of \(f\)'s for the minimum terminal
+weight (the first coefficient read from
+\eqref{eq:connected}). The cut tables give \(i\) and its
+multiplicity. If \(i<j\), remove the start at \(i\). At the
+first possible next position \(\min(j,p_0)\) the pair of
+coefficients is
+\begin{equation}
+ \begin{cases}
+ (1,d_j),&j<p_0,\\
+ (-1,-d_i-1),&p_0<j,\\
+ (0,d_j-d_i-1),&j=p_0,
+ \end{cases}
+ \label{eq:firstpath}
+\end{equation}
+where \(d_i,d_j\) are the two terminal arm counts. Indeed
+the other four starts are later than \(\min(p_0,q_0)\);
+also \(q_0>j\). If \(j<p_0\), after the two terminal
+starts the next position is the first end \(\min(p_0,q_0)\),
+whose multiplicity is read there. The same holds after
+the two starts when \(i=j\).
+
+First suppose only one tree has equal terminal arm counts,
+say \(d\). At infinity \(H_f\) reads the least order among
+the terminals of this count and its multiplicity; hence
+\(i<j\) and the other tree's unique lightest terminal
+is its unique terminal of order \(i\). Write \(g,g'\)
+for their gaps, with a prime on the unequal side.
+If \(g=1\), the equal side shows an end at \(i+1\),
+possibly with a start. To match either \((-1,-d-1)\)
+or \((0,-1)\) the other side needs \(g'=1\). This
+contradicts the smallest exponent or its multiplicity
+in \(H_f\), since the equal side supplies two terms and
+one gap is 1. Conversely \(g'=1<g\) contradicts the
+smallest exponent. Thus \(g,g'>1\). Any other start at
+\(i+1\) would require one on both sides with the same arm
+count, which is impossible. The extension
+\eqref{eq:extend} gives a common \(A\), and
+\[
+ f(g',A)=f(g,A)+f(h,E)
+\]
+forces \(g'>g\) by positivity. At \(\min(p_0,j)\)
+the equal side shows an end, a start of count \(d\), or
+both. The unequal side cannot have \(j'<\min(p_0,j)\):
+its start at \(j'\) would precede its own first end and
+give an unmatched positive event, since \(i+g'>p_0\)
+and \(j'+h'>j'\). Hence its second outer end is
+strictly beyond \(\min(p_0,j)\). The unequal side can
+only show a start of larger count, or no event, at that
+position. This excludes
+the mixed case. The preceding subsection covers two trees
+both with unequal terminal counts.
+
+Now suppose both trees have equal terminal counts \(d\).
+The first exponent of \(H_f\) at zero gives the largest
+outer gap and its multiplicity. If the terminal orders and
+gaps have been matched and \(p_0\ne q_0\), the two
+summands of \(H_f\) are separately determined by \(H_f(x)\)
+and \(H_f(1/x)\) using \eqref{eq:inv}, since their two
+reflection multipliers differ. Their arm bags follow.
+For \(p_0=q_0\), if one bag is known the other follows by
+subtraction. Once the terminal data are known, the central
+gap is obtained from the full gap multiset, and
+Lemma~\ref{lem:place} applies.
+
+If \(i=j\), the first end and the maximum gap give both
+outer gaps. For equal gaps \(H_f\) gives
+\(1/D_A+1/D_E\). When \(d=2\), the pairs have a fixed
+sum. After subtracting the constant 1 from each reciprocal,
+its first term has exponent given by the shorter arm,
+with coefficient one except for a pair of equal arms,
+when it is two. Cancelling all common pairs, a least
+shorter arm among unequal pairs detects the multiplicity
+difference. Thus the pair of bags is determined. When
+\(d\ge3\), \eqref{eq:marked} in degree \(i\) gives the
+sum of the two spider polynomials, hence \(D_A+D_E\)
+by Section~\ref{sec:mark}. Together with the reciprocal
+sum this determines the product and the unordered pair.
+
+If \(i<j\) and \(p_0\le j\), \eqref{eq:firstpath}
+determines \(g\), including equality, where the event
+is \((0,-1)\). For \(g>1\) the extension in degree
+\(i+1<j\) gives \(A\), and then \(H_f\) gives \(h,E\).
+Here \(i+1<j\) follows from \(g>1,\ i+g\le j\).
+For \(g=1\) the maximum gap gives \(h\), so \(k\) follows.
+Deduct both directions of the \(i\)-end gap from the
+tables. The first remaining start is at \(\min(j,u)\),
+since \(z_0>j\) and \(m-q_0>u\).
+At this position a single start with \(d\) leaves is
+the \(j\) end, a single start with more leaves is the
+central direction at \(u\), and a double start gives
+both. If the central direction appears first, remove
+both its directions using \(m,k\) and its leaf count.
+The remaining gap then has forward start \(j\) with
+leaf count \(d\) and reverse start \(m-q_0\) with
+leaf count strictly greater than \(d\). Its first
+event identifies the direction (or both), and hence
+\(j\). In these cases \(p_0<q_0\).
+
+If \(i<j<p_0\), read \(j\) and the first end
+\(z=\min(p_0,q_0)\), with its multiplicity. For a
+double end \(p_0=q_0\), we have \(g>h\). The bag \(A\)
+is read in degree \(i\) if \(d\ge3\), or with its
+extension if \(d=2\). In the latter case when \(j=i+1\)
+subtract the common path polynomial of order \(j\)
+from the extension comparison. Thus \(E\) follows from
+\(H_f\). If the first end is single and belongs to the
+same terminal in both trees, that gap is known.
+The largest gap and its multiplicity determine the other
+gap unless the known gap is strictly largest. In that
+case the first end must belong to the \(i\) terminal,
+since the larger order with the larger gap cannot end
+first. Its gap exceeds one, so \(A\) is again read as
+in the double-end case, followed by \(h,E\) from \(H_f\).
+
+\subsection{The exchanged first end}\label{sec:exchange}
+
+It remains that the first end \(z\) comes from the
+\(i\) terminal in one tree and the \(j\) terminal in the
+other, where \(i<j<z\). Let \(z=i+s=j+r\), so \(s>r\).
+In the second tree the \(i\)-end gap exceeds \(s\), since
+its end is later than \(z\). The maximum outer gap \(h\)
+therefore exceeds \(s\), and in the first tree belongs to
+the \(j\) end. The common gap multiset shows that the
+gap sequences are \((s,r,h)\) and \((h,s,r)\).
+Their \(i\)-terminal bag \(A\) agrees, read from the
+first degree if \(d\ge3\) or from the extension if
+\(d=2\), with a common path subtracted if \(j=i+1\).
+
+When \(r>1\), the \(j\)-terminal bags agree by the same
+comparison in degree \(j\) or \(j+1<z\), removing the
+common lower terms from the \(A\) factor. For \(r=1\)
+and \(d\ge3\), degree \(j\) suffices as well. Call the
+common bag \(E\) in these cases. In weight \(z\),
+the first tree has lost \(U_{A^s}\), the second has
+lost \(U_{E^r}\), and all previous direction terms
+agree. Equality gives \(U_{A^s}=U_{E^r}\). The arm
+multisets of these spiders are equal, hence
+\(A=M\msum\{r\},\ E=M\msum\{s\}\).
+Equality of \(H_f\), after cancelling the common
+factors, gives
+\[
+ \frac{1-x^s}{1-x^r}=\frac{1-x^{h-r}}{1-x^{h-s}}.
+\]
+The first nonconstant exponent gives \(r=h-s\).
+
+If \(r=1,d=2\), both \(j\)-terminal terms in weight
+\(j\) are the same path and their first denominator
+corrections agree. Comparing weight \(z=j+1\) gives
+the same identity \(U_{A^s}=U_{E^1}\) with \(E\) from
+the first tree, hence \(A=\{1,b\},E=\{s,b\}\).
+For the second tree's bag \(E'\), equality of \(H_f\)
+now gives
+\[
+ (x^{-1}-1)\frac{D_A}{D_{E'}}
+ =x^{-s}-1-(x^{-h}-1)\frac{x-x^s}{1-x^s}.
+\]
+If \(h>s+1\) its right side is negative near zero.
+For \(h=s+1\) the right side is
+\((x^{-1}-1)(1-x)/(1-x^s)\), which gives \(E'=E\).
+
+We must therefore exclude the following comparison:
+\begin{equation}
+ A=M\msum\{r\},\quad E=M\msum\{s\},\quad
+ (s,r,s+r)\ \text{ versus }\ (s+r,s,r),\quad s>r\ge1.
+ \label{eq:exception}
+\end{equation}
+Write \(a=1+\sum A\), \(q_*=a+s\), and \(b=\sum B\),
+\(c=\sum C\) for the inner bags of the first tree. Primes
+indicate the second tree's bags. The total order and
+longest arm satisfy
+\[
+ n=2a+3s+r+b+c-1,\qquad
+ \ell_{\max}\le\max(a-1,s,b,c).
+\]
+The exact order follows by summing the original gaps,
+the four arm sums, and one vertex. In all comparisons
+below we use at most degree \(q_*+s\); indeed
+ \(n-(q_*+s)=a+s+r+b+c-1>\ell_{\max}\).
+Thus \eqref{eq:wide} applies, even when a prefix
+contains an internal vertex.
+
+Up to degree \(q_*\) the complete terminal terms match
+as sums. The common prefix in degree \(q_*\) is
+\(E^r\cong A^s\), with arm bag \(M\msum\{r,s\}\).
+Its denominators on the two sides agree through
+degree one, since both terminal bags have \(d\) arms.
+At weight \(q_*+1\), the two-sided products of
+nonconstant terms do not contribute: the sum of the
+minimal prefix orders is
+\(i+j=q_*+1+\sum M>q_*+1\).
+We may use the power-sum version of \eqref{eq:wide}.
+
+For \(r>1\), the two terminal extensions of weight
+\(q_*+1\) from the first right and second left sides
+are \(O_1=E^{r+1}\) and \(V_1=A^{s+1}\).
+The first left also has a prefix entering \(B\) just
+when \(B=\{1\}\), in which case that prefix is \(V_1\).
+The second right enters \(C'\) just when \(C'=\{1\}\),
+giving \(O_1\). Thus the difference in that degree is
+\[
+ (1-\ind{C'=\{1\}})X_{O_1}
+ -(1-\ind{B=\{1\}})X_{V_1}.
+\]
+The connected coefficient first makes the indicators
+equal. If both are zero, deleting to split off order
+\(r+1\) distinguishes the two spiders: their differing
+arm pairs are \(\{s,r+1\}\) and \(\{r,s+1\}\), so
+the first has one more arm of length at least \(r+1\).
+The split is unequal because \(q_*+1>2(r+1)\).
+Consequently \(B=C'=\{1\}\), and \(C=B'\) by the total
+arm multiset. In degree \(q_*+r\), the first tree has
+two complete prefixes. Its right terminal extension
+continues since \(r<s\); its left prefix that has met
+\(B\) continues through offset \(r\) because the
+central gap is \(r\). The second tree has only the
+right prefix that has met \(C'\): the left terminal
+extension stops before offset \(r\). The next
+branch entries on the first or second left are at
+offset \(r+c+1\) or \(r+c\), respectively; the
+first right would next enter a branch at \(s+c\).
+The second right remains on its central gap of length
+\(s\). The coefficient of the single power sum of
+index \(q_*+r\) therefore separates the products.
+Positive-weight denominator terms and products of two
+prefixes have at least two power-sum factors and cannot
+change this count.
+
+For \(r=1\), at weight \(q_*+1\) the corresponding
+single power sum forces \(1+\ind{b=1}=\ind{\sum C'=1}\).
+Indeed the first right still extends, the first left
+has entered \(B\) exactly if \(b=1\), the second left
+has stopped, and the second right has entered \(C'\)
+exactly if its sum is one. Thus \(b\ge2\), \(C'=\{1\}\),
+and \(B'=(B\msum C)\setminus\{1\}\).
+For the rest of this case use a weight marker \(z\)
+and power-sum polynomials for complement trees.
+For \(t\ge0\) let \(F_t=E^{t+1}\), and for \(t\ge1\)
+let \(H_t\) be \(E\) with a new neighbor on the trunk,
+one leaf at that neighbor, and then \(t-1\) additional
+vertices along the trunk. Weighted deletion--contraction
+\cite{crewspirkl} gives
+\begin{equation}
+ X_{H_t}=X_{F_t}+p_1X_{F_{t-1}}-X_{\mathrm{path}(t)}X_{F_0}.
+ \label{eq:dc}
+\end{equation}
+In \(F_t\) use the edge between the first two vertices
+of the new arm beyond the root of \(E\); in \(H_t\)
+use the edge to the new leaf. Contraction gives the
+same tree with the merged vertex of weight two, while
+deletion gives \(F_0\) and a \(t\)-vertex path, or
+\(F_{t-1}\) and a singleton, respectively.
+
+Write \(q_\ell(z)=\sum_{j=0}^\ell X_{\mathrm{path}(j)}z^j\)
+with the empty path term 1. The old right terminal terms,
+the new left term at \(q_*\), and the new right
+completed terms \(H_t\) together give the following
+local difference after removing \(z^{q_*}\) and
+multiplying by the common invertible denominator for
+\(E\) and a single unit arm:
+\[
+ q_1(z)\sum_{t=0}^{s-1} X_{F_t}z^t
+ -q_s(z)X_{F_0}-\sum_{t=1}^s X_{H_t}z^t .
+\]
+Here the old right terminal remains for \(0\le t<s\),
+the only unmatched new left terminal term is at zero,
+and the new right runs through \(H_s\) because its
+central gap is \(s\). The identity
+\eqref{eq:dc} gives zero coefficients for \(t<s\)
+and coefficient \(-X_{F_s}\) at \(s\).
+The old right next enters a branch at \(s+c\); the
+new left enters \(B'\) at \(b+c\). The old left first
+enters \(B\) at \(b\), giving a connected tree \(V\)
+consisting of the \(A\) and \(B\) roots with their
+arms and the gap between them.
+
+In the product of the two side series, the first
+different terminal terms at \(q_*\) are on opposite
+sides. Their earliest product with a nonconstant term
+has degree \(q_*+a\): only the first tree can pair
+\(X_{F_0}\) with the terminal tree \(A^0\), since the opposite
+terminal in the second tree has order \(a+s-1>a\).
+Before then all products of earlier prefixes agree.
+Therefore at \(N=q_*+\tau\), where \(\tau=\min(a,s,b)\),
+the first candidate difference is exactly
+\[
+ \ind{b=\tau}X_V-\ind{s=\tau}X_{F_s}
+ +\ind{a=\tau}X_{A^0} X_{F_0}.
+\]
+All preceding local differences vanish, so their
+denominator corrections do not change this coefficient.
+If exactly one of the two connected terms occurs, the
+coefficient of \(p_N\) distinguishes the candidates.
+With only the forest term the difference is nonzero.
+If \(b=s<a\), the two connected trees have different
+leaf numbers unless \(B=\{s\}\): they have \(d+|B|\)
+and \(d+1\) leaves respectively. The coefficient of
+\(p_{N-1}p_1\) reads the leaf number with the common sign
+\((-1)^{N-2}\). If \(B=\{s\}\), both trees are spiders
+whose varying pairs are \(\{1,2s\}\) and \(\{s,s+1\}\),
+and are distinguished by their arms. If \(a=b=s\),
+principal specialization at two colors cancels the
+tree terms and keeps the nonzero forest term. This
+excludes all cases of \eqref{eq:exception} and proves
+identification within the path shape.
+
+\section{Two star shapes}\label{sec:star}
+
+Write \(O\) for the center's arm bag and \(A_s\) for a
+terminal bag on gap \(s\), treating repeated gaps as distinct
+positions. We compare the terms \eqref{eq:single} in increasing
+weight. Once a center or some terminal data in each gap group
+are matched, terms for subsets of matched vertices can be
+subtracted, because all their incidences are then known up to
+permutations of terminals with the same gap.
+
+\subsection{Repeated gaps}
+
+At a given weight an unmatched center contributes
+\(\lambda^2 T_{g_1}T_{g_2}T_{g_3}P_O\). A repeated gap
+therefore gives a pole of order at least two exactly when
+the center contributes. Its highest pole coefficient determines
+\(P_O(-x^{g_j})\) for that gap, hence \(O\). After subtracting
+the center's term, distinct terminal gap groups separate by
+their residues. A one-member group is read directly. If the
+layer has three terminals at two gaps, first read the
+single member at the distinct gap. Whenever two terminals
+with equal gaps remain at the current weight, division by
+their common \(T_g\) gives the sum of their polynomial
+factors, whose derivative and product recover both bags.
+The process also works if some terms in the full gap group
+belong to a different weight; the order of the pole is
+controlled by the center alone, and the residue for a
+single member cannot vanish.
+
+We are left with three terminals of the same weight all
+on gap \(g\). The center is either known or its bag is
+obtained by subtracting the union of the terminal arm bags,
+given by the derivative of their summed factors at
+\(\lambda=-1\). Write \(d\) for their arm count, \(w=d-1\),
+\(w_0\) for the central weight, \(G_0=x^g\), \(y=1-v\),
+and \(W_A=\prod_{\ell\in A}(1-yx^\ell)\). Let \(e_1,e_2,e_3\)
+be the elementary symmetric polynomials in the three terminal
+\(W\)'s. The full arm multiset and \(O\) give \(e_3\).
+Equation \eqref{eq:connected}, separating connected sets
+with and without the center, gives
+\[
+ L_T=W_O\prod_{s=1}^3(v^w(1-G_0)+G_0W_{A_s})
+       +v^{w_0+2w}(1-G_0)e_1 .
+\]
+Writing \(\Delta\) for the difference between two trees
+with the same \(X\) and cancelling \(v^w(1-G_0)\) gives
+\begin{equation}
+ G_0^2 W_O\,\Delta e_2+
+ \bigl(v^wG_0(1-G_0)W_O+v^{w_0+w}\bigr)\Delta e_1=0 .
+ \label{eq:threeW}
+\end{equation}
+For \(d=2\) the constant and linear terms of \(e_1,e_2\)
+are common. Let \(C_0=\sum_s x^{\sum A_s}\). Then
+\(\Delta e_1=y^2\Delta C_0\). In \([y^2]e_2\),
+each within-bag pair occurs twice and each cross-bag pair
+once, hence \([y^2]\Delta e_2=\Delta C_0\). Taking that
+coefficient in \eqref{eq:threeW} yields
+\((1+G_0)\Delta C_0=0\).
+
+For \(d\ge3\) the sum of the three \(f(g,A_s)\)'s is
+known from \eqref{eq:single} at \(\lambda=0\) after the
+matched lower terms are removed. At infinity it reads
+the smallest terminal order \(i\) and its multiplicity.
+The weight \(i\) term of \eqref{eq:marked} is the sum
+of the \(U\)'s of the terminals of order \(i\). For
+multiplicity one it gives that bag immediately, and the
+other two follow by the \(P\)-sum method. For multiplicity
+two the total terminal length determines the third order
+\(j>i\). Apply \eqref{eq:inv} to split off the term whose
+reflection exponent is \(j+g-1\); it gives the third bag,
+and again there are two remaining bags.
+
+For multiplicity three, use the linear map from the sum of
+the three \(U\)'s of order \(i\) to normalized state sums
+for the three isolated spiders. The common normalization
+is available since the numbers of arms and orders are
+the same. For one such bag \(A\), this sum is
+\(I_A+v^{d-2}O_A/\lambda\). Set \(v=t/\lambda\) and
+take the constant term of the resulting Laurent polynomial
+in \(\lambda\). With \(s_0=i-1\), it is
+\[
+ \prod_{\ell\in A}(1+t-x^\ell)
+ +t^{d-2}\left((1+t)\sum_{\ell\in A}x^{s_0-\ell}
+                       -dt x^{s_0}\right).
+\]
+Indeed \(O_\ell=\lambda x^\ell+1+t-tx^\ell\) and the
+contribution from \(O_A\) comes from picking the constant
+term in exactly one arm factor. The total correction
+is known from the union of the three bags. Subtracting it
+and dividing by \((1+t)^d\) gives \(e_1\) at \(y=1/(1+t)\).
+In both cases for \(d\) we have now proved equality of
+\(e_1\), and \eqref{eq:threeW} gives equality of \(e_2\).
+The monic cubic with coefficients \(e_1,e_2,e_3\) gives
+the multiset of its three roots \(W_{A_s}\); factor
+each in \(y\) over \(\mathbb Q(x)\) to give the three
+bags, including repeated lengths or repeated bags.
+
+\subsection{Distinct gaps and the first difference}\label{sec:stardistinct}
+
+Let the three gaps be \(g<h<k\). At the first unmatched
+weight, write terms for an absent center or absent terminal
+as zero and \(\Delta\) for the first candidate minus the
+second. Equality of the residues of \eqref{eq:single}
+at \(-x^s\) gives
+\begin{equation}
+ \Delta P_{A_s}(-x^s)
+    =-H_s\,\Delta P_O(-x^s),\qquad
+ H_s=x^{2s}\prod_{t\in\{g,h,k\}\setminus\{s\}}
+                   \frac{1-x^t}{x^t-x^s}.
+ \label{eq:starres}
+\end{equation}
+When the center difference vanishes, read the remaining
+terms separately. Otherwise the three differences on
+the left are nonzero, since a nonzero center difference
+has a nonzero evaluation at every \(-x^s\).
+The initial exponents of \(H_g,H_h,H_k\) at \(x=0\)
+are \(0,h-g,2k-g-h\), strictly increasing.
+A difference with a missing term has order zero; a
+difference of two present terms has positive order equal
+to the smallest arm length with unequal multiplicity.
+In particular both candidates have the \(h,k\) terminals
+present. If both centers are present, both \(g\) terminals
+are also present and all four weights agree. If only the
+second center is present, the first \(g\) terminal must
+be present and the second absent, by the positive
+leading sign of \(H_g\). There are exactly three
+vertices of the current weight in each tree; the one
+remaining weight is greater. In this case
+\[
+ A_g=O'\msum\{h-g,k-g\}
+\]
+in the first tree, by \eqref{eq:starres} and the
+single-bag evaluation rule. We separate these two cases.
+
+First suppose all weights agree, with \(d\) arms at each
+terminal. If \(d=2\) the centers have no arms and cannot
+differ, so \(d\ge3\). Write \(A_\circ=\sum_s[a_s]\)
+and \(E_\circ=\sum_s[b_s]\) for the forward start and end
+tables of the star. The first cut table gives
+\((1-R)(A_\circ-E_\circ)\). By \eqref{eq:fold}, the negative
+folded second table gives
+\[
+ (2d-1)\overline{A_\circ}-(2d-3)\overline{E_\circ}.
+\]
+The coefficients are coprime, and each folded coordinate
+has at most three contributions to either bag. As
+\(2d-1>3\), equality forces both folded bags to agree.
+For either bag in one tree any two members sum to less
+than \(m\) by \eqref{eq:starorder}. The only possible
+change of orientation in a common folded bag is the
+reflection of one occurrence of its largest folded
+value; a larger reflected representative requires all
+other values to be smaller than its small representative.
+Consequently \(\Delta A_\circ\) and \(\Delta E_\circ\)
+are each zero or a single pair of opposite reflected
+entries, and equality of the first table forces
+\(\Delta A_\circ=\Delta E_\circ\). A nonzero difference
+would make a largest start equal to the largest end in
+the tree having the large representative, which is
+impossible. Thus the original bags agree.
+
+In the least terminal order the marked coefficient
+gives the sum of \(U\)'s of the smallest terminal
+spiders, hence the sum of their \(D\)'s. If these
+terminals use the same set of gaps in both trees,
+the difference of their \(D\)-sums has a nonzero
+first term. Indeed \(\eqref{eq:starres}\) requires the
+three first difference orders to be distinct, and the
+first differences of the \(D\)'s occur at the same
+orders as those of the \(P(-x^s)\)'s.
+Thus the terminal-order assignment changes. Exchanging
+two distinct orders on different gaps changes the larger
+of their two ends, so equal end bags require all three
+orders \(i<j<t_0\) distinct and the permutation to be a
+three-cycle. Assigning \(g\) to \(i\) in either
+candidate or \(k\) to \(t_0\) makes the other candidate
+do so too, since each such end is unique at its extreme
+among all assignments. The only permutations avoiding
+both are \((h,k,g)\), \((k,g,h)\), and \((k,h,g)\) in
+the order \(i,j,t_0\). The third differs from each of
+the first two by a transposition. Thus the first two
+occur. Equality of minimum and maximum ends gives
+\[
+ z=i+h=j+g,\qquad j+k=t_0+h .
+\]
+For clarity, comparing the end bags cancels no extreme
+by accident: \(i+k>i+h\), \(j+k>t_0+g\) follows
+from equality of maxima and the fact that \(t_0+h>t_0+g\),
+and \(j+g<j+k\). The least end in the first bag is
+\(i+h\) or \(t_0+g\), but the latter exceeds \(j+g\);
+the least in the second bag is \(j+g\) or \(i+k\).
+These inequalities force the stated equalities.
+
+Use \eqref{eq:marked} through weight \(z\), the least
+end. The terms at \(i<j<z\) successively yield common
+bags \(M,N\); previously read direction contributions
+can be cancelled because no end has occurred. If
+\(t_0<z\), all three bags agree by the same method
+and the centers agree by taking complements. If
+\(t_0\ge z\), at \(z\) the differences are the two
+lost extensions \(M^h,N^g\) and possibly the two
+starting terms for the third order \(t_0=z\).
+The extensions have \(d+1\) leaves and the starting
+terms have \(d\). The highest leaf coefficient of
+\(Z\) from Section~\ref{sec:mark} makes the arm bags of
+the extensions equal, so \(M=V\msum\{g\}\) and
+\(N=V\msum\{h\}\). The two bags at \(k\) therefore
+have first difference at exponent \(g\).
+But \(k-g=t_0-i\ge h\), and \eqref{eq:starres} gives
+order at least \(1+2k-g-h>g\). This excludes the
+all-equal-weight case.
+
+\subsection{Moving the greater weight between center and terminal}
+
+It remains to compare the first tree with \(d\) arms
+at each terminal and \(d+\delta-2\) at its center,
+with the second with \(d-2\) arms at its center,
+\(d+\delta\) at its \(g\) terminal, and \(d\) at
+each other terminal, where \(\delta\ge1\).
+Let \(a,b=a+g\) be the second tree's heavy terminal
+start and end. Use \(\Delta\) for first minus second.
+As before \(\Delta A_\circ-\Delta E_\circ\) is invariant
+under reflection, and its total mass is zero. Thus
+\[
+ Y=(\Delta\overline{A_\circ}-\Delta\overline{E_\circ})/2
+\]
+is an integer vector. With \(c=2d+\delta-3\), the
+total leaf count is \(4d+\delta-2\), and
+\eqref{eq:fold} gives
+\begin{equation}
+ \Delta\overline{A_\circ}+cY
+ =\Delta\overline{E_\circ}+(c+2)Y
+ =\delta(\overline{[b]}-\overline{[a]}).
+ \label{eq:starY}
+\end{equation}
+Since \(|\Delta\overline{E_\circ}|\le3\) coordinatewise,
+the only possible nonzero \(Y\) has \(d=2\), with
+\(Y_b=1,Y_a=-1\) in two different classes. These would
+require all three ends of the first tree in class
+\(a\) and all three ends of the second in class \(b\).
+Three ends in one class must all use the smaller
+representative by \eqref{eq:starorder}. Their minimum
+starts would be those distinct representatives minus
+\(k\), contradicting the first cut table.
+Hence \(Y=0\) and the symmetric difference
+\(\Delta A_\circ-\Delta E_\circ\) itself is zero.
+The largest end in either tree must be common with the
+same multiplicity: the largest value of the combined
+end bags is larger than every start in either tree.
+
+If \(a,b\) are reflected partners, the two folded bags
+agree separately. The same largest-value argument
+as above for equal folded bags gives agreement of the
+original bags. The other two ends of the second
+tree are below \(m-b=a\) and so are the other
+two ends of the first tree. The first tree must
+therefore assign \(a\) to \(b\) at gap \(g\).
+From its bag \(O'\msum\{h-g,k-g\}\) we get
+\(a=1+\sum O'+h+k-2g\). If the other two starts
+in the second tree are \(i,j\),
+\(m=b+i+h+j+k+\sum O'-1=2a+g\)
+then gives \(i+j=2-2g\), a contradiction.
+
+For distinct classes, cancel all common largest ends
+first. If \(b\) were a largest end, the remaining ends
+in both trees would be smaller than \(b\) and than
+\(m-b\), since every such end is paired with a largest
+end in its original tree. This would contradict the
+positive difference in its folded class. Thus \(b\)
+is smaller than \(m/2\). All remaining ends after
+cancelling the largest ones are also below \(m/2\)
+by the two-end sum bound. With \(a<b\) this gives
+\[
+ \Delta A_\circ=\Delta E_\circ=\delta([b]-[a]).
+\]
+The second tree has at least one end \(b\) and the
+first tree at least one start \(b\), so the first
+has at most two ends \(b\). Thus \(\delta=1\);
+the first tree has exactly two ends \(b\), and its
+starts are \(i=b-s,\ j=b-r,\ b\), with \(r<s\)
+the two gaps ending there. Write \(t\) for its
+remaining gap. The second tree's starts are \(i,j,a\).
+Its two light ends are \(a,b+t\) on gaps \(h,k\).
+Since \(i+k\ge b\) and \(j+h\ge b\), the end \(a\)
+must be \(i+h\). Thus \(s=k=h+g\) and the
+other light end uses \(j+k=b+t\).
+
+Use \eqref{eq:marked} to the earliest end \(a\).
+The trees have common smallest-order terminal bag \(M\)
+at \(i\), read at \(i\) for \(d\ge3\) and at \(i+1<a\)
+from the first extension for \(d=2\). A possible
+starting path at \(j=i+1\) is common and subtracted.
+If \(r=h\), \(j=i+g<a\). The term at \(j\) after
+removing the smaller bag reads a second common bag \(N\)
+if \(d\ge3\). If \(d=2\), \(O'\) is empty and
+\(b=1+h+k-2g\), hence \(i=1+h-2g\ge3\).
+Therefore \(a-j=h-g>1\), and an extension reads \(N\)
+at \(j+1<a\). At the \(h,k\) poles the same two bags
+are now compared in opposite order, which contradicts
+their different first-difference exponents in
+\eqref{eq:starres}.
+
+If \(r=g\), \(j=a\). The first tree's \(g\)-terminal
+bag at \(a\) is \(L=O'\msum\{h-g,h\}\), the second
+tree's \(k\)-terminal bag there is \(N\), and its
+heavy terminal bag is \(Q\). The first truncation
+at \(a\) removes only the second tree's extension
+of \(M\) by \(h\). Comparing weight \(a\) gives
+\[
+ U_{L^0}+U_{M^h}=U_{N^0}+U_{Q^0}.
+\]
+The terms with \(d+1\) leaves give \(Q=M\msum\{h\}\)
+by the highest leaf coefficient, so \(U_{L^0}=U_{N^0}\).
+For \(d=2\), \(i-1=h-g<k\) as \(O'\) is empty.
+But at the \(k\)-pole \eqref{eq:starres} requires
+that \(P_M(-x^k)-P_N(-x^k)\) starts with positive
+term \(x^k\): \(H_k\) has positive leading coefficient
+and exponent \(2k-g-h=k\), while only the second
+center is present. This would require \(M\) to contain
+an arm of length \(k\).
+For \(d\ge3\) we have \(N=L\). Write
+\(p_\ell(x)=(1-x^{k+\ell})/(1-x^\ell)\) and
+\(p_V=\prod_{\ell\in V}p_\ell\). Equation
+\eqref{eq:starres} at \(k=g+h\) simplifies to
+\[
+ p_M/p_{O'}=p_{h-g}\,p_h+x^k .
+\]
+Set \(x=\exp(z)\) and remove the singularity at \(z=0\).
+For one factor \(p_\ell\) the first and second
+logarithmic derivatives at zero are \(k/2\) and
+\(k(k+2\ell)/12\), by the Taylor expansion of
+\(\log((\exp z-1)/z)\).
+The left ratio has arm-count difference two and length
+difference \(i-1-\sum O'=h-g\), so its second
+logarithmic derivative is \(2k(2h)/12\).
+Let \(P=p_{h-g}p_h\). Both summands on the right have
+first logarithmic derivative \(k\), so the second
+logarithmic derivative of their sum is
+\(P(1)/(1+P(1))\) times the second logarithmic derivative
+of \(P\), namely \(2k(3h)/12\).
+Equality would give \(P(1)=2\), whereas
+\((1+k/(h-g))(1+k/h)>4\). The last relocation is
+excluded, completing identification within the star shape.
+
+\section{Distinguishing the two shapes}\label{sec:cross}
+
+Assume a path and a star give the same \(X\). Their four
+branch weights, gaps, and global arm multiset then agree.
+We first exclude equal weights and then use the multiplicity
+of the least weight to organize the remaining comparisons.
+We keep the path notation \eqref{eq:pathorder}, including
+the central starts \(u,z_0\).
+
+\subsection{Four vertices of degree three}\label{sec:cubic}
+
+There are six leaves. Let \(A_\circ,E_\circ\) denote the
+forward terminal start and end bags, and \(V=[u]+[z_0]\)
+for the path, \(V=0\) for the star. By \eqref{eq:cuts},
+the first table is \((1-R)(A_\circ-E_\circ+V)\).
+The negative of the sum of the second table and its reflection is
+\((1+R)(3A_\circ-E_\circ+V)\): each outer direction is
+paired with its reverse and the central directions have
+three leaves each. Half the sum of these two expressions
+therefore gives the common signed bag
+\begin{equation}
+ 2A_\circ+RA_\circ-E_\circ+V.
+ \label{eq:cubicsigned}
+\end{equation}
+This is an unfolded identity, so in particular it also
+applies when an argument equals its own reflection.
+
+Orient the path with \(i\le j\). Put \(D=A_{\circ,S}-A_{\circ,P}\)
+for the star-minus-path difference. Equality of
+\eqref{eq:cubicsigned} gives
+\begin{equation}
+ 2D+RD=E_{\circ,S}-[p_0]-[q_0]+[u]+[z_0].
+ \label{eq:cubiccompare}
+\end{equation}
+The smallest terminal start and multiplicity agree.
+If \(i=j\), the star thus has both copies. If \(i<j\)
+and the star has no start \(j\), consider the
+coefficient at \(j\). The right side of
+\eqref{eq:cubiccompare} is at least \(-1\), and
+the left side is at most \(-2\) unless the star
+contains \(m-j\).
+Here \(m-j>i\), and if it is present with \(i\) and
+a third start \(t\), then \eqref{eq:starorder}
+gives \(j=i+t+g+h+k-1>p_0\).
+In particular the right side at \(j\) is nonnegative.
+If there are two occurrences of \(m-j\), this identity
+instead reads \(j-(m-j)=i+g+h+k-1\), so the
+corresponding two ends are strictly below \(j\).
+At \(m-j\) the left coefficient is \(4-1=3\),
+but the right coefficient is at most one: those
+two ends are strictly above their start \(m-j\),
+and \(u<m-j<j<z_0\). Thus two occurrences
+are impossible. With one occurrence the left coefficient
+at \(j\) is at most \(-1\), also impossible.
+
+The star's third start is therefore
+\(J=\sum B+\sum C+1\), by the total order.
+Here \(B,C\) each consist of one arm; in this subsection
+write their lengths as \(b,c\). Equation
+\eqref{eq:cubiccompare} gives
+\[
+ E_{\circ,S}+[u]+[z_0]=[p_0]+[q_0]+2[J]+[m-J].
+\]
+We claim \(J>\max(p_0,q_0)\). Otherwise
+\(\max(u,z_0)>\max(p_0,q_0)\) requires that one of
+\(u,z_0\) equal \(m-J\). By reversal let it be \(u\).
+Then \(u=p_0+b=m-J=p_0+q_0+k-1\),
+so \(b=q_0+k-1\) and \(J=q_0+k+c>z_0\).
+But \(z_0>q_0\) and must now equal \(p_0\), making
+\(\max(p_0,q_0)<J\). The end of the star's
+\(J\)-direction is therefore \(m-J\), since it
+strictly exceeds \(J\). The remaining choices for
+\(u,z_0\) are \(p_0,q_0,J,J\). If \(u=q_0\)
+then \(z_0=J\) and \(b=q_0-1\), contradicting
+\(u=p_0+b\) because \(p_0>1\). The reversal
+rules out \(z_0=p_0\); hence \(u=z_0=J\).
+Thus the extra star direction uses gap \(k\) and
+the other two ends are \(p_0,q_0\). The assignment
+of \(g,h\) to \(i,j\) is fixed up to equal orders
+or equal gaps: for distinct orders and gaps,
+pairing the larger ones together gives a strictly
+greater largest end. Also \(b=q_0-1\) and
+\(c=p_0-1\).
+
+The arm \(b\ge j\) exceeds every arm of either
+path terminal, whose arms have length at most
+\(j-2\). It must be in the star's \(J\)-terminal,
+because the other two star orders are \(i,j\) and
+their arms have the same bound. Its other arm is
+then \(c\) by order. The four remaining arms are
+split into pairs of sums \(i-1,j-1\). This grouping
+is unique up to swapping equal orders or equal
+lengths: distinct choices for the pair of sum
+\(i-1\) either share one arm and force equality of
+the other, or are disjoint and require equal sums.
+
+At \(\lambda=0\), \eqref{eq:single} at the common
+weight counts precisely the terminal \(f\)'s.
+If the two small terminal bags are matched with
+their gaps, the extra star term is positive.
+The only other possibility is \(i=j\), \(g\ne h\),
+and an interchange of distinct bags \(M,N\) of common
+sum \(i-1\). The difference of the small-terminal sums
+is, up to sign,
+\[
+ (x^{-g}-x^{-h})(1/D_M-1/D_N).
+\]
+At infinity its first exponent is
+\(-((i-1)+a+\min(g,h))\), with \(a\) the smallest
+arm of these two distinct pairs. This follows by
+factoring out the common \(x^{i-1}\) from the
+denominators and comparing reciprocal expansions in
+\(1/x\). The exponent's absolute value is smaller than
+\(b+c=2i+g+h-2\), because \(a\le i-2\) and the
+larger gap is positive. Thus this difference cannot
+equal \(f(k,\{b,c\})\). This excludes the cubic pair.
+
+\subsection{Equal branch degrees above three}\label{sec:allequalcross}
+
+Write \(d+1\) for the common branch degree, \(d\ge3\).
+Let \(D,F_0\) be the star-minus-path folded terminal
+start and end bags. The total leaf count is \(4d-2\),
+and either direction of the center gap has \(2d-1\)
+leaves. From \eqref{eq:fold},
+\begin{equation}
+ (2d-1)D-(2d-3)F_0=\overline{[u]}+\overline{[z_0]}.
+ \label{eq:equalfold}
+\end{equation}
+The two trees share a smallest terminal start, so after
+cancellation \(D\) has positive mass at most two and
+negative mass at most one. If the two displayed
+classes differ, each requires \(D\equiv d-1\bmod(2d-3)\).
+For \(d\ge4\) no value between \(-1\) and \(2\)
+satisfies this. For \(d=3\), the two values must be
+\(2,-1\) in some order, by the positive and negative
+mass bounds. In the negative class
+\((F_0)_s=-2\), so both path ends \(p_0,q_0\)
+lie in the class of the only uncancelled path start,
+the larger terminal start \(j\) after orienting \(i\le j\).
+Since \(q_0>j\), \(q_0=m-j\). But then
+\(j=u+k+\sum C>p_0\) and \(q_0>j>p_0\),
+so \(p_0\) is in neither position of that class.
+Hence \(\overline{[u]}=\overline{[z_0]}\), and \(u=z_0\)
+because \(u+z_0<m\). In \eqref{eq:equalfold} all other
+coordinates have \(D=0\) by congruence and the mass
+bounds, so \(D=F_0=\overline{[u]}\).
+
+We record the unfolding and the marked comparison here,
+as they will be used again with unequal weights.
+If \(u=z_0\) and \(D=F_0=\overline{[u]}\), then
+\(i,j,p_0,q_0<u<m/2\). Each star bag has any two
+members summing to less than \(m\), so only its
+largest folded value \(u\) can use the large
+representative \(m-u\). The largest end strictly
+exceeds the largest start; thus the extra start
+is \(u\) and the extra end is \(m-u=u+k\).
+The other intervals match \(i,j\) with \(p_0,q_0\)
+at gaps \(g,h\), up to identical orders or gaps
+by the maximum-end rule. For the path a marked
+component omitting an internal vertex has order
+at most \(n-u\): the first outside piece is at
+most \(p_0-1\) or \(q_0-1\), an arm at either
+inner vertex is shorter than \(u\), and the
+opposite piece has order \(n-u\). In the star,
+if the center is omitted the largest possible
+order is at most \(u+k-1=n-u\), the extra
+terminal-direction size. Any central arm is
+shorter than that bound because \(n=2u+k-1\)
+and the extra direction of order \(u+k-1\) lies
+outside any such arm together with the center.
+Therefore at every weight \(s<u\), both
+normalized marked products have precisely the
+two small terminal factors \eqref{eq:marked}.
+The extra terminal cannot be lost in that range.
+
+Here are the consequences when the two small
+terminals each have \(d\ge3\) arms. If \(i<j\),
+read the smaller bag at \(i\), remove its known
+factor, and read the other at \(j\). If \(i=j\)
+and \(g=h\), the differences of the two small
+\(f\)-sums must add to the nonzero extra star
+term. By \eqref{eq:inv} the difference of the
+small sums has reflection multiplier
+\((-1)^{d+1}x^{i+g-1}\), while the extra term's
+exponent is \(u+k-1\), impossible.
+If \(i=j\) and \(g<h\), from weights \(i,i+1<u\)
+the product gives the sum of the two \(U_{A^0}\)'s
+and the sum of the \(U_{A^1}\)'s over gaps
+greater than one. For the second sum, add back
+\(dy_1\) times the first sum. If \(g=1\) this
+gives the individual \(h\)-bag by extension and
+then the other bag by subtraction.
+
+If \(g>1\), the same two homogeneous terms also
+recover the union of both bags. This argument
+works for any \(d\ge2\). Let \(b_s\) count the
+arms in that union of length at least \(s\).
+The sum of the two original one-cut counts
+with a distinguished side of order \(s\) is
+\(b_s+b_{i-s}\). For the extended spiders it is
+\(b_s+b_{i+1-s}\) plus the known contribution
+of two additional unit arms. These formulas
+count both choices for equal splits. For
+\(1\le s\le i-1\) their differences give all
+successive differences in the \(b_s\)'s, and
+\(b_i=0\) gives them individually. For \(d\ge3\),
+the sum of the \(D\)'s follows from the original
+two-spider sum and the product from the union,
+so the unordered bags are known. If different
+bags are exchanged, their factors agree by
+bag in all weights below \(i+g\), whereas at
+\(i+g<u\) two different extensions by \(g\)
+are lost. Equality would identify those
+extensions and hence the original bags.
+Thus the bag-gap pairs are the same in all
+the surviving cases. The terminal \(f\)-sum
+is read at \(\lambda=0\) in \eqref{eq:single};
+the star's extra positive summand contradicts
+equality. This completes the case of common
+degree \(d+1\).
+
+\subsection{The multiplicity of the least branch weight}\label{sec:least}
+
+We give two more reads of the least unmatched weight
+layer of \eqref{eq:single}. Denote the sum at that
+layer by \(J_0\). At \(\lambda=0\) it gives the sum
+of \(f\)'s of the terminals of that layer. At
+\(\lambda=-1\), each present vertex contributes
+\[
+ J_i'(-1)=-1-\sum_{\ell\ \mathrm{incident\ at}\ i}
+                    \frac{x^\ell}{1-x^\ell},
+\]
+where incident lengths count both arms and gaps.
+Indeed \(T_g(-1)=-1\), \(P_M(-1)=1\), and the
+logarithmic derivative of \eqref{eq:single} at
+\(-1\) is \(1+\sum_\ell x^\ell/(1-x^\ell)\).
+The length sum determines the incidence multiset by
+comparing the smallest unmatched length. In particular
+if there are three equal light vertices, the heavy
+vertex has the same incident-length multiset in both
+trees by taking the complement in the global multiset
+of arms and double occurrences of gaps.
+
+If a current layer has only one vertex, its pole
+multiset determines \(t_i\). The only common \(t_i\)
+on the two shapes is one, so it is a matched terminal.
+After subtracting that vertex, a second singleton
+layer would identify a second terminal. More generally,
+once two terminals have been matched we can subtract
+their subset contributions (they are nonadjacent).
+At the next least weight a singleton layer cannot match,
+since the path has only internal vertices left and the
+star has a center and a terminal left. A two-vertex
+layer cannot match either, since at zero the star has
+a positive terminal contribution and the path has none.
+
+For a comparison with a single terminal on one side
+of a given layer and two terminals on the other, write
+\begin{equation}
+ f(g,M)=f(g,N)+f(k_0,L),\qquad k_0<g.
+ \label{eq:onetwo}
+\end{equation}
+The minimum exponent at zero gives the unique largest
+gap \(g\) and the other gap \(k_0<g\).
+All displayed bags have the same arm count \(d\).
+At infinity the order \(i\) of \(M\) is the
+unique minimum of the orders of \(N,L\), by
+the common leading signs and coefficients.
+If \(N\) has this order then \eqref{eq:inv}
+makes \(L\)'s end equal \(i+g\).
+Indeed the difference \(f(g,M)-f(g,N)\) has the
+reflection multiplier of the \(g\) terms, and equals
+the nonzero \(L\) term.
+
+Suppose the least unmatched layer has two vertices,
+either initially or after one terminal is matched and
+removed. By positivity at zero both sides have a
+terminal, except that having neither would make the
+star layer a singleton center. If both have exactly
+one terminal, their individual \(f\)'s match the
+terminals. Removing their contributions from the
+layer would compare a singleton internal vertex
+to a singleton center, impossible. If both have two
+terminals, this is the initial layer. The gaps are
+identified by poles, with no cancellation by the
+constant leading coefficient at zero in each
+evaluation \(P_M(-x^s)\). Across distinct gaps
+the residues identify the bags, and for equal gaps
+the sum-and-product argument does so. Then the two
+matched terminals give the contradiction already
+noted. If the path has two terminals and the
+star one, the center gives a pole of higher order
+when gaps repeat. For distinct gaps, \eqref{eq:onetwo}
+shows that the only path poles are at \(g,k_0\),
+one of which is the star terminal gap \(g\);
+the third center pole cannot be cancelled.
+
+It remains that the path gives terminal \(M\) and
+one internal bag \(B_1\), while the star gives
+\(N,L\) in \eqref{eq:onetwo}. The internal vertex
+must supply the star pole at \(k_0\); its other
+gap can only be \(g\), because any other gap
+creates an additional pole or a double pole.
+Then
+\[
+ T_g(P_M-P_N)=T_{k_0}P_L-\lambda T_gT_{k_0}P_{B_1}.
+\]
+At \(-x^{k_0}\) the residue gives
+\(L=B_1\msum\{g-k_0\}\).
+Substitution and cancellation give
+\[
+ P_M-P_N=(1+\lambda)P_{B_1}
+    \left(\frac{x^{g-k_0}}{1-x^{g-k_0}}
+                 -\frac{x^g}{1-x^g}\right).
+\]
+The derivative at \(-1\) gives
+\(M=C_1\msum\{g-k_0\},N=C_1\msum\{g\}\),
+by uniqueness of the length sum after moving the
+two explicit terms to the opposite sides.
+Substitution then yields \(C_1=B_1\).
+Consequently \(L=M\), the light starts on the
+star are \(i,z=i+k_0\), and the two light
+events at \(z\) give \((0,-1)\), while the
+path light terminal does not end until \(i+g>z\).
+
+We show that the other terminal directions cannot
+compensate this difference. If a matched terminal
+was subtracted earlier, remove its forward and
+reverse intervals in these tables too. Otherwise
+the two trees each have one heavier terminal.
+Let its gaps be \(l\) on the path and \(t\) on
+the star, and \(c_0\) the central path gap.
+The common gap multiset gives
+\(\{l,c_0\}=\{k_0,t\}\).
+If \(c_0=k_0\) then \(l=t\).
+If \(c_0\ne k_0\), the internal vertex with
+gaps \(g,k_0\) must be on the other side of
+the path, giving \(c_0=g,l=k_0,t=g\).
+
+Before or at \(z\) the remaining path terminal
+of gap \(g\) has not ended. Any other terminal
+start before \(z\) must occur on both sides with
+the same arm count, because the earliest such
+start precedes any unremoved end and all possible
+central or reverse starts. Here and in what
+follows a reverse start on the star exceeds the
+other two ends; on the path the reverse and
+central bounds follow from \eqref{eq:pathorder}.
+When these heavier starts are matched, their
+intervals can be subtracted if \(l=t\).
+If \(l=k_0<t=g\), the path interval ends first.
+An end before \(z\) cannot match: the star has
+no event, and a central start from that side
+is later than its outer end. An end at \(z\)
+would give first coefficient \(-1\) against zero.
+If its end is later, neither end affects the
+comparison at \(z\).
+
+After these cancellations, a path central start
+from a removed terminal could occur at or before
+\(z\). It would be the only possible central
+start there, and it has positive first coefficient
+with no matching event on the star. If both
+heavier starts were absent before \(z\), the
+first table at \(z\) requires that both occur there
+or neither. With neither the second table differs
+by \(-1\); with both the star's heavier terminal
+must have one more arm than the path's, say
+\(e+1\) versus \(e>d\). The normalized marked
+products are available at \(z\) on both sides,
+because the path outer ends exceed \(z\) and
+the star's first end is \(z\).
+The common low-degree terminal \(M\) has the
+same terms except for its extension by \(k_0\),
+present on the path and lost on the star. Thus
+the weight-\(z\) equality says
+\[
+ U_{\text{path heavier terminal}}+U_{M^{k_0}}
+ =U_{N^0}+U_{\text{star heavier terminal}} .
+\]
+The star's \(e+1\) leaf term is the only one
+of that leaf number and is nonzero in the
+lowest \(v\)-degree of the corresponding \(Z\).
+This is impossible.
+
+Finally suppose an initial singleton was matched and
+the remaining least layer has three vertices.
+After removing the matched terminal, \eqref{eq:onetwo}
+describes the path's remaining terminal versus the
+two remaining star terminals. Remove both
+directions of the matched terminal from the cut tables.
+If \(N\) has order \(i\), the other star start is
+\(j=i+g-k_0<i+g\) and its end is \(i+g\),
+as shown using \eqref{eq:inv}. The star's first
+extra event is the start \((1,d)\) at \(j\).
+If \(L\) has order \(i\), the first extra event
+is at \(\min(j,i+k_0)<i+g\), with \(j>i\)
+the order of \(N\), and is
+\((1,d)\), \((-1,-d-1)\), or \((0,-1)\) as
+the start, the end, or their coincidence occurs.
+If the path has an extra event before its surviving
+terminal end, its first such event is the central start
+on the side of the removed terminal. The central start
+on the surviving side follows the surviving terminal
+end, and the undeducted outer reverse start follows
+the central start on the removed side by the central
+gap plus the total arm length at the other internal
+vertex. The first central start has \(w_0+d>d\)
+leaves, where \(w_0\) is the removed terminal weight
+and the internal vertex has weight \(d-1\). The
+surviving star reverse starts are later than the other
+surviving forward ends. Thus the first extra events
+cannot match.
+This excludes an initial least weight of
+multiplicity one or two. By the equal-degree
+arguments it cannot have multiplicity four,
+so exactly three branch vertices have the
+least weight.
+
+\subsection{The heavier path vertex is terminal}\label{sec:heavyend}
+
+There are three vertices of degree \(d+1\) and one
+of degree \(D_0+1\), with \(D_0>d\ge2\).
+Call them light and heavy respectively. Suppose
+the heavy path vertex is terminal. We first put
+the heavy star vertex at a terminal as well.
+The common heavy incidence multiset from
+Section~\ref{sec:least} gives a common heavy end
+\(e\), the heavy arm sum plus one and its gap.
+Write \(a,a'\) for the heavy starts on the path
+and star. The light path terminal has bag \(M\),
+start \(i\), gap \(g\), and end \(b=i+g\).
+At zero the light layer gives \eqref{eq:onetwo}
+for the two star light terminals.
+
+If \(N\) has order \(i\), the other star start
+is \(j=i+g-k_0\), and, after removing the
+common start \(i\), the first light difference is
+\((1,d)\) on the star at \(j<b\).
+If \(L\) has order \(i\), let \(j>i\) be the
+order of \(N\) and \(z=i+k_0\). The first light
+difference is at \(\min(j,z)<b\) and equals
+\((1,d),(0,-1),(-1,-d-1)\) on the star,
+as \(j<z,j=z,j>z\), respectively.
+If \(a=a'\), the heavy direction agrees and can
+be subtracted in full. Before and at the first
+light difference only a path central start
+from the heavy side might match, and its leaf
+count exceeds \(d\). The surviving star
+reverse starts are later than the other light
+end, and the path light reverse start is later
+than the heavy-side central start.
+
+If \(a\ne a'\), neither can be before the first
+light difference: the earlier of them would be a
+positive unmatched start, and \(e\) and any
+central start on that side would be later.
+At the first light difference, the only
+compensating event can be a heavy start in
+one tree. The only possible pair is \(j>z\),
+with the star end and star heavy start cancelling
+at \(a'=z\) and \(D_0=d+1\), while \(a>z\).
+Equality of \(e\) then makes the path heavy
+gap shorter than the star heavy gap. From the
+common gaps and the star light gaps \(g,k_0\),
+the remaining star gap is \(t>k_0\), and the
+path heavy and central gaps are \(k_0,t\).
+Thus \(e=z+t\).
+
+At the next possible difference \(\min(a,b,j)\),
+no reverse start precedes the relevant other
+forward ends or central starts, by
+\eqref{eq:pathorder} and \eqref{eq:starorder}.
+The central starts are later than \(b,e\)
+on their respective sides. The path has a
+heavy start at \(a\) or light end at \(b\)
+or both; the star can only start a light
+terminal at \(j\). Matching requires \(a=b<j\)
+with the path's two events cancelling. Since
+\(a=e-k_0=i+t\), this gives \(t=g\).
+
+Put \(r=j-i>k_0\). Reflect the three terms of
+\eqref{eq:onetwo} by \eqref{eq:inv} and cancel
+their common sign and the factor \(x^{i+g-1}\).
+Subtracting the original equation gives
+\[
+ (1-x^r) f(g,N)=(x^{k_0-g}-1) f(k_0,L).
+\]
+This and the original equation yield successively
+\begin{align*}
+ D_N(1-x^{g-k_0})(1-x^{k_0})
+    &= D_L(1-x^r)(1-x^g),\\
+ D_M(1-x^{k_0})(1-x^{g-k_0+r})
+    &= D_L(1-x^r)(1-x^g).
+\end{align*}
+The second identity follows by substituting
+\(f(g,N)=(x^{k_0-g}-1)f(k_0,L)/(1-x^r)\)
+into \(f(g,M)\). Since \(g-k_0+r>\max(g,r)\),
+uniqueness of the product in length multisets
+forces \(L\) to contain \(g-k_0+r>r\), so
+\(j=i+r<2i\). The reverse start on the star
+from the \(j\) terminal is
+\(m-j-g=e+z+\sum O-1>2i\). The other two
+star reverse starts exceed \(j+g\). The path
+heavy reverse start equals the star heavy
+reverse start, and the path light reverse
+start \(m-b\) exceeds it since \(b=a<e\).
+The common heavy end \(e\) cancels. Thus
+through \(j\) the star has only the light
+start at \(j\) left, while the path can only
+have a central start whose leaf count exceeds
+\(d\). This is a contradiction.
+
+If instead the star's heavy vertex is its
+center, the light layer compares the path
+light terminal to all three star terminals.
+The leading terms at zero and infinity give
+the path light gap \(g>1\) as the unique
+longest star gap, and the path light
+order \(i\) as the unique smallest star
+terminal order. The path heavy start must
+exceed \(i\), by the first starts and their
+multiplicities in the tables.
+Let \(s\le g\) be the gap at the star's
+minimum start. Strictly between \(i\) and
+\(i+g\), the star's first event, if present,
+is made of \(r\) light starts and \(l\in\{0,1\}\)
+light ends, with \((r,l)\ne(0,0)\).
+It contributes \((r-l,d(r-l)-l)\), nonzero
+and different from the only possibility
+\((1,D_0)\) on the path. This early comparison
+precedes the first central or reverse start
+of either candidate, since each is later
+than an outer end on another direction.
+Thus \(s=g\) and there is no earlier event
+on either side. Read the common smallest
+terminal bag by the marked product in
+weight \(i\) if \(d\ge3\) and weight \(i+1<i+g\)
+if \(d=2\). Its \(f\) cancels, leaving two
+positive terms on the star. This excludes
+both heavy-star positions for a heavy
+path terminal.
+
+\subsection{The heavier vertices are internal on the path and central on the star}
+
+Place the heavy path vertex on the left
+internally, so that \(u\) in \eqref{eq:pathorder}
+is its associated central start. Here the
+path terminal arm count is \(d\) at each
+end, the star terminal arm count is \(d\)
+at each of its three ends, and the heavy
+degree is \(d+\delta+1\), where \(\delta\ge1\).
+Write \(c_0=2d+\delta-3\), and use folded
+star-minus-path terminal bags \(D,F_0\) as
+in Section~\ref{sec:allequalcross}. The total
+leaf count is \(4d+\delta-2\); the central
+directions of the path carry \(2d+\delta-1\)
+and \(2d-1\). From the second table,
+\begin{equation}
+ (c_0+2)D-c_0F_0
+ =(1-\delta)\overline{[u]}+(1+\delta)\overline{[z_0]}.
+ \label{eq:heavyfold}
+\end{equation}
+Equality of the first tables says the unfolded
+difference of terminal starts minus terminal
+ends minus \([u]+[z_0]\) is reflection symmetric.
+Its total mass is \(-2\). Thus \(D-F_0-
+\overline{[u]}-\overline{[z_0]}\) is coordinatewise
+even, and \eqref{eq:heavyfold} gives
+\begin{equation}
+ D\equiv (d-1)\overline{[u]}+(d+\delta-1)\overline{[z_0]}
+ \pmod{c_0}.
+ \label{eq:heavycongruence}
+\end{equation}
+As before \(D\) has positive mass at most two
+and negative mass at most one. Whenever
+\(c_0=2\), a coordinate outside the displayed
+classes could only be nonzero with \(D_s=2\),
+and \eqref{eq:heavyfold} would then require
+\((F_0)_s=4\), impossible with three star ends.
+We apply this observation in both the distinct-
+and equal-class cases.
+
+Suppose the two classes differ.
+For \(d\ge4\) the \(u\) residue is impossible
+with \(D_s\in[-1,2]\). For \(d=3\) it gives
+\(D_u=2,\ D_{z_0}=-1\), hence
+\((F_0)_{z_0}=-2\). Both path ends must lie
+in the latter class, and since \(q_0<z_0\)
+this requires \(q_0=m-z_0=u+k>p_0\).
+But \(p_0<u\) then precludes its lying in
+this class. For \(d=2\) the only possibilities
+are \((D_u,D_{z_0})=(1,0)\) or,
+if \(\delta=1\), \((-1,2)\).
+In the second \((F_0)_u=-2\), with the
+same contradiction by reversal.
+In the first \((F_0)_u=2,(F_0)_{z_0}=-1\).
+Let \(r=\min(u,m-u)\). The star must have
+two ends in class \(r\); both take the
+small representative by their sum bound
+(if \(r=m/2\) two ends there are already
+impossible). It also has a start in that
+class, whose associated end must be the
+third end. That start cannot be \(m-r\),
+since its end added to \(r\) would exceed
+\(m\). Thus the third end is strictly
+between \(r\) and \(m-r\). It follows that
+the path has one end in the class of \(z_0\)
+and its other end folds to a value larger
+than \(r\). If \(u=r\), then \(p_0<r\)
+must belong to the \(z_0\) class and the
+fold of \(q_0\) exceeds \(r\). But both
+\(z_0>q_0>r\) and \(m-z_0=u+k>r\),
+a contradiction. If \(u=m-r>r\), then
+\(z_0=r-k<r\), and \(q_0<z_0\) can
+neither belong to its class nor fold above
+\(r\). This settles all distinct classes.
+
+Consequently \(u=z_0\). For \(c_0\ge3\) the
+congruence excludes nonzero coordinates outside
+class \(u\), and the same holds for \(c_0=2\)
+by the \(F_0=4\) check. Since \(D\) has
+total mass one, \eqref{eq:heavyfold} gives
+\(D=F_0=\overline{[u]}\). The unfolding and
+marked comparison in Section~\ref{sec:allequalcross}
+now give two matching orders and gap assignments,
+an extra star start \(u\) with gap \(k\), and
+the comparison of two small terminal factors
+through weights \(s<u\). It uses only the
+orders, not the branch degrees. For \(d\ge3\)
+the recovery of the small terminal bags and
+the contradiction with the extra \(f\) apply
+as before: \(J_0(0)\) counts all light
+terminals on each tree.
+
+It remains to handle \(d=2\), where the small
+terminal trees by themselves are paths.
+By the heavy incidence multiset the heavy
+path internal bag is the heavy star center's
+bag plus the path outer gap on its other
+side: the heavy star center is incident to
+all three gaps, and the heavy path vertex
+to two of them. Thus, on either side used
+as the heavy one, its central start \(u\)
+is at least its outer terminal order plus
+\(g+h\). Orient the small pair now with
+\(i\le j\); thus in particular \(u\ge i+g+h\).
+Write \(\Delta f_g,\Delta f_h\) for the
+differences of corresponding small terms
+(path minus star) and \(T\) for the
+extra star bag. Then
+\[
+ \Delta f_g+\Delta f_h=f(k,T).
+\]
+If either difference were zero, the other
+would have to satisfy the reflection rule
+of the extra star terminal, which is
+impossible because its exponent \(u+k-1\)
+exceeds both \(p_0-1,q_0-1\).
+The same argument excludes \(p_0=q_0\).
+
+For \(i=j\), let \(g<h\). If \(g=1\),
+the extension at \(i+1\) determines the
+\(h\)-terminal, contradicting the nonzero
+difference there. If \(g>1\), the one-cut
+differences of the two marked coefficients
+give the union of the two pairs, as proved
+above. A multiset of four numbers has at
+most one unordered grouping into two
+pairs of equal sum (its smallest must
+pair with its largest). Thus the distinct
+pairs are exchanged. Let \(\ell\) be
+their smallest arm. Their \(f\)-sum
+difference has initial exponent \(\ell-h\)
+at zero and first exponent
+\(-(i-1+\ell+g)\) at infinity, by the
+same expansion as in the cubic case.
+Therefore \(\ell-h=-k\) and
+\(i-1+\ell+g=u-1\), contradicting
+\(u\ge i+g+h\).
+
+For \(i<j,\ g>1\), the first extension
+determines the \(i\)-terminal, deducting its
+common competing path of order \(j\) if
+\(j=i+1\). Thus \(g=1\), so \(p_0=i+1<q_0\).
+Reflect the equation for \(\Delta f_g+\Delta f_h\)
+and solve using \eqref{eq:inv}:
+\begin{align*}
+ \Delta f_g&=\frac{x^{u+k-1}-x^{q_0-1}}
+                   {x^{p_0-1}-x^{q_0-1}}f(k,T),\\
+ \Delta f_h&=\frac{x^{p_0-1}-x^{u+k-1}}
+                   {x^{p_0-1}-x^{q_0-1}}f(k,T).
+\end{align*}
+At zero these formulas put the first
+different arm length at \(h-k\ge1\) on
+the \(h\) side and at \(1+q_0-p_0-k
+=j-i+h-k\) on the unit-gap side.
+Indeed a nonzero difference of
+reciprocals of the arm products starts
+at the smallest differing arm length,
+then multiplication by \(x^{-r}-1\)
+lowers the exponent by the gap \(r\).
+On the latter side the marked numerator
+is the common order-\(i\) path; its
+denominator cannot first differ before
+one more than the first different arm
+length, since \(Q_\ell,Q_{\ell'}\)
+agree through weight \(\min(\ell,\ell')\).
+Thus the first difference of that
+factor is in weight at least
+\(j+h-k+1>j+1\).
+Since \(j+1<q_0<u\), read the first
+extension of the \(h\)-terminal through
+weight \(j+1\), obtaining equal bags and
+a contradiction. This finishes the case
+of a heavy star center.
+
+\subsection{The heavier path vertex is internal and the heavier star vertex is terminal}
+
+Keep the heavy path vertex at the left internal position.
+The path bags \(A,B,C,E\) have respectively
+\(d,D_0-1,d-1,d\) arms.
+In the star let \(O\) be the center bag and \(Q\) the
+heavy terminal bag, with gap \(t\), start \(a=1+\sum Q\),
+and end \(e=a+t\). Let \(M,N\) be its light terminal
+bags on gaps \(\alpha,\beta\). By the incidence and
+length reads,
+\[
+ \{\alpha,\beta,t\}=\{g,k,h\},\qquad
+ Q\msum\{t\}=B\msum\{g,k\},
+\]
+where gap braces denote multisets. The light layer of
+\eqref{eq:single} gives
+\begin{equation}
+ T_gP_A+T_hP_E+\lambda T_hT_kP_C
+ =T_\alpha P_M+T_\beta P_N+\lambda^2T_gT_kT_hP_O .
+ \label{eq:finalres}
+\end{equation}
+At zero this reads the sum of the two light terminal
+\(f\)'s on each side. The two trees therefore share the
+largest light gap and the smallest light order, each
+with its multiplicity, by the leading terms at zero
+and infinity. The star heavy start must be strictly
+later than this smallest light order, by the first
+cut table.
+
+We first restrict the options for \(t\).
+At \(\lambda=-x^s\), for a distinct gap \(r\),
+\[
+ \lambda T_r=
+ \begin{cases}
+ (1-x^r)/(1-x^{r-s}),& r>s,\\
+ -x^{s-r}(1-x^r)/(1-x^{s-r}),& r<s.
+ \end{cases}
+\]
+The limits as \(x\to0\) are \(1,0\), respectively,
+while every \(P_V(-x^s)\) tends to one. With repeated
+gaps the star center has the corresponding repeated
+pole, so only \(h=k\ne g\) can match that pole order
+on the path. Its leading pole comparison gives
+\(P_C=\lambda T_gP_O\) at \(-x^k\), so \(g>k\).
+The largest light gap must still be \(g\) on the star,
+giving \(t=k\).
+
+For distinct gaps and \(t=h\), compare poles at \(-x^h\)
+after multiplying by \(1/T_h\). The limits of the
+left and right residual values at zero are
+\(1+\ind{k>h}\) and \(\ind{g>h}\ind{k>h}\),
+which disagree. For \(t=k\), the pole at \(-x^k\)
+gives \(P_C=\lambda T_gP_O\) after cancelling
+the common \(\lambda T_h\), so again \(g>k\).
+For \(t=g\), the pole at \(-x^g\) gives
+\(P_A=\lambda^2T_kT_hP_O\). Thus \(g<k,h\),
+and equality of the largest light gap forces \(g<k<h\).
+
+\paragraph{The case \(t=k\).}
+The comparison \(P_C=\lambda T_gP_O\) at \(-x^k\)
+gives \(C=O\msum\{g-k\}\) by the single-bag
+evaluation rule. The incidence multiset gives
+\(Q=B\msum\{g\}\). By the full arm multiset,
+the sum of the two path light starts exceeds
+the sum of the two star light starts by \(k\).
+As the minimum and its multiplicity are shared,
+the starts are \(x_0,y\) and \(x_0,y-k\), with
+\(x_0<y-k\).
+
+Suppose the gaps at \(x_0\) differ, and call the
+shorter one \(s\) and the longer one \(r\).
+After the common start \(x_0\), the first possible
+subsequent position is \(\min(x_0+s,y-k,a)\).
+It precedes the first central or reverse starts
+of either tree, since each is later than some
+forward end. If the path gap is shorter,
+the path has a light end or no event there,
+the star only starts or no event, and at
+least one event occurs. If the star gap is
+shorter, the path has no event. In the star
+the only way to get a zero pair is a light
+end and a heavy start together with no
+other start, so \(a=x_0+s<y-k\) and \(D_0=d+1\).
+Write \(z=x_0+s=a\). The star heavy end is
+\(z+k\). If \(y-k<z+k\), the star's next
+event is a light start at \(y-k\), while
+the path's next event is at
+\(\min(x_0+r,y)\), an earlier or concurrent
+end or a later event, since \(y>y-k\).
+If \(y-k\ge z+k\), compare \(z+k\) and
+\(x_0+r\). Up to their minimum no central
+or reverse start occurs: the completed
+star short direction reverses only after
+the other ends, and the path central and
+reverse starts are after the ends on their
+respective sides. The path other light
+start is later than \(z+k\). Thus the ends
+must coincide. Their leaf counts differ,
+and a simultaneous star light start would
+change even the first table. No such
+comparison is possible.
+
+If the gaps at \(x_0\) are equal, subtract
+that interval in both directions. The
+remaining path outer start is \(y\).
+If a path event precedes \(y\), the first
+such event is the central start on the side
+of \(x_0\). The other central start follows
+\(y\), and the remaining reverse outer start
+follows the central start on the side of
+\(x_0\). The star first remaining start is
+\(\min(a,y-k)<y\). To match it, the path
+central start must occur there. It has
+more than \(d\) leaves, and a double
+star start would differ in the first
+table, so it matches the heavy start
+\(a<y-k\) with the same leaf count.
+Its length is \(k=t\), so both directions
+of these intervals can also be subtracted.
+Now each tree has just one interval and
+its reverse, for the same gap and
+forward leaf count \(d\), with starting
+points \(y,y-k\). The reverse leaf count
+is strictly greater than \(d\). The first
+event determines whether the forward or
+reverse direction starts there, or both.
+If only the reverse direction starts, subtract
+its start and the gap from \(m\)
+to get the forward start. Thus the two
+different forward starts cannot agree.
+
+\paragraph{The case \(t=g\).}
+Here \(g<k<h\), \(Q=B\msum\{k\}\), and
+\begin{equation}
+ a=1+\sum B+k,\qquad e=a+g,\qquad
+ u-a=i+g-k-1 .
+ \label{eq:finalsize}
+\end{equation}
+If \(i\le j\), the path has a light end
+at \(p_0=i+g\), its first end. The star's
+light gaps exceed \(g\), so neither light
+end has occurred by \(p_0\).
+If the heavy star start occurred before
+\(p_0\), at its first occurrence there are
+only light starts available to compare,
+which cannot match a heavy start. Thus
+no heavy end has occurred by \(p_0\).
+The path event at \(p_0\) is
+\((-1,-d-1)\) or \((0,-1)\) while the
+star has only possible starts. Hence \(j<i\).
+
+The light star starts are \(j,y\) with \(y>j\).
+Its first light gap is greater than one.
+Both trees have no end through \(j+1\),
+and the cut tables at \(j+1\) give identical
+possible light starts, without a heavy
+start. Indeed any new start on the path
+has count \(d\) and there is at most one.
+The marked coefficients give the same
+light terminal bag \(E\) at \(j\): use
+weight \(j\) if \(d\ge3\), or the
+extension at \(j+1\) if \(d=2\), subtracting
+the common possible starting path.
+If the star gap there were \(h\), cancellation
+in the \(f\)-sum would force \(g=k\).
+Thus the star first light gap is \(k\),
+and the other light bag \(W\) is on \(h\).
+The \(f\)-sum gives
+\[
+ f(h,W)= f(g,A)+(x^{-h}-x^{-k})/D_E .
+\]
+At infinity the two summands on the right
+have the same leading sign, with absolute
+coefficient one and exponents
+\(-(i-1)\) and \(-(j+k-1)\).
+Putting \(z=j+k\), this gives \(i\ne z\)
+and \(y=\min(i,z)\); otherwise the
+leading coefficient at infinity is two.
+
+If \(i>z\), at \(z\) the star ends
+its first light direction and starts its
+second, giving \((0,-1)\). Neither
+the path's \(i\) start nor its \(j\)
+end has occurred, since \(q_0=j+h>z\).
+An earlier star heavy start is impossible
+through this range, and a concurrent
+heavy start changes the first coefficient
+to one. Thus \(y=i<z\).
+The path and star light starts now
+cancel in both tables, and the remaining
+light star end \(i+h\) exceeds \(q_0>z\).
+
+If \(p_0<z\), the first path end
+cannot match a star start or absence
+of events. If \(p_0>z\), the star's
+end at \(z\) must be cancelled by
+its heavy start at \(a=z\) with
+\(D_0=d+1\). Then \(e=z+g>p_0\).
+The next path event is an end at
+\(\min(p_0,q_0)\), whereas the next
+star ends \(e,i+h\) are later. The
+reverse of its first light direction
+also starts after those two ends.
+Thus these cases are excluded.
+
+If \(p_0=z\), the first ends agree,
+so \(a>z\). Now \(i=j+k-g\) and
+\eqref{eq:finalsize} gives \(u-a=j-1>0\).
+Through \(\min(a,q_0)\) neither path
+central start occurs: \(u>a\) and
+\(z_0>q_0\), and each reverse outer
+start is later than the opposite
+central start. The star's first
+light direction reverses after
+\(i+h>q_0\), the second after
+\(e>a\), and the heavy direction
+after \(i+h\). Thus the path can
+only end at \(q_0\) and the star
+can only start at \(a\), with
+opposite first coefficients.
+This rules out the final pair of
+shapes.
+
+\section{Completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The chromatic polynomial reduction and the generalized
+degree data in Section~\ref{sec:data} show that any
+competitor is a tree with the same four branch degrees.
+Its reduced shape is a path or a star.
+Section~\ref{sec:path} identifies the path against a
+path and Section~\ref{sec:star} identifies the star
+against a star. For different shapes,
+Section~\ref{sec:cross} first excludes four equal
+degrees and then shows there must be three equal light
+degrees and one heavier degree. The heavier vertex
+on the path can only be internal or terminal, and
+on the star can only be central or terminal.
+All four combinations have been excluded. The
+competitor is therefore isomorphic to \(T\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:six}]
+For up to three branch vertices use
+\cite[Corollary 1.2]{three}. The new case of four
+branch vertices is Theorem~\ref{thm:main}. In
+any tree with at least two vertices, the degree
+sum shows that the number of leaves is
+\(2+\sum_{\deg(v)\ge3}(\deg(v)-2)\). Thus at
+most six leaves implies at most four branch
+vertices; the additional case in this leaf
+range consists precisely of six-leaf trees
+with four vertices of degree three. The
+one-vertex tree is determined by its order.
+\end{proof}
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and is responsible for the
+mathematical claims and the choice of sources.
+OpenAI Codex was used for symbolic exploration,
+exact computational checks, proof review, and
+manuscript drafting and editing. Finite checks
+were used during proof development. The arguments
+above use identities and comparisons valid for
+all the stated degrees and lengths.
+
+\begin{thebibliography}{99}
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{mmw}
+J.~L. Martin, M. Morin, and J.~D. Wagner,
+\emph{On distinguishing trees by their chromatic symmetric functions},
+J. Combin. Theory Ser. A \textbf{115} (2008), 237--253.
+\href{https://doi.org/10.1016/j.jcta.2007.05.008}{doi:10.1016/j.jcta.2007.05.008}.
+
+\bibitem{wyz}
+Y. Wang, X. Yu, and X.-D. Zhang,
+\emph{A class of trees determined by their chromatic symmetric functions},
+Discrete Math. \textbf{347} (2024), 114096.
+\href{https://arxiv.org/abs/2308.03980v3}{arXiv:2308.03980v3}.
+
+\bibitem{three}
+Carptopus,
+\emph{Trees with three branch vertices are determined by their chromatic symmetric functions},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{crew}
+L. Crew,
+\emph{A note on distinguishing trees with the chromatic symmetric function},
+Discrete Math. \textbf{345} (2022), 112682.
+\href{https://arxiv.org/abs/2106.04417v1}{arXiv:2106.04417v1}.
+
+\bibitem{apmwz}
+J. Aliste-Prieto, J.~L. Martin, J.~D. Wagner, and J. Zamora,
+\emph{Chromatic symmetric functions and polynomial invariants of trees},
+Bull. Lond. Math. Soc. \textbf{56} (2024), 3452--3476.
+\href{https://doi.org/10.1112/blms.13144}{doi:10.1112/blms.13144}.
+
+\bibitem{liutang}
+R.~I. Liu and M. Tang,
+\emph{Generalized degree polynomials of trees},
+\href{https://arxiv.org/abs/2411.18972v2}{arXiv:2411.18972v2}, 2026.
+
+\bibitem{tang}
+M. Tang,
+\emph{On the chromatic symmetric functions of trees},
+Ph.D. thesis, University of Washington, 2026.
+\href{https://hdl.handle.net/1773/57462}{hdl:1773/57462}.
+
+\bibitem{davis}
+Solved conjectures project,
+\emph{Recognizing trees after long subdivisions}, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/}
+{Project website}.
+
+\bibitem{atwell2}
+C. Atwell,
+\emph{Chromatic Symmetric Reconstruction at the Unique-Largest-Cut Boundary},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25238794}{doi:10.5281/zenodo.25238794}.
+
+\bibitem{atwell4}
+C. Atwell,
+\emph{Logarithmic Fringe Extraction in Chromatic Symmetric Tree Reconstruction},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25240991}{doi:10.5281/zenodo.25240991}.
+
+\bibitem{atwell5}
+C. Atwell,
+\emph{Higher-Order Fringe Extraction and Compensation Rigidity in Chromatic Symmetric Tree Reconstruction},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25241750}{doi:10.5281/zenodo.25241750}.
+
+\bibitem{atwellmult}
+C. Atwell,
+\emph{Multiplicity and Degree Constraints in Chromatic Symmetric Tree Reconstruction},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25292693}{doi:10.5281/zenodo.25292693}.
+
+\bibitem{crewspirkl}
+L. Crew and S. Spirkl,
+\emph{A deletion--contraction relation for the chromatic symmetric function},
+European J. Combin. \textbf{89} (2020), 103143.
+\href{https://arxiv.org/abs/1910.11859}{arXiv:1910.11859}.
+
+\end{thebibliography}
+
+\end{document}

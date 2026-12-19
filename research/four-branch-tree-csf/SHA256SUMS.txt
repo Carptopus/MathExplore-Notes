@@ -1,0 +1,2 @@
+fd485f9cc9e9d6b02b924aa32a5220b8b7d75fb262fc4bf3cbc67ab1a0c80c43  four-branch-tree-csf.pdf
+df932ef5f9470c92b0e7cbe64d751c29c158f4e6648f99993956fd90ff9b2966  four-branch-tree-csf.tex
