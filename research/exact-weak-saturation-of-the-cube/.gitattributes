@@ -1,0 +1,3 @@
+exact-weak-saturation-of-the-cube.tex -text
+exact-weak-saturation-of-the-cube.pdf binary
+verify_bounds.py -text

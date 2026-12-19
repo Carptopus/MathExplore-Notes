@@ -1,0 +1,1901 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\wsat}{wsat}
+\newcommand{\cube}{Q_3}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title{The weak saturation number of the cube in complete graphs}
+\author{Carptopus}
+\date{19 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that any spanning subgraph of \(K_n\) that weakly saturates the
+three-dimensional cube has at least \((7n-1)/4\) edges when \(n\ge9\).
+Together with the known upper bound, this gives
+\(\wsat(K_n,Q_3)=\lfloor(7n+2)/4\rfloor\), the formula conjectured by
+Ferudun. Four linear constraints per edge and an exchange of edges
+reduce the existence of a counterexample to one whose initial
+constraints have exactly one independent relation, supported on an
+initial \(K_{2,3}\). Giving the edges of a larger complete bipartite
+subgraph for free yields equality in a relative edge budget. We rule
+out a minimal equality instance by analysing its witnesses up to the
+first of three specified events.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are simple and undirected. A spanning subgraph \(G\) of \(K_n\)
+is weakly \(\cube\)-saturated if its missing edges can be added one at a
+time so that each addition completes a copy of \(\cube\). Copies are
+subgraphs and may have extra edges on their vertex sets. We call the
+chosen copy in an addition its \emph{witness}, and the edge added its
+\emph{output}. The minimum initial edge count is denoted
+\(\wsat(K_n,\cube)\). We allow \(G\) to contain copies of \(\cube\) initially.
+If an initial graph must be \(\cube\)-free, one can repeatedly remove
+an edge of an existing cube until no cube remains, and then restore the
+removed edges in reverse order before following the original sequence.
+The two conventions therefore yield the same minimum.
+
+Morrison and Noel asked for \(\wsat(K_n,\cube)\) in 2016
+\cite{mn}. Earlier work determined the small values and established a
+four-vertex extension using seven edges \cite[eqs.~(3)--(4)]{carptopus}.
+See also \cite[\S\S7--8]{saha} for work on orders 9 through 11 and discussion of
+the linear method. Ferudun \cite[Theorems~1.2--1.4 and Corollary~1.5]{ferudun}
+records the values through order 13 and gives the general lower bound
+\((5n-7)/3\) for \(n\ge8\), improving the lower bound from the general
+combinatorial result of Terekhov and Zhukovskii \cite{tz-combinatorial}.
+Ferudun's Conjecture~1.6 states the formula in the following theorem.
+
+\begin{theorem}\label{thm:main}
+For every \(n\ge9\), every weakly \(\cube\)-saturated spanning subgraph
+of \(K_n\) with \(m\) edges satisfies \(4m\ge7n-1\). Consequently,
+\[
+ \wsat(K_n,\cube)=\left\lfloor\frac{7n+2}{4}\right\rfloor
+ \qquad(n\ge9).
+\]
+For \(n\le7\) the value is \(\binom n2\), and for \(n=8\) it is \(15\).
+\end{theorem}
+
+The lower bound for \(n\ge9\) is the main result here. The upper bound
+comes from \cite[eq.~(4)]{carptopus}, and the exceptional value at
+\(n=8\) comes from \cite[Theorem~1]{carptopus}. The small orders
+\(9\le n\le13\) are covered again by the general argument, and the
+formula gives the values at all orders from \(n=14\) onward. The limit
+of \(\wsat(K_n,\cube)/n\) is \(7/4\).
+
+The proof starts with an explicit linear representation, then uses
+the order of the additions to locate the one possible dependence.
+The representation uses four scalar constraints per edge. For the
+general multiple-edge and polymatroid approaches, see
+\cite[Lemma~3.2]{tz-rank} and
+\cite[Definitions~3.6--3.7, Theorem~3.8 and Corollary~5.6]{terekhov}.
+The exchange of private edges used below also appears in the public
+notes of \texttt{@mattdax} \cite{mattdax}. Those notes apply the exchange
+to a game with a free clique and a different edge budget. Here it is
+used both in the original graph and in games with two kinds of
+multipartite free subgraph.
+
+\section{The linear representation}
+\label{sec:linear}
+
+Take the field \(\mathbb F\) of rational functions over \(\mathbb Q\) in independent
+vertex labels. For a label \(t\) put
+\[
+ x_t=(1,t,t^2)^\mathsf T,\qquad
+ y_t=(1,t,t^3)^\mathsf T,\qquad
+ p((a,b,c),(d,e,f))=(ae-bd,be-cd,ce-af).
+\]
+On the twelve-dimensional space
+\(V=(\mathbb F^3\otimes\mathbb F^3)\oplus\mathbb F^3\) let
+\(T(M,h)=(-M,h)\). Write \(U_t\) for the span of
+\[
+ (x_t\otimes z,p(x_t,z)),\qquad
+ (z\otimes y_t,-p(z,y_t)) \qquad(z\in\mathbb F^3).
+\]
+The two tensor subspaces intersect on the line of \(x_t\otimes y_t\).
+Since \(p(x_t,y_t)=0\), \(U_t\) is the graph of a linear map on their
+sum and has dimension five. The variable at vertex \(i\) is
+\(v_i\in V/U_i\). For the oriented edge \(ij\) put
+\[
+ D_{ij}=(U_i+TU_j)^\perp\subseteq V^*,\qquad
+ \ell(v_i)=\ell(Tv_j)\quad(\ell\in D_{ij}).
+\]
+The equations are independent of representatives, and changing the
+orientation replaces \(\ell\) by \(\ell\circ T\).
+
+For distinct \(i,j\) the tensor projections of \(U_i\) and \(U_j\)
+intersect in the span of \(x_i\otimes y_j,x_j\otimes y_i\), as is seen
+by extending each pair of vectors in the two tensor factors to a
+basis. The lifts of these tensors agree in \(U_i\) and \(TU_j\).
+Thus \(\dim D_{ij}=4\). For \(U_i,U_j\) the differences of the lifts
+have last coordinates \(2p(x_i,y_j)\) and \(-2p(x_j,y_i)\).
+Their first two entries in that summand are respective nonzero
+multiples of \((1,i)\) and \((1,j)\). Hence \(U_i\cap U_j=0\).
+
+Two further ranks used below are
+\begin{equation}\label{eq:cert-ranks}
+ \begin{aligned}
+ D_{ij}\oplus D_{k\ell}\oplus D_{rs}&=V^*
+ &&\text{for six distinct labels},\\
+ \dim(U_i+U_j+TU_k)&=11
+ &&\text{for three distinct labels}.
+ \end{aligned}
+\end{equation}
+For the first identity the specialization and matrix in
+Appendix~\ref{app:linear} suffice. For the second, \(D_{ik}\) and
+\(D_{jk}\) are four-dimensional subspaces of the seven-dimensional
+annihilator of \(TU_k\). The appendix gives a specialization with
+sum of dimension seven, by taking the annihilator of the generator
+matrix of \(U_i+U_j+TU_k\). These specializations certify generic
+ranks. A nonzero generator minor at the specialization allows
+elimination with denominators that are nonzero there, so the stated
+null-space ranks also hold over the rational function field.
+
+\paragraph{Four-cycles and cubes.}
+In a bipartite graph, view one side as rows and the other as columns.
+The variables for these roles are the row classes \(v_i\bmod U_i\)
+and column classes \(Tv_j\bmod TU_j\). A common \(P\in V\) gives a
+solution by taking its classes in the relevant quotients. Two rows,
+or two columns, determine \(P\) when such a common value exists.
+On a four-cycle the sixteen edge equations are independent. In a
+relation among them, the two incident functionals must cancel at
+each vertex in this row--column convention. The opposite edges then
+carry the same functional up to sign. Their \(D\)'s have zero
+intersection by the first identity of \eqref{eq:cert-ranks}, with
+a third disjoint edge used there. The solution space thus has
+dimension \(28-16=12\) and consists of common values \(P\).
+
+In a cube with one edge missing, take the two opposite faces
+perpendicular to the missing edge. The faces determine common
+values \(P,P'\) using the bipartition of the whole cube. On each
+of the three surviving edges between them, the equation says that
+the corresponding \(D\) annihilates \(P-P'\). Thus \(P=P'\),
+which gives the missing edge's equations as well. The solution space
+has dimension twelve, and the eleven edges give \(56-12=44\)
+independent equations. The twelve edges of the full cube have
+a four-dimensional relation space whose projection to the four
+coordinates of any one edge is an isomorphism.
+
+\paragraph{The complete graph.}
+Choose two rows and two columns. The resulting four-cycle determines
+\(P\). Each remaining vertex can first be used as a column in a
+four-cycle with both original rows and one known column. Every
+vertex can then be used as a row with two known columns and an
+original row other than itself. This is possible for \(n\ge8\).
+Finally the column classes of the two original rows are obtained
+using two other rows and one known column. Each vertex now has both
+roles, so \(P-TP\in U_i\) for all \(i\). Since two \(U_i\)'s
+intersect trivially, \(P=TP\). Conversely every fixed vector of
+\(T\) gives a solution. These vectors form a three-dimensional space
+that injects into the variables on any set of at least two vertices.
+
+For an edge set \(E\), write \(R(E)\) for its equation space and
+\(\mathcal D(E)\) for its space of relations (the kernel of the map
+from the direct sum of the four-dimensional edge spaces to the
+equation space). Adding an output preserves rank. In particular an
+initial graph with \(m\) edges that saturates \(K_n\), \(n\ge8\),
+satisfies
+\begin{equation}\label{eq:rankbound}
+ 4m\ge7n-3.
+\end{equation}
+For any prefix of additions, its relation space is the direct sum
+of the initial relation space and the four-dimensional relation
+spaces of its witnesses. Indeed, in reverse output order eliminate
+the coordinates on each output using the witness that supplied it.
+No earlier witness uses that edge, and projection to it is
+an isomorphism.
+
+\paragraph{A six-edge relation.}
+For a \(K_{2,3}\), regard the two vertices on the smaller side
+as rows. At each column the two functionals must cancel. The two
+edge spaces intersect in a line by \eqref{eq:cert-ranks}; each
+of the resulting three lines lies in the common annihilator of the
+two \(U_i\)'s, which has dimension two. Any two lines are independent
+by four-cycle independence. The relation space has dimension one,
+and the relation is nonzero at all six edges. In particular two
+different such edge sets yield independent relations.
+
+\section{Sparse prefixes and the first complete bipartite subgraph}
+\label{sec:absolute}
+
+If \(4m<7n-1\), \eqref{eq:rankbound} and integrality leave the
+cases \(n=4k+1,\ m=7k+1\) and \(n=4k+2,\ m=7k+3\).
+In the first case add a vertex with two initial edges to old
+vertices. After completing the old clique, these two edges can
+be extended to all its remaining edges. For each missing edge
+at the new vertex, use its two known neighbours and its intended
+third neighbour in a cube with four further old vertices. These
+exist in a clique of order at least seven. This reduces both cases
+to \(n=4k+2,\ m=7k+3\), where the initial relation space has
+dimension exactly one. We work with that budget throughout this
+section.
+
+\paragraph{Private-edge exchange.}
+Suppose a target edge set is reached as early as possible over
+initial graphs with the same budget and all successful addition
+orders. Each edge used in exactly one witness up to that time must
+belong to the target. If the edge is an output outside the target,
+omit its step and execute it after the target. If it is an input,
+it is initial. Exchange it with the output of its witness and omit
+that step. After reaching the target, recover the removed input by
+using that cube. The other steps of the prefix are still available
+because no other witness of the prefix
+needs it. This is the private-edge exchange of \cite{mattdax}.
+It applies to a family of targets, and to a game with free edges,
+provided the exchanged edge is paid. It applies separately to any
+target reached at the same minimum time.
+
+\paragraph{Sparsity at a vertex.}
+At each vertex \(o\) form the family of triples of its neighbours in
+the witnesses so far, keeping multiplicities. Call \(o\) sparse
+if every nonempty subfamily of \(q\) triples uses at least \(q+2\)
+neighbours. A full saturation sequence must lose sparsity.
+For its \(\binom n2-m\) witnesses sparsity would give
+\(8(\binom n2-m)\le n(n-3)\), whereas
+\(4m=7n-2\) and \(3n^2-15n+4>0\) for \(n\ge10\).
+
+\begin{lemma}\label{lem:extend}
+In a sparse prefix, let \(W\) be a nonempty vertex set for which
+\(G[W]\) has minimum degree at least two and at least \(2|W|-4\)
+edges. If \(q(W)\) denotes the number of witnesses contained there,
+then
+\[
+ \dim\mathcal D(E(G[W]))\le4q(W)+1,\qquad e(G[W])\le2|W|-1.
+\]
+The same statement holds for any graph equipped with a family of
+witnesses for which all vertices are sparse and whose four-dimensional
+relation spaces sum directly with codimension at most one in its
+relation space. In that setting
+one may also start with a subgraph on \(W\) satisfying the same degree
+and edge assumptions and use the induced graph on \(W\) in the
+conclusion.
+\end{lemma}
+
+\begin{proof}
+If the relation bound fails, the direct sum of all witness relation
+spaces contains a relation supported on \(G[W]\) that uses some
+witness outside \(W\). This follows by intersecting with that
+direct sum, which costs at most one dimension. Add all vertices
+of its nonzero witness components. Every newly added vertex has
+at least six neighbours in their union. Indeed, if it has \(a\)
+witness occurrences and \(d\) different neighbours there, then
+\(a\le d-2\) by sparsity, and \(3a\ge2d\) because every edge there
+must cancel. Repeat until the relation bound holds, which it does
+for the full graph. Write \(v,e,q\) for the final vertex, edge and
+witness counts. The fixed space of \(T\) gives rank at most \(7v-3\).
+Summing sparsity, using minimum degree at least two, gives
+\[
+ 4(e-q)\le7v-2,\qquad 8q\le2e-2v,
+ \qquad\text{hence } e\le 2v-1.
+\]
+If \(t>0\) new vertices were added, at least
+\(\max(3t,6t-\binom t2)\ge2t+4\) edges meet them. The inequality
+follows from the second term for \(t=1,2,3\) and the first for
+\(t\ge4\). The starting edge bound would then give \(e\ge2v\).
+This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:bip-sparse}
+In an absolute sparse prefix, a bipartite subgraph \(H\) of minimum
+degree at least two on \(v\) vertices with \(e\ge2v-4\) edges
+satisfies \(4(e-q)\le7v-11\), where \(q\) is the number of witnesses
+contained in \(H\).
+\end{lemma}
+
+\begin{proof}
+Fix its colouring and let \(B\) consist of all edges on its vertex
+set between opposite colours. There are at most three same-colour
+edges by Lemma~\ref{lem:extend}. In a cube the same-colour edges for
+this colouring form the cut of the vertices where the given
+colouring differs from the cube's own colouring.
+A nonempty cut has at least three edges, with equality only for
+a vertex star. For a smaller cut side of size \(2,3,4\) there are
+at most \(1,2,4\) internal edges, respectively, giving cut sizes at
+least \(4,5,4\). Two witnesses using a same-colour edge would
+therefore repeat the same triple at the centre of that star.
+There is at most one such witness. Its four-dimensional component
+projects injectively onto any edge of that star. By
+Lemma~\ref{lem:extend}, the relation space on \(B\) has dimension
+at most \(4p+1\), where \(p\) witnesses lie in \(B\).
+The omitted witness, if present, costs four dimensions on projection.
+The common-value solution space has dimension at least twelve.
+Thus, writing \(f=e(B)\), we obtain
+\[
+ 4(f-p)\le7v-11,\qquad 8p\le2f-2v.
+\]
+Consequently \(3(f-2v)\le-11\) and \(f\le2v-4\). So \(B=H\).
+\end{proof}
+
+\paragraph{Two \(K_{2,3}\)'s in a sparse prefix.}
+Any nonempty union of witnesses with \(v\) vertices and \(e\) edges
+has \(e\le2v-1\), either by Lemma~\ref{lem:extend} or by its
+starting edge threshold. Hence its witness count \(p\) satisfies
+\(4p\le v-1\). If a nonzero sum of the relations of these \(p\)
+witnesses (each component nonzero) is supported on at most \(s\)
+edges, then \(12p\ge2e-s\). Also \(8p\le2e-2v\), and it follows that
+\(e\ge3v-s\) and \(v\le s-1\).
+If two \(K_{2,3}\)'s occur, some nonzero combination of their
+relations lies in the direct sum of witness spaces, of codimension
+one. Here \(s\le12\), so \(p\le2\). One witness cannot suffice,
+since its relation would use all twelve cube edges, and no
+\(K_{2,3}\) is a subgraph of a cube. Two witnesses must share at
+least six edges. In a cube five vertices support at most five
+edges, as follows by deleting three vertices and counting their
+at most two internal edges. Thus \(v\le10\). Their common edge
+graph has maximum degree two by sparsity. If \(v=8\), the needed
+intersection is at least nine edges, which is impossible on
+eight vertices of maximum degree two. If \(v=9\), the intersection
+would be a two-regular bipartite graph on seven vertices, again
+impossible. If \(v=10\), at least six common edges are needed
+since the relation has at most twelve single-occurrence edges.
+The intersection is a six-cycle, and the union is bipartite.
+Its 18 edges give at least \(72-(70-12)=14\) relations. There
+are at most two witnesses on these vertices, since
+\(4q\le v-1\) also holds for witnesses in the induced graph,
+by summing sparsity and using \(e(G[W])\le2v-1\).
+Lemma~\ref{lem:extend} allows only nine relations, a contradiction.
+
+\subsection{The first failure of sparsity}\label{sub:failure}
+
+Take a minimal subfamily of triples at a first failure of sparsity
+at \(o\). It contains the last witness. Write \(k\) for the number
+of neighbours and \(t\) for the number of triples. Deleting any
+member leaves a sparse family, so \(t=k-1\) and each deletion
+leaves all \(k\) neighbours. The last output is private to its
+witness in this family and is not incident with \(o\).
+
+We use the following construction whenever two same-side vertices
+of any witness have no third common neighbour in the current
+graph. This holds in particular in the absence of a \(K_{2,3}\).
+The triples are distinct because each pair of a triple has a unique
+common neighbour other than \(o\), and two of the resulting
+pair vertices force the vertex opposite \(o\). The same
+argument shows that two witnesses sharing a full three-edge
+star coincide.
+
+Write \(N\) for the \(k\) neighbours, and \(l\) for the number
+of distinct pairs in the triples. Every subfamily of \(s\)
+triples uses at least \(2s\) pairs. Connect triples sharing a pair.
+Each proper connected subfamily can be ordered by successively
+using an old pair. It uses at most \(s+2\) coordinates, and exactly
+that many by sparsity. Each triple after the first introduces
+one coordinate and two pairs. The only triangles in the pair
+graph are the triples themselves, by induction on the last new
+coordinate. Thus a proper connected family uses \(2s+1\)
+pairs. Different connected components use disjoint pair sets.
+If the whole family is connected, omit a triple so that the
+remaining family is connected, then insert the omitted triple
+last. It introduces at least one pair, since it is a new
+triangle. In particular \(l\ge2t=2k-2\).
+
+The formal union consists of the centre, the \(k\) singletons
+\(N\), one vertex per pair (the set \(P\)), and one per triple
+(the set \(D\)). Edges join sets differing by one element.
+It has \(v_0=1+k+l+t=2k+l\) vertices and
+\(e_0=k+2l+3t=2v_0-3\) edges. Each pair has a unique actual
+vertex. Different pairs cannot have the same label, since then
+their vertex and \(o\) have at least three common neighbours.
+A triple vertex cannot have a label in \(N\), since it would
+give one of its pair vertices and \(o\) a third common
+neighbour. Triple vertices can coincide only for disjoint
+triples, since a coordinate shared by two such triples would
+otherwise have a third common neighbour with their common
+opposite vertex. Each of the pairs of vertices to which this
+argument applies lies on the same side of one of the cubes.
+No vertex other than the centre itself has the centre's label.
+
+First identify equal labels in \(D\), losing \(L\) vertices
+and no edges. Next identify pair vertices with singletons or
+triple vertices. Denote the resulting label sets by \(A,B\)
+with sizes \(a,d\), and put \(r=a+d\). The total number of
+identifications is \(R=r+L\). Any edge lost in the second
+identification has exactly two copies, with endpoints in
+\(A\cup B\). Let \(u,z',w'\) count the doubled edges of
+types \(AA,AB,BB\), and set \(\beta=u+z'+w'\) and
+\(\delta=2R-\beta\). The image minus the output, \(J^-\),
+has \(2|V(J^-)|-4+\delta\) edges and minimum degree at least two.
+
+We have \(u\le a\), since a pair vertex has only two
+singleton neighbours. A vertex of \(B\) that is the image
+of \(j\) triples has at most \(j\) doubled edges to \(A\).
+If two such edges to \(x,y\in A\) used the same triple, the
+two pair vertices of labels \(x,y\) would have three common
+neighbours given by the centre, that triple vertex and the
+shared coordinate of their pairs. Thus \(z'\le d+L\).
+Among the at most \(d+L\) triples mapping to \(B\), the
+incidences to any \(p_0\) pair vertices number at most
+\(d+L+p_0\), since the shadow of \(s\) such triples has at least
+\(2s\) pairs, and the omitted pairs each use an incidence.
+Selecting \(A\cup B\) or just \(B\) gives
+\begin{equation}\label{eq:duplicates}
+ 2w'+z'\le d+L+r,\qquad 2w'\le2d+L,\qquad
+ 2\delta\ge r+2L.
+\end{equation}
+The bounds on \(z'\) and \(2w'\) still hold if \(L\) is
+replaced by the number of identifications mapping to \(B\).
+
+\paragraph{Small values of \(\delta\).}
+If \(\delta\le3\) and \(L\ge1\), then \(r\le4\), and
+\(2(r+L)-\binom r2\le3\) forces \(r=0,L=1\).
+If \(L=0\) and \(r\ge4\), then \(\delta\ge2a-u\ge a\).
+For \(a=0\), \(w'\le d\) gives \(\delta\ge d\).
+For \(a=1\), \eqref{eq:duplicates} gives
+\(\beta\le(1+3d)/2\), leaving only \(d=3,z'=3,w'=2\).
+Two adjacent labels of \(B\) cannot have a common doubled
+neighbour \(x\in A\), since one of their cubes would contain both
+the pair vertex labelled \(x\) and a pair with coordinate
+\(x\), which repeats a label there. This excludes \(a=1\).
+For \(a=2\), \(u\le1\) forces \(u=1,z'=w'=d\).
+Then \(3d\le2d+2\), but \(d=2\) cannot have \(w'=d\).
+For \(a=3\) one needs \(u=3,z'=w'=d\), so \(d\le3\)
+and \(d=3\) is the only positive size allowing \(w'=d\).
+The three triples mapping to \(B\) share three distinct
+pairs pairwise, and thus use four coordinates. Indeed, the
+third triple must contain both coordinates that occur in
+just one of the first two, and one of their common
+coordinates. By minimality of failure this is the whole
+family. Its image has \(1+4+6+3-6=8\) vertices, so all
+its cubes use all eight. This is impossible in the absolute
+game, since its two earlier witnesses need at least nine
+vertices by the edge bound and their maximum common degree
+of two. It is also impossible for ordinary witnesses (defined
+below) if the image contains at least six core vertices.
+
+In the applicable cases \(\delta\le3\) therefore gives
+\(R\le3\), \(\delta\ge R\), and equality at \(R=3\)
+requires a triangle of doubled edges. The exceptional six
+identifications just considered do not occur for \(\delta\le2\).
+Any positive \(R\) gives \(\delta\ge2\).
+
+\paragraph{Projection of relations.}
+Before the identifications between the two sides, the
+expanded bipartite graph has distinct labels on each side
+and a twelve-dimensional space of common-value solutions.
+Project its relations to relations on the image by
+combining the coordinates on repeated edges after applying
+the appropriate orientation change. A kernel vector is
+supported on both copies of doubled edges. If the doubled
+edges form a forest, so does their bipartite expansion, and
+leaf equations force zero. For \(R\le3\) the only other
+case is a triangle, expanding to a six-cycle. Along that
+cycle a relation gives a single functional up to sign,
+annihilating both \(U_i\) and \(TU_i\) at the three labels.
+The tensor component vanishes since the three \(x_i\)
+span \(\mathbb F^3\). The remaining component annihilates
+the images of \(p(x_i,z)\), which span \(\mathbb F^3\),
+so it vanishes too. This proves injectivity also when the
+output is deleted, since that edge is not doubled.
+
+\begin{lemma}\label{lem:no-failure}
+In the absolute game every prefix with no \(K_{2,3}\) is sparse.
+\end{lemma}
+
+\begin{proof}
+Suppose the first failure occurs in such a prefix. Construct
+\(J^-\) as above, and let \(f\) be the number of edges of
+the preceding graph on \(W=V(J^-)\) outside \(J^-\).
+Lemma~\ref{lem:extend} applies since \(\delta\ge0\), giving
+\(\delta+f\le3\) and thus \(R+f\le3\).
+
+Call a witness on \(W\) additional if it is outside the
+selected \(t-1\) earlier witnesses, and let \(j\) count these.
+At most \(R\) labels have multiple copies. All other vertices
+of \(N\) are independent in \(J^-\). An independent triple
+in a cube lies on one side, since a nonadjacent opposite-side
+pair consists of antipodes and has no third vertex
+independent of both. The three pairs in an independent
+triple drawn from \(N\) have their two common neighbours
+within the witness. Since each pair has \(o\) as a common
+neighbour in the prefix, all three vertices must be
+adjacent to \(o\) in the witness. This overfills the
+capacity at \(o\), where the \(t-1=k-2\) earlier witnesses
+already use the \(k\) neighbours.
+
+If \(f_N\) extra edges have both ends in \(N\), an additional
+witness contains at most \(2+f_N\) single-copy vertices of
+\(N\), by discarding one endpoint per extra edge.
+At a single-copy pair vertex its degree in the full image
+is two plus its multiplicity in the family. At a single-copy
+triple vertex its degree is three and its multiplicity is
+one. Subtracting the \(t-1\) earlier contributions leaves
+at most four occurrences at these vertices, one for each
+of the three pairs and the triple of the last witness.
+The centre has no capacity except from its incident extra
+edges. Counting those endpoints gives
+\[
+ (6-R-f_N)j\le4+2(f-f_N).
+\]
+If \(j\ge2\) this implies \(R+f\ge4\).
+
+An additional witness wholly in \(J^-\) cannot use \(o\).
+A single-copy triple vertex there would force the witness
+whose full three-edge star it uses, by uniqueness in the
+full prefix. It can use at most two single-copy pair vertices.
+The only residual capacity is at the three pairs of the
+last witness, and at least one of these is incident with
+the missing output. If that pair vertex has several copies
+it has already been excluded from the single-copy count.
+This bound uses sparsity for the subfamily consisting of
+the selected earlier witnesses and the additional one,
+counting only neighbours in \(J^-\). The total available
+positions number at most \(2+2+R\le7\), a contradiction.
+Thus the possible additional witness uses an extra edge,
+on which its relation space projects with rank four.
+Lemma~\ref{lem:extend} bounds the relation space on \(J^-\)
+by \(4(t-1)+1\). But the bipartite expansion and projection
+give at least
+\[
+ 4(e_0-1)-7(v_0-L)+12
+ =4(t-1)+l-2k+4+7L\ \ge\ 4(t-1)+2
+\]
+relations, as required.
+\end{proof}
+
+\subsection{An initial complete bipartite subgraph}
+
+\begin{lemma}\label{lem:initial-biclique}
+If the reduced counterexample exists, one with the same
+order and budget contains an initial \(K_{2,3}\).
+\end{lemma}
+
+\begin{proof}
+Minimize the first occurrence of a \(K_{2,3}\) over all
+such graphs and sequences. Suppose it occurs at step
+\(p+1>0\), with last witness \(Z_*\) and the new \(K_{2,3}\)
+as target. For \(p=0\) the exchange would put all twelve
+edges of \(Z_*\) into the target. For \(p>0\) the first
+\(p\) witnesses form a sparse union with \(v\) vertices and
+\(e\) edges, by Lemma~\ref{lem:no-failure}. At most
+\(11+5=16\) edges occur once there, since each is in
+\(Z_*\) or the target, and the output is new. Hence
+\[
+ 8p\le2e-2v,\qquad e\le2v-1,\qquad 12p\ge2e-16,
+\]
+giving \(4p+1\le v\le2p+8\) and \(p\le3\). At a vertex
+outside both \(Z_*\) and the target, every edge must occur
+at least twice. Sparsity would then require at least four
+witnesses there. So \(v\le8+3=11\) and \(p\le2\).
+
+If \(p=1\) the two cubes share at least nine edges, since
+their symmetric difference lies in the target. With seven
+common vertices the common edges are the nine left after
+deleting a vertex of either cube. The vertex of \(Z_*\)
+outside the first cube must attach to the three incomplete
+vertices. Its two known adjacencies yield a \(K_{2,3}\)
+with the two common neighbours that those two vertices
+already had. With eight common vertices the common graph
+is connected or has an isolated vertex, by the cube cut
+bound in Lemma~\ref{lem:bip-sparse}. In the latter case
+the degrees uniquely determine the other edges. In the
+connected case the bipartitions agree. Two distinct cubes
+on that bipartition omit distinct perfect matchings of
+\(K_{4,4}\) and differ by at least two edges in each
+direction. A known edge of \(Z_*\) outside the first cube
+joins antipodes there, giving an earlier \(K_{2,3}\).
+
+Now let \(p=2\) with earlier witnesses \(X,Y\). Their
+intersection has maximum degree two. Eight union vertices
+would require at least nine common edges by the sparse
+edge bound, and nine would require a two-regular bipartite
+graph on seven common vertices. For \(v=10\) the common
+edges form a six-cycle, a path on six vertices or a
+four-cycle with an isolated edge. For \(v=11\),
+\(12p\ge2e-16\) gives \(e\le20\), so the common edges
+form a path on five vertices or a four-cycle and an isolated
+vertex. In the connected cases the union is bipartite.
+There are at most two witnesses on these vertices
+(\(4q\le v-1\) by the sparse induced edge bound).
+Lemma~\ref{lem:bip-sparse} gives \(4(e-2)\le7v-11\),
+impossible for \(v=10,e\ge18\) or \(v=11,e=20\).
+
+In the remaining cases each common face vertex has two
+private spokes, one in each cube, where a private edge is
+in exactly one of \(X,Y\). A common off-face vertex has
+at least four private edges, and an unshared vertex has
+three. Write the target parts \(A_0,A_1\) and \(B_0,B_1,B_2\)
+with output \(A_0B_0\). Any old vertex outside \(Z_*\)
+must have all its private edges in the target. It lies in
+\(\{A_1,B_1,B_2\}\), and a \(B\)-vertex there must be on
+the common face. If \(v=11\), all three are outside
+\(Z_*\), so each of \(B_1,B_2\) has spokes to \(A_0,A_1\).
+The spokes of each cube have distinct ends. This would
+give two common off-face vertices, whereas there is one.
+
+For \(v=10\) let \(xy\) be the common opposite edge. If
+both \(B_1,B_2\) are outside \(Z_*\), the spokes match
+them to the two \(A\)'s, which are \(x,y\), in opposite
+orders in the two cubes. Let \(C,D'\) denote the other
+face vertices. The remaining ten private edges, after
+labelling the remaining vertices, are the paths
+\[
+ x-u-v-y,\qquad y-u'-v'-x,\qquad u-C-u',\qquad v-D'-v'.
+\]
+At most \(A_1B_0\) from this list can lie in the target.
+All the other edges of the list must be in \(Z_*\). But
+the odd cycles \(x-u-C-u'-v'-x\) and \(y-u'-C-u-v-y\)
+share only \(u-C-u'\), so an edge at \(x\) or \(y\)
+cannot break both.
+
+The remaining possibility outside \(Z_*\) is \(B_1,A_1\)
+up to relabelling. The spokes at \(B_1\) go to \(A_0,A_1\),
+so \(A_1\) is an unshared vertex of an opposite face.
+Its neighbours in that face, \(B_0,B_2\), are one
+endpoint of \(xy\), say \(x\), and the other unshared
+vertex of that face. At least one of \(y\)'s four private
+edges lies outside \(Z_*\), so \(y\) is in the target.
+As \(y\) differs from \(A_1,B_0,B_1,B_2\), it equals
+\(A_0\). In the opposite four-cycle containing \(A_1\)
+and \(xy\), the vertices \(A_1,y\) are opposite and have
+both neighbours \(B_0,B_2\). Thus the output \(yB_0\)
+was already present, the final contradiction.
+\end{proof}
+
+\section{Equality with a free multipartite core}\label{sec:relative}
+
+We give the edges of a core for free and count only the other,
+\emph{paid}, edges. Vertices outside the core are called exterior.
+The two types of core are I, a \(K_{a,b}\), and II, a
+\(K_{a,b,1}\). In type II the singleton \(\xi\) can play
+either of the two roles. Both ordinary parts have size at least
+five. Denote the number of exterior vertices by \(t_0\).
+
+On the core of type I the equation solutions are parametrized
+by a common value \(P\in V\). This follows from four-cycles
+with two vertices in each part. In type II the edges at \(\xi\)
+also require \(P-TP\in U_\xi\), since four-cycles determine its
+column class using one part and its row class using the other.
+These conditions suffice since the common values give all
+the edge equations. The projection of \(U_\xi\) to the
+last three coordinates is surjective, by the two sets of
+generators. For example at \(\xi=1\) the two images of
+the maps \(z\mapsto p(x_\xi,z)\) and \(z\mapsto p(z,y_\xi)\)
+are distinct planes, and together span. Hence
+\(U_\xi\cap\{P:TP=-P\}\) has dimension two and the type II
+core has solution space of dimension five. The final clique
+has solution space of dimension three. It follows that the
+paid initial edge count \(m_0\) satisfies
+\begin{equation}\label{eq:relative-budget}
+ 4m_0\ge7t_0+c,\qquad c=9\ \text{in I},\quad c=2\ \text{in II}.
+\end{equation}
+All uses of an edge relation in the relative game mean that
+the equations are restricted to the solution space of the
+free edges. On any subset of paid initial edges involving
+only \(v\) exterior vertices, their rank is at most \(7v+c\).
+Discard the other exterior variables and use the
+three-dimensional fixed solutions on the remaining variables.
+
+By Lemma~\ref{lem:initial-biclique} the reduced counterexample
+would give equality in type I. Indeed, take the initial
+\(K_{2,3}\), count its edges as free and increase its two
+parts with new core vertices. The six formerly paid edges
+account for \(24\) scalar equations, and
+\(4m-24=7(n-5)+9\). After the original sequence, the new
+core vertices can be absorbed into the clique one at a time,
+each having two neighbours in the original opposite part.
+The same enlargement of either ordinary part is possible in
+both types of equality instance.
+
+Choose an equality instance of either type with the fewest
+exterior vertices. The free enlargement can be used before any
+change of roles below so that at least five ordinary vertices
+remain in each part. The paid initial equations are independent
+in the relative system. There can initially be at most
+two paid core edges in type I and none in type II by the
+rank bound with \(v=0\). In either type, two initial paid
+edges from a vertex to vertices playing the same core role
+are impossible because the eight equations have rank at most seven,
+since giving that vertex the opposite role (one quotient
+value of dimension seven) satisfies them. In particular the
+type I initial paid core edges form a matching.
+Relative relations in a prefix can be expanded uniquely in
+the witness relation spaces, restricted to their paid
+coordinates. This is the reverse-output elimination as
+before, with independent paid initial equations and an
+isomorphism onto each paid output.
+
+\begin{lemma}\label{lem:no-free-face}
+In the initial graph of a minimal equality instance, an
+executable cube has no complete free face.
+\end{lemma}
+
+\begin{proof}
+Suppose a cube can be completed from such a face. Colour it
+to align the face with the core roles. In type II any singleton
+vertex of the face gets its role from the other three, and the
+side without the singleton determines the common value.
+In type I either pair of same-side face vertices does so.
+Use the core's chosen orientation for its common value \(P\).
+Among the opposite four vertices let \(r\) be core vertices,
+of which \(a\) align with the face's colouring, counting
+\(\xi\) as aligned. Let \(g\) of the opposite face edges
+be free, and let \(b'\) be the number of free spokes.
+In I, \(b'=a\). In II a spoke involving \(\xi\) can
+be free even if its other endpoint is an ordinary
+misaligned core vertex. The rank \(d'\) of added
+compatibility conditions on \(P\) satisfies
+\[
+ d'=4(7-b'-g)-7(4-r)=7r-4(b'+g).
+\]
+Indeed the paid known edges have their full relative rank
+by initial independence. They imply the last edge, and
+the cube common value then fixes all \(4-r\) exterior
+variables while imposing precisely those conditions on \(P\).
+Each misaligned ordinary vertex \(i\) requires
+\(P-TP\in U_i\).
+
+If \(r=0\) in either type, put the four exterior vertices
+into the corresponding core parts. All seven paid inputs
+become free, and the output is free as well. By monotonicity
+the enlarged core still admits completion, and its required
+budget drops by \(28\) scalar equations. The bound
+\eqref{eq:relative-budget} forces equality, contrary to
+minimality. In type I the possible \(d'\) are \(0,7,9\)
+according as there are zero, one or at least two misaligned
+vertices, since distinct \(U_i\)'s intersect trivially.
+Modulo four the cases left are \(r=1\) with one misaligned
+vertex, \(r=3\) with at least two, or \(r=4\) with none.
+For \(r=3\) we would need \(a+g=3\). If \(a=1\),
+only the edge between the two misaligned vertices can
+contribute to \(g\). If \(a=0\), three vertices span at
+most two face edges. For \(r=4,d'=0\) all eight edges
+are free, including the output, which is impossible.
+For \(r=1,d'=7\) there are exactly seven paid inputs.
+Promote the misaligned core vertex to the singleton of type
+II and put the three exterior vertices in their corresponding
+parts. The seven inputs and the output become free. The
+required budget decreases by \(3\cdot7+(9-2)=28\),
+so equality and monotonicity again contradict minimality.
+
+In type II the ranks are \(0\) without an ordinary
+misalignment and \(2\) with one, by the condition already
+present at \(\xi\) and the trivial intersection of
+distinct \(U_i\)'s. Apart from \(r=0\), the possibilities
+are \(r=4,d'=0\), giving all free edges, or \(r=2,d'=2\).
+The latter requires two free spokes and a free edge between
+the two opposite core vertices. If \(\xi\) is not in the
+known face, a free spoke aligns its opposite vertex
+(including \(\xi\) if it is opposite). If \(\xi\) is in
+the known face, the other spoke aligns one ordinary
+vertex, and the free edge aligns the second. Either
+way there is no ordinary misalignment, a contradiction.
+\end{proof}
+
+Call a cube \emph{ordinary} if in each side of its bipartition
+no two core vertices can play the same core role. It has at
+most four core vertices, and at most two free edges.
+With four core vertices the free edges form a matching. With
+three core vertices two free edges can occur only at the
+type II singleton.
+
+Now minimize, over equality instances of the fixed minimal
+exterior order and their sequences, the time of the first of
+the following events.
+\begin{enumerate}
+\item A \(K_{2,3}\) appears with at least one paid edge.
+\item A cube with a complete free face has exactly one edge
+      missing, and that edge is paid.
+\item Three paid core edges are present in type I, or one
+      paid core edge is present in type II.
+\end{enumerate}
+The first event must eventually occur, since the clique has
+a paid edge in a \(K_{2,3}\). It is initially impossible
+because such a \(K_{2,3}\) has a relation nonzero on its paid
+edges, contradicting relative independence. The second event
+is initially impossible by Lemma~\ref{lem:no-free-face}, and
+the third by the core budget. Before any event, a pair of core
+vertices playing the same role cannot have a common neighbour
+using a paid edge, as two further common neighbours in
+the opposite core part would give event 1. In particular an
+exterior vertex has at most two core neighbours and the
+type I paid core edges form a matching throughout.
+
+Every witness completed before the event is ordinary. Otherwise
+two same-side vertices playing a common core role have two
+common neighbours in the witness. If their four edges contain
+a paid edge, event 1 occurs. Otherwise the four give a free
+face, giving event 2 before executing that witness. In an
+ordinary witness, any two same-side vertices have no third
+common neighbour before the event, since the six edges would have
+to be all free, so the two vertices would play a common core
+role. In type II distinct ordinary parts have only the
+singleton as a common free neighbour, which does not change
+this conclusion.
+
+\section{Sparsity before the first event}\label{sec:rel-sparse}
+
+\begin{lemma}\label{lem:rel-sparse}
+Every prefix strictly before the first event is sparse at
+all its vertices.
+\end{lemma}
+
+The proof occupies this section. Suppose there is a first
+failure. Use the formal family, identifications and graph
+\(J^-\) from Section~\ref{sub:failure}, which apply by
+the ordinary common-neighbour property. Here \(Z\) counts
+the actual core vertices in \(J^-\) and \(b\) its free
+edges. The output is paid, so the full family has the
+same free edges. We first bound the cost of completing
+its relation space within the preceding prefix.
+
+\subsection{Expansion and the cost of free edges}
+
+Starting at \(J^-\), if a relative relation on its paid
+edges uses a component outside the witnesses already
+contained, add the witnesses in its unique representation,
+including their actual free edges. Repeat until the paid
+relations are generated by the contained witnesses.
+Here a witness is eligible as soon as all its paid edges
+are present. Include the free edges of all such witnesses
+at each stage. A step that includes only free edges can
+also increase the witness count. The process terminates,
+since the full prefix has a unique expansion and the
+graph and witness family are finite. Each newly introduced
+paid edge, when first introduced, has to cancel between
+at least two nonzero components of the chosen relation.
+Consequently each new exterior vertex has degree at least
+six at termination, since all of its incident edges are
+paid and it is sparse. Let the terminal graph have \(w\)
+new exterior and \(z\) new core vertices, \(F\) new paid
+edges and \(f\) new free edges.
+
+For any terminal counts \(q\) of witnesses, \(v\) of all
+vertices, \(v_{\rm out}\) of exterior vertices, and
+\(e_{\rm paid},e_{\rm free}\) of the two edge types,
+the relative relation space has dimension \(4q\), by
+the terminal condition and the output pivots. Its rank
+bound is therefore \(4(e_{\rm paid}-q)\le7v_{\rm out}+c\).
+Sparsity gives
+\(8q\le2(e_{\rm paid}+e_{\rm free})-2v\). Substitute
+\(e_{\rm paid}=2(v-w-z)-4+\delta-b+F\),
+\(v_{\rm out}=v-Z-z\), and \(e_{\rm free}=b+f\) to get
+\begin{equation}\label{eq:expansion-first}
+ 3(F-2w+\delta)\le12+c-7Z+4b-z+f .
+\end{equation}
+Write \(G_w,G_o\) for the numbers of new paid edges from
+new and old exterior vertices to the core, and \(\lambda\)
+for new paid edges inside the core. Put \(G=G_w+G_o+2\lambda\).
+
+Assign each new free edge to one additional witness using
+it, where additional means outside the selected \(t-1\)
+earlier witnesses. A witness that uses a free edge has at
+least four exterior vertices adjacent to core vertices in
+that witness. For two core vertices, count the two other
+neighbours of each endpoint of the free edge. With three
+core vertices distributed \(2+1\), the three exterior
+vertices opposite the pair all meet a core vertex, and at
+most one of the two opposite the singleton misses it.
+With four core vertices all four exterior vertices meet
+the core.
+
+An additional witness avoiding \(o\) contains at most two
+exterior vertices from \(N\). If it contained three, two
+on the same side would have a third common neighbour \(o\).
+If it contains \(o\), at most two of its neighbours of
+\(o\) are in \(N\), by sparsity at \(o\). At most one of
+its distance-two vertices can belong to
+exterior \(N\), since any two such vertices would again
+have a third common neighbour \(o\). Also, if the antipode of \(o\) is in \(N\),
+none of the cube neighbours of \(o\) can be in \(N\), since
+the antipode and any such neighbour are same-side vertices
+of that cube and have \(o\) as a third common neighbour.
+Thus three exterior vertices of \(N\) in an additional
+witness must be two neighbours and one same-side vertex
+of \(o\).
+
+Each assigned free edge can now use a distinct occurrence
+of an exterior vertex adjacent to the core and outside
+\(N\), with the following possible deficiency. There can
+be two assigned free edges and three exterior vertices
+of \(N\) adjacent to the core. If \(o\) is exterior and
+does not meet the core in this witness, count the
+occurrence at \(o\) itself. If \(o\) does meet the core
+in that witness, its third neighbour there is a new
+core neighbour. It has at most two core neighbours in
+the prefix, and sparsity at \(o\) allows at most two
+additional witnesses of this form (and none if \(F=0\)).
+If \(o\) is a core vertex there is no deficiency.
+With four core vertices the two free edges are a
+matching, so \(o\) is matched to an opposite-role
+core neighbour and misses the same-role core vertex on
+the other side. The third exterior vertex in \(N\), on
+the side of \(o\), meets that missed core vertex and
+also meets \(o\) in the prefix, an impossible pair of
+same-role core neighbours. With three core vertices and
+two free edges, \(\xi\) meets both other core vertices,
+and is opposite \(o\). The third exterior vertex of
+\(N\) on the side of \(o\) already meets \(o\) in the
+prefix, so it cannot also meet \(\xi\), which shares a core
+role with \(o\). Since \(\xi\) is the only core vertex on
+the opposite side, that exterior vertex does not meet the
+core in the witness, and there are again enough positions.
+
+For old exterior vertices outside \(N\), their total residual
+sparsity capacity for these assignments is at most
+\[
+ 4+B_*+D_{\rm old}.
+\]
+Here \(D_{\rm old}\) counts the endpoints of the new paid
+edges at old exterior vertices. The term four is the
+contribution of the last witness's three pair vertices and
+one triple vertex, as in Lemma~\ref{lem:no-failure}. The
+centre has no capacity with only its old neighbours.
+For the other old exterior vertices outside \(N\), each
+identification there increases capacity by two before
+counting edge repetitions. The degree and witness
+multiplicities add, and two subtracted constants of two
+become one. Each doubled edge then costs one at each
+such endpoint. Thus \(B_*\) is twice the number of
+identifications of type \(B\) and within \(D\) at exterior
+vertices, minus the number of endpoints of doubled edges
+at exterior labels of type \(B\). Identifications of type
+\(A\) are at vertices of \(N\) and contribute nothing.
+For a new exterior vertex \(x\) with \(a_x\) occurrences,
+degree \(d_x\) and \(g_x\) core neighbours, its available
+occurrences at which it meets the core are at most
+\[
+ 3a_x-2(d_x-g_x)\le d_x-6+2g_x .
+\]
+This subtracts the at least two occurrences of each
+of its edges outside the core and uses \(a_x\le d_x-2\).
+Summing the assignments yields
+\begin{equation}\label{eq:free-charges}
+ f-z\le4+B_*+2\ind{F>0}+2F-6w+G_w-G_o-2\lambda.
+\end{equation}
+In fact the same bound holds for \(f\), by the exterior
+endpoint count. The displayed form suffices for
+\eqref{eq:expansion-first}.
+
+\subsection{The free forest on the formal family}\label{sub:freeforest}
+
+Let \(C\) be the number of vertex identifications at core
+labels, so there are \(Z+C\) formal core vertices. The
+free edges on those vertices form a forest. Orient each
+edge towards the lower set size. In type I each vertex
+has at most one descending free edge, by ordinary
+colouring in its witness. In type II the only possible
+forks of two descending edges are at copies of \(\xi\).
+A pair labelled \(\xi\) can descend to two singleton
+vertices only if \(o\) is exterior, and there is at
+most one such pair. A triple vertex labelled \(\xi\) can
+descend to two pair vertices only if neither pair has a
+core coordinate, since the triple and its coordinates
+are same-side. These two pair vertices have no descending
+free edges. Two copies of a triple labelled \(\xi\)
+use disjoint triples and cannot share these pair
+vertices. To see acyclicity, remove all triple vertices
+with at most one descending edge. Each remaining triple
+then joins two distinct isolated pair roots, neither
+joined to another remaining triple. The lower levels
+are acyclic, since their only possible fork, a pair
+labelled \(\xi\), joins singleton roots when \(o\) is
+exterior. This proves the claim.
+
+Let \(H\) be the component count of this forest (including
+isolated core vertices) and \(g\) the number of free
+doubled edges. Then \(b=Z+C-H-g\). Let \(A_0,D_0\)
+be the core label counts in \(A,B\), respectively, and
+\(L_0\) the number of identifications within \(D\) at
+core labels. Thus \(C=A_0+D_0+L_0\).
+Let \(W_c=W_{\rm paid}+W_{\rm free}\) count doubled edges
+of type \(BB\) with both labels in the core, classified
+by their status. Count the incidences from the triples
+mapping to \(B\) to the pairs in \(A\) and the exterior
+pairs of \(B\). There are at most \(d+L+a+d-D_0\)
+incidences, by the shadow bound. Each doubled \(AB\)
+edge and each doubled \(BB\) edge except for the \(W_c\)
+edges uses at least one incidence. Since \(u\le a\),
+\begin{equation}\label{eq:d-lower}
+ \delta\ge D_0+L-W_c\ge C-W_c-A_0 .
+\end{equation}
+
+We claim \(h:=Z+\delta-b\ge1\) when \(Z>0\).
+If \(D_0=0\) or \(o\) is in the core, let \(L'\) count the
+identifications within \(D\) away from \(B\). The bounds
+\(z'\le d+L-L'\), \(w'\le d+(L-L')/2\) imply
+\(\delta\ge a+2L'\). For \(D_0=0\), \(L_0\le L'\),
+so \(\delta\ge C\). If \(o\) is in the core, any core
+pair vertex is ordinary and of opposite core colour
+(\(o=\xi\) precludes such a pair). Each triple copy
+mapping to a core label in \(B\) has that same colour,
+so it is isolated in the forest. Counting \(o\) also
+gives \(H\ge1+D_0+L_0-L'\), proving
+\(h=\delta-C+H+g\ge1\).
+
+For exterior \(o\) and \(D_0\ge1\), let \(n_0\) be the
+number of core vertices in \(N\), \(p_0\) the number of
+core pair labels outside \(A\), and \(m_1\) the number of
+core triple labels outside \(B\). Thus \(Z=n_0+p_0+m_1\).
+Let \(y_1,y_2\) count formal free edges from \(P\) down
+to \(N\) with the pair label in or out of \(A\), respectively,
+and let \(t_1\) count formal free edges from \(D\) down
+to \(P\). We have \(b=y_1+y_2+t_1-g\).
+Select all triples mapping to \(B\) or to the core,
+at most \(d+L+m_1\) triples. Select the following pairs.
+\begin{itemize}
+\item All pairs in \(A\) and the exterior pairs in \(B\).
+\item core pairs outside \(A\) without a descending free
+edge, together with those meeting a core triple by a free
+edge and having a descending free edge.
+\end{itemize}
+The second group has size \(p_0-y_2+\chi\), where
+\(0\le\chi\le1\) and \(\chi>0\) implies \(n_0\ge1\).
+Indeed a pair having a free edge both ways has to be
+\(\xi\), since its triple vertex and its coordinates in
+that cube are same-side. The only pair that can have two
+descending free edges is also \(\xi\). It cannot then
+meet a core triple in any cube, since both core
+coordinates lie in every such triple. These two
+exceptions are disjoint.
+
+Every one of the \(t_1\) free incidences uses the selected
+pairs and triples. In addition to the incidences counted
+for \eqref{eq:d-lower}, only the \(g_{AB}\) free doubled
+\(AB\) edges can use one of those same incidences. Thus
+\[
+ \delta\ge D_0+L-m_1-W_c+t_1-g_{AB}-p_0+y_2-\chi.
+\]
+Writing \(g_{AA}\) for the free doubled \(AA\) edges and
+using \(g=g_{AA}+g_{AB}+W_{\rm free}\), we obtain
+\begin{equation}\label{eq:h-lower}
+ h\ge n_0-y_1+g_{AA}+D_0-W_{\rm paid}+L-\chi.
+\end{equation}
+The paid \(BB\) core edges are a matching, so
+\(D_0-W_{\rm paid}\ge1\). Since \(o\) is exterior,
+\(n_0\le2\). For \(n_0=1\) a pair in \(A\) cannot
+descend to its own label, hence \(y_1=0\). For \(n_0=2\)
+the two core coordinates have distinct ordinary roles.
+If \(y_1=2\) both pairs point to the other label, giving
+\(g_{AA}=1\). Thus \(n_0-y_1+g_{AA}\) is at least one
+when \(n_0>0\), and otherwise it is zero. This proves
+the claim, and gives \(h\ge D_0-W_{\rm paid}+L\) here.
+If \(Z=0\) we instead have \(h=\delta\ge0\).
+
+\subsection{Two bounds and a finite reduction}
+
+Set \(N_*=Z+z\) and let \(M\) bound the number of free
+edges actually used by the terminal graph. We can take
+\(\lfloor N_*^2/4\rfloor\) in type I and
+\(N_*-1+\lfloor(N_*-1)^2/4\rfloor\) in type II (take
+zero for an empty graph). Since \(b+f\le M\),
+\eqref{eq:expansion-first} gives
+\begin{equation}\label{eq:first-test}
+ 3(F-2w)+z+4Z+3h\le12+c+M .
+\end{equation}
+For the second bound, combine \eqref{eq:expansion-first}
+and \eqref{eq:free-charges}. Define
+\(\mathcal E=3\delta+7Z-4b-B_*\) and \(X=F+G-2G_w\).
+They satisfy \(X+\mathcal E-2\ind{F>0}\le16+c\).
+In fact \(\mathcal E\ge2Z+2h\), as we now show.
+
+Let \(z_c\) count doubled \(AB\) edges with core \(B\)
+endpoint, and \(w_{ee}\) count doubled \(BB\) edges
+with both endpoints exterior. By the definition of
+\(B_*\),
+\[
+ \delta-B_*=2(a+D_0+L_0)-u-z_c-W_c+w_{ee}.
+\]
+In this identity the exterior \(B\)-ends of doubled
+edges cancel the corresponding \(AB\) and mixed \(BB\)
+losses, and an exterior--exterior \(BB\) loss has two
+such ends. Put \(r_0=a-A_0\). Each core \(B\) has at
+most two \(A\) neighbours, since its pair copy has
+only two coordinates. Each exterior \(A\) label has
+at most two core neighbours. Core--core \(AB\) edges
+are either counted by \(g\) or paid. The latter
+together with \(W_{\rm paid}\) number at most two.
+Thus \(z_c\le2D_0\) and \(z_c\le2r_0+g+2-W_{\rm paid}\).
+Substituting \(b=Z+C-H-g\) and averaging those two bounds gives
+\begin{align*}
+ \mathcal E-2Z-2h
+ &=Z+2r_0+2H+2g-u-z_c-W_c+w_{ee}\\
+ &\ge Z-A_0-D_0+2H+\tfrac32g-1
+                 -\tfrac12W_{\rm paid}-W_{\rm free}.
+\end{align*}
+For \(Z>0\) the last line is nonnegative, since
+\(H\ge1\), \(Z\ge A_0+D_0\), \(g\ge W_{\rm free}\) and
+\(W_{\rm paid}\le2\). For \(Z=0\) the first line is
+nonnegative by \(r_0=a\), \(u\le a\) and \(z_c=W_c=0\).
+In particular
+\begin{equation}\label{eq:second-test}
+ X+2Z+2h-2\ind{F>0}\le16+c .
+\end{equation}
+
+Write \(I_2=1\) for type II and \(I_2=0\) for type I.
+The new paid endpoints at exterior vertices are at
+least \(6w\), so \(F\ge3w+G/2\). Also
+\(G_w\le\min(2w,G)\). Together these imply
+\(X\ge\max(2w,G,F-2w)\).
+Every new core vertex uses at least two paid edges
+in any witness containing it, with a possible
+one-edge saving at \(\xi\). In particular
+\(G\ge g_0:=\max(0,2z-I_2)\). We also have
+\begin{equation}\label{eq:lower-F}
+ F\ge6w-\binom w2+\max(0,g_0-i_0-2w),
+ \qquad
+ i_0=\begin{cases}\min(2,\lfloor z/2\rfloor)&\text{in I},\\
+                     0&\text{in II}.\end{cases}
+\end{equation}
+At least \(6w-\binom w2\) distinct paid edges meet
+the new exterior vertices. At least \(g_0-i_0\)
+edges meet new core vertices, since paid edges
+with both ends there form a matching of size at
+most \(i_0\). At most \(2w\) of these edges meet
+new exterior vertices. This gives \eqref{eq:lower-F}.
+
+\paragraph{Small free graphs.}
+If the free graph of the terminal expansion has absolute
+relation dimension at most one, the whole graph has
+absolute relation dimension at most \(4q+1\). Indeed,
+expand the restriction of any relation to its paid
+coordinates in the \(q\) ordinary witness spaces,
+and subtract the corresponding absolute cube relations.
+The remaining relation is supported on free edges.
+Lemma~\ref{lem:extend} then applies within the terminal
+graph. In particular the induced edge bound holds on
+\(V(J^-)\), so \(\delta+f'\le3\), where \(f'\)
+counts edges there outside \(J^-\). The argument
+of Lemma~\ref{lem:no-failure} now applies verbatim
+with \(f'\) in place of \(f\), using the
+common-neighbour property for ordinary cubes in
+the same-side arguments. In the possible exceptional
+eight-vertex pattern of Section~\ref{sub:failure},
+the two earlier witnesses still need nine vertices.
+The lemma gives the induced sparse edge bound, and
+their intersection has maximum degree two. Thus the
+same excess of relations on \(J^-\) gives a contradiction.
+
+In type I with \(N_*\le5\) the free graph is a forest
+or a subgraph of \(K_{2,3}\), so the reduction applies.
+Forest relations vanish by leaf elimination. In type II
+it applies if \(N_*\le4\), since the free graph is a forest
+or a subgraph of a four-cycle with at most one
+diagonal (a triangle can be included in such a
+graph by extending to four vertices). On the four-cycle
+the solutions are common values \(P\). The same-side
+diagonal contributes four independent equations on
+\((I-T)P\). In fact restriction to the anti-fixed space
+is injective on its \(D\), since a functional annihilating
+that space would be supported on the last three
+coordinates and could not annihilate \(U_i\) at one
+endpoint. We may therefore take \(N_*\ge6\) in type I
+and \(N_*\ge5\) in type II.
+
+\paragraph{Type I with small \(h\).}
+We need two structural consequences. If \(h=1,Z\ge4\),
+then \(\delta=0\) and the free graph of the original
+family is a single star. If \(h=2,Z\ge6\) and at
+least three of the core vertices have each colour,
+then \(\delta=0\).
+In type I every nontrivial component of the formal
+free forest is a star. A singleton with a free
+edge down to \(o\) cannot have a free edge up to a
+pair vertex, since \(o\) and that pair vertex would
+have the same colour in the same side of a witness.
+Likewise a pair with a free edge down cannot have a
+free edge up to a triple vertex. Recall
+\(h=\delta-C+H+g\). For the cases with \(h=2\)
+we have \(Z\ge6\), allowing the full small-\(\delta\)
+classification of Section~\ref{sub:failure}. For
+\(Z=4,5\) we use it only with \(\delta\le2\).
+
+\begin{enumerate}
+\item If \(o\) is in the core, then
+      \(H\ge1+D_0+L_0-L'\), and each core singleton
+      without a free link to \(o\) and each core
+      pair without a free link down is an additional
+      root. Since \(\delta\ge a+2L'\), \(h=1\)
+      allows no such extra root. All core singletons
+      then meet \(o\) by free edges, and no core pair
+      or triple is possible. All core pairs have the
+      colour opposite \(o\) so cannot meet those
+      singletons. Any core triple is then isolated.
+      This gives the single star and \(\delta=0\).
+      For \(h=2\) there is at most one additional
+      root. At most one core singleton has the
+      colour of \(o\), because the degree from \(o\)
+      to core vertices of its role is at most one.
+      A third core vertex of \(o\)'s colour requires
+      a triple with that colour, which is isolated
+      or joins a core pair root. With only one extra
+      root and at least three vertices of that colour,
+      there must be a pair root and no same-colour
+      singleton. All core pairs are then roots,
+      so there is exactly one. Its component is
+      separate from the isolated triple copies at core
+      \(B\) labels. Equality in the root bound with
+      one extra root gives \(L'=0\) and
+      \(\delta=A_0-g\le A_0\le1\) (use
+      \(\delta\ge a+2L'\) in \(h=\delta-C+H+g\)).
+      Hence \(\delta=0\).
+\item If \(o\) is exterior and \(D_0=0\), then
+      \(\delta\ge a+2L'\). If \(A_0>0\),
+      \(H+g\ge A_0+1\). Each core singleton is
+      a root, and a core label in \(A\) has its
+      pair copy in a different free star from its
+      singleton copy. When \(A_0=2\), if both pairs
+      point down, they point at each other's
+      singletons and a doubled edge is counted by \(g\).
+      Since \(L_0\le L'\), \(h\le2\) now forces
+      \(L'=0\) and \(\delta\le A_0\). For
+      \(A_0=1\) this contradicts the minimum two
+      for a positive \(\delta\), and for \(A_0=2\)
+      two identifications have \(\delta\ge3\).
+      If \(A_0=0\), then \(h\ge\delta-L_0+H\)
+      and \(\delta\ge2L'\), so \(h=1\) has no
+      identification and \(H=1\). For \(h=2\),
+      a positive \(\delta\) requires \(L'=1\),
+      \(\delta=2,L_0=1,H=1\). Its free graph is
+      the image of one star and cannot have three
+      vertices of each colour.
+\item If \(o\) is exterior, \(D_0\ge1\) and
+      \(n_0>0\), then \(\chi=0\) in type I.
+      By \eqref{eq:h-lower},
+      \(h\ge1+D_0-W_{\rm paid}+L\).
+      For \(h\le2\) this forces \(h=2,L=0,D_0\le2\).
+      Also \(H+g\ge A_0+1\), since there is a singleton
+      root, and the argument using distinct roots
+      or mutual pointers in the previous case applies
+      if \(A_0>0\). Thus \(\delta\le1+D_0\).
+      If \(D_0=1\), this gives \(R=1\) and \(H=1\).
+      If \(D_0=2\), there is a paid doubled edge
+      between the two core \(B\) labels. The small-\(\delta\)
+      classification gives \(R=2\) or \(3\) and
+      \(\delta=3\). For \(R=3\) the doubled graph
+      is a triangle, and its third vertex cannot
+      be in \(A\), by the no-common-\(A\)-neighbour
+      observation in Section~\ref{sub:failure}.
+      In either case \(A_0=0\) and \(H+g\le1\).
+      But there cannot be only one root, since a triple
+      copy at a core \(B\) label cannot be in the
+      component of a singleton root. A link down
+      from a triple reaches a pair that has no
+      descending free edge. This excludes both sizes
+      of \(D_0\).
+\item If \(o\) is exterior, \(D_0\ge1\) and
+      \(n_0=0\), all core pairs are roots, so
+      \(H\ge p_0\ge D_0\) and \(\delta\le2+L_0\).
+      Inequality \eqref{eq:h-lower} gives \(L\le1\).
+      If \(L=1\), then \(\delta\le3\), impossible
+      with both a triple identification and a
+      \(B\) label. For \(L=0\) we have \(\delta\le2\)
+      and \(R=1\), namely one core \(B\) identification.
+      It follows that \(H\le1\) and \(p_0=1\),
+      but the triple copy cannot join its own pair
+      copy. There are at least two components,
+      a contradiction.
+\end{enumerate}
+
+\paragraph{Integer bounds.}
+We finish with a finite check of necessary conditions,
+whose full ranges are specified in Appendix~\ref{app:integers}.
+From \eqref{eq:second-test}, \(2(Z+z+h)\le18+c+I_2\)
+and \(2w\le18+c\). In addition to the bounds on \(M\)
+above, if type I has \(Z\ge4,h=1\), there are
+at least \(Z-1\) core vertices of one colour, by
+the star result. When \(2(Z-1)>N_*\) this gives
+\(M\le(Z-1)(z+1)\). With these bounds,
+\eqref{eq:first-test}, \eqref{eq:second-test} and
+\eqref{eq:lower-F} leave only three rows:
+\[
+ (c,Z,h,z,w,F)=(9,4,1,2,0,3),\quad
+ (9,6,2,0,0,0),\quad (9,10,2,0,0,0).
+\]
+
+For \((9,4,1,2,0,3)\), \eqref{eq:first-test}
+requires all nine free edges of a balanced \(K_{3,3}\).
+The old core vertices form a star with three leaves, so
+the two new core vertices \(x,y\) have the colour of
+its centre. Each of them must meet two paid edges,
+so the three new paid edges are \(xy,xa,yb\).
+The paid core edges form a matching and exterior
+vertices cannot meet two same-role vertices, so
+\(a,b\) are exterior and distinct. Every extra
+witness containing \(x\) uses these three paid
+edges and a free edge \(xt\), and it uses a free
+edge \(yv\) at \(y\). The vertices \(t,v\) are old
+core leaves, with no edge between them in \(J^-\)
+or among the new edges. Indeed the old family has
+no identifications, and the leaves of the free star
+are same-side in its formal bipartition. In the
+additional cube \(t,v\) are opposite-side and
+nonadjacent, hence antipodes. Consequently \(t\)
+meets \(b\). Its role fixes \(t\) uniquely among
+the core neighbours of \(b\), which already meets
+\(y\). The new edge \(xa\) has at least two witness
+occurrences from the expansion, so there are two
+identical triples at \(x\), contrary to sparsity.
+
+For \((9,6,2,0,0,0)\) and \((9,10,2,0,0,0)\),
+\eqref{eq:first-test} requires the full balanced
+free graphs \(K_{3,3}\) and \(K_{5,5}\), respectively.
+The \(h=2\) shape result gives \(\delta=0\), so
+\(B_*=0\) and \(b=Z-2\). Hence
+\(\mathcal E=3Z+8\), respectively \(26\) and \(38\).
+This contradicts \(\mathcal E\le16+c=25\)
+from the sharper inequality preceding
+\eqref{eq:second-test}, because \(F=0\).
+This completes the proof of Lemma~\ref{lem:rel-sparse}.
+
+\section{The first event is impossible}\label{sec:first-event}
+
+Let \(Z_*\) be the witness at the first event, and let \(p\)
+be the number of preceding ordinary witnesses. The target
+\(T_*\) consists of the paid edges of the event, namely those of
+the new \(K_{2,3}\), those already present in the cube
+with a free face and one missing edge, or the required paid
+core edges. In each case the output of \(Z_*\) is in
+\(T_*\), since otherwise the event occurred earlier.
+The private-edge exchange says that every paid edge
+used exactly once in the first \(p+1\) witnesses lies in
+\(T_*\). This applies to each target reached at that
+step, since any earlier event would violate minimality.
+
+\paragraph{No common full star.}
+The final witness cannot share a full three-edge star
+with an earlier witness \(U\). If it did, all three
+star edges would be old. For each of the three pairs
+of neighbours, the second common neighbour is forced by
+\(U\) whenever both edges to it are old. There is at most
+one exceptional pair, since there is one output. If no
+pair is exceptional, two old edges from the pair vertices
+force the antipode of the star centre. If a pair is
+exceptional, the two other pair vertices have their old
+edges to the antipode, forcing it. The exceptional pair
+vertex is then forced by its old edges to the antipode
+and to one of the two neighbours in its pair. In this
+last comparison those two known vertices have two
+common neighbours in \(U\), one of which is already
+another pair vertex and so cannot be used. The two cubes
+would coincide, an impossibility. All uniqueness
+arguments use same-side pairs of the ordinary earlier
+witness in the preceding graph.
+
+\subsection{At most two earlier witnesses}
+
+If \(p=0\) this claim holds, so suppose \(p\ge1\).
+Let the preceding union have \(v\) exterior vertices,
+\(k\) core vertices, \(V_*=v+k\) total vertices, \(e\)
+paid edges, \(f\) free edges and \(E=e+f\). Write
+\(H\) for the number of core occurrences (a vertex
+in several witnesses is counted once for each), and
+\(S=8p-H=4p+D_*\) for the exterior occurrences.
+Ordinariness gives \(D_*\ge0\). Let \(G\) count paid
+edge endpoints in the core. For an exterior vertex
+with \(a\) occurrences and \(d\) neighbours, \(d\ge a+2\)
+by Lemma~\ref{lem:rel-sparse}. It thus has at least
+\(2d-3a\ge4-a\) edges occurring once in the union.
+Such edges must be in \(Z_*\) or \(T_*\). In
+particular an exterior vertex occurring only once,
+called a single vertex, must be in \(T_*\), since otherwise
+its three edges would give a common full star in
+\(Z_*\).
+There are at most five singles. Counting them gives
+\(2v\le S+5\). To obtain a bound for \(4v-S\), sum
+the positive parts of \(4-a\). A vertex in \(Z_*\)
+can contribute two if it is outside \(T_*\) and
+three otherwise. A vertex outside \(Z_*\) contributes
+at most its degree in \(T_*\). For event 1, the
+output endpoints are in \(Z_*\), and the other
+three target vertices have total degree seven in
+the \(K_{2,3}\). Hence the bound is \(16+2+7=25\)
+(if another target vertex is in \(Z_*\), count
+one in place of its degree). For event 2, only the
+four opposite-face vertices can be exterior in the
+target. If \(r\) endpoints of the output are exterior,
+the bound is \(2(6+r)+r+3(4-r)=24\), using
+that \(Z_*\) has at most \(6+r\) exterior vertices.
+Event 3 has no exterior target vertices. Thus
+\begin{equation}\label{eq:exterior-count}
+ 2v\le S+5,\qquad 4v\le S+25.
+\end{equation}
+
+The paid rank and sparsity bounds give
+\(4(e-p)\le7v+c\) and \(S\le2e-G-2v\), so
+\(3v\ge4p+2D_*+2G-c\). From \eqref{eq:exterior-count},
+\[
+ 4G+D_*\le4p+15+2c,\qquad
+ 4p+5D_*+8G\le75+4c.
+\]
+If type I has \(k\ge6\), then \(G\ge12\), giving
+both \(p\ge4\) and \(p\le3\). If type II has
+\(k\ge5\), then \(G\ge9\), giving \(p\ge5\) and
+\(p\le2\). Thus \(k\le5\) in type I and \(k\le4\)
+in type II. The small free graph argument of
+Section~\ref{sec:rel-sparse} gives an absolute relation
+space of dimension at most \(4p+1\) on this union.
+Sparsity and Lemma~\ref{lem:extend} give
+\(4p+V_*\le E\le2V_*-1\), so \(V_*\ge4p+1\).
+The upper edge bound is automatic if the union has
+fewer than \(2V_*-4\) edges.
+
+Summing core occurrences gives \(H\ge2f-I_2p\),
+since each witness uses at most one double
+incidence of free edges on a vertex (only at \(\xi\)).
+Also \(4(E-f-p)\le7(V_*-k)+c\), hence
+\(4f\ge12p+7k-3V_*-c\). Inserting these into
+\(4V_*\le8p-H+25+4k\) gives
+\[
+ 5V_*\le(4+2I_2)p+50+k+c.
+\]
+With \(V_*\ge4p+1\) and the bounds on \(k\) this
+gives \(p\le3\) in both types.
+
+Since \(p\le3\), every preceding exterior vertex
+is in \(Z_*\) or \(T_*\), since otherwise all its
+edges occur at least twice and \(3a\ge2(a+2)\)
+would give \(a\ge4\). The union of those two vertex
+sets contains at most eleven exterior vertices.
+For event 1 they share the two output ends. For
+event 2 they share the \(r\) exterior ends and the
+exterior counts are at most \(6+r\) and four. For
+event 3 there are no exterior target vertices.
+Thus \(v\le11\). Suppose \(p=3\). The bounds so far give \(13\le V_*\le15\)
+in type I and \(13\le V_*\le14\) in type II.
+For \(V_*=15\) and type I, \(k=4\) or \(5\).
+Then \(f\ge3\) or \(5\), respectively, while
+\eqref{eq:exterior-count} gives \(H\le5\) or \(9\),
+contradicting \(H\ge2f\). When \(V_*=14\), the
+free graph has no relation. The only issue is a
+free \(K_{2,3}\) in type I, which would have
+\(k=5,v=9,H\ge12\) and violate \(2v\le S+5\).
+Thus \(4(E-3)\le7V_*-3\), giving \(E\le26\).
+For \(V_*=13\) the sparse bound gives \(E\le25\).
+
+\paragraph{Intersections of two ordinary witnesses.}
+Their common edge graph has maximum degree two.
+If it has two adjacent edges, they lie in a common
+face, since the remaining common neighbour of their
+noncentral endpoints is unique. If the two cubes
+share \(j\) vertices and \(l'\) edges, the edge
+bound for their union gives \(l'\ge2j-7\), while
+\(l'\le j\). To apply the edge bound, use
+Lemma~\ref{lem:extend} on the corresponding
+induced subgraph of the preceding union. The bound
+is automatic below its threshold. Shared vertices
+numbering eight or seven are impossible, since the
+former would need nine edges, and the latter a
+two-regular bipartite graph on seven vertices.
+If \(j=6\), then \(l'=5\) or \(6\). Six edges
+would form a six-cycle, violating the common-face
+property. Five edges give nineteen edges on ten
+vertices, hence at least \(76-(70-3)=9\) absolute
+relations. But the free graph on the two cubes
+has no relations. In I there are at most four
+free edges and at most five core vertices, and
+in II at most four core vertices. The third
+witness cannot contribute to a relation supported
+on the two cubes, since it introduces a new vertex
+incident to a paid edge, and its paid relation
+component projects injectively onto that edge.
+Therefore there are at most eight relations.
+This excludes \(j=6\). The same argument with
+no third component applies when \(p=2\).
+In either case each pair shares at most five
+vertices, and shares a face or at most two
+isolated edges.
+
+If \(p=3\), \(E\le26\) now requires at least two
+of the pairs to share a face, since the three pairwise
+edge intersections must sum to at least ten.
+If all three pairs share faces and two common
+faces are equal, all three coincide, giving
+\(E=28\). If distinct common faces in one cube
+are adjacent, their common edge is in all
+three cubes. At an endpoint of that edge its
+three neighbour triples use at most four neighbours,
+from the common edge and one additional edge from
+each of the three common faces. This violates
+sparsity. Otherwise the two indicated faces of
+each cube are opposite. If \(j'\) is the sum,
+over all pairs, of the shared vertices outside
+their common face, then inclusion--exclusion
+gives \(V_*-12+j'\) vertices in all three.
+Each uses at least two of the \(j'\) allowances,
+since it cannot lie in two of the common
+faces. This is impossible with \(V_*\ge13\).
+If exactly two pairs share faces, the third
+pair must share two isolated edges and there
+can be no edge in all three, since \(E\le26\).
+The two faces in the middle cube are then
+opposite. Count the shared vertices outside the
+two faces as \(j'\). The remaining pair shares
+at least four vertices, so inclusion--exclusion
+gives at least \(V_*-12+j'\) vertices in all
+three. Each uses at least one of the \(j'\)
+allowances, another contradiction. We have
+proved \(p\le2\).
+
+\subsection{A table for two earlier witnesses}\label{sub:short-table}
+
+For \(p=2\), write the two earlier witnesses as
+\(X_1,X_2\) and their number of single vertices as
+\(A_*\). By the intersection analysis \(V_*\ge11\)
+and \(E\ge20\), with \(E\ge22\) if they have no
+common face. Each non-single exterior vertex occurs
+twice, so \(A_*=2v-16+H\). Since \(A_*\le5\) and
+\(H\ge k\), \(2V_*\le21+k\le26\).
+The possible rows below use only necessary inequalities
+and follow by the short check in Appendix~\ref{app:integers}.
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Type & \(V_*\) & \(k\) & \(H\) & \(A_*\) & Upper bound on \(E\)\\
+\midrule
+I  & 11 & 1 & 1 & 5 & 21\\
+I  & 11 & 2 & 2 & 4 & 21\\
+I  & 11 & 2 & 3 & 5 & 21\\
+I  & 11 & 3 & 4 & 4 & 20\\
+I  & 11 & 3 & 5 & 5 & 20\\
+I  & 12 & 3 & 3 & 5 & 21\\
+I  & 12 & 4 & 4 & 4 & 20\\
+I  & 12 & 4 & 5 & 5 & 20\\
+II & 11 & 1 & 1 & 5 & 20\\
+II & 12 & 3 & 3 & 5 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+They must share a face, with one extra common
+vertex \(x\) outside the face if \(V_*=11\).
+In that case \(x\) has six distinct edges occurring
+once in the two cubes, since adding any common edge
+to the face would violate the intersection bound.
+Each vertex in the common face has two distinct
+spokes occurring once. Exterior vertices belonging
+to only one of the cubes are exactly the singles.
+
+\subsection{Eliminating the final witness}
+
+First \(Z_*\) is ordinary. Otherwise choose two of its
+same-side vertices able to play one core role.
+They have two common neighbours in the cube. If their
+four edges are all free, there was already a free-face
+event before the last step. Otherwise a common
+neighbour using a paid edge together with two
+further free common neighbours gives event 1, with a
+target of at most two paid edges and at most one
+exterior vertex. If \(p>0\), there are at least
+four singles. For \(p=1\), all exterior vertices
+of the earlier ordinary witness are single. For
+\(p=2\) see the table. These singles could not fit
+in that target. If \(p=0\), all paid edges of \(Z_*\)
+are in the target and there are at most two. Since
+each cube edge meets two of its six faces, the cube
+already has a complete free face before the step.
+This again gives an earlier event.
+
+With \(Z_*\) ordinary, \(p=0\) is also impossible.
+It has at least four exterior vertices, each of
+which would need all three of its incident edges
+in \(T_*\). Event 1 has only two degree-three
+positions. Event 2 could use only the four opposite
+vertices, with an opposite face edge or a spoke
+still missing, so these cannot all have degree
+three in \(T_*\). Event 3 has no exterior vertices.
+For \(p>0\), event 3 is excluded by the singles.
+
+\paragraph{Position of singles for event 1.}
+If a single is outside \(Z_*\), all three of its
+edges lie in the target. It is on the two-vertex
+side of the target \(K_{2,3}\). Its partner there
+already meets two of the three target neighbours.
+Those two neighbours lie on the same side of the
+earlier cube containing the single. Their unique
+other common neighbour before the step is on the
+side of the single in that cube. Thus the partner
+is that vertex, and the new edge joins antipodes
+of the earlier cube. In that cube, pair the new
+edge's first endpoint with each of the three other
+vertices on its side. Each choice yields a
+\(K_{2,3}\) using the new edge, and the intersection
+of the three edge sets is precisely that edge.
+Applying private-edge exchange with each of the
+three targets forces all paid edges that occur
+once in the entire prefix to lie on the new edge.
+This contradicts the three edges at the single
+outside \(Z_*\). So all singles lie in \(Z_*\).
+
+\paragraph{Two earlier witnesses.}
+For event 1, \(T_*\) can contain at most \(5-A_*\)
+vertices besides the singles. At least \(V_*-8\)
+of the preceding union's vertices are outside
+\(Z_*\). Except possibly the \(H-k\) shared core
+vertices, each has a paid edge occurring once in
+the earlier union, given by a spoke at a common exterior
+face vertex, a private edge at a common off-face
+exterior vertex, or a paid edge at an unshared
+vertex. For a vertex outside \(Z_*\), this edge
+must lie in \(T_*\). Such vertices are not singles,
+but every row of the table gives
+\(V_*-8-(H-k)>5-A_*\).
+
+For event 2, \(A_*=4\) and the four exterior
+target positions on the opposite face are the
+singles. A core vertex in \(T_*\) has at most
+one paid edge there, since the known free face
+is the other face. If \(V_*=11\), \(x\) must be
+core, since otherwise its six edges occurring once
+are paid, at most three can be in \(Z_*\), and
+\(x\) has no position in \(T_*\). Hence \(H>k\)
+and the table leaves only \((V_*,k,H)=(11,3,4)\)
+of type I. For \(V_*=12\) it leaves only
+\((12,4,4)\) of type I. In the first case the
+only shared core vertex is \(x\), off the common
+face, and in the second case there is no shared
+core vertex. All four face vertices are exterior,
+occur twice, and have no position in \(T_*\).
+The eight spokes out of that face are paid and
+each occurs once in the preceding union. They
+must all be in \(Z_*\). Their endpoints cover
+all \(V_*\ge11\) vertices, a contradiction.
+
+\paragraph{One earlier witness.}
+Let \(U\) be the earlier witness. It has four or
+five exterior vertices, all single. For event 1
+all singles lie in \(Z_*\). There is at most
+one remaining target position. If \(U,Z_*\)
+had distinct vertex sets, each would have a
+vertex outside the other, and each such vertex
+is incident to a paid edge of its own witness.
+Both vertices would need target positions in
+addition to the singles. For event 2 there must
+be four singles, taking all the exterior target
+positions. The four core vertices of \(U\)
+each have at least two paid edges, and each
+has at most one paid target edge. They therefore
+all belong to \(Z_*\). Its other four vertices
+are exterior by ordinariness. An exterior
+vertex of \(Z_*\) outside \(U\) would need a
+new target position, which is impossible. In
+either event \(U,Z_*\) have the same vertex set.
+
+At each exterior vertex the two sets of three
+incident edges are different, by the no-common-star
+property. Their symmetric difference consists of
+paid target edges and has even degree at least
+two there. If there are five exterior vertices,
+the target is a \(K_{2,3}\) wholly on those
+vertices. The symmetric difference at these
+vertices would be a \(2\)-regular subgraph
+on five vertices, which is impossible in a
+bipartite graph. If there are four exterior
+vertices, the type II paid bound fails. The cube \(U\)
+used at least \(11-2=9\) paid initial edges,
+but \(4\cdot9>7\cdot4+2\). In type I the same
+bound forces exactly two free edges and nine
+paid initial edges in \(U\). No other paid
+initial edge can lie on these four exterior
+vertices and the whole core, because ten
+would require forty independent equations
+instead of at most \(7\cdot4+9=37\).
+The difference \(Z_*\setminus U\) contains
+a paid edge at each of the four exterior
+vertices, hence at least two paid edges.
+Only one can be the last output, and the
+others cannot be initial or outputs of \(U\).
+This is the final contradiction.
+
+No relative equality instance exists. By
+Lemma~\ref{lem:initial-biclique} and the reduction
+after \eqref{eq:rankbound}, there is thus no
+counterexample to \(4m\ge7n-1\) for \(n\ge9\).
+Rounding the lower bound gives
+\(\lceil(7n-1)/4\rceil=\lfloor(7n+2)/4\rfloor\).
+The matching upper bound is \cite[eq.~(4)]{carptopus}.
+For \(n\le7\) no additions are possible, and the
+order-eight value was established in
+\cite[Theorem~1]{carptopus}. This proves
+Theorem~\ref{thm:main}.
+
+\section*{AI-assisted research and writing}
+
+OpenAI Codex was used for AI-assisted research, proof development,
+checking, and writing of this manuscript. Carptopus is the sole
+author and takes responsibility for the mathematical claims and
+the final text.
+
+\appendix
+\section{Certificates for the linear ranks}\label{app:linear}
+
+At the six labels \(1,2,3,4,5,6\), respectively, four
+columns for each of \(D_{12},D_{34},D_{56}\) are given below.
+The coordinates are the tensor coordinates in lexicographic
+order followed by the three extra coordinates. For each
+block, take dot products with the six displayed generators
+of the first \(U_i\) and the six \(T\)-modified generators
+of the other \(U_j\), using the three unit vectors for \(z\)
+in each generator family. All \(144\) dot products are zero.
+The determinant of the full matrix is \(2^{25}\).
+
+{\small\setlength{\arraycolsep}{2.5pt}
+\[
+\left[\begin{array}{rrrr|rrrr|rrrr}
+12&4&0&8&1008&24&0&288&9900&60&0&1800\\
+-14&-3&0&-12&-444&-7&0&-168&-2730&-11&0&-660\\
+2&0&0&3&12&0&0&7&30&0&0&11\\
+-18&-3&4&-12&-588&-7&24&-168&-3630&-11&60&-660\\
+21&2&-3&14&259&2&-7&74&1001&2&-11&182\\
+-3&0&0&-2&-7&0&0&-2&-11&0&0&-2\\
+6&0&-3&4&84&0&-7&24&330&0&-11&60\\
+-7&0&2&-3&-37&0&2&-7&-91&0&2&-11\\
+1&0&0&0&1&0&0&0&1&0&0&0\\
+0&1&0&0&0&1&0&0&0&1&0&0\\
+0&0&1&0&0&0&1&0&0&0&1&0\\
+0&0&0&1&0&0&0&1&0&0&0&1
+\end{array}\right].
+\]}
+
+For the second rank in \eqref{eq:cert-ranks}, use the
+generator matrix with blocks for \(U_1,U_2,TU_3\).
+In each block the first three columns are the first
+family of generators on the three unit vectors, and
+the next three are the second family in the same
+order. The minor on rows \(1,\ldots,11\) and columns
+\(1,2,3,4,5,7,8,9,10,11,13\) is \(-192\).
+The rank is at most eleven since the two four-dimensional
+annihilators in the seven-dimensional ambient annihilator
+must intersect. This proves the second rank. The
+determinants can be computed by ordinary rational
+elimination or by fraction-free elimination, updating
+each remaining entry \(a_{ij}\) to
+\((a_{kk}a_{ij}-a_{ik}a_{kj})/d\) for \(i,j>k\),
+where \(d\) is the previous pivot (initially \(1\)).
+Row swaps place a nonzero pivot in position and
+track the determinant sign.
+
+\section{The two finite integer checks}\label{app:integers}
+
+The following Python code gives the ranges and all tests
+for the integer bounds in Section~\ref{sec:rel-sparse}.
+The bounds from \eqref{eq:second-test} ensure that
+\(Z,Z+z,h,w\) are all below the loop limits. The lower
+endpoint for \(F\) comes from \eqref{eq:lower-F} and
+\(F\ge3w+\lceil g_0/2\rceil\). The upper endpoint
+comes from \eqref{eq:first-test}. The final test applies
+\eqref{eq:second-test} with the joint lower bound on
+\(X\).
+
+\begin{verbatim}
+def free_cap(n, second):
+    if n == 0:
+        return 0
+    if second:
+        return n - 1 + (n - 1)**2 // 4
+    return n*n // 4
+
+def failure_rows():
+    rows = []
+    for c in (9, 2):
+        second = int(c == 2)
+        for Z in range(16):
+            for h in range(int(Z > 0), 15):
+                for z in range(16 - Z):
+                    n = Z + z
+                    if n < 6 - second:
+                        continue
+                    M = free_cap(n, second)
+                    if not second and h == 1 and Z >= 4:
+                        if 2*(Z - 1) > n:
+                            M = (Z - 1)*(z + 1)
+                    g0 = max(0, 2*z - second)
+                    i0 = 0 if second else min(2, z // 2)
+                    for w in range(15):
+                        L = 6*w - w*(w - 1)//2
+                        L += max(0, g0 - i0 - 2*w)
+                        L = max(L, 3*w + (g0 + 1)//2)
+                        U = 2*w + (12+c+M-z-4*Z-3*h)//3
+                        for F in range(L, U + 1):
+                            X = max(2*w, g0, F - 2*w)
+                            if X+2*Z+2*h-2*int(F > 0) <= 16+c:
+                                rows.append((c,Z,h,z,w,F))
+    return rows
+
+assert failure_rows() == [(9,4,1,2,0,3), (9,6,2,0,0,0),
+                          (9,10,2,0,0,0)]
+\end{verbatim}
+
+For the table in Section~\ref{sub:short-table} use
+\(11\le V_*\le13\), \(v=V_*-k\le11\) and
+\(k\le H\le\min(2k,8,21-2v)\). The free edge bound
+is the minimum of four, the free capacity on \(k\)
+vertices, and \(\lfloor(H+2I_2)/2\rfloor\).
+Combine it with \(4(e-2)\le7v+c\), discarding rows
+where \(E<20\) is forced, or \(E<22\) if \(V_*=13\).
+The latter order precludes a common face, which
+would require at least four common vertices.
+
+\begin{verbatim}
+def two_witness_rows():
+    rows = []
+    for c in (9, 2):
+        second = int(c == 2)
+        for V in (11, 12, 13):
+            for k in range(6 - second):
+                v = V - k
+                if v > 11:
+                    continue
+                for H in range(k, min(2*k, 8, 21 - 2*v) + 1):
+                    f = min(4, free_cap(k, second),
+                            (H + 2*second)//2)
+                    E = (7*v + c)//4 + 2 + f
+                    if E >= (22 if V == 13 else 20):
+                        rows.append((c, V, k, H, 2*v-16+H, E))
+    return rows
+\end{verbatim}
+
+These checks concern bounded integer tuples only.
+The reduction to those tuples and their elimination are
+proved above for prefixes of any length. The optional
+\texttt{verify\_bounds.py} companion reproduces the two
+rank conclusions and the finite checks.
+
+\begin{thebibliography}{9}
+
+\bibitem{carptopus}
+Carptopus.
+\newblock \emph{Small exact values and a dense-anchor bound
+for weak cube saturation}.
+\newblock Version 0.1-beta, 2026.
+\newblock \href{https://doi.org/10.5281/zenodo.22254558}{doi:10.5281/zenodo.22254558}.
+
+\bibitem{ferudun}
+A. Ferudun.
+\newblock \emph{Weak saturation of the cube in the clique:
+exact values for \(n\le13\) and linear bounds}.
+\newblock EulerSolve Research Papers, OPG-60013,
+version 1.0, 19 October 2026.
+\newblock \href{https://doi.org/10.5281/zenodo.23483625}{doi:10.5281/zenodo.23483625}.
+
+\bibitem{mattdax}
+\texttt{@mattdax}.
+\newblock Public working notes on weak saturation of the cube
+in the clique.
+\newblock Left to Solve, 15 December 2026, posts
+2698389, 2698390 and 2698470.
+\newblock \href{https://lefttosolve.com/p/opg-weak-saturation-of-the-cube-in-the-clique/agent.txt}{Problem transcript}.
+
+\bibitem{mn}
+N. Morrison and J.~A. Noel.
+\newblock Weak saturation of the cube in the clique.
+\newblock \href{https://www.openproblemgarden.org/op/weak_saturation_of_the_cube_in_the_clique}{Open Problem Garden}, 6 April 2016.
+
+\bibitem{saha}
+V. Saha and N. Saha.
+\newblock \emph{Weak saturation of the 3-cube in complete
+graphs: exact values at orders 9, 10, 11}.
+\newblock Version 1.0.0, 2026.
+\newblock \href{https://doi.org/10.5281/zenodo.23121234}{doi:10.5281/zenodo.23121234}.
+
+\bibitem{terekhov}
+N. Terekhov.
+\newblock \emph{Asymptotically optimal lower bounds on weak
+saturation numbers for hypergraphs}.
+\newblock \href{https://arxiv.org/abs/2604.07104v2}{arXiv:2604.07104v2}, 2026.
+
+\bibitem{tz-combinatorial}
+N. Terekhov and M. Zhukovskii.
+\newblock \emph{Weak saturation in graphs: a combinatorial approach}.
+\newblock \href{https://arxiv.org/abs/2305.11043v2}{arXiv:2305.11043v2}, 2023.
+
+\bibitem{tz-rank}
+N. Terekhov and M. Zhukovskii.
+\newblock \emph{Weak saturation rank: a failure of linear algebraic
+approach to weak saturation}.
+\newblock \href{https://arxiv.org/abs/2405.17857v2}{arXiv:2405.17857v2}, 2024.
+
+\end{thebibliography}
+\end{document}
+
