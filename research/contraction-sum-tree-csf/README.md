@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 21 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 21 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25497225) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25497224) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/400e24ac597aea582ad19af8e2261fb5ab8ffd7c/research/contraction-sum-tree-csf).
+
 [PDF](contraction-sum-tree-csf.pdf) · [LaTeX source](contraction-sum-tree-csf.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
