@@ -1,0 +1,2 @@
+6823b710bcd8224bdf4ee572e83c2bc46d0533899a4cc4f1e3db8aa442d17eb0  star-cuts-tree-csf.pdf
+3771dd0f2c2f8b13d61f6009f01dc658a9ed74a29ca0a9509578a526c85f8c50  star-cuts-tree-csf.tex

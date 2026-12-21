@@ -1,0 +1,1848 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{3em}
+
+\title{Chromatic symmetric reconstruction from star cuts and tied largest branches}
+\author{Carptopus}
+\date{21 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Call an edge large at threshold \(b\) if both sides of its deletion
+have more than \(b\) vertices. We prove that the ordinary chromatic
+symmetric function determines a tree if deleting all large edges
+leaves only components of order greater than \(b\) and their
+contraction gives a star with at least two edges. We also prove
+reconstruction for a tree with \(m\ge2\) tied largest branches of
+order \(v\) at a vertex when the remaining component has order
+\(c\) with \(1\le c<v\) and \(v-c\le m\). Together these results give
+the sufficient bound \(n\ge(m+1)v-m\) for tied largest branches.
+Beyond that bound, we obtain simultaneous multivariate prefixes
+of the rooted arm polynomials at a small centre, and additional
+reconstruction criteria for a singleton centre. In each
+reconstruction result the competing tree is unrestricted.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite tree \(T\), the chromatic symmetric function is
+\(X_T=\sum_{\kappa}\prod_{u\in V(T)}x_{\kappa(u)}\), summed over
+proper colourings by positive integers. Stanley asked whether it
+distinguishes all trees up to isomorphism \cite{stanley}. We use
+the component orders of edge deletions, as encoded by \(X_T\),
+to isolate rooted pieces that an equal-function competitor must
+also possess. The first result concerns a star of pieces, not
+necessarily a star in the original tree. The second uses the
+size of the component at a centroid after the largest branches
+have been detached.
+
+At a positive integer threshold \(b\), call an edge \emph{large}
+if its deletion has two sides of order greater than \(b\).
+When a component has order greater than \(b\), we also call it large.
+
+\begin{theorem}\label{thm:main}
+Let \(T\) be a finite tree. Suppose there exists an integer \(b\ge1\)
+with the following property: deleting the \(m\) edges whose two sides
+both have order greater than \(b\) leaves components each of order
+greater than \(b\), and contracting these components gives a star with
+\(m\ge2\) edges. If a finite tree \(T'\) satisfies \(X_{T'}=X_T\), then
+\(T'\cong T\).
+\end{theorem}
+
+\begin{theorem}\label{thm:range}
+Let \(T\) be a finite tree with a vertex \(O\) at which exactly \(m\ge2\)
+branches have the largest order \(v\). Put \(c=|T|-mv\).
+If \(1\le c<v\) and \(c\ge v-m\), then every finite tree with the same
+ordinary chromatic symmetric function as \(T\) is isomorphic to \(T\).
+\end{theorem}
+
+Both theorems use the entire ordinary function, with no marked
+vertices or edges in the input. The hypotheses concern orders and
+incidence of cut pieces, not the number of vertices of degree at
+least three. In particular the three- and four-branch-vertex
+theorems \cite{three,four} are distinct from these results.
+
+The following corollary combines the two ranges; its large-centre
+part is a direct application of the star theorem.
+
+\begin{corollary}\label{cor:combined}
+Let \(T\) be an \(n\)-vertex tree with a vertex at which exactly
+\(m\ge2\) branches have largest order \(v\). If
+\[
+ n\ge(m+1)v-m,
+\]
+then the ordinary chromatic symmetric function determines \(T\)
+among all finite trees.
+\end{corollary}
+\begin{proof}
+Put \(c=n-mv\), so the inequality is \(c\ge v-m\).
+For \(v=1\), the tree is an ordinary star. Its one-edge cut table
+recognises it: every edge has a singleton side, whereas an edge
+between two nonleaves has no singleton side. If there are at
+least two nonleaves, the path between them contains such an edge.
+For \(v\ge2\) and \(c<v\), apply Theorem~\ref{thm:range}.
+If \(c\ge v\ge2\), set \(b=v-1\). The attaching edges of the
+\(m\) largest branches have at least \(v\) vertices on both sides.
+Every other edge has fewer than \(v\) vertices on its side away
+from the given vertex. The large-edge deletion therefore leaves
+the \(m\) branches and the centre, all of order greater than \(b\),
+with a star as their incidence tree. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+The proof of Theorem~\ref{thm:main} starts by recovering the
+star and factoring the layer with the most large components
+(Section~\ref{sec:decomposition}). Lower layers separate distinct
+visible arm polynomials (Section~\ref{sec:groups}); for a single
+group, a first-difference comparison and a mark that carries weight
+but no cut degree finish the proof
+(Sections~\ref{sec:first}--\ref{sec:mark}).
+For \(c<v\), the centre may no longer contribute a large component.
+Section~\ref{sec:cuts} replaces the all-large layer with a comparison
+of layers counted by the number of \(v\)-blocks.
+Shrinking coefficient bands and marked comparisons prove
+Theorem~\ref{thm:range} in Section~\ref{sec:smallproof}.
+Sections~\ref{sec:prefix} and~\ref{sec:lines} return to large-component
+layers at a threshold \(b\): they first recover joint arm records and
+then use one fewer large component to obtain full reconstruction
+under further hypotheses when \(c=1\). These latter results do not
+require \(c\ge v-m\).
+
+\section{Cut polynomials and rooted pieces}\label{sec:polynomials}
+
+Use independent indeterminates \(q_j\) for cut-component orders.
+For a tree \(A\), the ordinary \(U\)-polynomial is
+\[
+ U_A=\sum_{D\subseteq E(A)}\prod_{J\in\pi(A-D)}q_{|J|},
+\]
+where \(\pi\) denotes the set of components. Stanley's expansion
+\cite[Theorem 2.5]{stanley} is
+\(X_A=\sum_{\lambda}(-1)^{|A|-\ell(\lambda)}
+[q_\lambda]U_A\,p_\lambda\), where \(q_\lambda\) is the monomial for the
+parts of \(\lambda\) and \(p_\lambda\) is the corresponding product of
+power sums. Thus \(U_A\) and \(X_A\) carry the same information. Give
+\(q_j\) weight \(j\). For a rooted tree \(A\), define \(F_A\) by the
+same sum with the variable of the root component omitted. A monomial
+of weight \(q\) in \(F_A\) is completed for \(U_A\) by \(q_{|A|-q}\).
+If \(B\) ranges over the subtrees directly below the root, then
+\begin{equation}\label{eq:rootproduct}
+ F_A=\prod_B (F_B+U_B).
+\end{equation}
+Indeed, the edge to \(B\) is either retained or deleted. In a factor
+for a subtree of order \(j\), the only occurrence of \(q_j\) is
+the term \(q_j\) itself, so the factor is irreducible over the
+rational polynomial ring. Unique factorisation and the terms below
+weight \(j\) in each factor recursively recover the rooted tree;
+cf.\ the rooted \(U\)-polynomial in \cite{admz}.
+
+We will also need the weaker specialisation \(q_j=zu^j\) of \(F_A\).
+It still determines the rooted tree; this is the rooted connected-set
+method (cf.\ Burghart \cite[Theorem 9]{burghart}). For a connected
+vertex set containing the root, of order \(\ell\) and edge boundary
+size \(e\), its contribution is \(z^e(1+z)^{N-\ell-e}u^{N-\ell}\),
+where \(N=|A|\). Therefore
+\[
+ S_A(y,p)=y^N F_A\big|_{z=p/(1-p),\ u=(1-p)/y}
+         =\sum_{\ell,e} s_{\ell,e}y^\ell p^e,
+\]
+where on the left \(F_A\) is already specialised in \(z,u\).
+The recursion is \(S_A=y\prod_B(p+S_B)\).
+Each \(p+S_B\) is monic in \(y\), is \(y^{|B|}\) modulo \(p\), and
+has constant coefficient \(p\). Eisenstein and induction give the
+assertion. Also, \(F_A|_{q_j=z}=(1+z)^{N-1}\).
+
+We use two equivalent encodings for the rooted data:
+\[
+ B_A(t)=\sum_{D\subseteq E(A)}t^{|C_0|}
+                   \prod_{C\ne C_0}q_{|C|}
+       =\sum_{j=0}^{|A|-1}t^{|A|-j}[F_A]_j ,
+\]
+where \(C_0\) contains the root and \([F_A]_j\) denotes weight \(j\).
+In particular \(B_A(1)=F_A\). The specialisation \(q_j=z\) in
+\(B_A(t)\) determines the rooted tree, because it is
+\(t^{|A|} F_A\big|_{q_j=z t^{-j}}\), the connected-set specialisation
+above with \(u=t^{-1}\).
+
+When comparing two trees, primes refer to the second and
+\(\Delta f=f-f'\). Other layer indices, restoration maps,
+and temporary specialisations are local to the sections in
+which they are defined.
+
+\section{The star and its visible cut data}\label{sec:decomposition}
+
+\begin{lemma}\label{lem:star}
+Given \(b\) as in Theorem~\ref{thm:main}, the polynomial \(U_T\)
+determines the number of large edges, the multiset of orders of
+the components after their deletion, and the order \(c\) of the
+central component of the resulting star. Every equal-\(U\) tree
+has such a star for the same \(b\).
+\end{lemma}
+
+\begin{proof}
+The one-edge cuts give the number \(m\) of large edges. A cut
+whose components are all large can use only large edges:
+on either side of any cut edge there is a whole resulting
+component. Thus there is exactly one all-large \(m\)-edge cut
+in \(T\), and an equal-\(U\) tree also has it. The all-large
+cuts of \(m-1\) edges merge two adjacent components of this
+decomposition. Compared with the original multiset of orders,
+each resulting multiset removes two orders and adds their sum.
+Since the sum is larger than both, the two removed orders are
+unambiguous, including multiplicities.
+
+Let \(w_i\) denote the component orders and let \(d(i,j)\) be
+distance in their contracted tree. For a large edge \(e\) with
+sides of orders \(s_e\) and \(n-s_e\), the product
+\(s_e(n-s_e)\) counts pairs across that edge. Summing gives
+\[
+ \sum_{e\ \mathrm{large}}s_e(n-s_e)
+ =\sum_{i<j}w_iw_jd(i,j)
+ \ \ge\ 2\sum_{i<j}w_iw_j-\sum_{i\sim j}w_iw_j .
+\]
+Both outer expressions are known from the cuts. Equality holds
+exactly when the contracted tree has diameter at most two,
+since all orders are positive. There are at least three
+components, so equality forces a star. In that star, summing
+the degrees over components of a fixed order and subtracting
+their number gives zero unless that order is \(c\), when it is
+\(m-1\). The adjacent-order pairs give those degree sums.
+\end{proof}
+
+Call the leaf components of the contracted star \emph{arms}.
+Root an arm at its endpoint of the edge to the central
+component. All large edges incident to the central component
+meet at one vertex: otherwise the path within the component
+between two such endpoints would consist of edges separating
+two large arms, which would themselves be large. Root the
+central component at that common endpoint. Each branch from
+one of these roots within its component has order at most
+\(b\), since the other side of its first edge contains a
+different large component. Consequently all nonroot components
+of any cut inside a rooted component have orders at most \(b\).
+
+For a rooted component \(Q\) of order \(w\), let
+\(H_Q(t)=[B_Q(t)]_{\deg_t>b}\), where the bracket keeps the
+indicated terms. The small variables are \(q_1,\ldots,q_b\);
+every coefficient of \(B_Q\) is a polynomial in them. Its leading
+term in \(t\) is \(t^w\), and setting all the small variables to
+zero leaves exactly that term. In the comparison below, the
+specialisation of the small variables to \(z\) still determines
+\(Q\) by Section~\ref{sec:polynomials}.
+
+Use index \(0\) for the centre and indices \(1,\ldots,m\) for the
+arms, of orders \(h_i\). Let \(L(t^j)=q_j\) for \(j\ge1\), extended
+linearly over the small-variable ring. Write \(L=L_++L_-\), where
+\(L_+\) uses \(j>b\) and \(L_-\) uses \(1\le j\le b\).
+Set \(Y_i=L_+H_i\) and \(R_i=B_i+L_-B_i\), with the added
+term independent of \(t\). Counting whether the edge to each arm
+is cut gives
+\begin{equation}\label{eq:U-layer}
+ U_T=L\left(B_0\prod_{i=1}^m(Y_i+R_i)\right).
+\end{equation}
+The same formula holds after specialising all small variables
+to \(z\); then \(L_-(t^j)=z\) for \(1\le j\le b\).
+
+\begin{lemma}\label{lem:visible}
+From \(U_T\) one can recover \(H_0\) and the multiset of the
+\(H_i\) for the arms.
+\end{lemma}
+
+\begin{proof}
+Grade by total degree in the large variables \(q_j\), \(j>b\).
+The degree-\(m+1\) part of \eqref{eq:U-layer} is the product
+\(\Pi=\prod_{i=0}^m Y_i\). Factor over the fraction field of
+the small-variable ring and normalize each linear form to have
+coefficient \(1\) on its highest-index variable. This gives
+the multiset of the visible polynomials.
+
+If the order \(c\) occurs once, it identifies the centre.
+Otherwise write \(d=\max_i h_i\), so \(d\ge c\). The coefficient
+of \(q_{c+d}\) in large degree \(m\) can only come from the
+centre and one arm of order \(d\), both entirely retained and
+joined, with all other arms detached with large root components.
+Divided by \(\Pi\), it is
+\[
+ \frac{1}{Y_0}\sum_{i:h_i=d}\frac{1}{Y_i}.
+\]
+If \(d>c\), the sum is known and nonzero, determining \(Y_0\).
+If \(d=c\) occurs at least three times, two proposed centres
+with distinct linear forms \(Y_p,Y_q\) produce normalized
+coefficients whose difference is
+\((Y_p^{-1}-Y_q^{-1})\sum_{j\ne p,q:\ w_j=c}Y_j^{-1}\).
+The second factor is nonzero, as seen by setting all variables
+to one. Thus the centre's form is unique.
+
+If \(d=c\) occurs exactly twice, let \(d'<c\) be the largest
+remaining arm order. In large degree \(m\) take the coefficient
+of \(q_{c+d'}\). Subtract the contribution from joining the two
+order-\(c\) components. That contribution is known symmetrically:
+their retained root orders both must be at least \(d'>b\), so
+it uses only their visible polynomials. The remainder comes from
+joining the intact centre to an intact arm of order \(d'\).
+Division by \(\Pi\) now gives \(Y_0^{-1}\sum_{i:h_i=d'}Y_i^{-1}\),
+with known nonzero sum. This proves the claim in all cases.
+\end{proof}
+
+\section{Comparing groups of visible polynomials}\label{sec:groups}
+
+Compare two trees with the same \(U\), using primes for the second
+tree and writing \(\Delta f=f-f'\). Group arms by equality of \(H_i\);
+write \(g\) for a group, \(m_g\) for its multiplicity, \(h_g\) for
+its arm order, and \(Y_g\) for its linear form. For a vector
+\(\alpha\) of nonnegative group indices, put
+\[
+ D_\alpha=\Delta\left(B_0\prod_g e_{\alpha_g}(R_i:i\in g)\right),
+ \qquad Y^\alpha=\prod_g Y_g^{\alpha_g},
+\]
+where \(e_j\) is the elementary symmetric polynomial
+and indices outside the available multiplicities give zero.
+Comparing large degree \(m+1-k\) in \eqref{eq:U-layer} and dividing
+by \(\prod_gY_g^{m_g}\) gives, for \(1\le k\le m\),
+\begin{equation}\label{eq:groups}
+ \sum_{|\alpha|=k}\frac{L_+D_\alpha}{Y^\alpha}
+ +\sum_{|\beta|=k-1}\frac{L_-D_\beta}{Y^\beta}=0 .
+\end{equation}
+Write \(\mathbf e_g\) for the unit vector of group \(g\).
+Because distinct normalized \(Y_g\)'s are nonassociate prime
+linear forms over the fraction field of the small variables,
+clearing denominators for \(k=1\) gives
+\(L_+D_{\mathbf e_g}=\lambda_gY_g\).
+The scalar \(\lambda_g\) is a polynomial in the small variables:
+it is the coefficient at \(q_{h_g}\). For \(k=2\), the term
+with denominator \(Y_g^2\), when present, is the only one with
+that denominator exponent. Hence its numerator
+\(L_+D_{2\mathbf e_g}\) is also divisible by \(Y_g\) and only
+uses large-variable indices at most \(h_g\).
+
+\begin{lemma}\label{lem:groups}
+If two equal-\(U\) trees in the decomposition have different
+rooted types at the centre, then all arms of both have the
+same full visible polynomial \(H\) and hence the same order.
+If the rooted centres agree, the trees are isomorphic.
+\end{lemma}
+
+\begin{proof}
+First specialise all small variables to \(z\), and use groups
+for the specialised polynomials. Every \(D_\alpha(1)\) then
+vanishes, since \(B_i(1)=(1+z)^{w_i-1}\) and each added
+constant \(L_-B_i=z(B_i(1)-H_i(1))\) is fixed within the group.
+Let \(Q_g=\sum_{i\in g}R_i\) and \(E_g=\Delta Q_g\).
+The coefficients of \(E_g\) in \(z\) have no constant in \(t\),
+have \(t\)-degree at most \(b\), and vanish at \(t=1\).
+If the centres agree in all degrees below \(r\) in \(z\), so
+do the \(Q_g\): a first difference \(v(t)\) earlier than \(r\)
+would give \(t^cv=\ell t^{h_g}\) from
+\(L_+D_{\mathbf e_g}=\lambda_gY_g\), since \(c>b\).
+Evaluating at \(t=1\) makes \(\ell=0\), a contradiction.
+
+If the centres differ, let \(u(t)\ne0\) be their first difference
+in degree \(r\) in \(z\), and write \(p=\deg_t u\in[1,b]\).
+Taking this degree in the same proportionality gives
+\[
+ m_gt^{h_g}u+t^c[z^r]E_g=\ell_gt^{h_g}.
+\]
+No term on the left is lost to the \(L_+\) truncation.
+Evaluating at \(t=1\) makes \(\ell_g=0\).
+For different groups \(g,l\), it follows that
+\[
+ [z^r]D_{\mathbf e_g+\mathbf e_l}=-m_gm_l t^{h_g+h_l}u;
+\]
+the lower degrees in \(z\) of this difference are zero.
+If there are at least two groups, let \(J\) be the largest
+\(h_g+h_l\) over distinct groups. In \eqref{eq:groups} with
+\(k=2\), restore the common product and extract \(q_{J+p}\).
+Its index exceeds every arm order; neither the repeated-group
+terms nor the \(L_-\) terms contribute. In degree \(r\) in \(z\),
+only pairs attaining \(J\) contribute; their coefficients
+are \(-m_gm_l[t^p]u\) times the products of the remaining
+\(q_{h_j}\)'s. They have the same nonzero sign, a contradiction.
+
+If the specialised centres agree, the preceding first-difference
+test gives \(\Delta Q_g=0\) for every group. Induct on \(k\) to show
+that every \(e_k(R_i:i\in g)\) agrees. In \eqref{eq:groups},
+only terms with denominator \(Y_g^k\) can then remain: mixed
+indices and the second sum use already known smaller indices.
+For \(k\ge2\), divisibility by \(Y_g^k\) forces the linear
+numerator to vanish. Thus \(B_0\Delta e_k\) has \(t\)-degree at
+most \(b\); because \(\deg_t B_0=c>b\), this forces \(\Delta e_k=0\).
+The product of the linear factors \(S+R_i\) recovers the
+multiset of \(R_i\) in each group. Subtracting the common
+added constant recovers the specialised \(B_i\)'s.
+Rooted reconstruction then gives isomorphic trees.
+In particular, a nonisomorphic pair must have arms of the same
+order \(v\) and different rooted centres.
+
+Now restore independent small variables and group again by the
+full \(H_i\). With \(A=B_0\), define
+\(I_g=AQ_g-A'Q'_g\), using the full \(Q_g=\sum_{i\in g}R_i\).
+The \(k=1\) proportionality gives \(\deg_t I_g\le v\).
+For distinct groups,
+\[
+ AQ_gQ_l-A'Q'_gQ'_l
+ =-(A-A')Q_gQ'_l+I_gQ'_l+I_l Q_g .
+\]
+The last two terms have degree at most \(2v\) in \(t\).
+If \(A-A'\) has highest term \(u t^p\) with \(u\ne0\),
+then \(1\le p\le b\). In the undivided \(k=2\) equation,
+the coefficient of \(q_{2v+p}\) would be
+\[
+ -u\sum_{g<l}m_gm_l
+    \prod_jY_j^{m_j-\mathbf1_{j=g}-\mathbf1_{j=l}} .
+\]
+The terms have nonnegative coefficients in the sum, which is
+nonzero if there are two or more groups (set all variables
+to one). This is a contradiction, so a nonisomorphic pair
+has only one full group.
+\end{proof}
+
+\section{The first difference in a single group}\label{sec:first}
+
+Assume for contradiction that the two trees are nonisomorphic.
+We may use a common arm order \(v\), visible polynomial \(H\),
+and centre order \(c\). In the weight grading of
+Section~\ref{sec:polynomials}, write \([f]_{<d}\) for truncation to
+weight less than \(d\) and \([f]_d\) for the homogeneous
+weight-\(d\) part. For a polynomial \(f\), define restoration
+of a small root component by
+\[
+ \mathcal L_N f=\sum_{j=1}^b q_j[f]_{N-j}.
+\]
+Set \(K=B_0(1)\), \(F_i=B_i(1)\),
+\(\phi_i=F_i+\mathcal L_vF_i\), and \(H_*=H(1)\), and put
+\[
+ P(S)=\prod_{i=1}^m(S+\phi_i)=\sum_{k=0}^mP_kS^{m-k},
+ \qquad M_k=\Delta(KP_k).
+\]
+Here \(P_0=1\), \(K\) has weight at most \(c-1\) and \(P_k\)
+has weight at most \(kv\). Replacing \(t\) by \(1\) does not
+lose its exponent when the total order is known: exponent
+\(d\) corresponds to weight \(N-d\) for total order \(N\).
+With a single group, multiplying \eqref{eq:groups} by \(Y^k\)
+yields \(L_+D_k=-Y L_-D_{k-1}\), where
+\(D_k=\Delta(B_0 e_k(R_1,\ldots,R_m))\).
+Undo \(L_+\) by replacing each \(q_j\), \(j>b\), by \(t^j\)
+in this linear expression, then set \(t=1\). This gives
+\begin{equation}\label{eq:exact}
+ [M_0]_{<c-b}=0,\qquad
+ [M_k]_{<c+kv-b}=-H_*\mathcal L_{c+(k-1)v}M_{k-1}
+ \quad (1\le k\le m).
+\end{equation}
+The first identity is the agreement of visible central data.
+The right side has weight at most \(c+(k-1)v+(v-b-1)\).
+In particular the truncation in the second identity does not
+remove any term on its right side. The polynomial \(H_*\)
+has constant term \(1\) and uses only variables of index
+less than \(v-b\).
+
+We first use \eqref{eq:exact} when all variables contribute one
+unit to cut degree. This applies unchanged after a weight-preserving
+substitution \(q_j=zU_j\) that can be further specialised to
+\(q_j=zu^j\), with \(u\) an indeterminate. Such a substitution still
+distinguishes rooted types by Section~\ref{sec:polynomials}.
+The original case can be viewed as \(q_j=zU_j\) with independent \(U_j\).
+Restoration in the substituted ring means multiplying each
+weight component by the indicated substituted variable, so
+it still raises the degree in \(z\) by one.
+
+Let \(s\) be the first degree in \(z\) at which \(\Delta K\ne0\),
+with coefficient \(\delta\). This difference exists by rooted
+reconstruction and Lemma~\ref{lem:groups}. For all \(k\ge1\),
+\(\Delta P_k\) vanishes in degrees below \(s\), and
+\begin{equation}\label{eq:initial}
+ [z^s]\Delta P_k=-\binom mk\delta .
+\end{equation}
+Indeed, induct on the degree up to \(s\) in
+\eqref{eq:exact}. The right side is zero at each step,
+using vanishing of all earlier differences. The left side
+at the degree in question consists only of the difference
+in \(P_k\) and, at degree \(s\), of \(\binom mk\delta\);
+their weights are at most \(kv\) and \(c-1\), respectively,
+so both are seen by the truncation. The coefficient
+\(\delta\) has highest weight strictly less than
+\(\min(c,v)\): the bound \(c-1\) is automatic, while the
+weight-\(v\) part of \([z^s]\Delta P_1\) can come only from
+restoring the root in a lower-degree term of
+\(\Delta\sum_iF_i\). That difference vanishes below degree
+\(s\) because it is the weight-\(<v\) part of \(\Delta P_1\).
+
+No arm is shared as a rooted type by the two trees. Otherwise,
+evaluating \(\Delta P\) at \(S=-\phi'_l\) for a shared arm gives
+zero identically, whereas \eqref{eq:initial} gives a nonzero
+coefficient \((-1)^m\delta\) at degree \(s\), since
+\(\phi'_l\) has constant term \(1\) in \(z\).
+For each \(i,l\), write \(a_{il}\) and \(D_{il}\) for the first
+degree in \(z\) and its coefficient in \(F_i-F'_l\).
+These are also the first degree and coefficient of
+\(\phi_i-\phi'_l\), as restoration raises degree. Evaluating
+\(\Delta P\) at \(S=-\phi'_l\) now gives, for every \(l\),
+\begin{equation}\label{eq:product}
+ \sum_i a_{il}=s,\qquad
+ \prod_i D_{il}=(-1)^m\delta.
+\end{equation}
+In particular \(s\ge m\ge2\) in the unspecialised cut degree.
+Thus the one-cut terms of the centres coincide with independent
+variables, and their maximum branch order \(a\) is the same.
+This maximum is the largest index of a nonzero one-cut term,
+because every root-external side of an edge lies in a branch
+from the root and every such branch occurs as a side.
+Writing \(g=c-1\), we have \(1\le a\le b<v\) and all
+variables of \(K,K'\) have indices at most \(a\).
+
+\begin{lemma}\label{lem:prefix}
+If \(c>v\), the centres agree in all weights less than \(c-a\).
+\end{lemma}
+
+\begin{proof}
+Use threshold \(v-1\) for this comparison. It gives the same
+decomposition in both trees because all internal rooted branches
+have order at most \(b\le v-1\), the arms have order \(v\),
+and each complement of an arm has order greater than \(v-1\).
+The visible polynomials of the arms are now just \(t^v\), so
+\(H_*=1\) for this threshold. Write \(G=\sum_iF_i\);
+then \(P_1=G+\mathcal L_vG\), with \(\mathcal L\) now using
+threshold \(v-1\). Equation \eqref{eq:exact} gives
+\([\Delta(KP_1)]_{\le c}=-\mathcal L_c\Delta K\).
+In weights less than \(c\), it gives
+\(\Delta P_1=-(\Delta K)P_1/K'\) as an identity of truncated
+power series in weight, since \(K'\) has constant term one.
+
+Suppose the first different weight of the centres is
+\(d<c-a\), with difference \(V=[\Delta K]_d\ne0\).
+Then \(\Delta P_1\) vanishes below weight \(d\) and its
+weight-\(d\) part is \(-mV\). Necessarily \(d<v\):
+otherwise \(\Delta G=0\) since \(G\) has weight at most
+\(v-1\), which would force \(\Delta P_1=0\).
+Set \(j=c-d\). We have \(j>a\) and \(j\le v-1\)
+by the first identity of \eqref{eq:exact} at threshold \(v-1\).
+In the formula for \(\Delta P_1\) truncated below weight \(c\),
+there is no term containing \(q_j\): both centres are free of
+\(q_j\), and a term of \(P_1\) involving it has weight at
+least \(j\), giving weight at least \(d+j=c\).
+As \(v<c\) and \(P_1\) has weight at most \(v\),
+\(\Delta P_1\) is therefore free of \(q_j\).
+
+Differentiate the weight-\(c\) identity with respect to
+\(q_j\). On the left, \(\Delta(KP_1)=(\Delta K)P_1+K'\Delta P_1\)
+contributes just \(V[q_j]G\): the first factor has minimum
+weight \(d\) and the only contributing monomial of \(P_1\)
+is the one-variable term \(q_j\). On the right, only the
+restoration of \(q_j\) contributes, giving \(-V\).
+Since \([q_j]G\ge0\), this is impossible.
+\end{proof}
+
+\section{A component size not counted in cut degree}\label{sec:mark}
+
+Let \(A_*=\max(a,\lfloor v/2\rfloor+1)\). Use the
+weight-preserving specialisation
+\[
+ q_p=zu^p\quad(p<A_*),\qquad
+ q_p=zU_p\quad(p\ge A_*),
+\]
+where \(u\) has weight one and the \(U_p\)'s are independent
+of weight \(p\). Setting the remaining \(U_p=u^p\) gives
+\(q_j=zu^j\) with \(u\) still an indeterminate. By
+Section~\ref{sec:polynomials}, this distinguishes nonisomorphic
+rooted trees of the same order, so the rooted differences used
+in \eqref{eq:product} are already nonzero before this further
+specialisation. Use the notation
+\(s,\delta,a_{il},D_{il}\) from that formula for the new
+specialisation, and write \(H_0^{\max}\) for the highest
+weight of \(\delta\). Write \(r\) for the smallest weight
+occurring in any of the \(D_{il}\)'s. The common visible arm
+polynomial gives \(r\ge v-b\). Additivity of highest and
+lowest weights in products over an integral domain gives
+\begin{equation}\label{eq:bounds}
+ mr\le H_0^{\max}<\min(c,v),\qquad
+ \deg_{\wt}D_{il}\le v-1-(m-1)r<v-r .
+\end{equation}
+In particular \(r<v/2\), and \(\delta\) has no weight below
+\(mr\).
+
+Choose an index \(h\) with \(A_*\le h\le b\) and
+\(\deg_{\wt}D_{il}<h\) for every \(i,l\). We give two choices
+below. Change only the substitution of \(q_h\), to
+\(q_h=w\) with no factor of \(z\), giving \(w\) weight \(h\).
+In coefficients of powers of \(w\), we call the weight
+that excludes \(w\) the \emph{remaining weight}.
+Restoration in \eqref{eq:exact} either raises the degree in
+\(z\) or, if restoring \(q_h\), raises the degree in \(w\).
+
+Since \(2h>v\), every \(\phi_i\) is at most linear in \(w\).
+The original first difference in a pair contains no \(U_h\)
+by the choice of \(h\), and any later term can move down
+at most one degree in \(z\). Thus its first degree is
+still \(a_{il}\), with coefficient
+\begin{equation}\label{eq:marked-first}
+ D_{il}+wE_{il},\qquad
+ \deg_{\wt}E_{il}\le v-h,\qquad
+ [E_{il}]_{v-h}=[D_{il}]_{v-h}.
+\end{equation}
+For the last equality, a term of remaining weight \(v-h\)
+comes from full weight \(v\), hence from a restored root
+component. Restoring \(q_h=w\) supplies the stated term
+from \([D_{il}]_{v-h}\). If the factor \(w\) is already
+present in the root-excluded difference, restoring any
+other variable raises its \(z\)-degree above \(a_{il}\)
+(the same first-degree argument applies to \(F_i-F'_l\)).
+There is no other contribution.
+All the arms now have the same constant term in \(z\),
+\(B=1+\epsilon w\), where \(\epsilon\) is either zero or one
+according to whether a single cut can leave a root-external
+side of order \(h\). In a rooted tree, such a side of order
+greater than half the tree is unique at most: two such
+sides would either be disjoint or strictly nested.
+A pure \(w\) term cannot arise by restoration at full
+weight \(v>h\). Agreement of these constants across the
+two trees follows from \(a_{il}\ge1\), and hence holds
+within each tree as well. Also \(H_*\) has constant term
+one in \(z\), because its indices are below \(v-b\le r<h\).
+
+We claim that \(\Delta K\) and all \(\Delta P_k\) still vanish
+below degree \(s\) in \(z\). Otherwise take the smallest such
+degree \(d\) of a difference, and the least power \(p\) of
+\(w\) at that degree among these differences. Write
+\(\theta=[z^dw^p]\Delta K\).
+At bidegree \((d,p)\) the right side of \eqref{eq:exact}
+is zero, since restoration increases one of the degrees
+and no earlier difference is present. The contribution on
+the left is \(\binom mk\theta+[z^dw^p]\Delta P_k\):
+the constant terms of the undifferenced factors at \((0,0)\)
+are \(\binom mk\) and \(1\). Both contributions lie under the
+weight truncation, since their total weights are bounded by
+\(c-1\) and \(kv\). Consequently the coefficient of
+\(z^dw^p\) in \(\Delta P(-\phi'_l)\) is \((-1)^m\theta\).
+But by \eqref{eq:product} and \eqref{eq:marked-first},
+the product of the cross-tree differences starts at degree
+\(s\) in \(z\). Hence \(\theta=0\), and so are all the
+other differences at \((d,p)\), a contradiction.
+The degree-\(s\), \(w^0\) differences are still \(\delta\)
+and \(-\binom mk\delta\) after setting \(w=0\), since this
+is just setting \(U_h=0\) in the original specialisation
+and \(\delta=(-1)^m\prod_iD_{il}\) does not involve \(U_h\).
+Evaluating \(\Delta P\) at \(S=-\phi'_l\) and using the
+vanishing below degree \(s\) therefore gives the identity
+\begin{equation}\label{eq:marked-product}
+ \sum_{k=1}^m ([z^s]\Delta P_k)(-B)^{m-k}
+ =\prod_i(D_{il}+wE_{il}).
+\end{equation}
+
+\subsection{The size \texorpdfstring{\(v-r\)}{v-r} exceeds every central branch order}
+
+Suppose \(v-r>a\). Take \(h=v-r\); it exceeds \(v/2\), lies
+at most at \(b\), and satisfies all the conditions for
+\eqref{eq:marked-first}. Then \(v-h=r\), and since the centre
+has no variable of index \(h\) we have
+\[
+ [z^s]M_k=\binom mk\delta B^k+[z^s]\Delta P_k.
+\]
+The parts at powers \(w^p\) with \(p<k\) are zero. To see
+this inductively in \(k\), the \(\Delta P_k\) terms have weight
+at most \(kv\), and the central contribution at such powers
+has weight at most \(H_0^{\max}+(k-1)h<c+kv-b\).
+Thus every term is visible on the left of \eqref{eq:exact}.
+On the right only restoration of \(w\) preserves the degree
+\(s\) in \(z\); its input at \(w^{p-1}\) vanishes from the
+previous layer (for \(p=0\) there is no input).
+
+Let \(V_k=[w^kz^s]\Delta P_k\), of remaining weight at most
+\(k(v-h)=kr\). For \(p=k\) and remaining weight below \(mr\),
+the central contribution is zero, and the \(\Delta P_k\)
+contribution is all visible. The right side again can only
+restore \(w\), from the previous layer at the same remaining
+weight; its input is zero by induction, starting with
+\(\delta\) in layer zero. It follows that \(V_k=0\) for
+\(k<m\) and \(V_m\) is supported only in remaining weight
+\(mr\). As \(\Delta P_k\) has degree at most \(k\) in \(w\),
+we have
+\[
+ [z^s]\Delta P_k=-\binom mk\delta\bigl(B^k-(\epsilon w)^k\bigr)
+                 +w^kV_k.
+\]
+Substituting into \eqref{eq:marked-product} and using
+\(B-\epsilon w=1\) yields
+\begin{equation}\label{eq:pure}
+ \prod_i(D_{il}+wE_{il})=(-1)^m\delta+w^mV_m .
+\end{equation}
+
+If \(V_m\ne0\), the highest-degree coefficient in \(w\)
+gives \(\prod_i E_{il}=V_m\). This product is pure of
+remaining weight \(mr\); each factor has highest weight
+at most \(r\). Additivity of both highest and lowest
+weights forces every factor to be pure of weight \(r\),
+and \eqref{eq:marked-first} identifies it with
+\([D_{il}]_r\ne0\). We can now take the weight-\(mr\) part
+of the coefficient of \(w\) in \eqref{eq:pure}. The left
+side is \(m\prod_i[D_{il}]_r\ne0\), while the right side is
+zero because \(m\ge2\). Therefore \(V_m=0\). Then the
+product in \eqref{eq:pure} has degree zero in \(w\) and
+is nonzero, forcing every \(E_{il}=0\). This holds in
+every column \(l\), contradicting
+\([E_{il}]_r=[D_{il}]_r\ne0\) for a pair attaining the
+global minimum \(r\).
+
+\subsection{The size \texorpdfstring{\(v-r\)}{v-r} does not exceed the largest central branch order}
+
+Suppose \(v-r\le a\). Now \(A_*=a>v/2\), and all the
+\(D_{il}\)'s have weight strictly less than \(a\). They use
+only \(u\); none of the independent high variables occurs.
+Each vanishes at \(u=1\), since setting all weights to one
+in both \(F_i\) and \(F'_l\) gives the same total cut
+enumerator \((1+z)^{v-1}\). Since its minimum weight is at
+least \(r\), each nonzero \(D_{il}\) has highest weight
+strictly greater than \(r\ge v-a\).
+Take \(h=a\). By \eqref{eq:marked-first}, replacing even
+one \(D_{il}\) by \(E_{il}\) lowers the maximum possible
+weight of the product. Thus in remaining weight \(H_0^{\max}\)
+the right side of \eqref{eq:marked-product} is the constant
+\((-1)^mJ\), where \(J=[\delta]_{H_0^{\max}}\ne0\).
+
+We have \(H_0^{\max}>g-a\). If \(c>v\), this follows from
+Lemma~\ref{lem:prefix}; the weight agreement persists
+under the specialisation. If \(c\le v\), then
+\(g-a\le v-1-a< v-a\le r\le H_0^{\max}\).
+The remaining-weight-\(H_0^{\max}\) part of \([z^s]\Delta K\)
+is consequently just \(J\); a positive power of \(w\)
+would make the total weight exceed \(g\). Let \(N_a\) be
+the number of branches of order \(a\) from the central root,
+so \(N_a\ge1\) and is the same in both trees. The centre's
+degree-zero term in \(z\) is \((1+w)^{N_a}\): all
+root-external components of order \(a\) must be full
+branches of this maximum size, and these branches can be
+detached independently.
+
+Let \(T_k\) be the part of \([z^s]\Delta P_k\) of remaining
+weight \(H_0^{\max}\), retaining its powers of \(w\).
+Its constant coefficient is \(-\binom mkJ\).
+Since \(H_0^{\max}>v-a\), \([w]T_1=0\) by the total
+weight bound \(v\) for \(P_1\).
+For \(k\ge2\) the terms of total weight \(H_0^{\max}+a\)
+are seen in \eqref{eq:exact}, as
+\(H_0^{\max}+a\le c-1+b<c+kv-b\).
+In degree \(s\) in \(z\) and degree one in \(w\),
+the right side only uses the \(w^0\) part of
+\([z^s]M_{k-1}\), which is zero by \eqref{eq:initial}
+at \(w=0\). The remaining-weight part on the left is
+the linear coefficient of
+\(\binom mk JB^k+(1+w)^{N_a}T_k\). Hence
+\[
+ [w]T_k=-\binom mk(k\epsilon-N_a)J\qquad(k\ge2).
+\]
+To sum \(\sum_{k=1}^m T_k(-B)^{m-k}\) modulo \(w^2\), first
+use \(-\binom mk JB^k/(1+w)^{N_a}\) for every \(T_k\).
+By the binomial theorem that sum equals
+\((-1)^m JB^m/(1+w)^{N_a}\). Correct the \(k=1\)
+linear coefficient by adding \(m(\epsilon-N_a)J\)
+times \((-1)^{m-1}\). The resulting coefficient of \(w\)
+is \((-1)^m N_a(m-1)J\ne0\), contradicting the constant
+right side of \eqref{eq:marked-product} in remaining weight
+\(H_0^{\max}\).
+
+The two cases exhaust the possibilities in \eqref{eq:bounds}.
+This proves Theorem~\ref{thm:main}.
+
+\section{Exact layers at a small centre}\label{sec:cuts}
+
+We now assume the tied-largest-branch hypotheses with \(1\le c<v\).
+The all-large \(m+1\)-component layer used for the star cannot
+be counted on here: at threshold \(v-1\) the attachments are large
+but the centre is not. Instead we use the components of order \(v\)
+and the component containing the centroid.
+
+The \(m\) largest branches at \(O\) will be called arms, rooted
+at their vertices adjacent to \(O\). The \emph{centre} \(C\) is the
+rooted tree consisting of \(O\) and all the other branches; it need not
+be a single vertex. Since \(2v<n\), \(O\) is the unique centroid.
+The one-edge table read from \(U_T\) has no equal-sided cut.
+Every equal-\(U\) tree therefore also has a unique centroid:
+the only obstruction to uniqueness is an edge with two equal sides.
+From a unique centroid outwards, every subtree order on an edge is
+its smaller side, and these orders strictly decrease along a path
+away from the centroid. Hence \(v\) is the largest smaller side and
+\(m\) its multiplicity; both trees have the same \(v,m,c\).
+
+In the rest of the proof of Theorem \ref{thm:range}, put
+\(d=v-c\) and \(g=c-1\). Write \(K=F_C\), and for arm \(i\) write
+\(F_i,U_i\) and \(\phi_i=F_i+U_i-q_v\). Define
+\[
+ P(S)=\prod_{i=1}^m(S+\phi_i)=\sum_{k=0}^m P_k S^{m-k},
+ \qquad M_k=\Delta(KP_k),
+\]
+where \(\Delta\) is the first tree minus an equal-\(U\) competitor,
+whose polynomials are primed. All variables in \(K,\phi_i\) have
+index less than \(v\). The root-excluded polynomial at \(O\) is
+\(KP(q_v)\). If \(\mathcal L_N\) multiplies each weight \(q\) term
+by \(q_{N-q}\) while keeping only \(1\le N-q<v\), equality of \(U\)
+gives
+\begin{equation}\label{eq:layers}
+ [M_k]_{\le kv-d}=-\mathcal L_{kv-d}M_{k-1}
+ \quad(1\le k\le m),\qquad \mathcal L_{c+mv}M_m=0.
+\end{equation}
+Here truncation is by weight before any specialisation. The terms
+in \(KP_k\) count \(m-k\) intact detached arms and are completed
+by a centroid block of order \(c+kv-q\). If that order is larger
+than \(v\), no other layer contributes. If it equals \(v\), this
+is also the number of \(v\)-blocks obtained from \(KP_{k-1}\)
+by completing a block of order strictly below \(v\). The layer
+without a \(v\)-block gives the last equation.
+
+\section{Reconstruction in the small-centre range}\label{sec:smallproof}
+
+\subsection{The first difference without a mark}
+
+Use \(q_j=zu^j\) and retain the same polynomial notation. Arm
+factors have the form \(\phi_i=F_i+G\), with the common term
+\(G=zu^v((1+z)^{v-1}-1)\). Assume the trees differ. By the rooted
+specialisation and unique factorisation of \(P\), some difference
+\(\Delta K\) or \(\Delta P_k\) is nonzero. Let \(s\) be their least
+\(z\)-order, and set \(\delta=[z^s]\Delta K\). The right side of
+\eqref{eq:layers} increases \(z\)-order. At order \(s\), the difference
+in \(P\) is unchanged on replacing each \(\phi_i\) by \(F_i\),
+since the translation by \(G\) has positive order and all lower
+differences vanish. The coefficient \(A_k=[z^s]\Delta P_k\) thus has
+degree in \(u\) at most \(k(v-1)\). We obtain
+\begin{equation}\label{eq:band0}
+ A_k=-\binom mk\delta+R_k,\qquad
+ \supp R_k\subseteq[kv-d+1,kv-k].
+\end{equation}
+The interval is empty for \(k\ge d\); the term in \(\delta\)
+has degree at most \(g\le kv-d\).
+
+In the polynomial \(\sum A_k S^{m-k}\), the coefficients of
+\(Y^{m-j}\) after \(S=Y-1\) are divisible by \((u-1)^j\).
+Indeed, before taking the first difference use
+\(S=Y-((1+z)^{v-1}+G)\); each constant-in-\(Y\) factor is now
+\(F_i-F_i|_{u=1}\). Consequently
+\(\delta S^m+\sum_{k\ge1}R_k S^{m-k}\) has the same divisibility,
+since the added term is \(\delta(S+1)^m\).
+For clarity, extract its Taylor coefficient of order \(\ell\)
+in \(u-1\). As a polynomial in \(S\) this is divisible by
+\((S+1)^{m-\ell}\). A polynomial with at most \(N\) distinct
+monomials cannot have a root of multiplicity \(N\) at \(-1\)
+unless it is zero: the first \(N\) derivatives there yield a
+Vandermonde matrix in the exponents in the falling-factorial basis.
+The same observation at \(u=1\) makes a polynomial supported in an
+interval of width \(N\) zero after its first \(N\) Taylor coefficients
+vanish. Apply these facts successively for \(0\le\ell<d-1\).
+At order \(\ell\), all bands of width at most \(\ell\)
+have already vanished, so there are at most \(d-\ell\le m-\ell\)
+monomials in \(S\). Thus every \(R_k\) vanishes (also when \(d=1\)).
+
+In particular \(\delta\ne0\). For each cross pair \(i,l\), let
+\(a_{il}\) and \(D_{il}(u)\) be the order and leading coefficient
+of \(F_i-F'_l\) in \(z\). Substituting \(S=-\phi'_l\) gives
+\begin{equation}\label{eq:columns}
+ \sum_i a_{il}=s,\qquad \prod_iD_{il}=(-1)^m\delta .
+\end{equation}
+Indeed \(\Delta P\) at order \(s\) is
+\(\delta(S^m-(S+1)^m)\), which is nonzero at \(-1\).
+Thus no cross pair is identical, and \(s\ge m\).
+Put \(H=\deg_u\delta\le g\), and let \(r\) be the minimum exponent in
+the support of all \(D_{il}\). We have \(r\ge1\) and \(D_{il}(1)=0\),
+so \(\deg D_{il}\ge r+1\), \(H\ge m(r+1)\), and
+\(\deg D_{il}\le g-(m-1)(r+1)<v-r\).
+Because \(s\ge2\), the centre has the same one-cut polynomial in
+both trees. Let \(a\) be its largest branch order, or zero if empty.
+
+\subsection{Separating the marked bands}
+
+We can mark any index \(\max(v-r,a)\le h<v\). Put \(t=v-h\);
+then \(1\le t\le r\) and \(h>v/2\). All arm and centre
+polynomials are at most linear in \(q_h\). Define the operator
+\(\partial_h\) by first taking the partial derivative with respect
+to \(q_h\) in the original variables and then specialising to
+\(q_j=zu^j\). For a rooted tree of order
+\(N\), and \(j<N\), the completion rule gives
+\begin{equation}\label{eq:der}
+ \partial_j U_A=u^{N-j}\left([u^{N-j}]F_A
+                   +z(\partial_j F_A)|_{u=1}\right).
+\end{equation}
+The first term differentiates the newly filled root variable and
+the second differentiates a variable already present. Here the
+\(F_A\) in the first term is the specialised polynomial.
+Write \(L_i=\partial_h\phi_i\), so \(\deg_u L_i\le t\).
+For a cross pair with original order \(b=a_{il}\), let \(e\)
+be the order of \(L_i-L'_l\) (with \(\ord 0=\infty\)).
+Below weight \(t\), this difference is \(\partial_h(F_i-F'_l)\).
+Equation \eqref{eq:der} shows that at order \(e<b\) its top
+weight \(t\) vanishes, and at order \(b\) it has weight \(t\)
+coefficient \([u^t]D_{il}\) if \(e\ge b\).
+
+Set \(\rho=\max(0,\max_{i,l}(a_{il}-\ord(L_i-L'_l)))\), and
+replace \(q_h\) by \(zu^h+z^\rho w\). All other \(q_j\)
+remain \(zu^j\), with \(w\) assigned weight \(h\).
+The cross differences have leading coefficients \(D_{il}+wE_{il}\)
+at their original orders. If \(\rho>0\), some \(E_{il}\ne0\)
+and all have degree \(<t\). If \(\rho=0\), they have degree
+at most \(t\) and \([u^t]E_{il}=[u^t]D_{il}\).
+
+We first show that no \(\Delta K,\Delta P_k\) has smaller
+\(z\)-order than \(s\) after marking. Otherwise use the earliest
+such order and, at that order, the smallest \(w\)-degree \(p\),
+which must be positive. Write \(\theta\) for the centre difference
+at this bidegree. The completion term in \eqref{eq:layers}
+increases \(z\)-order or \(w\)-degree. The arm difference at this
+bidegree is \(-\binom mk\theta\) except for an error supported in
+\begin{equation}\label{eq:bands}
+ I_{kp}=[(k-p)v+pt-d+1,\ (k-p)v+pt-(k-p)]\quad(k\ge p);
+\end{equation}
+there is no error for \(k<p\). These intervals refer to
+\(u\)-exponents. The lower bound is the truncation endpoint
+minus \(ph\), plus one. For the upper bound, translate away the
+common \(G\) as above, using minimality of the bidegree. The
+unmarked part of each translated arm has degree at most \(v-1\),
+and each marked part has degree at most \(t\). The centre
+coefficient \(\theta\) has degree at most \(g-ph\), and is zero
+for \(p>1\). In particular it lies strictly below the indicated
+bands. The bands are disjoint, since \(d\le m<v\) (the last
+inequality follows from \(H\ge m(r+1)\)). Evaluation at
+\(S=-\phi'_l\) at this first bidegree is the alternating sum of
+the errors plus \((-1)^m\theta\), since the factors have zero
+bidegree term \(1\). The cross product begins at \(z^s\), so this
+sum is zero. Its disjoint supports force all the coefficients to
+vanish, a contradiction.
+
+Suppose \(\rho>0\). At order \(s\), the same band argument holds
+at \emph{each} \(w\)-degree \(p\ge1\), since the zero \(z\)-order
+terms of the factors are then \(1\) and completion increases
+\(z\)-order. Fix an arbitrary column \(l\), suppress \(l\) in
+subscripts, and put \(C_p=[w^p]\prod_i(D_i+wE_i)\).
+The alternating sum is now \(C_p\), whose degree is at most
+\(H-p\) and whose support starts at or above \((m-p)r\).
+Bands for \(k>p\) start at or above \(c+pt+1\), hence vanish.
+The centre can enter only for \(p=1\), where its degree
+\(\le g-h<t\) is below the support of \(C_1\).
+Thus \(C_p\) is supported in \([pt-d+1,pt]\).
+For \(p=1\), the lower bound on the support of \(C_1\)
+is \((m-1)r\ge t\); even in the case of equality, \(C_1(1)=0\),
+so \(C_1=0\). If \(m\ge4\), the same argument with
+\((m-2)r\ge2t\) gives \(C_2=0\). If \(m=2\), then
+\(C_2=E_1E_2\) has degree at most \(2t-2<2t-d+1\).
+In either case, dividing by \(\prod_iD_i\) gives both the first
+and second elementary symmetric sums of the ratios \(E_i/D_i\)
+equal to zero, hence their sum of squares is zero. Rational
+functions over \(\mathbb Q\) with zero sum of squares all vanish
+(evaluate on an interval of real numbers avoiding poles).
+This contradicts the choice of \(\rho>0\).
+
+\subsection{No early derivative when there are three arms}
+
+For \(m=3\) we prove \(\rho=0\) by descending through the possible
+\(h\), starting at \(v-1\). Suppose all larger derivatives agree
+in each cross pair through orders strictly below \(a_{il}\).
+If the current \(\rho>0\), the preceding reasoning gives \(C_1=0\),
+and \(C_2,C_3\) lie in their indicated bands. Since each \(E_i\)
+has degree \(<t\), \(C_3=0\) when \(d\le3\). A column with any
+nonzero \(E_i\) therefore has exactly two: a single nonzero
+one contradicts \(C_1=0\).
+
+We show that each nonzero \(E_i\) vanishes at \(u=1\). Fix its
+cross pair and put \(b=a_{il}\). Initially \(F_i,F'_l\) agree
+modulo \(z^b\); for \(j>h\) their root-excluded derivatives also
+agree modulo \(z^b\) by \eqref{eq:der} and the descending hypothesis.
+Their one-cut \(h\)-indicators agree: for \(b\ge2\) this follows
+from equality modulo \(z^b\), and for \(b=1\) it follows from
+\(\deg D_{il}<v-r\le h\).
+Preserve these three facts while descending along larger children.
+If the largest child has order \(J>h\), it is unique, and \(J\)
+is the same on both sides by the one-cut coefficients for \(j>h\)
+(when \(b=1\), again use \(\deg D_{il}<h\)). At subsequent
+steps this also follows from the derivative equality, since the
+constant coefficient of \(\partial_j F\) is the one-cut count.
+Write \(F=F_W(F_B+U_B)\) where \(B\) is that \(J\)-vertex
+subtree and \(W\) is its rooted complement. Since \(|W|<h\),
+\(\partial_J F=F_W\). The two \(F_W\)'s agree modulo \(z^b\);
+division, followed by taking weight \(<J\), gives equality of
+the \(F_B\)'s modulo \(z^b\). For \(h\le j<J\),
+\(\partial_j F=F_W\partial_j(F_B+U_B)\).
+Using \eqref{eq:der} for \(B\) gives agreement of the larger
+derivatives and passes the same early leading coefficient of the
+\(h\)-derivative to \(B\): the extra completed-root term has
+higher order if the root-excluded derivative differs before \(z^b\).
+All one-cut outward \(h\)-subtrees are inside the chosen child,
+so their indicators also pass to it.
+At termination there is either no \(h\)-child on either side
+or a unique one on each side. In the former case the derivative
+is zero; in the latter it is the \(F\) of the rooted complement
+of that child. The complements have equal order, and their
+specialisations at \(u=1\) coincide. This proves \(E_i(1)=0\).
+
+In a nonzero column \(C_2=E_1E_2D_3\) after relabelling.
+It is divisible by \((u-1)^3\), yet has support in a band of
+width at most three. By the derivative argument at \(u=1\)
+this is impossible. The descending induction proves the claim
+through \(h=\max(v-r,a)\).
+
+\subsection{The zero-cost mark}
+
+Use \(h=\max(v-r,a)\) and \(\rho=0\). The arms have the same
+zero-\(z\)-order term \(B=1+\epsilon w\), since each cross pair
+has positive order of difference. Here \(\epsilon\) is their
+common one-cut \(h\)-indicator. The centre has zero-order term
+\(1+\eta w\), where \(\eta\) is \(1\) for \(h=a\) and \(0\)
+otherwise. Write \(T_k=[z^s]\Delta P_k\). In each column,
+\begin{equation}\label{eq:eval}
+ \prod_i(D_i+wE_i)=\sum_{k=1}^m T_k(-B)^{m-k},
+ \qquad T_k|_{w=0}=-\binom mk\delta.
+\end{equation}
+
+If \(h=a\), write \(J=[u^H]\delta\ne0\). On the product side
+\([wu^H]\) is zero since replacing any \(D_i\) by \(E_i\)
+lowers degree. On the sum side \([wu^H]T_1=0\), as \(H>t\).
+The centre difference in \(wu^H\) is zero since \(g-h<t\).
+For \(k\ge2\), weight \(H+h\le g+h<c+v\) is visible in
+\eqref{eq:layers}, and its completion term can only use the
+zero-mark difference at order \(s\) in the previous layer, which
+is zero. Therefore
+\([wu^H]T_k=-\binom mk(k\epsilon-1)J\).
+If this expression were used also for \(k=1\), the sum to first
+order in \(w\) would be the sum of
+\(-\binom mk J B^k(-B)^{m-k}/(1+w)\), namely
+\((-1)^m J B^m/(1+w)\).
+Replacing the \(k=1\) linear coefficient by zero changes the
+coefficient to \((-1)^m(m-1)J\), a contradiction.
+
+Now suppose \(h>a\). Then \(t=r\), the centre has no mark, and
+\(\delta\) begins at weight at least \(mr\). Set
+\begin{align*}
+ W(S)&=[z^s]\Delta P(S)-\delta\big(S^m-(S+B)^m\big),\\
+ W_p^*(S)&=[w^p]W(S)-\binom mp\epsilon^p\delta S^{m-p}
+ \qquad(1\le p\le m).
+\end{align*}
+Here \([w^0]W=0\), and for \(k\ge1\) its \(S^{m-k}\)
+coefficient is \([z^s]M_k\). The binomial formula in
+\eqref{eq:eval} yields
+\begin{equation}\label{eq:wstar}
+ \prod_i(D_i+wE_i)=(-1)^m\delta+\sum_{p=1}^m w^p W_p^*(-B).
+\end{equation}
+For \(p=1,2\), assume lower positive \(W_j^*\) vanish.
+Then \(C_p=W_p^*(-1)\), and its coefficients by \(S^{m-k}\)
+have no error outside the bands \eqref{eq:bands}.
+To see this, completion in \eqref{eq:layers} can only use a
+mark and the preceding layer at \(w^{p-1}\). At \(p=1\) that
+layer is zero except for \(k=1\), where it is \(\delta\).
+For \(p>1\) the lower \(W_j^*=0\) leaves just the diagonal
+centre term, at \(k-1=p-1\). In either diagonal case the
+required \(u\)-weight is \(pr-d<mr\), below \(\delta\).
+Thus completion vanishes. For \(k>p\) the centre contribution
+to \(W_p^*\) is fully visible, since its degree is at most \(g\);
+for \(k=p\) it has been subtracted and already vanishes in the
+visible range \(u\)-weight at most \(pr-d\). The remaining upper
+bound is the translated-arm bound in \eqref{eq:bands}, since
+all earlier \(z\)-differences vanished. There are no terms
+for \(k<p\).
+
+The degree of \(C_p\) is at most \(H\), so the disjoint bands
+again force the \(k>p\) terms to vanish. The support of \(C_1\)
+is therefore bounded above by \(r\), and the lower bound
+\((m-1)r\) and its zero at \(1\) give \(C_1=0\) and \(W_1^*=0\).
+It follows that \(C_2\) lies in \([2r-d+1,2r]\).
+For \(m\ge4\), the support lower bound \((m-2)r\) and the
+zero at \(1\) imply \(C_2=0\). The sum-of-squares argument
+forces every \(E_{il}\) to vanish, contrary to
+\([u^r]E_{il}=[u^r]D_{il}\ne0\) for at least one pair.
+
+For \(m=2\), choose a column with \([u^r]D_1\ne0\), so
+\(\deg E_1=r\). Then \(E_2\ne0\) by \(C_1=0\).
+The lower bound \(2r-1\) on \(E_1E_2=C_2\) forces one to
+be pure of degree \(r\), and the other to start at \(r-1\)
+or higher. If both are pure, the \(u^{2r}\) coefficient of
+\(C_1\) is \(2[u^r]D_1[u^r]D_2\ne0\). Otherwise, the
+\(u^{2r-1}\) coefficient has precisely one nonzero summand,
+using the \(r-1\) term of the non-pure \(E_i\) and the
+\(r\) term of the \(D_j\) corresponding to the pure one.
+Both conclusions contradict \(C_1=0\).
+
+For \(m=3\), use a column with \([u^r]D_1\ne0\).
+If only two \(E_i\)'s are nonzero, \(C_2\) has degree at least
+\(r+0+(r+1)\), impossible. One nonzero is inconsistent with
+\(C_1=0\); hence all are nonzero. Let \(h_i=\deg D_i\),
+\(e_i=\deg E_i\), \(b_i=h_i-e_i\), and \(B_0=\min_i b_i\).
+The identity
+\[
+ C_2=-\tfrac12\prod_iD_i\sum_i(E_i/D_i)^2
+ \quad\text{gives}\quad \deg C_2=\sum_i h_i-2B_0
+\]
+since the leading terms of the squares cannot cancel.
+From \(B_0\le h_1-r\) and \(\deg C_2\le2r\) we get
+\(h_1\ge h_2+h_3\) and then \(b_1\ge r+2\).
+But \(\sum_i h_i-2B_0=\sum_i e_i+\sum_i b_i-2B_0
+\ge e_1+b_1\ge2r+2\). This final contradiction proves
+Theorem \ref{thm:range}.
+
+\section{Joint records from the highest large-component layer}\label{sec:prefix}
+
+We keep the centroid decomposition of Section~\ref{sec:cuts}
+but no longer restrict \(v-c\). Let \(1\le c<v\) and choose \(b<v\)
+at least \(c\) and at least the largest one-edge smaller side
+strictly below \(v\) (take zero if absent). Equivalently, \(b\)
+bounds every outward subtree other than the arms themselves and also
+bounds the centre. Put \(L=v-b-1\) and let \(a_{ij}\) be the
+weight-\(j\) part of \(F_i\). A prefix through \(j=D\) means the
+ordered vector \((a_{i0},\ldots,a_{iD})\), with \(a_{i0}=1\).
+Recovery of a multiset of prefixes means recovery of the joint
+vectors, not just the separate multisets at individual weights.
+
+\begin{theorem}\label{thm:prefix}
+The ordinary chromatic symmetric function determines \(F_C\) through
+weight \(\min(c-1,L)\). It determines the multiset of arm prefixes
+through weight \(L\) if \(L<c\) or \(L\ge2c\), and through weight
+\(L-c\) if \(c\le L<2c\).
+If \(c=1\), it determines the multiset through weight \(L\) in every
+case and, in each group with a common such prefix, determines
+the sum of the weight-\((L+1)\) coefficients.
+\end{theorem}
+
+\begin{proof}
+Let \(Y_j=q_{v-j}\), for \(-c\le j\le L\). These are the large
+variables (order \(>b\)) relevant to the layer below, and the small
+variables \(q_1,\ldots,q_b\) can be treated as coefficients.
+Write \(\mathbb K=\mathbb Q(q_1,\ldots,q_b)\), and set
+\[
+ A_i=\sum_{j=0}^L a_{ij}Y_j,\qquad P=\prod_i A_i,
+ \qquad k_j=[F_C]_{\text{weight }j}.
+\]
+Here \(P\) is the product of the visible arm forms, not the
+polynomial in \(S\) from Section~\ref{sec:cuts}. Every large component must contain some arm root, as \(c\le b\)
+and outward subtrees other than whole arms have order at most \(b\).
+There are at most \(m\) large components. In the layer with exactly
+\(m\), the component of \(O\) either stands apart or merges with
+exactly one arm-root component. The layer is
+\begin{equation}\label{eq:highest}
+ U_C P+\sum_{r=1}^c k_{c-r}\left(
+   \sum_{j=0}^L Y_{j-r}\partial_{Y_j}P
+  +\sum_i\sum_{j=L+1}^{L+r} a_{ij}Y_{j-r}
+                   \prod_{h\ne i}A_h\right).
+\end{equation}
+The merged centre component contributes its order \(r\) to the
+size of the arm-root component. The last sum is necessary because
+the unmerged arm-root component may have been too small to register.
+Differentiation counts all choices even when several sizes coincide.
+
+Compare two equal-\(U\) trees and write \(R=P-P'\).
+For \(0\le s\le\min(c-1,L)\), compare the coefficient of
+\(Y_{s-c}\) in \eqref{eq:highest}. The boundary sum cannot
+contribute since its indices are at least \(L+1-c\). The
+readout is \(\sum_{j=0}^s k_{s-j}\partial_{Y_j}P\).
+Starting with \(s=0\) gives \(\partial_{Y_0}R=0\).
+Inductively comparison gives
+\(\partial_{Y_s}R+\Delta k_s\,\partial_{Y_0}P=0\).
+For \(s\ge1\) the first term lacks \(Y_0\), whereas the
+coefficient of \(Y_0^{m-1}\) in the derivative multiplying
+\(\Delta k_s\) is \(m\). Thus \(k_s\) is determined and \(R\)
+is independent of \(Y_s\). If \(L\ge c-1\) this reads the whole
+centre polynomial, and hence \(C\) itself. If \(L<c\), \(R=0\)
+by homogeneity, and factorisation recovers the joint prefixes.
+
+For \(L\ge c\), set \(J=L-c+1\) and \(y=(Y_J,\ldots,Y_L)\).
+If \(R\ne0\), substitution of the root of any primed factor in
+\(Y_0\) expresses \(R\), already independent of \(Y_0\), as
+a product of nonzero homogeneous linear factors in \(Y_1,\ldots,Y_L\).
+Suppose \(R|_{y=0}\ne0\). Modulo all the \(y\)'s the boundary
+terms of \eqref{eq:highest} vanish; the centres now agree.
+Successively for \(j=c,\ldots,J-1\), take the coefficient of
+\(Y_{j-c}\) after the derivatives are taken and the tail set
+to zero. Since \(R\) has been shown independent of indices less
+than \(j\), the sole term is \(\partial_{Y_j}R|_{y=0}\):
+the term \(U_C R\) has no such variable, and a shift by \(r\)
+can yield \(Y_{j-c}\) only from a derivative at index at most
+\(j\). The derivative vanishes. No linear factor vanished on
+putting \(y=0\); degrees in \(Y_j\) are additive in the product,
+so \(R\) before setting \(y=0\) was also independent of \(Y_j\).
+Homogeneity now contradicts \(R|_{y=0}\ne0\).
+The first \(L-c\) weights are therefore jointly recovered,
+by factorisation of \(P|_{y=0}\).
+
+If \(L\ge 2c\), let \(B_g\) be the distinct prefix linear forms
+at \(y=0\), grouping the factors by common \(B_g\).
+Write \(A_i=B_g+t_i\cdot y\) in group \(g\), and
+\(P_0=P|_{y=0}=P'|_{y=0}\). If \(R\ne0\), let \(d\ge1\)
+be the first total degree in \(y\) where \(R\) is nonzero.
+Using the formal series for \(\log(1+z)\), whose leading
+difference here is the leading difference of the normalised
+products, gives
+\[
+ \frac{R_{[d]}}{P_0}=\frac{(-1)^{d-1}}d
+      \sum_g\frac{H_g(y)}{B_g^d},\qquad
+ H_g=\Delta\sum_{i\in g}(t_i\cdot y)^d .
+\]
+Some \(H_g\ne0\). Compare total \(y\)-degree \(d-1\) in
+\eqref{eq:highest}, divided by \(P_0\). Each boundary term already
+has one tail variable, and its remaining product omits one
+factor; its normalised coefficient has pole order at most \(d-1\)
+along any \(B_g=0\), by expanding each factor divided by its
+prefix. There is no boundary term at this order if \(d=1\).
+Among the derivatives, only a tail derivative followed by a
+non-tail multiplier lowers the degree in \(y\). Its possible
+order-\(d\) pole along \(B_g=0\) has numerator proportional to
+\[
+ \sum_{j=J}^L W_j\,\partial_{Y_j}H_g,\qquad
+ W_j=\sum_{\substack{1\le r\le c\\j-r<J}}k_{c-r}Y_{j-r}.
+\]
+This numerator must vanish modulo \(B_g\). It contains no
+\(Y_0\), since \(J-c\ge1\), while \(B_g\) is monic linear
+in \(Y_0\). Therefore the numerator vanishes identically.
+Each \(W_j\) has least index \(j-c\) with coefficient \(k_0=1\).
+Reading these non-tail variables successively shows
+\(\partial_{Y_j}H_g=0\) for all \(j\). Positive homogeneity
+forces \(H_g=0\), a contradiction. This proves full recovery
+of \(P\) when \(L\ge2c\).
+
+It remains to prove the full single-vertex claim for \(L=1\)
+and derive the next coefficient sums for \(c=1\).
+For a single-vertex centre, the highest layer is
+\begin{equation}\label{eq:highest-one}
+ q_1P+\sum_{j=0}^L Y_{j-1}\partial_{Y_j}P+
+ Y_L\sum_i a_{i,L+1}\prod_{h\ne i}A_h .
+\end{equation}
+When \(L=1\), put \(y=Y_1\). As before, \(R\) lacks \(Y_0\),
+so \(R\) is a scalar times
+\(y^m\). Let \(p_i\) be the number of leaves outward from the
+arm root and \(N_i\) the number of its outward two-vertex
+subtrees, counted on all internal edges. Directly by cutting,
+\[
+ A_i=Y_0+p_i q_1 y,\qquad
+ a_{i2}=N_i(q_2+q_1^2)+\binom{p_i}{2}q_1^2.
+\]
+The two-vertex term includes the possible further cut inside
+the two-vertex subtree; the other possibility is two detached
+leaves. If \(b=1\), \(N_i=0\) and \(q_2\) does not occur.
+Otherwise specialise \(q_2=-q_1^2\); set \(q_1=1\) in either
+case. At \(Y_0=1\) write \(R=e y^m\). The first \(m-1\)
+elementary symmetric functions and power sums of the \(p_i\)
+agree. With \(Y_{-1}=0\), the comparison at \(y^{m-1}\)
+in \eqref{eq:highest-one} gives \(me\) from \(Y_0\partial_yR\)
+and zero from \(R\) itself. The boundary term gives
+\[
+ [y^{m-2}]\Delta\left(P\sum_i
+                       \frac{\binom{p_i}{2}}{1+p_i y}\right)
+   =\tfrac12(-1)^{m-2}\Delta\sum_i p_i^m=-me/2.
+\]
+The first equality follows by expanding the inverses, as all
+lower power sums cancel, and the second is Newton's identity
+at degree \(m\). Hence \(e=0\); the leaf multisets agree and
+so \(P\) also agrees in the original variables. Finally at any
+\(L\ge0\), when \(P\) is known, subtract the first two terms of
+\eqref{eq:highest-one} and divide by \(Y_L P\). The remainder is
+\(\sum_g (\sum_{i\in g}a_{i,L+1})/A_g\), where \(A_g\)
+is the common full prefix form in group \(g\). These sums are
+determined by the simple poles at the distinct monic forms \(A_g\).
+For \(L=0\) there is just the form \(Y_0\), and the same formula
+reads the single sum.
+\end{proof}
+
+\begin{corollary}\label{cor:known}
+If \(c=1\) and one of the recovered prefixes uniquely determines
+its rooted arm among order-\(v\) rooted trees with child orders at
+most \(b\), then the whole tree is determined among all finite
+trees. In particular, this holds if one arm satisfies \(L\ge b\)
+and \((r_j+1)j-1\le L\) for every \(j\ge3\) with \(r_j>0\),
+where \(r_j\) is the number of children of order \(j\) at that arm root.
+\end{corollary}
+\begin{proof}
+The identified arm is common to both trees. Every block in the
+whole tree of order \(>v\) contains \(O\); hence \(U\) determines
+the product \(\prod_i(F_i+U_i)\) through weight \((m-1)v\).
+Divide by the common factor with constant \(1\) in the truncated
+ring. The remaining \(m-1\) factors have product of weight at most
+\((m-1)v\), so the whole product is known. Factor as in
+\eqref{eq:rootproduct}. This is the common-arm division argument;
+cf.\ \cite[\S4, equation (5)]{anctyancestor}.
+
+For the explicit child-count criterion, consider the largest
+remaining child order \(j\) in a root-excluded arm prefix.
+The highest variable \(q_j\) and its isolated coefficient
+read \(j\) and its multiplicity \(r_j\). For \(j\le2\) there
+is only one rooted type per order. For \(j\ge3\) write the
+remaining product \(K_0\prod_{i=1}^{r_j}(q_j+V_i)\), with
+\(K_0,V_i\) independent of \(q_j\).
+Treat \(q_j\) as an independent marker while specialising
+the other variables by \(q_\ell=zu^\ell\).
+The coefficient of \(q_j^{r_j-k}\) gives \(K_0 e_k(V)\) to
+weight \((k+1)j-1\), for each \(0\le k\le r_j\).
+Starting with \(K_0\) known to weight \(j-1\), division
+gives \(e_k(V)\) to weight \(kj-1\) from \(K_0\) known
+through that weight. The weight-\(j\) part of each specialised
+\(V_i\) is the same \(zu^j((1+z)^{j-1}-1)\), so the missing
+weight \(kj\) of \(e_k(V)\) is known, and there are no higher
+weights. The constant of this elementary symmetric polynomial
+is \(\binom{r_j}{k}\), so dividing back gives \(K_0\)
+through \((k+1)j-1\) and the induction continues.
+The symmetric polynomials determine the multiset of specialised
+factors, whose weights below \(j\) give the specialised rooted
+polynomials. These determine the genuine rooted child types by
+the rooted connected-set argument. Divide out their original
+factors without losing weight precision and continue with the
+next order. Positivity and \(L\ge b\) ensure that every remaining
+child order is detectable at each step.
+\end{proof}
+
+\section{Reconstruction from one fewer large component}\label{sec:lines}
+
+Assume that the centre consists only of \(O\), so there are exactly
+\(m\ge2\) branches of order \(v\ge2\). Use any common upper bound
+\(1\le b<v\) for their internal outward subtree orders.
+Write \(\mathbb K=\mathbb Q(q_1,\ldots,q_b)\) for this choice of \(b\).
+Use the rooted encoding from Section~\ref{sec:polynomials}:
+for arm \(i\) let
+\[
+ B_i(t)=\sum_{q=0}^{v-1}a_{iq}t^{v-q},
+ \qquad H_i=[B_i]_{>b}.
+\]
+Truncation here and below is by degree in \(t\). The monic \(H_i\)
+is the record of Theorem \ref{thm:prefix} written in reverse order.
+View it as an affine point with coordinates the coefficients of
+\(t^{v-1},\ldots,t^{b+1}\) over \(\mathbb K\).
+
+\begin{theorem}\label{thm:lines}
+The tree is determined among all finite trees by its ordinary
+chromatic symmetric function if any of the following holds:
+\begin{enumerate}
+\item Three of the \(H_i\) are noncollinear over \(\mathbb K\).
+\item \(2b\le v\) and two of the \(H_i\) coincide.
+\item \(2b\le v\), and for some positive integer \(r\),
+\(\deg_t(H_i-H_j)\le v-r\) for all \(i,j\) and
+\((m-1)r\ge b-1\).
+\end{enumerate}
+In particular \(2b\le v\) and \(m\ge b\) suffice without any
+condition on the records. A set with only one distinct point
+does not satisfy condition 1.
+\end{theorem}
+
+\begin{lemma}\label{lem:sums}
+Two equal-\(U\) trees in this setting are isomorphic if their
+sums \(\sum_i B_i(t)\) agree in the original variables.
+\end{lemma}
+\begin{proof}
+Let \(\mathcal L\) replace \(t^j\) by \(q_j\) linearly over
+the coefficient variables for \(j\ge1\). Put
+\(Q_i=B_i+\mathcal L B_i\) and \(Z=\Delta\prod_i Q_i\).
+Globally \(\mathcal L(tZ)=0\), by completing the block at \(O\).
+Set \(q_j=z+\varepsilon w_j\), with independent \(w_j\). At \(t=1\)
+every \(Q_i\) has zero-\(\varepsilon\) coefficient \((1+z)^v\).
+The sums hypothesis makes the sums of their first coefficients
+agree also, so \([\varepsilon]Z(1)=0\). Taking the
+\(\varepsilon\)-coefficient in the completion identity leaves
+\[
+ 0=z[\varepsilon]Z(1)+\sum_j w_j[t^{j-1}]Z|_{q_i=z}.
+\]
+Thus \(Z\) vanishes under \(q_i=z\). There each \(Q_i\) is a monic
+polynomial of degree \(v\) in \(t\), equals \(t^v\) modulo \(z\),
+and has constant coefficient \(z(1+z)^{v-1}\). Eisenstein
+and factorisation recover the multiset of specialised \(B_i\).
+Reversing coefficients recovers each specialised \(F_i\), which
+determines the rooted type. The original-variable hypothesis here
+is essential to the first-order argument. The marking idea has
+antecedents in completion arguments such as \cite[\S1]{anctydouble};
+we use the lemma only to turn a sum identity into reconstruction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:lines}]
+Write \(\mathcal L_+\) and \(\mathcal L_-\) for the restrictions
+of \(\mathcal L\) to degrees \(>b\) and \(1,\ldots,b\), respectively.
+Match the arms of the two trees by their common \(H_i\) multiset
+and put
+\[
+ X_i=\mathcal L_+H_i,\qquad C_i=B_i-H_i+\mathcal L_-B_i,
+ \qquad R_i=H_i+C_i.
+\]
+Here \(X_i\) is a monic-in-\(q_v\) large-variable form and is
+not a chromatic symmetric function. We have \(\deg_t C_i\le b\).
+The full cut polynomial is
+\(\mathcal L(t\prod_i(X_i+R_i))\).
+Consider a component of order strictly larger than \(v+1\),
+which must contain \(O\). For the layer with \(m-1\) large
+components, exactly \(m-2\) other large components arise
+from the \(X_i\)'s, leaving two \(R_i\) factors. Extracting
+these coefficients and dividing by the common product
+\(\prod_i X_i\) in the large-variable fraction field gives
+\begin{equation}\label{eq:one-less}
+ \left[\sum_{i<j}\frac{\Delta(R_iR_j)}{X_iX_j}\right]_{>v}=0.
+\end{equation}
+The strict cutoff \(>v\) accounts for the initial factor \(t\).
+This identity also holds for \(m=2\).
+
+\paragraph{Noncollinearity.}
+Group the arms by distinct \(H_g\), with multiplicity \(n_g\)
+and common form \(X_g\). Put \(T_g=\sum_{i\in g}R_i\) and
+\(D_g=\Delta T_g\). If all \(D_g\) have no positive degree,
+the sums of the \(B_i\)'s agree, and Lemma \ref{lem:sums}
+finishes. Otherwise choose \(d=\max_g\deg_t D_g>0\) and
+\(a_g=[t^d]D_g/n_g\). At degree \(v+d\) in \eqref{eq:one-less},
+an off-diagonal group numerator is the coefficient in
+\(\Delta(T_gT_h)\), using the leading coefficients \(n_g,n_h\).
+Thus
+\[
+ \sum_g\frac{e_g}{X_g^2}
+ +\sum_{g<h}\frac{n_gn_h(a_g+a_h)}{X_gX_h}=0.
+\]
+The same-group numerators \(e_g\) need not be known: multiply by
+\(X_g^2\) and evaluate at a point of \(X_g=0\) where every other
+form is nonzero. Such a point exists over \(\mathbb K\), since
+the forms are distinct, monic, and pairwise nonproportional.
+This forces \(e_g=0\).
+
+For any line \(\ell\) through distinct record points, take the
+common zero space of their two forms. The forms vanishing
+identically there are exactly the forms of points on \(\ell\):
+the coefficient of \(q_v\) is \(1\), so linear span of the two
+forms reduces to affine span for other monic forms. Choose \(y\)
+in the common zero space, avoiding the finitely many zero spaces
+of the other forms. If there are no other forms, this requires
+no avoidance. Evaluate at \(y+\varepsilon w\), where \(w\) is
+the \(q_v\)-direction with \(q_v(w)=1\). The coefficient of
+\(\varepsilon^{-2}\) gives the identity
+\begin{equation}\label{eq:linebalance}
+  \sum_{g\in\ell} n_g
+      \left(\sum_{\substack{h\in\ell\\h\ne g}} n_h\right)a_g=0 .
+\end{equation}
+All weights in this identity are positive integers.
+
+Embed \(\mathbb K\) into \(\mathbb R\) by assigning algebraically
+independent real values to the small variables. Colour the
+nonzero support of the \(a_g\) by sign. Every line determined
+by two support points of the same sign contains a support point
+of the other sign by \eqref{eq:linebalance}. The Motzkin--Rabin
+theorem \cite[\S1.2]{pretorius} implies that this support is
+collinear. To use its planar version in higher dimension, take
+a generic real linear projection to the plane: there are only
+finitely many distinct pairs and noncollinear triples to
+preserve, and each failure is a proper algebraic condition.
+If all records are not collinear, support cannot consist of a
+single point, since a line to any other point then contradicts
+\eqref{eq:linebalance}. With at least two support points, a
+point off the support line likewise gives a line with exactly
+one nonzero contribution, again impossible. Thus a nonzero
+\(D_g\) of positive degree would force all records to be
+collinear. This proves condition 1 without a half-order bound.
+
+\paragraph{A repeated record.}
+Under \(2b\le v\), the double-\(C_i\) products in
+\eqref{eq:one-less} have degree at most \(v\).
+If there is a positive group difference, use the same \(d\)
+and let \(d_i=[t^d]\Delta C_i\). Group before taking
+degree \(v+d\) so that all higher terms in each group
+difference cancel. The equation becomes
+\[
+ \sum_i\frac{d_i}{X_i}\sum_{j\ne i}\frac{1}{X_j}=0 .
+\]
+Choose a linear evaluation sending distinct forms to distinct
+values \(z_i\) and make the affine substitution \(X_i=1-sz_i\)
+along that direction from the \(q_v\)-direction. If
+\(M_k=\sum_i d_i z_i^k\) and \(S_k=\sum_i z_i^k\), the
+\(s^k\) coefficient is
+\[
+ (m-1-k)M_k+\sum_{l=1}^k S_lM_{k-l}=0 .
+\]
+Thus \(M_0,\ldots,M_{m-2}\) vanish. With a repeated form
+there are at most \(m-1\) distinct evaluation values, so
+Vandermonde implies each group sum of \(d_i\) vanishes,
+contradicting the choice of \(d\). The original-variable sums
+therefore agree and Lemma \ref{lem:sums} proves condition 2.
+
+\paragraph{Precision from agreement of leading terms.}
+Again suppose \(2b\le v\), and by the previous argument assume
+the \(H_i\) are distinct. The next-coefficient sums in
+Theorem \ref{thm:prefix} now determine the coefficient of
+\(t^b\) for each arm. Hence \(D_i=\Delta C_i\)
+has degree at most \(b-1\). Put \(Z_i=H_i/H_1-1\);
+then \(Z_i=O(t^{-r})\) at formal infinity. Drop the low-degree
+double products in \eqref{eq:one-less}, cancel the common
+\(H_iH_j\) terms, and divide by \(H_1\). Make the substitution
+\(X_i=1-sZ_i\), using the same linear map for all \(i\):
+on the coefficient vector of a polynomial of degree at most
+\(v\), use its leading (\(t^v\)) coefficient minus \(s\) times
+the difference between evaluation divided by \(H_1\) and the
+leading coefficient. All substituted coefficients are bounded
+at infinity and the denominators are invertible as formal
+series in \(s\) with bounded coefficients. Thus a bounded
+expression before substitution remains bounded coefficientwise
+in \(s\). We get
+\[
+ \sum_i\frac{D_i}{1-sZ_i}
+       \sum_{j\ne i}\frac{1+Z_j}{1-sZ_j}=O(1).
+\]
+In this paragraph set \(M_k=\sum_i D_iZ_i^k\) and
+\(S_k=\sum_i Z_i^k\). Extracting \(s^k\) gives
+\[
+ \sum_{l=0}^k M_{k-l}(S_l+S_{l+1})
+          -(k+1)(M_k+M_{k+1})=O(1).
+\]
+Since \(S_0=m\) and \(S_l=O(t^{-r})\) for \(l>0\), induction
+gives \(M_k=(\binom{m-1}{k}+O(t^{-r}))M_0+O(1)\) for
+\(0\le k\le m-1\). In fact the leading coefficient propagates
+by multiplication by \((m-1-k)/(k+1)\), and contributions from
+the other moments are \(O(t^{-r})M_0+O(1)\).
+The direct bound \(M_{m-1}=O(t^{b-1-(m-1)r})\), together
+with the unit leading coefficient in the induction formula,
+gives \(\deg_t M_0\le\max(0,b-1-(m-1)r)\).
+Here \(M_0=\sum_iD_i\) is the original multivariate
+polynomial, not a specialised sum. Condition 3 gives no
+positive-degree difference, and Lemma \ref{lem:sums} applies.
+For the stated consequence take \(r=1\). This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:twocounts}
+Let \(N_j(i)\) count the internal edges of arm \(i\) giving an
+outward subtree of order \(j\). If for some
+\(1\le j<k\le\min(b,L)\) three of the integer pairs
+\((N_j(i),N_k(i))\) are noncollinear, the tree is determined
+by its ordinary chromatic symmetric function.
+\end{corollary}
+\begin{proof}
+The linear terms of the two prefix coordinates are
+\(N_j(i)q_j\) and \(N_k(i)q_k\). Neither coordinate has a
+constant term, so only products of linear terms contribute
+to the coefficient of \(q_jq_k\) in the affine determinant.
+That coefficient is precisely the affine determinant of the
+integer pairs.
+Apply Theorem \ref{thm:lines}(1). Only the \emph{condition}
+uses two one-edge counts per arm; the input to the reconstruction
+theorem remains the complete ordinary function.
+\end{proof}
+
+
+\section{Examples and limits of the observations}\label{sec:examples}
+
+\subsection*{How the two main ranges differ}
+
+Consider three paths of orders \(v,v,v-3\) attached to a
+single vertex, with \(v\ge5\), counting only new vertices in
+each path. Here \(m=2\) and \(c=v-2\), so
+Theorem~\ref{thm:range} applies. For \(b\le v-2\), deleting
+the large edges cuts each long path at its first two edges,
+leaving a singleton between them. For \(b=v-1\) the remaining
+centre has order only \(v-2\), and \(b\ge v\) gives no large
+edges. Thus Theorem~\ref{thm:main} does not apply.
+
+In the other direction, attach a four-vertex star and a
+three-vertex star by their roots at the star centres to a
+common vertex, and attach two leaves to that vertex. With
+\(b=2\) the two attachments are the only large edges, and
+the resulting three component orders are \(4,3,3\).
+The common vertex is the unique centroid and has a unique
+largest branch. At every other vertex the branch toward
+the centroid has more than half the vertices, so there
+is no vertex with tied largest branches.
+
+The star theorem can also identify trees with tied largest
+branches outside Corollary~\ref{cor:combined}. Attach two
+\(v\)-vertex stars by their centres and one leaf to a common
+vertex, with \(v\ge5\). At threshold \(b=1\) the two star
+attachments are the only large edges, and the central
+component has order two. Here \(m=2\) and \(c=2<v-m\).
+
+The star theorem allows arbitrarily complicated arms. For example,
+let \(v=2^k\) with \(k\ge4\). At a vertex attach two rooted
+\(v\)-vertex trees, each formed by giving a perfect binary
+tree of order \(v-1\) a new parent root. Also attach any rooted
+tree of order \(v-1\). At threshold \(v-1\) there are three
+components of order \(v\) in the large-edge decomposition.
+The arms may be identical, and both the diameter and the
+number of vertices of degree at least three in this family
+are unbounded.
+
+For examples covered by the branch-vertex conditions of
+\cite{three,four} but not by Theorem~\ref{thm:main}, take a path
+on three or four vertices, attach one leaf to each, and
+extend each end of the original path by five edges. The
+three or four original vertices are exactly the vertices
+of degree at least three. All large edges are consecutive
+on the extended path, since the size of a side increases
+along it and the opposite side decreases. At \(b=1\)
+two consecutive large edges on an extension bound a
+singleton component. At \(b\ge2\), whenever there are at least
+two large edges, two consecutive ones bound a component with
+at most two vertices. Thus no threshold works. These are
+examples of different sufficient conditions, not failures of
+chromatic symmetric identification.
+
+\subsection*{What the highest layer can and cannot see}
+
+If each arm root has \(k\ge2\) children of order three, each
+such rooted child is a path rooted at an endpoint or at its
+middle vertex. Here \(v=3k+1\), \(b=3\), and \(L=3k-3\).
+The recovered prefixes record the \(k\) outward cuts of order
+three as well as the number of endpoint-rooted children, by
+the one-cut coefficient of \(q_2\). Any competitor's \(k\)
+outward subtrees of order three are disjoint and exhaust the
+non-root vertices in that arm. They must be its immediate
+children, so the records identify the arms, not just their
+distribution of leaf counts.
+
+The highest large-component layer does not always determine the
+tree on its own. For an example on \(25\) vertices use two arms
+of order \(12\). Each arm root carries a rooted nine-vertex
+piece \(E\) and a two-vertex allocation \(D\). The root of \(E\)
+has paths of lengths \((3,5)\) or \((4,4)\) in new vertices,
+giving \(E_0,E_1\); \(D_0\) is a two-vertex path and \(D_1\)
+is two leaves at the arm root. Compare the two pairings
+\((E_0D_0,E_1D_1)\) and \((E_0D_1,E_1D_0)\).
+They are nonisomorphic. Through weight three the two \(F_E\)'s
+agree: on either path an outward total of at most three comes
+from a detached tail of that length, with arbitrary cuts inside
+it. Thus matching by \(D\) gives the same arm prefixes through
+weight three, including the boundary coefficients of
+\eqref{eq:highest-one} (\(L=2\)). This is not an equal-\(U\)
+pair. For the component orders \((13,5,5,2)\), the block of
+order \(13\) contains \(O\). With no arm attachment cut the
+contribution is the same, as the root-excluded product is
+unchanged by the pairing. With one attachment cut the detached
+arm must split into \(5,5,2\), and the other arm remains intact.
+Cutting off \(D_0\) uses a second internal cut to find a five-tail,
+available only with \(E_0\); cutting a single leaf of \(D_1\)
+is impossible for this split. Cutting off \(E\) whole is
+impossible because \(9\) is not a subset sum of \(5,5,2\).
+The remaining choices cut only inside \(E\), independently of
+\(D\), and two attachment cuts cannot occur. The count differs
+by one. This example has two distinct records and \(2b>v\);
+it need not satisfy Theorem \ref{thm:lines}.
+
+A family showing the noncollinearity mechanism with equal leaf
+counts is as follows. Fix a rooted tree \(W\) of odd order \(w\).
+Let \(E_0,E_1\) each have a new root with children \(W\) and
+two paths, of lengths \((7,9)\) and \((8,8)\), respectively,
+in new vertices. Set \(b=17+w\). Make three arms, each with
+a new root carrying one \(E\) and a pair of paths of lengths
+\((5,1),(4,2),(3,3)\), respectively. Assign the pieces as
+\((E_0,E_1,E_0)\) or \((E_1,E_0,E_0)\), and attach the arms
+to a single centre. Here \(v=b+7\) and \(L=6\); the smallest
+order is \(76\). Each arm has the same number of nonroot leaves: two from the short paths, two
+from the paths in its \(E\), and a fixed contribution from \(W\).
+The assignments give nonisomorphic trees,
+since the short-path pairs are distinct and the multisets of
+children of \(E_0,E_1\) differ. The whole-tree one-cut tables
+agree by the exchange, and the complete highest layer is the
+same: the two \(E\)'s have identical \(F_E\) through weight
+seven, by the detached-tail argument. Nevertheless the
+within-tree pairs of counts of order two and three cuts contributed
+by the short paths are \((1,1),(2,1),(2,2)\), up to the common
+contribution from \(E\). Corollary \ref{cor:twocounts} applies
+to each tree against an arbitrary competitor. The point is the
+general criterion, not priority for distinguishing this
+particular pair, which also has a common arm.
+
+The deficit bound is sufficient, not asserted sharp. Outside the
+combined range of Corollary~\ref{cor:combined}, the arm-record results
+give information or additional sufficient conditions, not a
+general solution even for a single-vertex centre. In particular
+two distinct records cannot supply three noncollinear points.
+The results make no general claim for a unique largest branch
+or an equal-sided centroid cut. None of the proofs relies on a
+finite enumeration.
+
+\section{Relation to earlier results}
+
+The centroid and connected-set tools used here belong to an existing
+line of work. Davis's centroid criteria concern the centroid degree,
+the multiplicity of the maximum smaller side, and the size of a
+unique largest branch \cite{davis}.
+Burghart's rooted completeness theorem and the rooted recursion
+in Section~\ref{sec:polynomials} do not by themselves show that the ordinary unrooted
+function identifies the rooted pieces. Ancty's notes at the archived
+revision cited below include known-residual results, bounds involving
+residual mass and the number of rooted types, one-edge inventories,
+and multivariate fringe moments \cite{anctyres,anctytypes,anctymom}.
+For example, the known-residual argument cited here requires
+residual branch mass at least \(v-1\) as well as knowledge of the
+residual forest. Theorem~\ref{thm:range} has residual branch
+mass \(c-1\le v-2\) and has no known-residual hypothesis.
+The residual-count criterion in \cite{anctyres} requires the
+residual branch mass \(g=c-1\) to satisfy \(v-1\le g<m\).
+Ancty's results at the tight threefold boundary treat restricted
+two-branch cases \cite{anctythree}; the six-layer criterion in
+\cite{anctysix} uses \(v\ge8\) and residual mass at least \(2v-8\).
+Our star theorem does not assume the residual forest is known,
+and uses the full \(U\)-polynomial, not just a one-sided centroid
+truncation. The common-arm division,
+root completion, and marker methods are not claimed as new on
+their own \cite{anctyancestor,anctydouble}.
+
+Atwell VII, version 0.5, proves that in an equal-function
+nonisomorphic pair at strict centroids, the total order of common
+centroid branches plus \(2m\) is at most \(v-1\);
+in particular it already covers \(2m\ge v\)
+\cite[Theorem 1 and Corollary 2]{atwellvii}. It also recovers
+the first \(m-1\) elementary symmetric moments of the one-cut
+profiles \cite[Theorem 7]{atwellvii}. Atwell VIII, version 0.17,
+requires \(m,v\ge3\), distinct nonroot leaf counts, and two
+inequalities involving an auxiliary order \(J\) and the leaf-count spread
+\cite[Theorem 1]{atwellviii}. For example, in our small-centre
+notation its second left-hand side becomes \((m-J-1)v-d\).
+Atwell IX concerns three tied maximum branches of even order
+\(v\ge4\), with mixed internal bisection status \cite{atwellix}; it also uses
+marks above half the arm order, first differences, and restoration
+of the root component; these tools are not new here individually.
+These results overlap parts of the ranges here. Similarly, small
+orders overlap the finite verification of Heil and Ji
+\cite[Theorem 4.4]{heilji}.
+Xu's archived announcement asserts reconstruction for at least
+thirteen tied maximum branches \cite{xu}. We have not located a
+complete proof in that record and do not use it as a theorem;
+its stated range overlaps both Theorem~\ref{thm:range} and
+Corollary~\ref{cor:combined}. For the tied-branch results, the
+parameter range \(2\le m\le12\), \(v>2m\) excludes both the range
+\(2m\ge v\) already covered by Atwell VII and the range of Xu's
+announcement. Other prior criteria can still overlap this range.
+The small-centre contribution is the band \(1\le c<v\) with
+\(c\ge v-m\); the \(c\ge v\) portion of the unified range is
+a direct consequence of Theorem~\ref{thm:main}.
+
+The three- and four-branch-vertex theorems of \cite{three,four}
+bound the number of vertices of degree at least three and do not
+require a large-cut star or tied largest branches. They are not
+subsumed by these results, and neither the scope of
+Theorem~\ref{thm:main} nor that of Theorem~\ref{thm:range}
+has a bound on the number of branch vertices.
+
+For the full star range, the argument combines identification of
+the visible rooted pieces with group separation and a
+first-difference comparison in which one cut-component order is
+not charged to the cut degree. The contributions in the small-centre range are the shrinking-band
+interpolation together with the marked-band and nested-subtree
+arguments. For the prefix theorem, the statement is joint recovery
+of original-variable multi-cut records; it is not a claim of
+priority for one-cut mixed moments, leaf-conditioned statistics
+or centre inventories \cite{anctymom,anctyleaf,anctycentre}.
+In particular, the leaf-count boundary overlaps existing
+leaf-conditioned results, and \(L=0\) contains no positive-weight
+arm data in the prefix. In the one-fewer-component argument, the
+new criterion concerns affine configurations of the recovered
+prefixes, not affine configurations of full rooted types or the
+existing two-colour theorem itself. Repeated prefixes do not
+imply repeated rooted types. These distinctions delimit the
+comparison with the works checked, not a claim of absolute
+priority or an exhaustive classification of previously known cases.
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and is responsible for the claims,
+proofs, and choice of sources. OpenAI Codex was used for symbolic
+exploration, exact computational checks during development, proof
+review, and manuscript drafting and editing. The finite checks
+are not premises of the general arguments.
+
+\begin{thebibliography}{99}
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{admz}
+J. Aliste-Prieto, A. de Mier, and J. Zamora,
+\emph{On the smallest trees with the same restricted \(U\)-polynomial
+and the rooted \(U\)-polynomial},
+\href{https://arxiv.org/abs/2002.08186v1}{arXiv:2002.08186v1}, 2020.
+
+\bibitem{burghart}
+F. Burghart,
+\emph{Polynomial invariants for rooted trees related to their random destruction},
+\href{https://arxiv.org/abs/2302.08394v3}{arXiv:2302.08394v3}, 2024.
+
+\bibitem{three}
+Carptopus,
+\emph{Trees with three branch vertices are determined by their chromatic symmetric functions},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{four}
+Carptopus,
+\emph{Trees with four branch vertices are determined by their chromatic symmetric functions},
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25411511}{doi:10.5281/zenodo.25411511}.
+
+\bibitem{davis}
+Solved conjectures project,
+\emph{Three ways to identify a tree at its centroid}, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/centroid-layers/}{Project notes};
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/51248572942ec4c7227553d9baa5441522883681/research/stanley-tree-isomorphism/CENTROID-LAYERS.md}{source at commit 5124857}.
+
+\bibitem{anctyres}
+AnctyEnly453, \emph{tree-csf-research}, revision
+\texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_maximum_branch_known_residual.md}{Known residual forest};
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_maximum_branch_count_exceeds_residual.md}{Maximum-branch count versus residual mass}.
+
+\bibitem{anctytypes}
+AnctyEnly453, \emph{tree-csf-research}, revision \texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_maximum_branch_type_density.md}{Maximum-branch type density}.
+
+\bibitem{anctythree}
+Ancty, repeated maximum branches at the threefold boundary, research notes, 2026.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_repeated_maximum_threefold_interface.md}{Source at commit 10594c6}.
+
+\bibitem{anctysix}
+Ancty, maximum-branch residual forest at six layers, research notes, 2026.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_maximum_branch_residual_six_layers.md}{Source at commit 10594c6}.
+
+\bibitem{anctyancestor}
+AnctyEnly453, \emph{tree-csf-research}, revision \texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_centroid_ancestor_extraction.md}{Centroid ancestor extraction}.
+
+\bibitem{anctydouble}
+AnctyEnly453, \emph{tree-csf-research}, revision \texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_double_closure_root_recovery.md}{Double-closure root recovery}.
+
+\bibitem{anctymom}
+AnctyEnly453, \emph{tree-csf-research}, revision \texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_global_fringe_antichain_maximum_moments_from_U.md}{Fringe-antichain maximum moments}.
+
+\bibitem{anctyleaf}
+AnctyEnly453, \emph{tree-csf-research}, revision \texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_global_fringe_antichain_leaf_conditioned_edge_counts.md}{Leaf-conditioned edge counts}.
+
+\bibitem{anctycentre}
+AnctyEnly453, \emph{tree-csf-research}, revision \texttt{10594c6} (2026):
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_maximum_branch_internal_inventory.md}{Internal one-cut inventory};
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_smaller_forest_mass_nine_from_U.md}{Small residual forest}.
+
+\bibitem{atwellvii}
+C. Atwell,
+\emph{Multiplicity and Degree Constraints in Chromatic Symmetric Tree Reconstruction},
+version 0.5, 15 December 2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25292693}{doi:10.5281/zenodo.25292693}.
+
+\bibitem{atwellviii}
+C. Atwell,
+\emph{All-Order Logarithmic Marker Separation in Chromatic Symmetric Tree Reconstruction},
+version 0.17, 16 December 2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25293566}{doi:10.5281/zenodo.25293566}.
+
+\bibitem{atwellix}
+C. Atwell, chromatic symmetric tree reconstruction, Part IX
+(three equal maximum branches in the mixed-bisection case),
+2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25390596}{doi:10.5281/zenodo.25390596}.
+
+\bibitem{xu}
+Xu,
+\emph{Reconstructing trees with thirteen or more largest branches at a centroid},
+research announcement, 2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.25142195}{doi:10.5281/zenodo.25142195}.
+
+\bibitem{heilji}
+S. Heil and C. Ji,
+\emph{On an algorithm for comparing the chromatic symmetric functions of trees},
+\href{https://arxiv.org/abs/1801.07363v2}{arXiv:1801.07363v2}, 2018.
+
+\bibitem{pretorius}
+L.~M. Pretorius and K.~J. Swanepoel,
+\emph{The Sylvester--Gallai theorem, colourings and algebra},
+Discrete Math. \textbf{309} (2009), 385--399.
+\href{https://arxiv.org/abs/math/0606131}{arXiv:math/0606131}.
+
+\end{thebibliography}
+\end{document}
