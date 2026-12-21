@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 21 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 21 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25490356) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25490355) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/05b9b41bc6c32ebbe84a761bc1701755456f11ce/research/star-cuts-tree-csf).
+
 [PDF](star-cuts-tree-csf.pdf) · [LaTeX source](star-cuts-tree-csf.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
