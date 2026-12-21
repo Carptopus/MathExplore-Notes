@@ -1,0 +1,2 @@
+765e23594716c82bf10ae0c9bd93ce7efc8e748b780a19f0c4c6fd736941c17a  contraction-sum-tree-csf.pdf
+50ab6614d5d58fcfe1ddf4eb1c7847ad8e708ed0b039aa5e9eb73e71c3e89747  contraction-sum-tree-csf.tex

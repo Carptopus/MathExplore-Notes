@@ -1,0 +1,1118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\N}{\mathcal N}
+
+\title{Two-component statistics and tree reconstruction from an unweighted contraction sum}
+\author{Carptopus}
+\date{21 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a tree, sum the ordinary \(U\)-polynomials of its single-edge
+contractions, counting the merged vertex as one vertex and leaving
+it unmarked. We prove that this sum determines, for every tree on
+at least \(100000\) vertices and every cut count, the joint size
+distribution of two ordered, distinct components of a cut. The
+proof bounds the first possible disagreement using both an integer
+polynomial norm estimate and a sparsity bound for pairs with
+independent complement. We also recover all connected-set counts
+by size and edge boundary, give a growing range of recoverable full
+cut layers, and prove two tree reconstruction theorems, one for a
+one-sided branch bound and one for unequal branches with the
+largest internal branch size occurring on only one side.
+\end{abstract}
+
+\section{Introduction}
+
+All trees here are finite and unweighted. For \(F\subseteq E(T)\),
+write \(\pi(T-F)\) for the vertex sets of the components after cutting
+\(F\). We use the tree cut form of the \(U\)-polynomial:
+\[
+ U_T=\sum_{F\subseteq E(T)}\ \prod_{A\in\pi(T-F)}x_{|A|}.
+\]
+Write \(U_{[k]}(T)\) for the summand of cut count \(k\), thus ordinary
+degree \(k+1\). In power-sum variables, multiplying each cut layer
+by \((-1)^{|T|-1-k}\) gives the corresponding terms of Stanley's
+chromatic symmetric function \cite{stanley}. Our input is
+\[
+ \C(T)=\sum_{a\in E(T)}U_{T/a}.
+\]
+Each card \(T/a\) is an ordinary tree on \(|T|-1\) vertices. In
+particular, the input neither records which vertex was merged nor
+provides the individual cards. This differs from contraction with
+additive vertex weights \cite{crew}.
+
+Let \(\N_k(T;i,j)\) count a \(k\)-edge cut and a choice of an ordered
+pair of distinct components of sizes \(i,j\). For \(i=j\) a cut with
+\(b\) such components contributes \(b(b-1)\).
+
+\begin{theorem}\label{thm:all}
+If \(n\ge100000\), the ordinary contraction sum of any \(n\)-vertex
+tree determines \(\N_k(T;i,j)\) for every \(k,i,j\).
+\end{theorem}
+
+This is a determination result among trees; it does not give a
+linear inverse on arbitrary cut tables. We will also show that for
+any fixed \(0<\alpha<1/\sqrt{2}\), for all sufficiently large \(n\)
+each full layer with \(1\le k\le\alpha\sqrt{n/\log n}\) is
+determined by the corresponding layer of the sum alone.
+
+The following reconstruction statements use geometry certified from
+the input. By an outward branch of a rooted tree we mean the
+component away from the root after deleting one edge; the largest of
+these is attained by a branch attached directly to the root.
+The smaller side of an edge is measured by its order (vertex
+count). A most balanced edge maximizes this order.
+
+\begin{theorem}\label{thm:single}
+Suppose \(T\) has a unique most balanced edge with sides of orders
+\(M<B\). Root each side at its endpoint of that edge. If the
+largest outward branch on the \(B\)-side has order at most
+\(B-M+1\), then the tables \(\N_k(T;i,j)\) determine \(T\) among
+all trees of the same order. Consequently \(\C(T)\) determines
+\(T\) among all trees if \(n\ge100000\).
+\end{theorem}
+
+\begin{theorem}\label{thm:arms}
+Let \(T\) be formed from three rooted trees \(A,V,C\), of orders
+\(M,v,c\), by joining the root of \(C\) to the roots of \(A\) and
+\(V\). Let \(u,t\) be the largest outward branch orders of \(A,V\)
+respectively, with value zero if no such branch exists. Suppose
+\[
+ c<v<M<v+c,\qquad u<v,\qquad
+ 2\max(u,t)\le M+c,\qquad u\ne t.
+\]
+Then the tables \(\N_k(T;i,j)\) determine \(T\) among all trees of
+the same order, with no restriction on the multiplicity of the
+largest internal branch order. Consequently \(\C(T)\) determines
+\(T\) among all trees if \(n\ge100000\).
+\end{theorem}
+
+In both statements the competing tree need not come with a
+decomposition. The ranges are disjoint: in Theorem~\ref{thm:arms}
+the larger side of the most balanced edge has order \(B=v+c\)
+and largest outward branch \(v>B-M+1\).
+Order \(n\) is given by the weight of the nonzero sum, plus one,
+where \(x_i\) has weight \(i\).
+
+\section{The contraction operator and low cut counts}
+
+Let \(D\) be the derivation with \(Dx_i=(i-1)x_{i-1}\) for
+\(i\ge2\) and \(Dx_1=0\). If \(\C_{[k]}\) denotes the layer of
+ordinary degree \(k+1\), then
+\begin{equation}\label{eq:D}
+ \C_{[k]}(T)=D U_{[k]}(T).
+\end{equation}
+Indeed, a card and a cut in that card correspond to a cut of \(T\)
+with one additional distinguished uncut edge. There are \(i-1\)
+uncut edges in a component of order \(i\).
+
+For the difference \(G\) of two \(k\)-cut layers on \(n\) vertices
+put \(m=k+1\), \(d=n-m\); replace each monomial with part sizes
+\(\lambda_1,\ldots,\lambda_m\) by
+\(\sum_{\sigma\in S_m}\prod_{i=1}^m z_i^{\lambda_{\sigma(i)}-1}\),
+including repetitions. This injective linear map takes \(G\) to an
+integer homogeneous polynomial \(P\) of degree \(d\), and
+intertwines \(D\) with \(\sum_i\partial_{z_i}\). Its coefficient
+absolute sum is at most \(2m!\binom{n-1}{k}\). If \(DG=0\),
+then \(P\) is invariant under simultaneous translation of all
+variables: its derivative in the translation parameter vanishes.
+
+\begin{lemma}\label{lem:norm}
+A nonzero homogeneous integer polynomial \(P\) of degree \(d>0\)
+in \(m\ge2\) variables invariant under simultaneous translation has
+maximum modulus on the unit polydisc at least \(\exp(d/(2m))\).
+\end{lemma}
+\begin{proof}
+Write \(L(P)\) for that maximum modulus. If \(a\) is the degree in
+the first variable and \(Q\) is its leading coefficient, then \(Q\)
+is homogeneous of degree \(d-a\) and translation invariant.
+For \(0\le\rho<1\) and \(|w_i|\le1\), consider
+\[
+ f(s)=P\left(1+\rho,\ \rho+\frac{sw_2-\rho}{1-\rho sw_2},
+  \ldots,\ \rho+\frac{sw_m-\rho}{1-\rho sw_m}\right).
+\]
+Translating by \(-\rho\) puts all coordinates in the unit
+polydisc for \(|s|\le1\). In the displayed coordinates the last
+\(m-1\) entries have constant term zero and linear term
+\((1-\rho^2)sw_i\). The coefficient of \(s^{d-a}\) is
+\((1+\rho)^a(1-\rho^2)^{d-a}Q(w)\); thus Cauchy's estimate gives
+\(L(P)\ge (1+\rho)^a(1-\rho^2)^{d-a}L(Q)\).
+
+Iterate, each time choosing the variable with maximal degree.
+With \(b\) variables left, this degree is at least the current
+total degree divided by \(b\); hence the total degree after the
+step is at most \((b-1)d/m\). One variable left gives a nonzero
+integer constant by translation invariance. The extracted degrees
+sum to \(d\), and the remaining degrees at the steps sum to at most
+\((m-1)d/2\). With \(\rho=1/m\) this gives
+\[
+ \log L(P)\ \ge\ \frac d2\big((m+1)\log(1+1/m)
+                         +(m-1)\log(1-1/m)\big)\ \ge\ \frac{d}{2m}.
+\]
+The last inequality follows by differentiating twice the function
+\((1+x)\log(1+x)+(1-x)\log(1-x)\), whose value and derivative at
+zero are zero and whose second derivative is at least two.
+\end{proof}
+
+\begin{corollary}\label{cor:low}
+The \(k\)-cut layer is determined by \(\C_{[k]}\) whenever \(k\ge1\)
+and
+\begin{equation}\label{eq:low}
+ n-k-1>2(k+1)\log\!\left(2(k+1)!\binom{n-1}{k}\right).
+\end{equation}
+In particular the growing range in the introduction holds.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:norm} to a nonzero difference in the kernel
+of \(D\), using the upper bound on the coefficient absolute sum.
+For \(m=k+1\), \(m!\binom{n-1}{m-1}\le m n^{m-1}\). Uniformly
+for \(k\le\alpha\sqrt{n/\log n}\) the right side of
+\eqref{eq:low} is at most \((2\alpha^2+o(1))n\), while
+the left side is \((1-o(1))n\).
+\end{proof}
+
+We will use \eqref{eq:low} for \(k=1,2\) when \(n\ge100000\):
+the right side is bounded by \(6\log(12n^2)<n-3\) there (the
+difference is positive at \(100000\) and increasing). For the
+connected-set result below we need just the one-cut layer for
+\(n\ge5\). When \(k=1\), a translation-invariant difference is
+\(P=b(z_1-z_2)^{n-2}\) with \(b\in\mathbb Z\). Symmetry excludes
+odd \(n\) and the bound \(2^{n-2}\le 4(n-1)\) for \(b\ne0\)
+excludes even \(n\ge8\). For \(n=6\), the coefficient of
+\(z_1^2z_2^2\) is \(6b\), but this is twice the difference of
+the numbers of equal bisections, each at most one. Distinct
+equal-bisection edges are impossible: after cutting one, any
+other edge cuts off a proper subset of one side.
+
+\section{Connected sets and one card}
+
+Let \(c_{i,b}(T)\) count nonempty connected vertex sets of order
+\(i\) with \(b\) boundary edges, and set
+\(C_T(y,z)=\sum_{i,b}c_{i,b}(T)y^iz^b\).
+Writing \(\partial_i=\partial/\partial x_i\), the specialization
+of \(\partial_i U_T\) at \(x_s=z(1-z)^{s-1}\) is
+\(\sum_b c_{i,b}(T)z^b\). To see this, mark a component of order
+\(i\), cut its whole boundary and no edge within it, and sum over
+cuts in the complement. A complementary tree of order \(h\) has
+total specialized contribution
+\(z\sum_{k=0}^{h-1}\binom{h-1}k z^k(1-z)^{h-1-k}=z\).
+There are exactly \(b\) complementary trees. A connected set of
+order \(i\) and boundary \(b\) contributes
+\(\binom{n-i-b}{k-b}\) marked components at cut count \(k\),
+where binomial coefficients outside their natural range are zero.
+
+\begin{theorem}\label{thm:connected}
+For \(n\ge5\), \(\C(T)\) determines \(C_T(y,z)\), and hence all
+one-component statistics by cut count.
+\end{theorem}
+\begin{proof}
+From \(\C(T)\) the specialization above gives
+\(\sum_{a}c_{i,b}(T/a)\) for every \(i,b\). A connected set in a
+card lifts uniquely: if it misses the merged point the contraction
+was on one of its \(n-i-b\) complementary edges; if it contains
+the point its lift has order \(i+1\), with \(i\) candidate internal
+edges. Thus
+\[
+ \sum_a c_{i,b}(T/a)=(n-i-b)c_{i,b}(T)+i c_{i+1,b}(T).
+\]
+The top coefficient for fixed \(b\) is
+\(c_{n-b,b}(T)=\binom{\ell}{b}\), where \(\ell\) is the number
+of leaves. In this case each complementary tree is a singleton,
+necessarily a leaf since otherwise it would create a cycle with the
+connected set; conversely deleting any such subset of leaves leaves
+a connected set. Read \(\ell\) from the one-cut layer and solve the
+recurrence downward in \(i\).
+\end{proof}
+
+For a rooted tree \(E\), let \(S_E(y,z)\) be the same
+connected-set generating polynomial restricted to sets containing
+its root, with the boundary counted inside \(E\). If \(E_i\) are
+the rooted branches attached at the root, then
+\begin{equation}\label{eq:root}
+ S_E=y\prod_i(z+S_{E_i}).
+\end{equation}
+Each factor is monic in \(y\), reduces modulo \(z\) to a pure
+power of \(y\), and has constant term \(z\) as a polynomial in
+\(y\). It is irreducible by Eisenstein over \(\mathbb Z[z]\).
+Unique factorization followed by recursion recovers the rooted
+tree. Burghart's polynomial in this normalization is \(z+S_E\):
+the empty subtree contributes \(z\), and for nonempty
+connected sets the boundary vertices are in bijection with the
+boundary edges. See \cite[Definition 2, Equation (3);
+Proposition 12; Theorem 9]{burghart}.
+
+\begin{theorem}\label{thm:onecard}
+Suppose \(C_T=C_{T'}\), and for some edges \(a\in E(T)\) and
+\(a'\in E(T')\) one has \(C_{T/a}=C_{T'/a'}\). Then \(T\cong T'\).
+Thus nonisomorphic trees of order \(n\ge5\) with equal contraction
+sums have disjoint sets of values of \(C\) on their individual
+cards.
+\end{theorem}
+\begin{proof}
+Let \(A,B\) temporarily denote the rooted connected-set
+polynomials of the two sides of \(a\), rooted at its endpoints.
+Sets missing both endpoints cancel in \(C_T-C_{T/a}\); sets
+containing both lose one vertex on contraction; sets containing
+just one count one extra boundary edge. Consequently
+\[
+ C_T-C_{T/a}=(1-y^{-1})AB+z(A+B).
+\]
+For \(H(S)=(y-1)S+yz\) this gives
+\[
+ H(A)H(B)=y(y-1)(C_T-C_{T/a})+y^2z^2.
+\]
+By \eqref{eq:root}, \(S_E(1-z,z)=1-z\), so \(H(S_E)\) is
+divisible by \(y(y+z-1)\). Put
+\(K_E=H(S_E)/(y(y+z-1))\). For a singleton \(K_E=1\);
+if the root has just one child with rooted branch \(E_1\), then
+\(H(S_E)=yH(S_{E_1})\), so \(K_E=yK_{E_1}\). If the root has
+\(r\ge2\) children, then \(K_E\) is monic in \(y\), reduces
+modulo \(z\) to \(y^{|E|-1}\), and its constant term in \(y\) is
+\((z-z^r)/(z-1)=-z(1+\cdots+z^{r-2})\). Hence it is
+irreducible by Eisenstein and is not associated to \(y\).
+
+Divide the known product by \(y^2(y+z-1)^2\). The exponent of
+\(y\) in the result is the total length of the two initial
+single-child chains. The other factors give the two rooted trees
+after the chains are removed, using \(H\) and \eqref{eq:root};
+if there are fewer than two factors, the missing ones correspond
+to singletons. Join their two roots by an edge and subdivide it
+by the total chain length. This recovers the unrooted tree without
+identifying a merged vertex in either card. The last assertion
+follows from Theorem~\ref{thm:connected}.
+\end{proof}
+
+\section{Proof of the two-component theorem}
+
+We first locate a disagreement that can disappear under \(D\).
+Take the symmetrized difference \(P\) from Section 2 and let
+\(P_j=P(z_1,\ldots,z_j,1,\ldots,1)\). Dividing \(P_j\) by
+\((m-j)!\) gives the difference of the ordered \(j\)-component
+tables with exponent equal to size minus one. Let \(r\) be the
+least index with \(P_r\ne0\). Let \(s\) be the minimum number of
+nonsingleton components in any partition with nonzero coefficient
+in \(G\). The degree-\(d\) part \(Q_j\) of \(P_j\) is obtained
+instead by setting its last coordinates to zero. Its first
+nonvanishing index is \(s\), by injectivity of symmetrization
+on partitions with the omitted parts all equal to one.
+Thus \(r\le s\).
+
+\begin{lemma}\label{lem:location}
+If \(G\ne0\), \(d>0\), and \(DG=0\), then \(r=s\) and
+\begin{equation}\label{eq:rankbound}
+ d\le 2(r+1)\log\!\left(2r!\binom mr\binom{n-1}k\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+After restriction to \(j\) coordinates, the image of \(DG\)
+is \(dP_j+\sum_{i\le j}(1-z_i)\partial_{z_i}P_j\), by
+homogeneity of \(P\). If this vanishes for \(j=r\),
+then \(P_r(1+z_1,\ldots,1+z_r)\) is homogeneous of degree
+\(d\), so is precisely \(Q_r\). In particular \(s=r\).
+The homogeneous polynomial
+\(Q_r(z_1-z_0,\ldots,z_r-z_0)/(m-r)!\) is nonzero, integral
+and translation invariant. It is the homogenization of
+\(P_r/(m-r)!\), whose absolute coefficient sum, unchanged by
+homogenization, is at most
+\(2r!\binom mr\binom{n-1}k\). Lemma~\ref{lem:norm} gives
+\eqref{eq:rankbound}.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse}
+Suppose two \(n\)-vertex trees, \(n\ge5\), have the same
+one-cut table and that, for some \(k\ge3\), their ordered
+two-component tables agree at all cut counts below \(k\).
+If the \(k\)-cut layer
+difference has a nonzero coefficient on a partition with
+exactly two nonsingleton components, then
+\[
+ (k-1)(k-2)<4n.
+\]
+\end{lemma}
+\begin{proof}
+Fix two ordered disjoint nonempty connected vertex sets
+of sizes \(a,b\), let \(j=n-a-b\), and let \(l\) be the
+number of edges entirely outside the two sets. The number of
+cuts at count \(q\) that make the sets two components is
+\(\binom{l}{q-1-j+l}\): retain both sets' internal edges,
+cut the \(1+j-l\) edges between the resulting parts, and choose
+any remaining cuts from the \(l\) exterior edges. This is a
+triangular transform of the counts by \(l\), with diagonal
+one when ordered by the minimum \(q=1+j-l\); compare
+\cite[Section 5]{liutang}. In particular for \(h=k-1\)
+the counts agree for all \(l\) when \(j<h\), and for all
+\(l>0\) when \(j=h\). At \(j=h\), choosing the two
+nonsingleton sizes of the assumed differing partition forces
+all other components at cut count \(k\) to be singletons.
+The corresponding ordered count differs by a nonzero multiple
+of that coefficient; thus the count with \(l=0\) differs.
+
+For either tree let \(F(X,U)\) sum \(X^a U^j\) over ordered
+pairs with independent complement. Their difference \(\Delta F\)
+has first nonzero \(U\)-degree \(h\). Contract both connected
+sets temporarily to points. The \(j\) exterior vertices are
+independent and have total degree at most \(j+1\) in the
+contracted tree. Hence either the two sets are joined directly
+and all exterior vertices are original leaves, or there is
+exactly one exterior vertex of degree two joining them and the
+other exterior vertices are original leaves. This description
+also follows from the unique path between the contracted points.
+
+Let \(E(X,Z)\) enumerate directed edge sides by the order and
+original leaf count of the first side, and \(H(X,Z)\) enumerate
+the two ordered sides of the deletion of each degree-two vertex
+in the same way. Let \(\ell\) be the common leaf count. Restoring
+each exterior leaf to its original side, and using
+\(Z=(1+U/X)/(1+U)\), gives
+\begin{equation}\label{eq:leaf}
+ \Delta F=(1+U)^\ell(\Delta E+U\Delta H).
+\end{equation}
+In fact each leaf of the first side can be removed with factor
+\(U/X\) and each leaf of the second with factor \(U\).
+The only invalid choices are those deleting a whole side that
+consists of a single original leaf. For directed edges the
+number of such sides in each position is \(\ell\), and for
+degree-two deletions it is the number of size-two smaller edge
+sides (since \(n\ge5\)). For either position and either case the
+other side can lose any of its \(\ell-1\) leaves, and it
+cannot be deleted entirely. These corrections depend only on
+the one-cut table and cancel. For a valid choice the connecting
+edge or bridging vertex is unique, so there is no double count.
+
+Substitute \(U=X(Z-1)/(1-XZ)\) in \eqref{eq:leaf}, as a
+local substitution over \(\mathbb Q(X)\) at \(Z=1\).
+It has a simple zero there. The polynomial
+\[
+ L=(1-XZ)\Delta E+X(Z-1)\Delta H
+\]
+is nonzero, and every coefficient \(L_a=[X^a]L\) is divisible
+by \((Z-1)^h\). Write \(E_a=[X^a]E\), \(H_a=[X^a]H\); then
+\[
+ L_a=\Delta(E_a-H_{a-1})-Z\Delta(E_{a-1}-H_{a-1}).
+\]
+For each tree, either parenthesis before taking differences
+has nonnegative coefficients: merge the degree-two bridge
+into the first or second side to inject its oriented pair into
+the corresponding oriented edge-side inventory, preserving the
+original leaf count of the first side. Each nonzero \(L_a\)
+has exponents between \(0\) and \(a\), and between
+\(\ell-(n-a)\) and \(\ell+1\), by the bounds on leaf counts
+on the two sides. The multiplicity \(h\) therefore forces
+\(a\ge h\) and \(n-a+1\ge h\).
+
+The number of directed edge sides of any fixed order \(b\) in
+\([1,n-1]\) is at most \(n/\min(b,n-b)\). Indeed the strictly
+smaller sides, oriented away from a centroid, are nested or
+disjoint, so of the same order they are disjoint. For a
+bisection there are at most two orientations of one edge.
+Thus every nonzero \(L_a\) has at most \(4n/(h-1)\)
+nonzero coefficients, counted by the four edge inventories
+at orders \(a,a-1\) of the two trees. A polynomial with \(q\)
+distinct monomial exponents has vanishing order at \(1\) at
+most \(q-1\): the evaluations of its first \(q\) Euler
+derivatives \((Z\partial_Z)^i\) give a Vandermonde matrix.
+This proves \(h(h-1)<4n\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Suppose two trees have equal \(\C\) but distinct two-component
+tables. Take the first differing cut count \(k\).
+Corollary~\ref{cor:low} gives \(k\ge3\); the final cut layer
+consists only of singletons, so \(d>0\). Theorem~\ref{thm:connected}
+gives agreement in the one-component tables. In the symmetrization
+at cut count \(k\), therefore, \(r=2\); the unmarked total is the
+same binomial count for each tree. Identity~\eqref{eq:D} and
+Lemma~\ref{lem:location} give \(s=2\) and
+\[
+ n-k-1\le6\log\!\left(4\binom{k+1}2\binom{n-1}k\right).
+\]
+Lemma~\ref{lem:sparse} now gives \(k<2\sqrt n+2\).
+Using \(\binom{n-1}k\le n^k\) and \(4\binom{k+1}2<n^3\),
+the right side divided by \(n\) is less than
+\(6(2/\sqrt n+5/n)\log n\). This function decreases for
+\(n\ge100000\) (differentiate each summand) and is less than
+\(0.45\) at \(100000\), whereas \((n-k-1)/n>0.99\) throughout
+that range. This is a contradiction.
+\end{proof}
+
+\section{Rooted notation and two-component readout}
+
+For a rooted tree \(E\) of order \(s\), write \(P_E\) for
+its cut polynomial omitting the root component. Assign
+weight \(i\) to \(x_i\); a monomial of ordinary degree \(r\)
+and weight \(w\) in \(P_E\) represents \(r\) cuts leaving
+a root component of order \(s-w\). Brackets with a weight
+subscript select that weight, or truncate by an inequality.
+Write \(J_s\) for the operator that multiplies each term of
+weight \(w<s\) by \(x_{s-w}\), so \(U_E=J_sP_E\).
+Put \(L_E=P_E+U_E\). The decomposition at the root gives
+\(P_E=\prod_i L_{E_i}\) over directly attached rooted branches.
+The same reasoning for a fixed edge gives, with its two rooted
+sides \(A,B_0\) of orders \(M,B\),
+\begin{equation}\label{eq:edge}
+ U_T=(J_M G)(J_B F)+J_n(GF),\qquad G=P_A,\quad F=P_{B_0}.
+\end{equation}
+In this and later formulas superscript \((r)\) selects ordinary
+degree \(r\). Under any substitution of the \(x_i\) we keep
+the original weight indices in separate slots. In particular
+\(J_s\) is performed by filling the appropriate weight slot
+with the specialized \(x_{s-w}\), not by reweighing specialized
+terms. When using \(\partial_i\), we always differentiate
+\emph{before} specialization.
+
+The ordered two-component tables give the single-component
+tables at \(k\ge1\) by summing over the second size and dividing
+by \(k\). The zero-cut layer is known from \(n\).
+They give the full one- and two-cut tables: two sizes
+determine the whole partition, the remaining size at two cuts
+being fixed by \(n\), and one divides by the marked multiplicity.
+For any fixed cut count, after one or two derivatives we can
+specialize the remaining variables to \(x_i=z\), or to
+\(x_i=z(1-z)^{i-1}\). The resulting monomial is determined by
+the number and total order of the unmarked components. This
+readout includes \(\partial_i^2\), which counts distinct
+positions. The connected-set polynomial \(C_T\) is also
+available from the single-component readout by the specialization
+of Section 3.
+
+In a tree with unique most balanced edge of sides \(M<B\), root
+the tree at its endpoint on the \(B\)-side. Every other edge
+has an outward component of order strictly smaller than \(M\).
+On the \(M\)-side this follows from its order. On the \(B\)-side
+an outward order of at least \(M\) would give a smaller side
+of order at least \(M\), since the outward order is at most \(B-1\).
+In particular at most one component of any cut has order
+greater than \(M\), and if present it contains the root.
+Removing that component gives the truncated table
+\begin{equation}\label{eq:Q}
+ Q=[L_A F]_{<B},\qquad [Q]_{<M}=[GF]_{<M}.
+\end{equation}
+Its specializations are readable from the marked data, as are
+the specializations of \(\partial_j Q\) for
+\(j<M\): the corresponding data choose a component of order
+\(n-w>M\) and, for a derivative, mark one other component of
+order \(j\). The weight cutoff is on \(w\) before taking
+the derivative. We do not assume that the full \(Q\) is
+available. The large-component observation is related to
+\cite{davis,ancty-five}.
+
+\begin{lemma}\label{lem:prefix}
+In \eqref{eq:edge}, suppose the largest outward order on the
+\(B\)-side is at most \(V_0<M\). The two-component tables
+determine the specializations of \(F\) through weight
+\(B-V_0-1\) and of \(G\) through weight
+\(\min(M-1,B-V_0-1)\), for either substitution above.
+The bound \(V_0\) is assumed here; it will be certified separately.
+\end{lemma}
+\begin{proof}
+Let \(d=B-M\). From \eqref{eq:edge} and the strict bound \(M\)
+on the orders of all outward branches, we have
+\[
+ \partial_M U_T=U_{B_0}+U_A F_d+[GF]_B.
+\]
+For \(w<B-V_0\), put \(j=B-w>V_0\).
+Since \(\partial_j F=0\),
+\begin{equation}\label{eq:prefix}
+ \partial_j\partial_M U_T=F_w+(\partial_jU_A)F_d+
+                              [(\partial_j G)F]_w .
+\end{equation}
+For \(j>M\) only \(F_w\) remains; for \(j=M\) the
+expression is \(2F_d\). For \(j<M\) solve in increasing
+weight \(w>d\). Differentiating \([Q]_{<M}\), specializing,
+and then dividing by the specialized \(F\) through weight
+\(M-j-1\) gives the full specialization of \(\partial_jG\):
+\(\partial_jG\) has weight \(<M-j\), and
+\(\partial_j F=0\). We need only known weights of \(F\)
+since \(M-j=w-d<w\). Also
+\(\partial_j U_A=G_{M-j}+J_{M-j}(\partial_jG)\);
+the first term comes from dividing \([Q]_{<M}\) by \(F\)
+through weight \(M-j\). The only still-unknown contribution
+on the right of \eqref{eq:prefix} is
+\((1+a_j)F_w\), where \(a_j\) is the number of \(j\)-order
+outward branches on the \(M\)-side, the constant term of
+\(\partial_jG\). This integer can be read in the same division
+for \(\partial_jG\). It is positive after adding one.
+Equation \eqref{eq:Q} then gives the indicated weights of \(G\).
+All these operations are performed on the already specialized
+weight slots, and the derivatives on their input side are
+available by the two-component readout. Division by a polynomial
+with weight-zero term one uses only known earlier slots.
+\end{proof}
+
+For the substitution \(x_i=z(1-z)^{i-1}\), summing the
+specialized weight slots of \(P_E\) with factors \(y^{|E|-w}\)
+gives \(S_E(y,z)\), by the same complementary-tree calculation
+as in Section 3. In particular, knowing \(P_E\) specialized
+through weight \(|E|-2\) determines \(S_E\): the only missing
+term is linear in \(y\) and \(S_E(1-z,z)=1-z\).
+If the specialized table instead uses \(x_i=z\) with weights
+and ordinary degrees retained, a term of weight \(w\) and
+degree \(r\) acquires the factor \(z^r(1-z)^{w-r}\) under the
+first substitution, so it too determines \(S_E\).
+
+\section{One-sided reconstruction}
+
+We use a standard two-cut accounting rule \cite[Lemma 6.29]{tang}.
+Write \(m_i\) for the multiplicity of a strictly smaller side of
+order \(i\), and \(N_{ij}\) for the number of pairs with the
+size-\(i\) side strictly contained in the size-\(j\) side
+(\(i<j\)). Strictly smaller sides are nested or disjoint, as
+they are rooted subtrees away from a centroid. With the unique
+edge \(M|B\) all smaller sides are strict. Assuming disjointness
+first counts every edge pair from the \(m_i\) inventory with
+partition \((i,j,n-i-j)\); correct each nested pair to
+\((i,j-i,n-j)\). Thus if two trees have the same one- and
+two-cut tables, and \(Y_{ij}\) is the difference of their nested
+counts, then
+\begin{align}
+ Y_{ij}&=Y_{i,i+j}+Y_{j,i+j} &&(i<j,\ i+j\le M),\label{eq:nestedlow}\\
+ Y_{ij}&=0 &&(i<j,\ M<i+j<B).\label{eq:nestedmiddle}
+\end{align}
+For the first equality inspect the partition with unique largest
+block \(n-i-j\ge B\): loss of a disjoint pair of sizes \(i,j\)
+can only be compensated by splitting an outer smaller side of
+size \(i+j\). For the second the unique largest block lies
+strictly between \(M\) and \(B\), which no nested pair can
+produce. Also \(\sum_{i<j}Y_{ij}=0\) for each fixed \(j\),
+since any size-\(j\) smaller side contains exactly \(j-1\)
+internal edges.
+
+\begin{lemma}\label{lem:singleside}
+If the \(B\)-side of a tree as in Theorem~\ref{thm:single}
+has largest outward order at most \(d+1\), for \(d=B-M\),
+then the one- and two-cut tables force this bound on every
+equal-table competitor.
+\end{lemma}
+\begin{proof}
+Write \(a_i,b_i\) for the outward counts on sides of orders
+\(M,B\); thus \(a_i+b_i=m_i\) for \(i<M\) and \(a_i=N_{iM}\).
+Use primes for another tree with the same tables. The unique
+most balanced edge and its orders are recognized by the
+one-cut table. For \(i\le d\) and \(i<M\), the two-cut
+partition \((M,i,B-i)\) counts exactly \(b_i\). Indeed a cut
+on each side with the central edge retained would require two
+outward orders \(i,B-i\), one at least \(M\), whereas two cuts
+on just one side leave a component strictly larger than \(M\)
+and both other components strictly smaller than \(M\), so
+cannot produce the required block of order \(M\).
+If the central edge is cut, the remaining cut must be on the
+larger side, with \(B-i\ge M\), so the count is \(b_i\) even
+if \(B-i=M\).
+
+There is nothing to prove if \(d+1\ge M-1\).
+Otherwise set \(p=d+1\), \(q=M-1\), so \(p<q\), \(p+q=B\).
+Write \(\beta=b_p\) and \(\alpha=a_p\). The sum of the
+\(b_i\) for \(i>d\) is known by subtracting the smaller-order
+counts from \(B-1\). For \(d<i<M\), a positive \(b'_i\)
+would give \((M,i,B-i)\) in the two-cut table. In \(T\) this
+partition is absent unless \(i=p\) or \(q\): cutting the
+central edge requires one of these two orders, and retaining
+it requires a cut on each side with the larger-side cut of
+order \(p\) (since both orders in this partition exceed \(d\)).
+Thus the only possible change is \(b'_q>0\).
+
+A size-\(q\) branch can occur at most once on the \(M\)-side
+and none is on the \(B\)-side of \(T\). If it changes sides,
+then \(a_q=1,b'_q=1,b'_p=\beta-1,a'_p=\alpha+1\).
+The counts of \((M,p,q)\) in the two trees are \(2\beta\)
+and \((\beta-1)+1+(\alpha+1)\), respectively, by summing
+the cuts using the central edge and the cuts crossing the
+two sides without it. Equality implies \(\beta-1=\alpha\).
+Now take \(Y=N'-N\). Equation~\eqref{eq:nestedlow}
+gives \(Y_{1,q}=Y_{1,M}+Y_{q,M}=-1\), since \(b_1\) has
+not changed. For \(2\le i\le d\), \eqref{eq:nestedmiddle}
+gives \(Y_{i,q}=0\). The original \(q\)-branch contains all
+the \(p\)-branches of the \(M\)-side (it fills the side
+except its root), so \(N_{p,q}=\alpha\). The new \(q\)-branch
+contains at most \(b'_p=\alpha\) size-\(p\) branches.
+For \(p<i<q\) no such branch is on the new \(B\)-side,
+so \(Y_{i,q}\le0\). The column sum is strictly negative,
+contradicting the fixed column sum for size \(q\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+Compare trees with equal two-component tables. By
+Lemma~\ref{lem:singleside} both satisfy the bound
+\(V_0=\min(M-1,d+1)\). Lemma~\ref{lem:prefix} gives
+\(G\) specialized at \(x_i=z(1-z)^{i-1}\) through weight
+\(M-2\) because \(B-V_0-1\ge M-2\). Hence \(S_A\) is
+determined by the missing-linear-term observation after that
+lemma. By classifying connected sets according to whether
+they contain both, one or neither of the endpoints, we have
+\[
+ C_T=S_A S_{B_0}+z(S_A+S_{B_0})+E_0,\qquad \deg_y E_0<M.
+\]
+The last inequality holds because sets avoiding both endpoints
+lie in an outward branch of order less than \(M\).
+Since \(S_A+z\) is monic in \(y\) of degree \(M\), division
+of \(C_T-zS_A\) by \(S_A+z\) recovers \(S_{B_0}\) as
+quotient. Equation~\eqref{eq:root} recovers both rooted sides,
+whose roots are joined by the edge. The contraction-sum
+conclusion follows from Theorem~\ref{thm:all}.
+\end{proof}
+
+\section{Two unequal branches}
+
+We first give the splitting argument needed to recognize the
+decomposition. The following lemma uses only the full one-
+and two-cut tables, so is available from the ordered
+two-component input.
+
+\begin{lemma}\label{lem:split}
+Suppose a tree has a unique most balanced edge \(M|B\),
+with \(M<B\). Let \(v<M\) be the largest smaller-side order
+other than \(M\). If no three distinct orders from this
+internal inventory sum to \(n\), then the one- and two-cut
+tables determine the two outward inventories \(a_i,b_i\).
+\end{lemma}
+\begin{proof}
+Compare equal-table trees as in Lemma~\ref{lem:singleside}.
+Use formal linear forms \(a=\sum a_i x_i,\ b=\sum b_i x_i\)
+and likewise \(a',b'\). Because \(a+b=a'+b'\),
+\[
+ Z=ab-a'b'=(a-a')(b-a').
+\]
+The coefficient of \(x_ix_j\) (of \(x_i^2\) if \(i=j\))
+in \(Z\) is the difference of cross-side cut-pair counts at
+those outward orders. A pair of disjoint internal outward
+branches of total weight at least \(B\) must be cross-side:
+on one side it would miss that side's root and have total
+weight at most \(B-1\).
+
+First show \([Z]_{>B}=0\). In the triple
+\((i,j,n-i-j)\) for \(i,j\le v\) with \(B<i+j<n-v\),
+the remaining size lies strictly between \(v\) and \(M\).
+The two cuts cannot include the central edge, since there is
+no whole side, or be on the same side without cutting that
+edge, since then the block containing it would have order
+greater than \(M\). Hence the count is precisely that of
+cross-side cuts with outward sizes \(i,j\).
+For \(i+j\ge n-v\), all three sizes are at most \(v\) and
+again all cuts are cross-side. Sum the corresponding coefficients
+of \(Z\), one per distinct unordered value pair in the triple;
+the sum is zero. For three distinct sizes at least one is
+absent from the internal inventory, so there is at most one
+possible nonzero coefficient. If a size \(h\) repeats, then
+\(2h\ge n-v>B\). There is at most one \(h\)-branch on
+each side (two would have to be disjoint), so the equal-size
+cross-side count is determined by the total inventory. Any
+remaining coefficient vanishes too.
+
+For the boundary weight \(B\), first read \(b_i\) for
+\(i<B-v,\ i\le v\) by counting \((M,i,B-i)\): two blocks
+are larger than \(v\), forcing the central edge to be cut,
+with the untouched side of order \(M\) and the cut-off
+outward block of order \(i\). Now sum the observed counts of
+\((M,i,j)\) over distinct partitions with \(i+j=B,\ i,j\le v\).
+The difference of contributions using the central edge is
+\(\sum_{i\ge B-v}(b_i-b'_i)=0\), since the \(B\)-side in each tree has
+\(B-1\) edges and earlier entries agree. All other contributions
+are cross-side. Hence the sum of coefficients of \([Z]_B\)
+is zero. If \([Z]_B\ne0\), the highest weights of the two
+nonzero linear factors of \(Z\) sum to \(B\); each has
+just one largest-weight term. Their product is a single
+nonzero monomial at weight \(B\), a contradiction.
+
+Let \(Y=N-N'\) now. For \(i<j<M\) with \(i+j\ge B\),
+the nested-count difference vanishes, since the total pair
+counts agree and all disjoint pair counts here are cross-side.
+In the region \(M<i+j<B\) use \eqref{eq:nestedmiddle}.
+Descend in \(j<M\). Once higher internal columns vanish,
+\eqref{eq:nestedlow} gives \(Y_{ij}=0\) whenever \(i+j<M\).
+Only \(i=M-j\) may remain in that column, so the fixed
+column sum forces it to vanish as well.
+
+Only \(X_i=Y_{iM}\) may remain. By the two-cut correction
+rule the entire remaining difference is
+\[
+ \sum_{i=1}^{M-1} X_i x_i(x_{M-i}x_B-x_M x_{B-i})=0 .
+\]
+The terms with \(x_B\) cannot cancel those without it.
+On extending \(X_i\) by zero outside \(1,\ldots,M-1\), the
+two equations give \(X_i=-X_{M-i}\) and \(X_i=-X_{B-i}\);
+at a fixed point the coefficient itself is zero. The two
+reflections give period \(B-M>0\), so finite support forces
+\(X_i=0\). As \(a_i=N_{iM}\), this proves the split.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arms}]
+Write \(B=v+c\), \(H=M+c\), \(q=H-v\), and \(e=\max(u,t)\).
+The edge joining \(A\) to \(C\) is the unique \(M|B\)
+most balanced edge. On its larger side there is a unique
+outward branch of order \(v\), the whole of \(V\); all
+other outward orders, except on the \(M\)-side, are at most
+\(\max(t,c-1)<v\). The order \(v\) is unique in the
+combined internal inventory since \(u<v\).
+No three different internal orders sum to \(n\): if one is
+\(v\), the other two distinct orders sum to less than \(H\),
+since they are at most \(\max(e,c-1)\) and both are less
+than \(v\). More explicitly, if \(e\ge c-1\), their
+sum is at most \(2e-1<H\); otherwise it is at most
+\(2(c-1)-1<H\). A triple not containing \(v\) is
+strictly smaller than \(n\) as well: either replace its
+largest order by the larger \(v\) and use the same bound,
+or the inventory has fewer than three such orders.
+Lemma~\ref{lem:split} determines the outward inventories,
+forcing \(v\) onto the larger side of the competing tree.
+That branch must be directly attached at the root: a
+strictly containing branch would be larger. Thus both trees
+admit the decomposition with the same orders; no decomposition
+of the second tree was supplied.
+
+\smallskip
+\noindent\emph{The central rooted part.}
+Set \(G=P_A,\ D_0=P_V,\ K=P_C\), so \(F=K L_V\) for the
+\(B\)-side. For the rest of the proof a bar means that all
+variables have been set to \(z\), with weight and ordinary
+degree retained. From \eqref{eq:Q},
+\(Q=[K L_A L_V]_{<B}\). Lemma~\ref{lem:prefix} with
+\(V_0=v\) gives \(\bar F,\bar G\) at weights \(<c\).
+Because \(G\) has no \(x_v\), \(\partial_v L_A=G_{M-v}\);
+also \(\partial_v F=K\), since \(K\) and \(D_0\) have
+no \(x_v\) and the only \(v\)-component in \(L_V\) is
+the single term \(x_v\). Here \(M-v<c\). Consequently the
+equation
+\[
+ [\overline{\partial_v Q}]_{<c}
+   =[\bar G_{M-v}\bar F+\bar L_A\bar K]_{<c}
+\]
+determines all of \(\bar K\) by division, and then
+\(\bar F=\bar K\bar L_V\) determines \(\bar D_0\)
+through weight \(c-1\) (the extra \(J_vD_0\) sits at
+weight \(v\)). The preceding weight cutoff is after
+differentiation, so the original weights are \(<v+c=B\).
+Recover \(C\) from \(\bar K\) by \eqref{eq:root}. Thus \(K\)
+itself is equal in the two trees. The first-degree part of
+\(F\) is \(K^{(1)}+D_0^{(1)}+x_v\); the inventories now
+give the first-degree parts of both \(G,D_0\). In
+particular the arm with the largest internal order \(e\)
+and all its one-cut multiplicities agree between the two
+trees.
+
+\smallskip
+\noindent\emph{The first arm discrepancy.}
+If \(\bar G,\bar D_0\) ever differ, take their first
+differing ordinary degree \(r\ge2\). Since every \(J_s\)
+adds one to ordinary degree, the degree-\(r\) difference
+of \(\bar Q\) is the sum of these discrepancies: the lower
+degrees agree, the constant factors are one, and the
+discrepancies have weights \(<M<B\). Thus
+\[
+ f=\Delta\bar G^{(r)}=-\Delta\bar D_0^{(r)},\qquad
+ f_w=\lambda_w z^r,\quad c\le w<v,
+\]
+where \(\Delta\) means the first tree minus the second,
+and weights outside this interval give zero. If every
+weight \(w>c\) vanishes, so does weight \(c\), because
+in each arm the number of \(r\)-edge subsets is fixed.
+
+For use with the two-component readout, first retain \(x_i\)
+for \(i>e\), setting all other \(x_i=z\); optionally set
+\(x_e=z+\eta\) with \(\eta^2=0\). In the first version
+both arms have exactly their scalar differences since no
+arm root-omitting term contains an \(x_i\) with \(i>e\).
+If \(e>q\), then \(e>c\), so \(K\) has no \(x_e\).
+In this case the optional substitution also preserves the
+same first discrepancies \(f,-f\). Indeed let \(P,W\)
+be the root-omitting polynomials of the arm carrying \(e\)
+and of the other arm, with orders \(m,l\), respectively.
+The latter has \(\partial_e L_{\rm other}=W_{l-e}\).
+The identity \(Q=[K L_{\rm other}L_{\rm owner}]_{<B}\),
+differentiated at \(x_e\) and then specialized to the
+scalar table, determines \(\overline{\partial_e L_{\rm owner}}\)
+through derivative degree \(r-1\) in comparisons: the terms
+from the other arm agree in this degree range, as do the
+scalar factors \(K,L_{\rm other},L_{\rm owner}\)
+in degrees at most \(r-1\). Divide by
+\(\bar K\bar L_{\rm other}\), with constant term one.
+All weights needed for \(\partial_e L_{\rm owner}\)
+are at most \(m-e<B-e\), inside the differentiated
+cutoff. Its part with weight \(<m-e\) is
+\(\overline{\partial_e P}\). Thus through original degree
+\(r\) the \(e\)-marked differences on each arm vanish, and
+the optional specialization, whose \(\eta\)-coefficient
+is that derivative, has no extra difference through
+degree \(r\). Only one derivative has been taken: for a
+repeated size the readout is a sum over occurrences, not
+a separation into individual branches.
+
+With either of these substitutions when justified, expand
+\(U_T=J_n(K L_A L_V)\). Just before the final \(J_n\), the
+degree-\((r+1)\) difference is
+\begin{equation}\label{eq:armdifference}
+ \Delta G^{(r+1)}+\Delta D_0^{(r+1)}
+ +J_M f-J_v f
+ +f\big(D_0^{(1)}+x_v-G^{(1)}-x_M\big).
+\end{equation}
+Here and in \eqref{eq:armdifference} weight slots are
+retained and the terms are evaluated in the chosen
+substitution. The cross terms below degree \(r\) agree;
+the potential extra term \(K^{(1)}(f-f)\) cancels.
+This expansion does not assume equality of the partially
+specialized \(U_T\). We now extract only quantities that
+the two-component tables provide.
+
+\smallskip
+\noindent\emph{Eliminating higher weights.}
+For \(c<w<v\) put \(k_0=H-w\), so \(q<k_0<M\).
+If \(k_0>e\), read the two sizes \(v,k_0\) in the
+\((r+1)\)-cut layer, using the substitution retaining
+variables above \(e\). Once \(J_n\) is applied, the first
+two terms in \eqref{eq:armdifference} have a root
+component larger than \(B\), with no internal variable
+of size \(>e\). The two \(J\)-terms have an outer
+component of order \(B\) or \(n-v\), and can supply
+at most one of the marked sizes internally. Only the last
+term contributes: its bracket in sizes above \(e\)
+is \(x_v-x_M\), and the outer component must have size
+\(k_0\) when the bracket supplies \(v\). This locks
+the weight to \(w\), giving difference \(\lambda_w\),
+or \(2\lambda_w\) for \(k_0=v\). Therefore
+\(\lambda_w=0\). In particular, if \(e\le q\), all \(w>c\)
+are disposed of.
+
+If \(k_0\le e\), then \(e>q\) and we can use the optional
+substitution. Put \(j=v+k_0-e\), which satisfies
+\(e<j\le v\): indeed \(v+k_0>v+q=H\ge2e\).
+Read \(j,e\) by taking an \(x_j\)-derivative and an
+\(\eta\)-coefficient at the scalar specialization of the
+remaining variables. The first two terms in
+\eqref{eq:armdifference} cannot provide \(j\), and the
+two \(J\)-terms have an outer size larger than \(M\)
+and can provide only one mark internally, since \(f\)
+has no \(e\)-marked difference and no \(x_j\).
+The last term therefore supplies the two marks from its
+bracket and outer component. The bracket supplies \(e\)
+with coefficient \(\delta_e\), the number of size-\(e\)
+outward branches of \(V\) minus that of \(A\), and supplies
+\(j\) only when \(j=v\), with coefficient one.
+Either way the weight is \(n-j-e=w\). Thus the
+observable difference is
+\[
+ (\delta_e+\mathbf 1_{k_0=e})\lambda_w.
+\]
+This calculation uses distinct marked positions. It does
+not require other blocks to avoid size \(e\): their
+contribution from \(f\) with the \(e\) mark was already
+shown to vanish.
+
+As \(u\ne t\) we have \(\delta_e\ne0\). The only
+possible surviving weight above \(c\) is \(w=H-e\)
+when \(\delta_e=-1\), so \(A\) has exactly one branch
+of order \(e\) and \(V\) has none. In this case remove
+that directly attached branch \(E\) from \(A\), leaving
+a rooted tree \(R\) of order \(M-e\). Since
+\(G=P_R L_E\) and \(\partial_e G=P_R\), the equality of
+the scalar \(e\)-derivatives through degree \(r-1\)
+gives agreement of \(\bar P_R\) through that degree.
+Dividing \(\bar G\) by \(\bar P_R\) similarly gives
+agreement of \(\bar L_E\) through degree \(r-1\).
+At degree \(r\) the discrepancy of \(\bar L_E\) is
+that of \(\bar P_E\), since its root completion uses
+degree \(r-1\). Thus \(f\) is the sum of the degree-\(r\)
+discrepancies of \(\bar P_R,\bar P_E\). Their weights
+are strictly below \(M-e\) and \(e\) respectively, so
+neither can contribute to \(H-e>M-e\), which is also
+at least \(e\) by \(2e\le H\).
+
+All weights greater than \(c\) now vanish; the fixed
+total at degree \(r\) also eliminates weight \(c\).
+This contradicts the definition of \(r\). Hence
+\(\bar G,\bar D_0\) agree. The rooted specialization
+and \eqref{eq:root} recover \(A,V\); \(C\) was already
+recovered. Reattaching both at its root proves the
+claim, and Theorem~\ref{thm:all} gives the contraction-sum
+consequence.
+\end{proof}
+
+For instance, take integers \(h\ge2\) and \(e\ge5\), take \(A\)
+to have \(h\) arbitrary rooted branches of order \(e\) at
+its root, and take \(V\) to be a rooted star of order \(he\)
+with its root at the centre. Let \(C\) have order two.
+Then \(M=he+1\), \(v=he\), \(u=e\), \(t=1\), and
+\(2e\le H\). This gives unrestricted multiplicities \(h\)
+and illustrates a range not covered by Theorem~\ref{thm:single}.
+
+\section{Relation to earlier work and limits}
+
+\paragraph{The data.}
+Selecting components of a cut is already useful for projecting the
+ordinary chromatic symmetric function \cite[Section 3]{apmwz}.
+An equivalent form of the connected-set specialization in
+Section 3 appears in \cite[Equation (3)]{ancty-card}.
+For the two-component table, there is a direct change of basis
+to the disjoint nonempty connected-pair part of the generalized
+degree statistics of Liu and Tang
+\cite[Definition 5.1 and Proposition 5.3]{liutang};
+see also \cite[Section 4.5, pp.~80--83]{tang}.
+Indeed, for fixed ordered sizes \(i,j\), a pair with \(b\)
+edges that must be cut to isolate both sets contributes
+\(\binom{n+1-i-j-b}{k-b}\) at count \(k\). These must-cut
+edges are the union of the two boundaries, counting an edge
+between the two sets only once. The matrix is triangular
+with diagonal one in \(b\). Theorem~\ref{thm:all} uses
+the contraction sum as input and recovers this connected
+slice only; it does not answer Tang's Question 4.33 about
+the general statistics. The low-cut argument shares the
+integer moment obstruction underlying hypermatrix
+reconstruction \cite[Lemmas 5.2--5.3]{zhangzhong}.
+The growing cut-count range here uses the estimate uniform
+in the number of variables in Lemma~\ref{lem:norm}.
+
+\paragraph{Reconstruction.}
+For Theorem~\ref{thm:onecard}, related ingredients are rooted
+completeness \cite{burghart}, the difference-product formula
+for branch interchange \cite[Equation (4)]{ancty-card}, and the behavior of
+rooted polynomials under single-child extension
+\cite{davis-chain}. Here the difference of the two
+connected-set polynomials yields a product after stripping
+the initial single-child chains; neither a card isomorphism
+nor a marked merged vertex is assumed. Equality of one pair of
+card polynomials is an additional hypothesis; we do not derive it
+from equality of the contraction sums.
+
+For Theorems~\ref{thm:single} and \ref{thm:arms}, earlier
+methods for the full \(U\)-polynomial use large components,
+derivatives and root completion \cite{davis,ancty-five},
+and compare compensating contributions on unequal sides
+\cite{atwell6}. In Lemma~\ref{lem:prefix} the mixed term
+in \eqref{eq:prefix} need not vanish when \(j\) exceeds
+the largest outward order on just one side; solving by weight
+retains the positive factor \(1+a_j\).
+The branch counts are inferred from one- and two-cut data,
+not stipulated for the competitor. The proofs above use
+the two-component tables throughout the reconstruction,
+including for the arm with repeated largest internal order.
+Results based on the entire \(U\)-polynomial for other
+unequal-branch ranges are a different comparison: this
+paper's reconstruction statements concern the projected
+two-component data and do not depend on any companion manuscript.
+
+The author's earlier three- and four-branch-vertex results
+\cite{three,four} use the whole chromatic symmetric function
+and restrict the number of vertices of degree at least three.
+The earlier star-cut and tied-largest-branch results
+\cite{star} also use the whole function, with hypotheses
+on the star of cut components or on the equal largest
+branches. Neither kind of restriction is required here;
+conversely the two present reconstruction hypotheses are
+not implied by those earlier sufficient conditions.
+The results can overlap on particular trees. We do not
+claim an optimal threshold, determination of all complete
+cut layers from the sum, or reconstruction of arbitrary
+trees from either the sum or the ordered two-component data.
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and takes responsibility for the
+mathematical claims and sources. OpenAI Codex assisted with
+symbolic exploration, finite checks, proof review, and
+manuscript drafting and revision. The general theorems
+proved here do not depend on computer enumeration.
+
+\begin{thebibliography}{99}
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{crew}
+L. Crew and S. Spirkl,
+\emph{A deletion-contraction relation for the chromatic symmetric function},
+\href{https://arxiv.org/abs/1910.11859v4}{arXiv:1910.11859v4}, 2020.
+
+\bibitem{apmwz}
+J. Aliste-Prieto, J.~L. Martin, J.~D. Wagner, and J. Zamora,
+\emph{Chromatic symmetric functions and polynomial invariants of trees},
+\href{https://arxiv.org/abs/2402.10333v2}{arXiv:2402.10333v2}, 2024.
+
+\bibitem{liutang}
+R.~I. Liu and M. Tang,
+\emph{Generalized degree polynomials of trees},
+\href{https://arxiv.org/abs/2411.18972v2}{arXiv:2411.18972v2}, 2026.
+
+\bibitem{tang}
+M. Tang, \emph{On the chromatic symmetric functions of trees},
+Ph.D. thesis, University of Washington, 2026.
+\href{https://hdl.handle.net/1773/57462}{hdl:1773/57462}.
+
+\bibitem{zhangzhong}
+X. Zhang and W. Zhong,
+\emph{Reconstruction of hypermatrices from subhypermatrices},
+\href{https://arxiv.org/abs/2401.03906v1}{arXiv:2401.03906v1}, 2024.
+
+\bibitem{burghart}
+F. Burghart,
+\emph{Polynomial invariants for rooted trees related to their random destruction},
+\href{https://arxiv.org/abs/2302.08394v3}{arXiv:2302.08394v3}, 2024.
+
+\bibitem{davis}
+C. Davis, \emph{Three ways to identify a tree at its centroid},
+Solved conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/centroid-layers/#one-largest-branch}
+{One largest branch}.
+
+\bibitem{davis-chain}
+Solved conjectures project,
+\emph{Independent lengths at two hubs with recognizable cap shapes},
+research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/two-hub-free-lengths/}
+{Project notes}.
+
+\bibitem{ancty-card}
+AnctyEnly453, \emph{Unconditional rigidity for interchanging arbitrary
+rooted branch clusters} (title translated),
+\texttt{tree-csf-research}, revision \texttt{10594c6}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_branch_interchange_profile.md}
+{Research note}.
+
+\bibitem{ancty-five}
+AnctyEnly453, \emph{Reconstruction at the five-layer boundary for a
+unique largest centroid branch} (title translated),
+\texttt{tree-csf-research}, revision \texttt{10594c6}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_unique_maximum_five_layers.md}
+{Research note}.
+
+\bibitem{atwell6}
+C. Atwell,
+\emph{Higher-Order Fringe Extraction and Compensation Rigidity in Chromatic Symmetric Tree Reconstruction},
+Zenodo, v0.3, 2026.
+\href{https://doi.org/10.5281/zenodo.25241750}{doi:10.5281/zenodo.25241750}.
+
+\bibitem{three}
+Carptopus,
+\emph{Trees with three branch vertices are determined by their chromatic symmetric functions},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{four}
+Carptopus,
+\emph{Trees with four branch vertices are determined by their chromatic symmetric functions},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25411511}{doi:10.5281/zenodo.25411511}.
+
+\bibitem{star}
+Carptopus,
+\emph{Chromatic symmetric reconstruction from star cuts and tied largest branches},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25490356}{doi:10.5281/zenodo.25490356}.
+
+\end{thebibliography}
+\end{document}
+
