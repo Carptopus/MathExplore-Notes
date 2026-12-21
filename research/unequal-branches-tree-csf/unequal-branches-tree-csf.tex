@@ -1,0 +1,1769 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\title{Two-cut data and chromatic symmetric reconstruction with unequal large branches}
+\author{Carptopus}
+\date{21 December 2026 \quad (v0.2-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give tests under which the unordered component-size frequencies
+of one- and two-edge deletions determine all nested and disjoint
+pairs of strict smaller sides, counted by size. The tests use
+triples of distinct sizes summing to the tree order; odd
+multiplicities can pass constraints
+between sizes. We also give reconstruction criteria from the full
+ordinary chromatic symmetric function for two unequal branches
+of orders \(M,v\) joined at the root of a \(c\)-vertex tree, with
+\(c<v<M<v+c\) and all children of the \(M\)-vertex branch smaller
+than \(v\). The two cut layers certify a common split with any
+equal-function tree, without assuming its decomposition. Comparing
+the first different cut degree then gives size and multiplicity
+criteria, including unequal multiplicities of the largest internal
+order \(e\) when \(2e\le M+c\). With one largest internal branch
+of order \(e\) in each arm, we give further criteria using one local
+size bound, isolation of the two large cuts, or three shifted
+coefficient equations. The latter can force reconstruction even
+if none of the four local rooted trees is identifiable from its
+own first two cut layers.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite tree \(T\) on \(n\) vertices, let
+\[
+ U_T=\sum_{I\subseteq E(T)}\prod_{D\in\mathrm{comp}(T-I)}x_{|D|}.
+\]
+Here \(I\) is the set of deleted edges and components include
+isolated vertices. In Stanley's power-sum expansion of the
+chromatic symmetric function \(X_T\), each such summand gives the
+power sum of the same partition with sign \((-1)^{n-|I|-1}\)
+\cite[Theorem~2.5]{stanley}. Thus \(U_T\) and \(X_T\) are
+equivalent for trees. We call the frequencies for \(|I|=1,2\)
+the \emph{one- and two-cut data}. These data record partitions,
+not edge identities or a correspondence between partitions.
+
+The smaller-side order of an edge is the smaller of the two orders
+after its deletion, with the common order counted once in a tie.
+Write \(M,v,\ldots\) for the decreasing list of these orders with
+multiplicity, using \(v=0\) if there is no second entry, and put
+\(B=n-M\). An edge attaining \(M\) is \emph{most balanced}.
+The \emph{internal list} is obtained by removing one occurrence of
+\(M\); let \(m_i\) be the multiplicity of \(i\) in this list.
+A \emph{strict smaller side} has order less than \(n/2\); a
+bisecting edge contributes no such side. The strict smaller sides
+form a laminar family (as shown in Section~\ref{sec:counts}).
+Write \(N_{ij}\), for \(i<j\), for the number of pairs in which a
+strict smaller side of order \(i\) is properly contained in one of
+order \(j\). Let \(A_{s,2}\) count unordered pairs of disjoint
+strict smaller sides of total order \(s\).
+
+\begin{theorem}[Two-cut tests]\label{thm:twocuts}
+Let \(T\) have order \(n\ge 2\). Its one- and two-cut data
+determine all \(N_{ij}\), all disjoint-pair counts by the two
+orders, and hence all \(A_{s,2}\), under any of the following tests.
+If \(v<M<B\), they also determine the separate counts of internal
+edge orders in the two rooted sides of the most balanced edge.
+\begin{enumerate}
+\item The internal list has no triple of distinct values summing to
+\(n\). In particular, \(3v\le n+2\) suffices.
+\item \(v<M\). Each triple of distinct values summing to \(n\) has
+minimum at least \(B/2\), and either a value of multiplicity other
+than one or all its values in the same component of the following
+graph: vertices are the values \(i\ge B/2\) with \(m_i=1\), and
+distinct \(i,j\) are joined when \(B<i+j<n-v\).
+\item \(v<M\). For each triple \(H\) of distinct values summing to
+\(n\), form a graph whose vertices are the three values of \(H\)
+and all values with odd multiplicity. Join distinct \(i,j\) if
+\[
+ i+j>B\qquad\text{and}\qquad
+ \bigl(m_{n-i-j}=0\ \text{or}\ n-i-j\in\{i,j\}\bigr).
+\]
+For each \(H\),
+either some value \(i\in H\) satisfies \(i\ge B/2\) and \(m_i=2\),
+or the three vertices of \(H\) lie in one component of its graph.
+\end{enumerate}
+\end{theorem}
+
+In particular, condition (3) includes condition (2). No root or
+assignment of sizes to sides is part of the input. An edge order
+within a rooted side here and below means the order of the component
+away from its root after deleting that edge. A child branch at a
+root means the entire rooted tree beyond one incident edge.
+
+\begin{theorem}[Unequal large branches]\label{thm:main}
+Let \(A,V,C\) be rooted trees of orders \(M,v,c\), respectively.
+Form \(T\) by joining the root of \(C\) by one edge to each of the
+roots of \(A\) and \(V\). Put \(B=v+c\) and \(n=M+B\), and suppose
+\[
+ 1\le c<v<M<B.
+\]
+Let \(u\) and \(t\) be the largest orders of child branches at the
+roots of \(A\) and \(V\), respectively, with maximum zero in the
+absence of children. Suppose \(u<v\). If any one of the following
+conditions holds, then every tree \(T'\) with \(X_{T'}=X_T\) is
+isomorphic to \(T\):
+\begin{enumerate}
+\item \(u\le n-2v\);
+\item \(t\le c\);
+\item some edge of \(V\) has order \(\ell\) away from the root of
+\(V\) satisfying
+\[
+ \max\{u,c,B-(M+c)/2\}<\ell<M+c-u .
+\]
+\end{enumerate}
+No decomposition or hypotheses on \(T'\) are assumed.
+\end{theorem}
+
+The first theorem stops at two cuts. The second uses these cuts to
+certify the sizes on each side and then uses the full \(U_T\).
+Section~\ref{sec:counts} proves the two-cut results;
+Sections~\ref{sec:certify}--\ref{sec:first} establish the basic
+reconstruction mechanism. Theorem~\ref{thm:inventory} in
+Section~\ref{sec:inventory} gives the additional size and multiplicity
+criteria. Theorems~\ref{thm:sizes} and \ref{thm:coeff} in
+Section~\ref{sec:equal} treat two internal branches of the same
+largest order, using more simultaneous coefficient information
+from ordinary \(U_T\). Section~\ref{sec:scope} gives examples
+and compares these conditions with prior work.
+
+\section{What two cuts determine}\label{sec:counts}
+
+\subsection{Ordering the two sides and the two-cut equations}
+
+Choose a most balanced edge \(e\), with sides of orders \(M\) and
+\(B\), and root each side at the endpoint of \(e\). If \(M<B\),
+the strict smaller side of \(e\) is the entire \(M\)-side.
+Every other strict smaller side is the outward component of an
+internal cut within one rooted side. Indeed, each child branch of
+the \(B\)-endpoint other than the one of order \(M\) has order at
+most \(M\): a larger order and its complement would both exceed
+\(M\), by maximality and because that branch has at most \(B-1\)
+vertices. Inside the \(M\)-side, outward orders are less than
+\(M\). If \(M=B\), all internal outward orders are strictly less
+than \(M\); in particular, the bisecting edge is unique. These
+observations give laminarity: within either rooted side, outward
+components are disjoint or nested, and the ones on opposite sides
+are disjoint. The same reasoning applies after an independent
+choice of \(e\) in any competing tree.
+
+The total number of pairs of any two strict orders comes from the
+one-cut multiplicities. Subtracting the disjoint-pair counts gives
+the nested-pair counts, and conversely. Equal orders cannot be
+nested. For \(i<j\) and \(s=i+j<B\), the partition
+\(\{i,j,n-s\}\) has a unique part larger than \(M\) and cannot
+come from cutting a bisecting edge. Its multiplicity is the
+disjoint count at \((i,j)\) plus \(N_{i,s}+N_{j,s}\), using zero
+for an unavailable outer order. In fact, for a nested pair of
+orders \(a<b\), the forest orders are \(a,b-a,n-b\); for a
+disjoint pair they are \(i,j,n-i-j\). Consequently for two trees
+with the same one- and two-cut data the differences
+\(Y_{ij}=N_{ij}-N'_{ij}\) satisfy
+\begin{equation}\label{eq:descent}
+ Y_{ij}=Y_{i,i+j}+Y_{j,i+j}\qquad (i<j,\ i+j<B).
+\end{equation}
+Each pair on the right has larger total order. This is the
+two-cut bookkeeping underlying the nested-cut calculations of
+Tang \cite[pp.~140--146]{tang}.
+
+For any two lists of side polynomials \(a=\sum_i a_ix_i\) and
+\(b=\sum_i b_ix_i\) and their primed versions with common sum,
+we use the identity
+\begin{equation}\label{eq:product}
+ ab-a'b'=(a-a')(b-a').
+\end{equation}
+Weight \(x_i\) by \(i\). If both factors on the right are
+nonzero and their highest indices are \(p,q\), the highest
+weight in the product is \(p+q\), with just one nonzero
+monomial there. This stays nonzero if \(x_i\) is replaced by
+\(z^i\).
+
+\begin{lemma}\label{lem:diagonal}
+For trees with the same one- and two-cut data, equality of
+\(A_{s,2}\) for all \(s\ge B\) implies equality of every
+\(N_{ij}\) and hence of every \(A_{s,2}\).
+\end{lemma}
+\begin{proof}
+In this proof let \(a,b\) count all strict smaller sides on the
+two sides, including the whole \(M\)-side when \(M<B\). Two
+disjoint smaller sides on one side cannot have total order
+\(\ge B\): disjoint smaller sides inside a rooted side omit its
+root, and the whole \(M\)-side cannot be paired with a smaller
+side within it. On opposite sides they are always disjoint.
+Thus equality of the stated totals means that the product
+difference in \eqref{eq:product}, evaluated at \(x_i=z^i\),
+vanishes in weights \(\ge B\). The highest-weight observation
+implies that the unspecialized product difference vanishes
+there as well. The high-weight disjoint counts and hence nested
+counts agree individually. Equation~\eqref{eq:descent}, in
+descending order of \(i+j\), gives every remaining nested count.
+\end{proof}
+
+Thus keeping only the totals \(A_{s,2}\) above the cutoff,
+instead of all nested counts by order, does not weaken the
+recovery problem when the one- and two-cut data are fixed.
+
+\subsection{Internal cuts for a unique most balanced edge}
+
+Now assume \(v<M\), and let \(a_i,b_i\) count only internal
+outward orders on the \(M\)- and \(B\)-sides. Thus
+\(a_i+b_i=m_i\), both lists are supported at indices \(\le v\),
+and the most balanced edge does not enter either list.
+With the notation of \eqref{eq:product} put
+\(P=a-a'\), \(Q=b-a'\), and \(Z=PQ\). The coefficient of
+\(x_ix_j\) in \(Z\) is the difference in the number of ways to
+choose orders \(i,j\) across the sides, with no factor of two
+when \(i=j\). Here and below, choosing across the sides always
+means one internal edge from each side.
+
+For \(i+j>B\), the three orders \(i,j,n-i-j\) are all strictly
+less than \(M\). Their partition can come only from cutting
+across the sides: cutting \(e\) leaves a whole side, and cutting
+two edges on one side while retaining \(e\) leaves the other
+side together with at least the first side's root. Thus its
+multiplicity is the sum of the across-side counts over distinct
+unordered pairs of values allowed by that partition. It has
+only one contributing pair when \(B<i+j<n-v\), since then
+\(n-i-j>v\). For \(i+j\ge n-v\) all three values are at most
+\(v\). If one value is absent from the internal list there is
+again at most one contributing pair. If a value \(h\) repeats,
+\(2h\ge n-v>B\). On each side there is at most one such order
+\(h\): equal-order components cannot be nested, and two of
+these disjoint components would have to omit the root. The
+across-side count for \((h,h)\) is therefore fixed by \(m_h\),
+and equality of the partition multiplicities gives equality of
+any other across-side count for that partition. The only
+partitions for \(i+j>B\) still needing attention have three
+distinct values from the internal list.
+
+\begin{lemma}[The endpoint and the descending calculation]\label{lem:endpoint}
+With \(v<M\), if two trees have equal one- and two-cut data and
+equal across-side counts at every weight \(i+j>B\), then all
+global nested counts agree. If \(M<B\), the side lists \(a,b\)
+agree separately as well.
+\end{lemma}
+\begin{proof}
+First consider \(i+j=B\) with \(i,j\le v\). The partition
+\(\{M,i,j\}\) can arise by cutting across the sides or by cutting
+\(e\) and one internal edge, but not by cutting two internal
+edges on one side while retaining \(e\). When \(M=B\), the
+contribution from cutting \(e\) is given by the combined list
+\(m_i\): each cut of order \(i\) in that list gives the parts
+\(M,i,M-i\). The across-side counts then agree at weight \(B\).
+
+Suppose instead \(M<B\). For \(i<B-v\), \(i\le v\), the
+partition \(\{M,B-i,i\}\) has two parts greater than \(v\).
+Retaining \(e\) cannot produce this, since all non-root parts
+away from the joined roots have order at most \(v\). Cutting
+\(e\) must leave the entire \(M\)-side (a whole \(B\)-side would
+not occur in the partition). The count is \(b_i\), since the
+other part of the \(B\)-side is greater than \(v\). It follows
+that all \(b_i\) for \(i<B-v\) agree. The total of the \(b_i\)
+is \(B-1\), so the sum of differences for \(i\ge B-v\) is zero.
+Summing the equal frequencies of \(\{M,i,j\}\) with \(i+j=B\)
+and \(i,j\le v\), once per partition, includes every cut of
+\(e\) with an internal \(B\)-side cut of order \(\ge B-v\)
+exactly once. Hence the coefficient sum of \(Z\) at weight
+\(B\) is zero. Since higher weights in \(Z\) vanish, any
+nonzero term at weight \(B\) would be the unique highest-weight
+monomial of \eqref{eq:product}. This is impossible.
+
+In the bisecting case the high-weight disjoint counts just
+established are all the counts of weight at least \(B\), so
+Lemma~\ref{lem:diagonal} applies. In the strict case, we first
+compare only internal nested pairs. Their differences vanish
+for \(i+j\ge B\): internal disjoint pairs at such weights
+must lie across the sides, and the combined internal list is
+fixed. For \(M<i+j<B\) they vanish by \eqref{eq:descent},
+since \(i+j\) exceeds any outer order. Now descend in the
+outer order \(j<M\). Once all larger internal columns vanish,
+\eqref{eq:descent} handles \(i+j<M\) using only those larger
+internal columns. There is at most one unhandled entry, at
+\(i+j=M\). For each fixed \(j<M\) the sum of internal nested
+counts over \(i<j\) is \(m_j(j-1)\), since there are \(j-1\)
+edges internal to each order-\(j\) outward component. Thus
+the unhandled entry also agrees.
+
+Only pairs involving \(e\) can now differ, and their nested
+differences are \(p_i=a_i-a'_i=Y_{iM}\), extended by zero
+outside \(1\le i<M\). A discrepancy of \(p_i\) in nested
+pairs entails a discrepancy of \(-p_i\) in disjoint pairs.
+Equality of the two-cut polynomials therefore gives
+\[
+ \sum_{i=1}^{M-1}p_i x_i\bigl(x_{M-i}x_B-x_M x_{B-i}\bigr)=0.
+\]
+The terms containing \(x_B\) are separate from the others.
+Their coefficients give \(p_i=-p_{M-i}\); the coefficients of
+the other terms give \(p_i=-p_{B-i}\). For a double index the
+single coefficient gives zero, and the equations extend by
+zero to all integer indices. Composing the two reflections
+gives period \(B-M>0\), so finite support forces \(p=0\).
+This proves equality of all nested counts and of the two side
+lists.
+\end{proof}
+
+\subsection{Triples and multiplicities}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twocuts}]
+If \(v=M\), only condition (1) is asserted. Removing one
+occurrence of \(M\) leaves the set of distinct orders unchanged.
+For distinct \(i,j\) with \(i+j\ge B\), the partition
+\(\{i,j,n-i-j\}\) has all parts at most \(M\), so cannot
+come from a nested pair. If the remaining part is not in the
+one-cut list, only \(i,j\) can contribute as disjoint orders;
+if it equals one of them, the only additional possible pair
+has equal orders and its count is fixed by the one-cut data.
+A third distinct order in the list would violate the hypothesis.
+This determines all high-weight disjoint counts; use
+Lemma~\ref{lem:diagonal}.
+
+If \(v<M\), condition (1) leaves no exceptional partition at
+weight greater than \(B\), so Lemma~\ref{lem:endpoint} applies.
+The stated numerical consequence follows because three distinct
+orders at most \(v\) sum to at most \(3v-3\).
+
+For condition (3), consider a distinct triple \(H\) of sum
+\(n\) and let \(w_i=(P_i,Q_i)=(a_i-a'_i,b_i-a'_i)\).
+Along each graph edge the preceding partition calculation gives
+\begin{equation}\label{eq:axes}
+ P_iQ_j+Q_iP_j=0.
+\end{equation}
+If the remaining part repeats one of \(i,j\), its equal-order
+contribution is fixed as above. For the three pairs of \(H\)
+the left sides of \eqref{eq:axes} sum to zero, by equality of
+the partition frequencies. If one were nonzero, at least two
+would be nonzero, so all three \(w_i\) in \(H\) would be
+nonzero. All additional graph vertices have nonzero vectors
+because \(P_i+Q_i=m_i-2a'_i\) is odd. At least two of the
+values in \(H\) exceed \(B/2\): otherwise the third is at least
+\(M>v\). At every order \(i\ge B/2\) each side has at most
+one component of order \(i\), since two such disjoint
+components would omit that side's root. Multiplicity two
+therefore gives \(w_i=0\), and multiplicity one gives a
+nonzero vector on one coordinate axis. The first alternative
+of condition (3) rules out a nonzero pair immediately. In the
+other alternative, start at a large vertex of \(H\) with
+nonzero vector. Equation~\eqref{eq:axes} makes every neighbor
+with a nonzero vector lie on the same axis. Following paths
+in the graph puts all three vertices on that axis, so all
+three pair differences are zero after all. This treats every
+exceptional partition, and Lemma~\ref{lem:endpoint} concludes.
+
+Condition (2) implies (3): a non-singleton order at least
+\(B/2\) has multiplicity two, and all the edges in the graph
+of condition (2) still occur in the larger graph when testing
+\(H\), since the third part exceeds \(v\).
+\end{proof}
+
+\section{Assigning the orders to sides}\label{sec:certify}
+
+Consider \(T\) from Theorem~\ref{thm:main} and a tree \(T'\)
+with equal \(U\). The edge joining \(A\) to \(C\) is the unique
+most balanced edge of \(T\): within \(A\) all outward orders
+are at most \(u<v\), within \(C\) they are less than \(c\), and
+the order \(v\) occurs exactly once, on the edge joining
+\(V\) to \(C\). Both trees thus have the same unique most
+balanced cut \(M<B\) and second order \(v\) of multiplicity
+one. In \(T'\) write \(A',B'\) for the two sides rooted at the
+endpoints, with no assumption on the side carrying \(v\).
+Throughout this section, the partition calculation above
+applies to both trees.
+
+\paragraph{Case (1): \(u\le n-2v\).}
+In any distinct triple from the internal list summing to \(n\),
+each value is at least \(n-2v+1>u\). All three orders are
+on the \(B\)-side of \(T\) and the two-cut frequency of the
+triple is zero. It is also zero in \(T'\), so all its
+across-side counts vanish separately. This handles the only
+partitions not already determined above at weights greater
+than \(B\); Lemma~\ref{lem:endpoint} gives both side lists.
+In particular, the edge of order \(v\) lies in \(B'\), and
+the largest outward order in \(A'\) is \(u\). This proof uses
+the vanishing triple frequencies, not the odd multiplicity
+condition of Theorem~\ref{thm:twocuts}.
+
+For the remaining cases we may assume \(u>n-2v=M+c-v>c\).
+Set
+\begin{equation}\label{eq:s}
+ s=M+c-u,
+\end{equation}
+so \(c<s<v\).
+
+\paragraph{Case (2): \(t\le c\).}
+Every internal order on the \(B\)-side of \(T\) is at most
+\(c\) or equals \(v\). For \(c<i<v\), one also has
+\(c<B-i<v\). The partition \(\{M,i,B-i\}\) has frequency
+zero: cutting the most balanced edge would need an internal
+\(B\)-side cut of one of those two orders, and keeping it
+would require a cut on each side, with the part of order
+\(M\) containing the joined roots. Thus \(B'\) has no
+outward order strictly between \(c\) and \(v\).
+But cutting across the sides at \(u\) and \(v\) in \(T\)
+gives the partition \(\{v,u,s\}\), with all orders in
+\((c,M)\). If the unique order \(v\) were in \(A'\), this
+partition could not be realized in \(T'\) because it requires
+an order greater than \(c\) in \(B'\). Hence \(v\) stays on
+the \(B\)-side. The two-cut frequencies of
+\(\{M,B-i,i\}\) give the \(B\)-side multiplicities for
+\(i<c=B-v\), as in Lemma~\ref{lem:endpoint}. The side has
+\(B-1\) internal edges, which also fixes the multiplicity at
+\(c\). Subtraction from the common internal list gives the
+\(A\)-side list. The subtree beyond the order-\(v\) edge in
+\(B'\) has no internal outward order greater than \(c\).
+
+\paragraph{Case (3): an order \(\ell\) in \(V\).}
+The inequalities give \(u<\ell<s\), hence \(2u<M+c\).
+Consider a triple \(i<j<k\) from the internal list with
+\(i+j+k=n\). Then
+\[
+ j>(n-v)/2=(M+c)/2>u,
+\]
+so all occurrences of \(j,k\) are on the \(B\)-side of
+\(T\). For \(q=j,k\) with \(q\ne\ell\), the lower bound
+\(\ell>B-(M+c)/2\) gives \(\ell+q>B\). The upper bound
+\(\ell<s\) and \(q\le v\) give \(n-\ell-q>u\). The three
+parts of \(\{\ell,q,n-\ell-q\}\) are therefore all in
+\((u,M)\), so its frequency is zero: only a cut across the
+sides could produce it, and \(A\) has no such order. It
+follows that no occurrence of \(\ell\) can lie opposite an
+occurrence of \(q\) in \(T'\). Since both orders occur and at
+least one of \(j,k\) differs from \(\ell\), all occurrences
+of \(j,k\) and \(\ell\) are on one side of \(T'\).
+
+Thus in either tree the frequency of \(\{i,j,k\}\) is
+\(m_j+m_k\) times the number of occurrences of \(i\) on the
+side opposite \(j,k\). Dividing by \(m_j+m_k\) gives that
+number and determines the separate across-side counts for
+\((i,j)\) and \((i,k)\); the pair \((j,k)\) cannot cross.
+If no such triples exist, there is nothing to check.
+Lemma~\ref{lem:endpoint} now gives both side lists. In \(T'\),
+\(\ell\) is on the \(B\)-side because \(\ell>u\). It must
+lie inside the order-\(v\) branch there: the part of the
+\(B\)-side outside that branch has only \(c\) vertices.
+
+In every case, the order-\(v\) outward component in \(B'\)
+is a child branch at its root. Otherwise some larger
+internal outward order would occur. Denote it by \(V'\), with
+its attachment vertex as root, and denote the rest of \(B'\)
+by \(C'\). Thus, using only the one- and two-cut data, we
+have justified a common decomposition at orders \(M,v,c\)
+and equality of the two internal side lists. We have also
+certified the bound on the largest child of \(V'\) when
+using case (2), and the existence of \(\ell\) in \(V'\)
+when using case (3).
+
+\section{Rooted polynomials and recovery of the center}\label{sec:center}
+
+For a rooted tree \(E\) on \(e_0\) vertices write \(P_E\)
+for the sum over internal cut sets of the component monomial
+with the root component omitted. Use weight \(j\) for
+\(x_j\) and ordinary degree one for each variable. Weight
+is the number of vertices outside the root component, and
+ordinary degree is the number of edges deleted. The constant
+term is one, the weight is at most \(e_0-1\), and every
+variable index is at most the largest child-branch order
+at the root. For a polynomial supported in weights \(<d\),
+define \(J_d\) by multiplying each weight-\(w\) part by
+\(x_{d-w}\). Use subscripts \(w\), \(<w\) to take weighted
+parts or truncations, and a superscript \((r)\) to take
+ordinary degree \(r\). In particular, \(U_E=J_{e_0}P_E\).
+Writing \(L_E=P_E+U_E\), we have
+\begin{equation}\label{eq:rootprod}
+ P_E=\prod_{W} L_W,
+\end{equation}
+where \(W\) ranges over the child branches at its root:
+retaining a child edge gives \(P_W\) and deleting it gives
+\(U_W\). Put
+\begin{equation}\label{eq:full}
+ G=P_A,\quad D=P_V,\quad K=P_C,\quad F=P_B=K L_V,
+ \qquad U_T=J_n(L_A F)=J_n(K L_A L_V).
+\end{equation}
+Here \(P_B\) denotes the rooted polynomial of the entire
+\(B\)-side. At the root of \(C\), every component not
+containing that root is contained in a child branch of size
+at most \(M\). A part of order greater than \(M\) in a
+forest is therefore unique and must contain the root. Removing
+its variable from the terms containing such a part recovers
+\begin{equation}\label{eq:visible}
+ [L_A F]_{<B} \quad\text{from}\quad U_T.
+\end{equation}
+
+\begin{lemma}[Rooted prefixes]\label{lem:prefix}
+Suppose the unique most balanced edge has orders \(M<B\),
+with all internal orders bounded above by \(v<M\). Then
+\(U_T\) determines \(F_{<B-v}\) and
+\(G_{<\min(M,B-v)}\), where \(F,G\) are the omitted-root
+polynomials of the \(B\)- and \(M\)-sides.
+\end{lemma}
+\begin{proof}
+This is the large-component and second-derivative calculation
+of Davis \cite[section ``One largest branch'']{davis}. For
+self-containment, cutting or retaining the selected edge gives
+\[
+ U_T=(J_MG)(J_BF)+J_n(GF).
+\]
+The last term has at most one factor with index greater than
+\(v\), and each factor \(J_M G\), \(J_B F\) in the first
+term has the same property. All variables of \(G,F\) have
+indices at most \(v\). Thus for \(j>v\), with
+\(\partial_i=\partial/\partial x_i\),
+\[
+ \partial_B\partial_j U_T=G_{M-j},\qquad
+ \partial_M^2 U_T=2F_{B-M},\qquad
+ \partial_M\partial_j U_T=F_{B-j}+G_{M-j}F_{B-M}.
+\]
+Use zero for negative subscripts. These formulas include
+\(j=M\) and \(j=B\); the two assignments of equal factors
+are counted by differentiating twice. They determine
+\(F_w\) for all \(w<B-v\) by taking \(j=B-w\). For the
+prefix of \(G\), the extraction in \eqref{eq:visible} gives
+\([GF]_{<M}\) because \(J_M G\) has weight \(M\). Divide the
+truncation by \(F\), whose constant term is one, at weights
+less than both \(M\) and \(B-v\). This proves the desired
+prefix assertion.
+\end{proof}
+
+Apply Lemma~\ref{lem:prefix} to \(T,T'\) with the common
+bound \(v\): \(B-v=c<M\). In addition to the prefixes
+\(G_{<c},F_{<c}\), we can determine \(K\) completely. Since
+\(u<v\), \(G\) has no variable \(x_v\), so
+\(\partial_vL_A=G_{M-v}\). Similarly \(\partial_vF=K\):
+neither \(K\) nor \(D\) contains \(x_v\), and the only term
+of \(J_vD\) containing it is the intact branch \(x_v\).
+From \eqref{eq:visible} compute
+\begin{equation}\label{eq:recoverK}
+ [\partial_v(L_A F)]_{<c}=[G_{M-v}F+L_A K]_{<c}.
+\end{equation}
+Indeed differentiation lowers weight by \(v\) and the
+available cutoff is \(B=c+v\). The coefficient \(G_{M-v}\)
+has weight \(M-v<c\) because \(M<B\). The truncation of
+\(L_A\) below \(c\) is known and its constant term is one.
+Subtract the known first term on the right and divide to
+obtain \(K_{<c}=K\). Dividing \(F=K(D+J_vD)\) at weights
+below \(c<v\) gives \(D_{<c}\) as well. Thus the two trees
+agree on \(K\), and their \(G,D\) agree below weight \(c\).
+They also agree in ordinary degree one on each of \(G,D\):
+\(G^{(1)}\) is the \(A\)-side list, and
+\(D^{(1)}=F^{(1)}-K^{(1)}-x_v\) with \(F^{(1)}\) the
+\(B\)-side list.
+
+\begin{lemma}[Rooted completeness after specialization]\label{lem:rooted}
+The rooted isomorphism type of \(E\) is determined by
+\(P_E\) after replacing every \(x_j\) by \(z\) while keeping
+weight separately.
+\end{lemma}
+\begin{proof}
+Write \(P_E(T_0,z)\) for this specialization with weight
+recorded by \(T_0\), and define
+\[
+ S_E(y,p)=y^{e_0} P_E\bigl((1-p)/y,\,p/(1-p)\bigr).
+\]
+This is the generating polynomial of connected vertex sets
+containing the root, by order (variable \(y\)) and number of
+boundary edges (variable \(p\)). To see this, fix one such
+set. If it leaves \(w\) vertices outside and has \(d\)
+boundary edges, those \(d\) edges must be cut, no edge of the
+set is cut, and each of the \(w-d\) edges within the outside
+forest may be cut or retained. The sum of the resulting
+weights \(p^{|I|}(1-p)^{w-|I|}\) is \(p^d\).
+
+The connected-set polynomial obeys
+\(S_E=y\prod_W(p+S_W)\). As a polynomial in \(y\) over
+\(\mathbb Z[p]\), each \(p+S_W\) is monic, reduces to
+\(y^{|W|}\) modulo \(p\), and has constant term \(p\).
+Eisenstein's criterion implies irreducibility, and unique
+factorization recovers the multiset of these monic factors.
+Subtract \(p\) from each and recurse on the smaller orders
+to recover the rooted child branches. This is the rooted
+completeness argument of Burghart
+\cite[Definition~2, equation~(3), Proposition~12, and Theorem~9]{burghart},
+also used in \cite{davis}. Burghart's polynomial is \(p+S_E\)
+in our notation, since it includes the empty tree.
+\end{proof}
+
+\section{The first difference and two large parts}\label{sec:first}
+
+Fix a threshold \(b<v\) and replace each \(x_j\) with \(j\le b\)
+by \(z\), retaining the other variables. Keep the original
+weight of every term as a separate grading, for example by
+attaching a factor \(T_0^w\) to a term of weight \(w\). The
+new variable \(z\) and each retained variable have ordinary
+degree one. In these specialized expressions use the same
+notation \(J_d\): on weight \(w\) it multiplies by the
+specialized variable for order \(d-w\) and changes the
+weight to \(d\). This operation commutes with specialization
+because the original weight has been retained. In particular,
+equal original weights cannot be inferred from ordinary degree
+alone. In the rest of the proof all polynomials and monomials
+are understood after specialization, with the weight tag
+omitted in displays when fixed or stated separately.
+
+Suppose the specialized \(G,D\) differ from their primed
+versions. Let \(r\) be the minimum ordinary degree of any
+difference in either, and put
+\[
+ f=G^{(r)}-G'^{(r)},\qquad g=D^{(r)}-D'^{(r)}.
+\]
+The equality in degrees zero and one gives \(r\ge 2\).
+In ordinary degree \(r\) before the final application of
+\(J_n\), \eqref{eq:full} has difference \(f+g\), because
+each completion \(J_M,J_v\) adds one to ordinary degree and
+\(K\) agrees. Both \(f,g\) have weight strictly less than
+\(M\); their other variable indices are less than \(M\).
+Consequently \(J_n\) adds a unique part greater than \(B\)
+and can be reversed on these terms, even after specialization.
+Thus \(J_n(f+g)=0\) implies \(g=-f\) at each weight.
+In the three cases of this section, at least one of the two polynomials
+\(f,g\) has only the variable \(z\), so
+\begin{equation}\label{eq:lambda}
+ f_w=\lambda_w z^r,\qquad \lambda_w=0\quad\text{unless}
+ \quad c\le w<v .
+\end{equation}
+The lower bound comes from the common prefixes and the upper
+bound from \(g\), since \(D\) has weight less than \(v\).
+
+In degree \(r+1\) the difference before applying \(J_n\) is
+\begin{align}
+ &\Delta G^{(r+1)}+\Delta D^{(r+1)}+J_M f-J_v f
+       +f R,\label{eq:first}\\
+ &R=D^{(1)}+x_v-G^{(1)}-x_M .\notag
+\end{align}
+Here \(\Delta\) denotes the unprimed minus the primed
+expression. Indeed, the degree-one terms of \(L_V,L_A\)
+are \(D^{(1)}+x_v,G^{(1)}+x_M\), respectively; they
+multiply \(f,g=-f\) in the difference. Lower-degree
+differences vanish, and the degree-one term from \(K\)
+multiplies \(f+g=0\). The first four terms of \eqref{eq:first}
+all acquire a part larger than \(M\) under \(J_n\): the first
+two acquire parts greater than \(B\), and the next two
+acquire parts \(B\) and \(n-v\) respectively.
+
+Consider two retained orders \(p,q\) at most \(M\), both
+strictly greater than \(b\). The coefficient of
+\(z^r x_p x_q\) after completing \eqref{eq:first} can only
+come from \(fR\). One of the two displayed orders must come
+from \(R\), the other from \(J_n\), so it is \(\lambda_w\)
+times the sum of the coefficients of \(x_p,x_q\) in \(R\),
+where \(w=n-p-q\). If \(p=q\), there is just one assignment
+and we take the coefficient of \(x_p\) only once. Since the
+full polynomials agree, the resulting coefficient is zero.
+We use this observation to make every \(\lambda_w\) vanish
+for \(c<w<v\).
+
+\paragraph{Case (1).}
+Take \(b=\max(c,u)<v\), so \(f\) has only \(z\). For
+\(c<w<v\), let \(p=v\) and \(q=M+c-w\). Then
+\[
+ b< n-2v+1\le q<M.
+\]
+The coefficient of \(x_v\) in \(R\) is one, and when
+\(q\ne v\) the coefficient of \(x_q\) is nonnegative:
+\(G^{(1)}\) has no such order and \(q<M\). The tested
+coefficient is a positive multiple of \(\lambda_w\).
+
+\paragraph{Case (2).}
+Take \(b=c\). Here \(g\), not necessarily \(f\), has only
+\(z\), since both \(V,V'\) have all internal orders at most
+\(c\). For \(c<w<v\) use \(p=M\) and \(q=B-w\), so
+\(c<q<v<M\). The coefficients in \(R\) are \(-1\) and
+\(-a_q\), where \(a_q\) is the \(A\)-side multiplicity.
+Their sum is strictly negative, again forcing
+\(\lambda_w=0\).
+
+\paragraph{Case (3).}
+Use \(b=u>c\), so \(f\) has only \(z\). With \(s\) as in
+\eqref{eq:s}, the pair \(p=v,q=M+c-w\) still works for
+\(c<w<s\), since \(u<q<M\). For \(s\le w<v\) use
+\(p=\ell,q=n-\ell-w\). The bounds on \(\ell\) give
+\[
+ q\ge M+c-\ell+1>u,\qquad
+ q\le n-\ell-s=v+u-\ell<v.
+\]
+Both orders lie in \((u,v)\). The coefficients in \(R\)
+are nonnegative at these orders and strictly positive at
+\(\ell\), because \(V\) has an internal cut of order
+\(\ell\). This includes the coincident-order case and
+forces \(\lambda_w=0\).
+
+The only possible remaining coefficient in \eqref{eq:lambda}
+is \(\lambda_c\). Forget weights and set all variables equal
+to one in \(G^{(r)}\) and \(G'^{(r)}\). Each value is
+\(\binom{M-1}{r}\), the number of internal \(r\)-edge cut
+sets on the \(M\)-side. Therefore \(\lambda_c=0\) also.
+This contradicts the choice of \(r\). The weighted specialized
+\(G,D\) agree everywhere, so they still agree after replacing
+the remaining variables by \(z\). Lemma~\ref{lem:rooted}
+now identifies \(A,A'\) and \(V,V'\) as rooted trees, and
+also \(C,C'\) from equality of \(K\). Joining the roots
+in the prescribed way proves Theorem~\ref{thm:main}.
+
+\section{Internal size and multiplicity tests}\label{sec:inventory}
+
+Write \(p=M-v\), \(q=c+p=n-2v\), \(H=M+c=n-v\),
+and \(e=\max(u,t)\). In particular \(0<p<c\).
+Let \(a_i=[x_i]G\) and \(d_i=[x_i]D\) in the
+unspecialized polynomials, and put \(\delta_i=d_i-a_i\).
+These count all outward cuts in the respective arms, not just
+cuts at the arm roots. At \(i=e\) they count the largest
+child branches. Use zero for missing indices.
+Say that the split is certified if the two cut layers determine
+the separate lists on the \(M\)- and \(B\)-sides, as in
+Theorem~\ref{thm:twocuts}. Certification is a property of the
+unlabelled cut data; the lists are not additional input.
+
+\begin{theorem}[Internal inventories]\label{thm:inventory}
+Keep the construction and hypotheses \(c<v<M<v+c,\ u<v\)
+of Theorem~\ref{thm:main}, but not its three alternative
+conditions. Each of the following is sufficient for
+reconstruction from ordinary \(U\) among all trees.
+\begin{enumerate}
+\item \(2u\le H\) and \(t\le q\).
+\item The split is certified, the order \(e\) occurs only once
+in the two arms together, \(u\ne t\), \(u+t\le H\), and either
+\(2u\le H\) or \(u-p>t\).
+\item \(2e\le H\), with at least one of the following:
+\begin{enumerate}
+\item \(a_e\ne d_e\);
+\item \(a_e=d_e=l\) and \((l+2)e\le H\);
+\item some \(q<b\le e\) satisfies \(e-b<c\),
+\(\delta_b\notin\{0,-1\}\), and either \(b+p>e\) or \(\delta_b\ne1\).
+\end{enumerate}
+\item The split is certified and \(t\le q<u\), with at least
+one of
+\[
+ a_u>1,\qquad u-p>t,\qquad
+ M-c>t\ \text{ and }\ a_{M-c}\ne1,\qquad
+ \delta_{M-c}\ne\delta_{u-c}.
+\]
+In particular, it suffices that \(t\le q\), the only internal
+cut in \(A\) of order greater than \(q\) is the cut of order \(u\),
+and \(M-c>t,\ a_{M-c}\ne1\).
+\end{enumerate}
+\end{theorem}
+
+We may assume \(u>q\) in the proof; otherwise
+Theorem~\ref{thm:main}(1) applies. For (1) the three distinct
+internal orders, if present, sum to less than \(v+2u\);
+for (3) they sum to less than \(v+2e\). Indeed all orders
+except \(v\) are bounded by \(u\) or \(e\), respectively
+(the center has order \(c\)); among two distinct such orders
+at most one attains the bound. So neither case admits a
+triple of sum \(n\). The last assertion of (4) likewise
+has no such triple, since every member of a triple would
+have to exceed \(q=n-2v\), and only \(v,u\) can do so.
+In every certified split the order \(v\) belongs to the
+\(B\)-side, so the geometry of Section~\ref{sec:certify}
+holds also for the competitor. The recovered center and
+arm prefixes of Section~\ref{sec:center} apply unchanged.
+
+For an additional two-cut certificate in (4), let \(\mathcal H\)
+be the distinct orders greater than \(q\) in \(A\), assuming
+\(t\le q\). If an exceptional triple has a difference in
+across-side counts, it must include \(v\): a triple entirely in
+\(\mathcal H\) has frequency zero. Write the triple as \(v,i,j\)
+where \(i<j\) and \(i+j=H\). For distinct \(x,y\in\mathcal H\)
+with \(x+y>B\) and \(x+y\ne H\), the partition
+\(\{x,y,n-x-y\}\) has frequency zero. Its third part is
+less than \(M\), greater than \(q\), and different from \(v\);
+thus it is either absent as an internal order or belongs only
+to the \(M\)-side. This forces all occurrences of \(x,y\)
+to one side in a competitor. If \(u>j\), the two pairs
+\((u,i),(u,j)\) both have this property; if \(j=u\) and
+there is another \(\ell\in\mathcal H\setminus\{i,u\}\) with
+\(\ell>u-p\), so do the pairs \((\ell,i),(\ell,u)\).
+In either case \(i,j\) must be on the same side and the
+positive triple frequency puts \(v\) on the opposite side.
+The individual across-side counts then agree, a contradiction.
+Consequently any failure of certification by this argument
+requires \(i=H-u\in\mathcal H\), \(i<u\), and all the other
+orders in \(\mathcal H\setminus\{i,u\}\) at most \(u-p\).
+If no such triple remains, Lemma~\ref{lem:endpoint} certifies
+the split. This is a sufficient test for certification, not an
+assertion of ambiguity when the obstruction is present.
+
+We use \eqref{eq:first} in any of the weighted specializations
+there, including keeping all variables. In general \(f=-g\)
+may contain retained variables, but all their indices are at
+most \(\min(u,t)\), since a non-root component stays in one
+child branch. Its weights lie in \([c,v)\). Whenever two
+displayed orders are outside this support, both less than \(B\),
+the coefficient test following \eqref{eq:first} works with
+each monomial of \(f_w\) in place of \(z^r\). In all coefficient
+tests below we choose the specialization \emph{before} taking
+the first difference.
+
+A useful additional row is obtained by selecting the part \(B\)
+after completion of \eqref{eq:first}. The first two terms
+complete to orders greater than \(B\); the fourth completes
+to \(n-v>B\). The third completes to \(B\), leaving \(J_M f\).
+The product \(fR\) can contain \(B\) only as the final completion;
+its factor from \(R\) then has order \(M-w\). This order is
+less than \(v\), since \(M-v=p<c\). Thus
+\begin{equation}\label{eq:whole-side-row}
+ \sum_{c\le w<v}(1+\delta_{M-w})x_{M-w} f_w=0 .
+\end{equation}
+In such displays \(x_i\) may stand for its specialized
+variable, and the original weight is used until completion.
+
+\subsection{A single largest child}
+For (1), (2), and (4), merge indices at most
+\(b_0=\min(u,t)\) into \(z\). In particular \(f_w=\lambda_w z^r\).
+For \(c<w<v\) put \(k=H-w>q\).
+If \(u>t\) and \(k>t\), testing \(v,k\) forces
+\(\lambda_w=0\) unless \(a_k=1\); the coincident case \(k=v\)
+has coefficient one and leaves no difference. In the exceptional
+case \(k\le u\), if \(k<u\), use the marks \(u,j\) with
+\(j=v+k-u\). Here \(t<k<j<v\), the two marks sum to \(n-w\),
+and their coefficients in \(R\) are \(-a_u<0,-a_j\le0\);
+a coincident mark is counted once. Thus the only surviving
+weight with \(k>t\) is \(w_*=H-u\), with \(a_u=1\).
+
+In (4), all \(k>q\ge t\), so only \(w=c,w_*\) can survive.
+The first condition there excludes \(w_*\); the second does
+so by testing \(M,u-p\) with strictly negative coefficient.
+The third excludes \(c\) in \eqref{eq:whole-side-row}: since
+\(M-c>t\), the additional mark \(M-c\) isolates that weight.
+For the fourth condition, forget the variable names in
+\eqref{eq:whole-side-row} after extracting \(B\).
+The two available weights then have respective coefficients
+\(1+\delta_{M-c}\) and \(1+\delta_{u-c}\), and
+\(\lambda_c+\lambda_{w_*}=0\) by the fixed number of cuts.
+Distinct coefficients force both to vanish. In each of the
+other cases at most one weight remains, likewise eliminated
+by the fixed number of cuts.
+
+For (1), the same restriction on \(w_*\) holds since \(t\le q\).
+Also \(u>q\) implies \(u>t\), so a surviving \(w_*\) entails
+a unique largest child of order \(u\) in the longer arm.
+This is the single-child calculation we now give for both (1)
+and (2). Let \(m\in\{M,v\}\) be the order of the arm having
+the unique largest \(e\)-vertex child \(W\), and let \(P\) be its
+omitted-root polynomial. Delete \(W\) leaving rooted \(N\).
+Then \(P=P_N L_W\), and \(x_e\) occurs only in the intact branch
+term, hence \([x_e]P=P_N\), with weight shifted by \(e\).
+The first difference of \(P\) has no \(x_e\) by \(f=-g\).
+Thus \(P_N=P_N'\) through degree \(r-1\), and division gives
+\(L_W=L_{W'}\) through degree \(r-1\). At weights below \(e\)
+this gives the same assertion for \(P_W,P_{W'}\), and
+\(J_e\Delta P_W\) contributes no difference in degree \(r\).
+So the arm difference in that degree is
+\(\Delta P_N^{(r)}+\Delta P_W^{(r)}\), supported at weights
+strictly below \(\max(m-e,e)\).
+For (1), \(w_*=M-u+c\) exceeds \(M-u\) and is at least \(u\);
+this eliminates it.
+
+For (2), on this support \(k>b_0\) if \(w>c\):
+when \(w<m-e\) we have \(k>e\), and when \(w<e\) we use
+\(u+t\le H\). If \(e=t>u\), the marks \(v,k\) give strictly
+positive coefficients, since \(k>u\). If \(e=u>t\), only
+\(w_*\) remains by the preceding argument; either \(2u\le H\)
+excludes it by support, or the marks \(M,u-p\) exclude it.
+The remaining weight \(c\) vanishes by the fixed cut total in
+all these cases. The weighted specialization thus has no first
+difference and Lemma~\ref{lem:rooted} gives reconstruction.
+
+\subsection{Repeated largest children}
+We prove (3), keeping \(x_e\) and all larger indices and merging
+smaller indices to \(z\) unless specified otherwise.
+First suppose \(\delta_e\notin\{0,-1\}\).
+Take a nonzero term \(N=x_e^i z^{r-i}\) of \(f_w\) with \(i\)
+maximal over all weights. For \(w>c\) set \(k=H-w\).
+If \(k>e\), the marks \(v,k\) isolate \(N\) with coefficient
+one. If \(k=e\), read \(N x_v x_e\); the displayed two marks
+must come from the two additional factors by maximality of
+\(i\). Their multiplier is \(1+\delta_e\). If \(k<e\),
+read \(N x_e x_j\) with \(j=v+k-e\in(e,v)\);
+the same maximality gives multiplier \(\delta_e\), because
+\(j\) cannot come from the linear factor \(R\).
+Each case is impossible. A maximal term at weight \(c<e\)
+has \(i=0\); then \(f\) is scalar at each weight, and the same
+tests eliminate all weights \(>c\), while the total eliminates \(c\).
+
+For \(\delta_e=-1\) and \(a_e=1\) we have (2).
+Otherwise \(a_e\ge2\), and we use the \emph{largest weight}
+of \(f\), say \(w\), instead of the highest \(x_e\)-power.
+For \(w>c\) with \(k>e\) the \(v,k\) test still applies.
+For \(k<e\), take each \(N\) at that weight and read
+\(N x_e x_j\) as above: \(j\) can come only from completion,
+and a factor from \(R\) of size less than \(e\) would require
+greater weight of \(f\). So the multiplier is \(-1\), again
+impossible. The largest possible weight is therefore \(H-e\),
+and all weights strictly between \(c\) and \(H-e\) vanish
+by the \(v,k\) test. Weight \(c\) vanishes by
+\eqref{eq:whole-side-row} with mark \(M-c>e\):
+indeed \(M\ge2e+1\), \(c<e\), and the multiplier is one.
+To rule out the single remaining weight \(H-e\), we must
+keep the \(x_e\)-multiplicities. Forgetting weights, we have
+\[
+ G=(1+z)^{M-1-a_e e}
+       \big((1+z)^e-z+x_e\big)^{a_e}.
+\]
+An \(e\)-vertex child has \(e\) possible cut edges including
+its attachment; among their subsets, exactly the singleton
+attachment cut produces a block of order \(e\). The remaining
+edges can only produce blocks of smaller size. Thus the same
+formula holds for \(G'\), and its coefficient sums for each
+\(x_e\)-degree agree. With only one differing weight this
+forces \(f=0\). This proves (3a).
+
+For (3b), use one of the two arms with \(l\) children of
+order \(e\), and let its order be \(m\). Write its polynomial
+as \(P=N Z\), where \(N\) is the omitted-root polynomial of the
+residual tree and \(Z=\prod_{j=1}^l(x_e+X_j)\) is the product
+of the factors of its \(e\)-vertex branches.
+Here \(N,X_j\) do not contain \(x_e\), have constant term one,
+and the weight-\(e\) part of each \(X_j\) is the completed
+branch with its intact term removed. The latter part need
+not coincide as a polynomial for different branches: what
+is fixed is its degree-\(s\) specialization with \(x_i=z\)
+for \(i<e\), namely \(\binom{e-1}{s-1}z^s\) for \(s\ge2\).
+Consequently \(\Delta Z\) has weight strictly below \(le\).
+Write \(s=r-l\).
+Comparing coefficients of \(x_e^l\) gives agreement of \(N,N'\)
+in degrees less than \(s\). If \(s\ge0\), comparing coefficients
+of \(x_e^{l-1}\) gives agreement of \(N\sum X_j\) and its
+primed counterpart through degree \(s\), because these
+coefficients appeared in degrees at most \(r-1\).
+Dividing through degree \(s\) gives
+\(l\Delta N^{(s)}=-\Delta(\sum X_j)^{(s)}\), of weight \(<e\).
+Use the identity
+\[
+ \frac{\Delta P}{N}=\Delta Z+\Delta N\,\frac{Z'}{N}
+\]
+in degree \(r\), where the left side is the first difference.
+In the product on the right, the possible term from degree
+\(s\ge0\) of \(\Delta N\) has weight \(<(l+1)e\), because
+degree \(l\) of the other factor has weight at most \(le\).
+In all higher degrees of \(\Delta N\), that factor has degree
+at most \(l-1\) and total product weight \(<m-le+(l-1)e=m-e\).
+The latter reasoning also covers \(s<0\), when every degree
+is greater than \(s\).
+Thus all weights are strictly below
+\(\max((l+1)e,m-e)\le H-e\). For \(w>c\) the two marks \(v,H-w\)
+are both above \(e\), so eliminate every term, and at \(c\)
+the sole scalar coefficient vanishes by the fixed cut total.
+
+For (3c), retain \(x_b\) and larger variables, and merge
+smaller indices. As before two marks \(v,k\) eliminate every
+term at \(c<w<v\) with \(k=H-w>e\).
+Now choose a term \(N\) of the remaining \(f\) with maximal
+\(x_b\)-degree. At \(w>c\) put \(j=v+k-b\). Then
+\(e<j\le v+e-b<B\), using \(n-w>H\ge2e\) for the lower
+bound. In \(N x_b x_j\), the two marks must come from
+the added factors, by maximality and because \(f\) cannot
+contain \(x_j\). The multiplier is
+\[
+ \delta_b+\mathbf{1}_{k=b}-\mathbf{1}_{k=b+p};
+\]
+the two indicator terms arise exactly when \(j=v\) or \(M\).
+It is nonzero by hypothesis (the subtraction is impossible
+if \(b+p>e\)). So a maximal term must have weight \(c<b\)
+and the maximal \(x_b\)-degree is zero. The same argument
+then rules out all terms at other weights, and only
+\(z^r\) at \(c\) remains, eliminated by the cut total.
+Rooted completeness finishes all cases of
+Theorem~\ref{thm:inventory}.
+
+\section{Equal orders of the two largest internal branches}\label{sec:equal}
+
+Continue with the same geometry, and assume each arm has a
+unique largest child branch, of the same order \(e\), with
+\(q<e<v\). Write \(I,E\) for these children of \(A,V\),
+respectively, and \(R_0,S_0\) for the rooted trees left after
+removing them. Below \(I_i,E_i,R_i,S_i\) denote the numbers
+of outward cuts of order \(i\) in these four local rooted trees
+(in that order). The polynomial \(R\) in \eqref{eq:first}
+is still the difference of the two augmented linear terms.
+
+\begin{theorem}[Isolated branches and one local size bound]\label{thm:sizes}
+Under these hypotheses, ordinary \(U\) determines \(T\) among
+all trees in either of the following situations:
+\begin{enumerate}
+\item In each arm the only outward cut of order greater than
+\(q\) is its order-\(e\) cut. There is no restriction on \(2e\)
+relative to \(H\).
+\item \(2e<H\). Put \(b=\max(q,H-2e)\) and \(d=b-p\).
+At least one of \(R_0,S_0\) has largest child order at most
+\(b\), or at least one of \(I,E\) has largest child order at
+most \(d\).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Coefficient and capacity tests]\label{thm:coeff}
+Assume \(2e<H\), with \(b\) as in Theorem~\ref{thm:sizes}.
+For every integer \(b<s<e\), suppose
+\begin{align}
+ \delta_{s-p}&\ne1, &\delta_{s-c}&\ne-1, \label{eq:coeffshift}\\
+ \big(1+\delta_s+E_s-S_s,\quad 1+\delta_s+I_s-R_s\big)
+     &\ne(0,0), \label{eq:coeffforward}
+\end{align}
+and suppose \(1+\delta_{M-c}\ne0\). Each of the
+following conditions on the original tree suffices for
+reconstruction from ordinary \(U\) among all trees:
+\begin{enumerate}
+\item One of \(I,E,R_0,S_0\) is determined as a rooted tree,
+among rooted trees of its order, by degrees one and two of
+its own omitted-root polynomial. If degree one alone
+determines it, \eqref{eq:coeffforward} can be dropped.
+\item After deleting the root, one of \(I,E,R_0,S_0\) does
+not contain three pairwise vertex-disjoint connected sets
+of order \(D_0=b-c+1\). In particular,
+\(\min(e,v-e)\le3D_0\) also suffices.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The local first difference}
+
+When \(2e\le H\), the split follows from the no-triple test
+as in Theorem~\ref{thm:inventory}. In the isolated case the
+only distinct internal sizes above \(q\) are \(e,v\), so the
+same test applies even when \(2e>H\).
+In either case the center and arm inventories are recovered
+as above. In particular the competitor has exactly one
+order-\(e\) branch in each arm. No further local tree shape
+or local inventory is assumed for it.
+
+Retain \(x_e\) and all larger indices. For now, variables of
+indices at most any threshold strictly below \(e\) can be
+merged with weights retained. Using the two branch products
+\(G=P_{R_0} L_I,\ D=P_{S_0} L_E\), the coefficient of \(x_e\)
+in each product is its residual polynomial, with weight
+shifted by \(e\). The residual polynomials therefore agree
+with their primed versions through degree \(r-2\).
+Division yields the same for \(P_I,P_E\) by looking at
+weights below \(e\). At degree \(r-1\) the arm polynomials
+still agree, so within each arm the residual difference and
+its child difference are negatives. Extracting \(x_e\) from
+\(f=-g\) at degree \(r\) gives
+\begin{equation}\label{eq:h}
+ h=\Delta P_{R_0}^{(r-1)}=-\Delta P_{S_0}^{(r-1)}
+   =-\Delta P_I^{(r-1)}=\Delta P_E^{(r-1)}.
+\end{equation}
+All nonzero weight pieces \(h_y\) have
+\(1\le y<\min(e,v-e)\), from the sizes of \(E,S_0\).
+The two expressions for \(f\) are
+\begin{align}
+ f={}&x_e h-J_eh+
+   \Delta P_{R_0}^{(r)}+\Delta P_I^{(r)}
+   +h\big(P_I^{(1)}-P_{R_0'}^{(1)}\big), \label{eq:fI}\\
+ f={}&x_e h-J_eh-
+   \Delta P_{S_0}^{(r)}-\Delta P_E^{(r)}
+   +h\big(P_E^{(1)}-P_{S_0'}^{(1)}\big). \label{eq:fE}
+\end{align}
+For example, expand \(\Delta(P_{S_0}L_E)\) as
+\(\Delta P_{S_0}\,L_E+P_{S_0'}\,\Delta L_E\).
+The degree-\((r-1)\) differences are \(-h,h\); their
+products with the respective degree-one terms contribute
+\(-x_eh-hP_E^{(1)}+P_{S_0'}^{(1)}h\) in \(-f\).
+This handles \(r=2\) as well, without assuming the local
+one-cut lists already agree. In both displays all occurrences
+of \(x_e\) are in \(x_eh\).
+
+\subsection{Isolation, including the boundary \texorpdfstring{\(2e=H\)}{2e = H}}
+
+For Theorem~\ref{thm:sizes}(1) with \(2e<H\) we can use (2).
+Now take \(2e\ge H\), merge indices at most \(c\), and write
+\(f=x_eh-J_eh+L\) as in \eqref{eq:fE}. Every variable in
+\(h,L\) has index at most \(q\), since all outward orders
+aside from the two specified cuts have that bound on
+both trees. Consider \eqref{eq:first} after completion and
+restrict to terms with all parts less than \(B\), thereby
+retaining only the completed \(fR\). The linear factor \(R\)
+has terms \(x_v-x_M\) at indices \(>q\), because \(\delta_e=0\).
+At \(w>c\) put \(k=H-w>q\). If \(k>e\), the marks \(v,k\)
+exclude every term of \(f_w\). Selecting \(v\) in the remaining
+terms gives
+\begin{equation}\label{eq:isolatedv}
+ \sum_{q<k\le e} x_k f_{H-k}=0 .
+\end{equation}
+Indeed \(v\) can come either from \(R\) or completion; the
+latter requires an order \(k>q\) from \(R\) at weights above
+\(c\), which is absent in this range. At weight \(c\) the
+ordered contributions of \(v,M\) cancel. These comparisons
+keep every other retained variable.
+
+If \(H\ne2e\), a surviving term \(h_y\) yields
+\(x_{H-e-y} x_e h_y\) in \eqref{eq:isolatedv}; terms whose
+completion index exceeds \(e\) were already removed.
+The displayed product has two factors above \(q\), including
+\(x_e\). A contribution from \(-J_eh\) with two such factors
+would use indices \(H-e,e-y'\), neither equal to \(e\).
+Terms from \(L\) have at most one such factor after multiplication.
+Thus different \(y\)'s separate by the other index, also when
+it equals \(e\). This forces \(h=0\).
+
+If \(H=2e\), then \(y<v-e=e-q\) and \(e-y>q\).
+In \eqref{eq:isolatedv} the contributions of \(x_eh\) and
+\(-J_eh\) cancel exactly. The remaining terms from \(L\)
+have just one index above \(q\), which determines the
+weight; hence \(L_w=0\) for \(w>c\) (also when \(H-w>e\)
+by the two-mark test). Now select \(M\), with every other
+part less than \(v\) and no \(e\). The weight-\(c\) terms
+cannot contribute. Only \(-J_eh\), at weight \(e\), can
+contribute, with the marks \(M,e-p\). This gives
+\[
+ (\delta_{e-p}-1)x_{e-p}J_eh=0 .
+\]
+The distinct values \(e-y>q\) distinguish the terms of
+\(J_eh\), so \(h\ne0\) would force \(\delta_{e-p}=1\).
+Thus \(e-p\le q\), and every \(y\) in \(h\) satisfies \(y<p\).
+Fix a nonzero coefficient of \(h_y\). Test the corresponding
+monomial with marks \(j=M-y,\ e,\ e-p\).
+Since \(v<j<M\), \(j\) must come from completion.
+The weight-\(c\) term would require a factor of order \(v+y\)
+from \(R\), which is absent. The mark \(e\) has to come from
+\(x_e h\); neither \(-J_eh\) nor \(R\) supplies it.
+Because \(y'<p<c<e-p\) for each possible weight \(y'\) of
+\(h\), the remaining mark \(e-p\) must come from \(R\).
+It determines \(y'=y\) and the multiplier \(\delta_{e-p}=1\)
+contradicts the chosen coefficient. So \(h=0\) also here.
+
+With \(h=0\), \(f=L\); the \(v,k\) test and
+\eqref{eq:isolatedv} eliminate every weight \(>c\),
+since the latter now has exactly one factor above \(q\)
+in each summand, determining \(k\). The weight \(c\) has
+only \(z^r\), whose coefficient is zero by the fixed cut
+total. This proves the isolated reconstruction assertion.
+
+\subsection{The equations when \texorpdfstring{\(2e<H\)}{2e < H}}\label{sec:rows}
+
+If \(b\ge e\), then \(H\ge3e\) and
+Theorem~\ref{thm:inventory}(3b) proves all remaining cases.
+Let \(b<e\), \(Y=H-e\). All \(f_w\) with \(c<w<Y\) vanish
+by the marks \(v,H-w\), both exceeding \(e\). In
+\eqref{eq:fE} the individual local degree-\(r\) differences
+have weight \(<\max(v-e,e)<Y\). Consequently, if \(h=0\), only
+\(f_c\) could survive: the fixed cut total eliminates it
+when indices through \(c\) are merged, and
+\eqref{eq:whole-side-row} eliminates it in the full variables
+if \(1+\delta_{M-c}\ne0\).
+
+Suppose \(h\ne0\), and set \(F_s=h_{Y-s}\). Its support has
+\(s>b\), from \(y<\min(e,v-e)\); it also has \(s<e\).
+For \(s>e\) the weight \(e+y\) of \(x_e h_y\) is less than
+\(Y\) and has already vanished. At \(s=e\), select \(v,e,e\)
+and a monomial of \(h_{Y-e}\). Only the completed
+\(fR\) contributes; \(R\) has no \(e\), hence completion
+supplies one \(e\), \(f\) the other and \(R\) gives \(v\).
+This forces \(h_{Y-e}=0\).
+
+Let \(k_0=\min\{s:F_s\ne0\}\). Then
+\begin{equation}\label{eq:highzero}
+ \delta_s=0\qquad(k_0<s\le e).
+\end{equation}
+For if \(s\) is the largest exception, set \(j=v+k_0-s\).
+We have \(e<j<v\) since \(v+k_0>H>2e\), using \(k_0>q\).
+Select \(j,e\): \(j\) must come from completion, \(e\) from
+\(x_eh\). For the term \(F_i\) to occur the linear factor must
+provide \(s+i-k_0\), absent for \(i>k_0\) by maximality.
+This yields the nonzero polynomial
+\(\delta_s x_s F_{k_0}\), a contradiction. This comparison
+works when indices \(s\ge k_0\) are retained; all choices
+below meet this requirement.
+
+Selecting \(v,e\) in completed \eqref{eq:first} gives
+\begin{equation}\label{eq:forwardrows}
+ \sum_s (1+\delta_s+E_s-S'_s)x_s F_s
+ =\sum_s (1+\delta_s+I_s-R'_s)x_s F_s=0.
+\end{equation}
+For clarity, if \(f\) supplies \(e\), then the two appended
+orders are \(v,s\), giving multiplier \(1+\delta_s\).
+If \(f\) does not supply \(e\), the appended orders are
+\(v,e\), giving multiplier \(1+\delta_e=1\) on \(f_Y\).
+At weight \(Y>e,M-e,v-e\), the only terms of \(f_Y\)
+in \eqref{eq:fI}--\eqref{eq:fE} are the respective products
+of \(h\) with the difference of local degree-one terms.
+This gives the two versions of \eqref{eq:forwardrows}.
+
+Selecting \(v+\ell,e\) for \(1\le\ell<p\) gives
+\begin{equation}\label{eq:middle}
+ \sum_s\delta_{s-\ell} x_{s-\ell}F_s=0:
+\end{equation}
+the mark \(v+\ell\) must come from completion, so the
+linear factor, which has no \(e\), must provide \(s-\ell\).
+For the marks \(M,e\), a contribution without an \(e\) from
+\(f\) would require weight \(B-e=Y-p\) of \(f\).
+That weight lies strictly between \(c\) and \(Y\) and has
+vanished. The terms with \(e\) from \(f\) give
+\begin{equation}\label{eq:reverserow}
+ \sum_s (\delta_{s-p}-1)x_{s-p}F_s=0.
+\end{equation}
+The two possibilities are \(M\) from the linear term
+(coefficient \(-1\)) or \(M\) from completion. All the marks
+used in \eqref{eq:forwardrows}--\eqref{eq:reverserow} are
+less than \(B\), so the first four terms of \eqref{eq:first}
+cannot affect the comparisons.
+
+If \(M-e>c\), extract the part \(B\) with a remaining
+factor of order \(e\) from \eqref{eq:whole-side-row}.
+The contribution with \(e\) from the appended factor
+requires \(f_{M-e}=f_{Y-c}=0\).
+The contribution from \(x_e h\) gives
+\begin{equation}\label{eq:brow}
+ \sum_s (1+\delta_{s-c})x_{s-c}F_s=0.
+\end{equation}
+
+\subsection{A size bound at one of the four positions}
+
+First assume \(R_0\) or \(S_0\) has maximum child order at
+most \(b\), and merge indices at most \(b\) before taking
+the first difference. In \eqref{eq:forwardrows}, a nonzero
+scalar coefficient of \(z^{r-1}\) in \(F_s\) forces
+\[
+ 1+\delta_s+E_s-S'_s=1+\delta_s+I_s-R'_s=0,
+\]
+since every \(s\) in the row exceeds \(b\).
+For \(r\ge3\), the local linear terms agree with their primed
+versions by \eqref{eq:h} and the lower-degree agreement.
+The small residual tree, and its competitor, then have
+all their variables at indices at most \(b\). Hence \(h\)
+uses only \(z\), and its coefficient total is zero by
+\eqref{eq:h} and the fixed number of cut sets. There is a
+nonzero weight \(y<Y-k_0\), so \(s=Y-y>k_0\). Here
+\(\delta_s=0\) by \eqref{eq:highzero}, and the small residual
+tree gives \(S'_s=0\) or \(R'_s=0\); the corresponding
+equation is impossible.
+
+If \(r=2\), let \(\lambda_y\) be the coefficient of \(h_y\).
+With \(S_0\) small, \(\lambda_y=S'_y-S_y\), hence negative
+coefficients occur only at \(y\le b\). With \(R_0\) small,
+\(\lambda_y=R_y-R'_y\), hence positive coefficients occur
+only at \(y\le b\). Since the sum is zero, we can pick a
+nonzero coefficient at \(y\le b,\ y<Y-k_0\): if there is a
+larger-than-\(b\) term pick one of opposite sign, and
+otherwise take one below the largest nonzero weight.
+Here \(\delta_s=0\). With \(S_0\) small,
+\(E_s-S'_s=E_s-\lambda_s=E'_s\ge0\), using \eqref{eq:h};
+with \(R_0\) small, \(I_s-R'_s=I_s+\lambda_s=I'_s\ge0\).
+In either case we contradict the corresponding equation.
+
+Next suppose one of \(I,E\) has maximum child order at
+most \(d=b-p\); the same proof below would work if either
+residual tree had this bound. Merge indices at most \(d\).
+Each \(s-p>d\), so a term \(F_s\) using only \(z^{r-1}\)
+with nonzero coefficient forces \(\delta_{s-p}=1\) in
+\eqref{eq:reverserow} (isolate the unique unmerged factor).
+
+Assume first all of \(h\) uses only \(z\); this is automatic
+for \(r\ge3\) by the local linear agreement and the size
+bound. There are at least two supported weights by the
+fixed cut total. For each supported \(s\),
+\eqref{eq:middle} implies \(\delta_{s-\ell}=0\) for
+\(1\le\ell<p\), because \(s-\ell>d\) separates the
+summands. For any supported \(s>k_0\), the requirement
+\(\delta_{s-p}=1\) gives \(s-k_0\le p\) by
+\eqref{eq:highzero}, and \(s-k_0<p\) is impossible by the
+middle row for \(k_0\) with \(\ell=p-(s-k_0)\).
+Thus \(s=k_0+p\) and \(\delta_{k_0}=1\).
+On the other hand the two equations \eqref{eq:forwardrows}
+separate term by term and imply
+\(I_{k_0}-R'_{k_0}=E_{k_0}-S'_{k_0}\).
+For \(r\ge3\) this gives \(\delta_{k_0}=2(S_{k_0}-R_{k_0})\),
+since \(\delta_i=E_i+S_i-I_i-R_i\) at \(i<e\).
+For \(r=2\), writing \(\lambda_i\) for the coefficient
+of \(h_i\) gives \(R'_i=R_i-\lambda_i\),
+\(S'_i=S_i+\lambda_i\), and
+\(\delta_{k_0}=2(S_{k_0}-R_{k_0}+\lambda_{k_0})\).
+Both contradict \(\delta_{k_0}=1\).
+
+It remains to consider \(r=2\) when \(h\) is not all in
+\(z\). The coefficients at \(y>d\) all have the same sign
+by \eqref{eq:h} and the size bound in the original tree.
+As the fixed cut total is zero, there is a nonzero
+coefficient at \(y\le d\), so \(s=Y-y>k_0\).
+Its monomial in \eqref{eq:reverserow}, having just one
+unmerged factor, forces \(\delta_{s-p}=1\).
+Thus \(s-k_0\le p\), and the maximum weight in \(h\) is
+\(y+s-k_0\le d+p=b<k_0\). Now every appended factor of
+\eqref{eq:forwardrows} has index at least \(k_0\), above
+the weight of any factor of \(h\). So those rows separate
+term by term, and the same evenness calculation contradicts
+\(\delta_{s-p}=1\) when \(s=k_0+p\).
+In the other case, use \eqref{eq:middle} inductively to
+obtain \(\delta_{k_0-\ell}=0\) for \(1\le\ell<p\).
+Indeed in row \(\ell\) a contribution at \(i>k_0\) can
+only have \(i-\ell=k_0\): higher orders vanish by
+\eqref{eq:highzero}, lower ones by the earlier rows.
+That contribution has a factor \(x_{k_0}\), absent from
+\(x_{k_0-\ell}F_{k_0}\), whose coefficient must therefore
+be zero. Taking \(\ell=p-(s-k_0)\) now contradicts
+\(\delta_{s-p}=1\). This excludes \(h\ne0\) in all local
+size cases. The \(h=0\) argument of Section~\ref{sec:rows}
+then proves Theorem~\ref{thm:sizes}(2).
+
+\subsection{Shifted coefficient elimination}
+
+\begin{lemma}[Distinct shifts]\label{lem:shifts}
+Let \(j\) range over a finite set of integers, \(a_1,\ldots,a_m\)
+be distinct integers, and all indices \(j+a_i\) be positive.
+Suppose \(C_{ij}\) are nonzero rational coefficients and
+\(F_j\) are polynomials of total degree less than \(m\) in
+independent variables, including the \(x_{j+a_i}\).
+If
+\[
+  \sum_j C_{ij}x_{j+a_i}F_j=0\qquad (1\le i\le m),
+\]
+then every \(F_j=0\). The result also holds over any field
+of characteristic zero.
+\end{lemma}
+\begin{proof}
+Induct on \(m\), and for fixed \(m\) on the number of
+columns. For \(m=1\) all \(F_j\) are constants and the
+variables in the row are distinct. For a nonempty system
+take the largest column \(j_*\) and largest shift \(a_*\).
+Then \(X=x_{j_*+a_*}\) occurs in just that matrix entry.
+If the \(F_j\) have a positive maximum \(X\)-degree \(D\),
+take degree \(D\) in \(X\) in all rows except \(a_*\).
+Their coefficients in the unknowns have total degree at
+most \(m-1-D<m-1\); induction on \(m\) makes all these
+coefficients vanish, a contradiction. So all \(F_j\) are
+independent of \(X\), and the \(X\)-coefficient of the
+\(a_*\)-row gives \(F_{j_*}=0\). Induction on the number
+of columns completes the proof.
+\end{proof}
+
+For Theorem~\ref{thm:coeff} take the first difference in
+full variables. Assume \(h\ne0\). If \(v-e\le c\), all
+variables of \(h\) have index less than \(c\), whereas
+\(s-p>c\) in \eqref{eq:reverserow}. Its distinct marked
+factors and nonzero coefficients by \eqref{eq:coeffshift}
+force \(h=0\). Otherwise \(M-e>c\), so \eqref{eq:brow}
+applies too. These two rows have distinct shifts \(-p,-c\)
+and all coefficients nonzero. If \(r=2\), \(F_s\) is
+linear and Lemma~\ref{lem:shifts} gives a contradiction.
+
+At \(r\ge3\), all local one-cut inventories agree with
+those of their respective competitors. Thus the coefficients
+of the two forward rows \eqref{eq:forwardrows} are
+exactly those in \eqref{eq:coeffforward}. A rational linear
+combination of these rows can be chosen with every column
+coefficient nonzero: each column excludes at most a single
+ratio of the two multipliers. This gives three rows with
+distinct shifts \(0,-p,-c\). When \(r=3\), \(F_s\) has
+degree two, so the shift lemma applies. When \(r\ge4\)
+the four local polynomials agree with their primed versions
+in degrees one and two, by the lower-degree agreement
+prior to \eqref{eq:h}. Under the first local identification
+condition of Theorem~\ref{thm:coeff}, one pair of rooted
+trees is therefore isomorphic. Its difference in
+\eqref{eq:h} is zero. If one-cut identification holds,
+the same argument works already at \(r=3\), without any
+forward row. This proves the first assertion.
+
+For the capacity assertion, use the three rows also for
+\(r\ge4\), without assuming any of the local rooted types
+can be identified. All matrix variables have indices at
+least \(D_0=b-c+1\). View variables of smaller index as
+coefficients in their rational function field. Grading
+by degree in variables of index at least \(D_0\), each
+row raises this degree by exactly one. The shift lemma
+separately eliminates the degree-zero, degree-one and
+degree-two parts of every \(F_s\). Thus every nonzero
+monomial of \(h\) has at least three factors with indices
+at least \(D_0\). Its weight is then at least \(3D_0\),
+whereas \(y<\min(e,v-e)\), yielding the claimed numerical
+sufficient condition.
+
+For the local criterion, \(h\ne0\) would have both positive
+and negative coefficients because its coefficient total is
+zero in \eqref{eq:h}. Positive coefficients require the
+monomial in each of \(P_{R_0},P_E\) and negative ones require
+it in each of \(P_{S_0},P_I\). Three factors of the indicated
+sizes require three distinct non-root forest components
+of order at least \(D_0\), which contain disjoint connected
+sets of order \(D_0\). Conversely, such sets avoiding the
+root can be left as components by cutting every edge
+except their internal edges. Thus any one of the four local
+capacity restrictions contradicts the signs in \eqref{eq:h}.
+In all cases \(h=0\); the full-variable weight-\(c\)
+argument of Section~\ref{sec:rows} now gives \(f=0\).
+As before, the resulting equality of the arm polynomials
+and the center polynomial implies rooted isomorphism and
+therefore reconstruction.
+
+\section{Examples and prior-work boundaries}\label{sec:scope}
+
+\begin{example}[Using a smaller order as an intermediate vertex]\label{ex:30}
+For an integer \(h\ge 2\), take \(M=14h\), \(B=16h\),
+\(n=30h\) and join the roots of the two sides. At the
+\(M\)-side root put children of orders \(5h,4h,5h-1\); at
+the \(B\)-side root put children of orders \(11h,5h-1\).
+Within the \(11h\) branch, use the following child lists:
+\[
+ \begin{array}{c|c}
+ \text{order of the branch}&\text{orders of children}\\\hline
+ 11h&10h,\ h-1\\
+ 10h&9h,\ h-1\\
+ 9h&8h-1,\ h\\
+ 8h-1&4h-1,\ 4h-1
+ \end{array}
+\]
+Unspecified rooted trees are arbitrary at their orders. The
+internal orders exceeding \(5h\) are precisely
+\(11h,10h,9h,8h-1\), each once. The only distinct internal
+triple of sum \(n\) is \(\{11h,10h,9h\}\), and there are
+no graph edges between its entries in test (2), since every
+pair sum is at least \(n-v=19h\). In test (3) the odd
+multiplicity of \(8h-1<B/2\) connects the three entries
+through sums lying strictly between \(B=16h\) and \(19h\).
+Thus test (3) applies where tests (1) and (2) do not, with
+\(3v-n=3h\) unbounded. For whole-tree reconstruction the
+family instead satisfies Theorem~\ref{thm:main}(1), which
+also works with any rooted \(11h\)-vertex branch in place of
+the specified one, or with any \(14h\)-vertex rooted tree
+with largest child of order at most \(8h\) on the other side.
+\end{example}
+
+\begin{example}[Two families beyond the first size condition]\label{ex:32}
+Let \(h\ge1\), \(M=14h\), \(v=12h\), \(c=6h\),
+\(n=32h\); take any rooted \(C\) of the given order.
+For Theorem~\ref{thm:main}(3), let \(A\) have child orders
+\(9h,5h-1\) and \(V\) have child orders \(10h,2h-1\).
+Then \(u=9h>n-2v=8h\), \(s=11h\), and \(\ell=10h\)
+lies strictly between the required bounds. Here \(t>c\),
+so condition (2) does not apply. Alternatively, take child
+orders \(12h-1,2h\) at \(A\) and \(6h,6h-1\) at \(V\).
+Now \(u=12h-1>n-2v\) and \(t=c\), so condition (2)
+applies, but (3) cannot since no order in \(V\) exceeds
+\(c\). All child trees at the indicated orders are arbitrary.
+\end{example}
+
+\begin{example}[Local two-cut ambiguity with whole-tree recovery]\label{ex:capacity}
+Take \(c=2,p=1,v=2e+3,M=2e+4\), with \(e\ge15\).
+Then \(H=2e+6\), \(b=6\), \(d=5\), and \(D_0=5\).
+The orders of \(I,E,R_0,S_0\) are \(e,e,e+4,e+3\).
+At the root of each of these four trees put two seven-vertex
+child trees, filling the remaining places with leaves.
+For \(j=0,1,2\), let \(W_j\) be the seven-vertex rooted tree
+with \(j\) three-vertex child paths rooted at their middle
+vertices and \(6-3j\) leaf children. Use
+\(\{W_0,W_2\}\) or \(\{W_1,W_1\}\) as the pair of children,
+independently at each of the four positions. The two options
+at a fixed position are not rooted-isomorphic.
+
+To verify local ambiguity, let \(a_i\) denote the local
+outward order counts and \(N_{ij}\) the local nested counts.
+The two alternatives have two orders \(7\), two orders \(3\),
+and all other orders \(1\). Their only nonzero nested counts
+are \(N_{3,7}=2,\ N_{1,7}=10,\ N_{1,3}=4\).
+As in the calculation of \eqref{eq:descent}, the degree-two
+coefficient for \(i<j\) in an omitted-root polynomial is
+\(a_i a_j-N_{ij}+N_{i,i+j}+N_{j,i+j}\), and for \(i=j\)
+it is \(\binom{a_i}{2}+N_{i,2i}\).
+Thus degree one and degree two coincide at each position.
+Nevertheless the four local inventories agree at indices above
+one, so \(\delta_i=0\) for \(i\ge2\) and
+\eqref{eq:coeffshift}--\eqref{eq:coeffforward} hold, with
+\(1+\delta_{M-c}=1\). Deleting a local root leaves just two
+nontrivial components, each of order seven; neither can
+contain two disjoint five-vertex sets. The capacity test
+applies, although the size test fails at all four positions
+as well. This separates the internal criteria, not the
+result here from every prior reconstruction theorem. In
+particular it is not a collision for the full invariant.
+\end{example}
+
+\begin{example}[Two isolated equal cuts at and beyond \(2e=H\)]
+Let \(c=2,p=1,e\ge6\), and at each arm root attach an
+\(e\)-vertex star rooted at its center, using leaves for
+the other child branches. Choose \(v=2e-3\) and \(M=v+1\)
+for \(2e=H\), or \(v=e+2\) and \(M=v+1\) for \(2e>H\).
+Here \(q=3\) and the two \(e\)-cuts are the only internal
+cuts of either arm above \(q\). Both families satisfy
+Theorem~\ref{thm:sizes}(1), but not the multiplicity
+tests in Theorem~\ref{thm:inventory}(3). They also have
+diameter six, so they illustrate the internal scope
+without separating it from the diameter-six result
+\cite{diametersix}.
+\end{example}
+
+\paragraph{Two cuts versus three.}
+Two cuts cannot in general recover all larger-boundary counts.
+For example, take one central vertex with two seven-vertex
+branches, each having a root with two three-vertex child paths.
+Root each child path either at an end (type \(a\)) or in
+the middle (type \(b\)). Use child types \((a,a),(b,b)\)
+in the first tree and \((a,b),(a,b)\) in the second. If the
+two edges at the center are retained, the product of the four
+child factors \(L_W\) is the same, so those contributions
+agree at every cut number. If exactly one central edge is
+cut, at most one further edge may be cut for the one- and
+two-cut data. The terms then depend only on the sum of the
+two arms' degree-one omitted-root polynomials and agree, since
+both trees have two children of each type. Cutting both
+central edges accounts for the identical partition
+\(\{7,7,1\}\). However, three disjoint smaller sides of
+total order eleven must include one whole seven-vertex branch
+(otherwise the total is at most nine). The remaining four
+vertices can come from a whole three-vertex child and a leaf
+of its sibling, in six ways across the two choices of whole
+branch; a type \(a\) child has one one-vertex outward side
+and a type \(b\) child has two. The other possibility is two
+order-two tails from the two children, available only in an
+\((a,a)\) branch. The three-boundary counts are thus seven
+and six. This small example is not a claim of novelty or a
+collision for the full invariant: the three-cut partition
+\(\{7,4,2,2\}\) occurs only in the first tree. Without a
+cut at the center, every part not containing the center is
+of order at most three, whereas the partition contains two
+larger parts. Cutting both edges at the center would leave
+a singleton. If the one detached arm were split, its parts would be
+a submultiset of \(\{4,2,2\}\) of sum seven, which is
+impossible. So the other arm must supply both order-two tails.
+
+\paragraph{Two-cut comparisons.}
+The nested-pair equations and descending bookkeeping are
+not new; see Tang \cite[pp.~140--146]{tang} and the
+ancestor-count extraction in \cite[Sections~1--3]{ancty-ancestor}.
+The latter already handles \(n\ge 3M\) from the first two
+cut layers, and related notes test the linear equations at
+order fifteen and largest order seven
+\cite{ancty-kernel}. Nor do we count as new coverage the
+regime \(2v\le B\) for a unique strictly unbalanced selected
+edge, where the high-weight comparison only needs the
+endpoint (and where rooted prefix and counting methods apply).
+The additional content of Theorem~\ref{thm:twocuts} is the
+distinct-triple test when \(2v>B\), constraint propagation
+through odd multiplicities, and a two-cut elimination of
+the endpoint at the most balanced edge. We do not identify
+individual edges of a given size or claim that these tests
+subsume other sufficient conditions.
+
+\paragraph{Whole-tree comparisons.}
+Set \(k=2M+v-n=M-c\). For a unique largest strictly smaller
+side, Davis's criterion \(n\ge 2M+v-1\) covers \(k\le1\)
+\cite[section ``One largest branch'']{davis}.
+Atwell gives sufficient conditions for a unique largest
+strictly smaller side at \(k=2,3,4,5\), respectively
+\cite[Theorem~1 in each work]{atwell2,atwell3,atwell4,atwell5}.
+The five-layer criterion of \cite{ancty-five} covers
+\(M\ge7\) and \(n\ge3M-6\) when the largest order is
+unique. These ranges are prior coverage, not new cases of
+Theorem~\ref{thm:main}. In Example~\ref{ex:30}, \(k=9h\)
+and \(3M-n=12h\); in Example~\ref{ex:32}, \(k=8h\) and
+\(3M-n=10h\). Thus both examples go beyond these numerical
+bounds. This is a comparison with the stated sufficient
+conditions, not a claim to have ruled out all consequences
+of earlier methods. The known-residual result
+\cite{ancty-residual} assumes more rooted information than
+the recovery of \(C\) here. Davis's theorem for two copies
+of a rooted branch \cite{davis-two} treats equal rooted
+types, not the two unequal orders considered here.
+Rooted completeness, extraction
+of large root components, and truncated differentiation are
+tools, not separate novelty claims. The reconstruction here
+uses the combination of unlabelled side certification, center
+recovery, and a joint first-difference argument for the two
+unequal branches.
+
+Atwell's common-residual criterion
+\cite[Theorem~1 and Corollary~2]{atwell7} in the one-maximum
+case requires common mass at least \(M-2\); the center by
+itself contributes \(c-1\) and does not imply that hypothesis.
+The multiplicities in Theorems~\ref{thm:inventory} and
+\ref{thm:coeff} are \emph{within} the two arms, not a tie
+at the centroid. Conditions concerning at least three tied
+centroid branches in \cite{atwell8,atwell9} therefore do not
+directly give these criteria. Taking high multiplicity
+coefficients and using residual mass or first differences
+are established tools
+\cite[Sections~2--3]{ancty-mass}\cite[Sections~2--3, 5--6, 12]{atwell5}.
+The additional conditions here use these tools with the
+arm split, the shifted equations, and the support or capacity
+of actual local forests. We make no separate claim for the
+coefficient-elimination or polarization methods. For
+\(q<e,\ 2e<H\), one has \(M-c\ge2p+3\), so the numerical
+ranges \(k\le5\) and \(n\ge3M-6\) just discussed can intersect
+this range only at \(p=1,\ k=5\): indeed the latter bound
+is equivalent to \(k+p\le6\).
+
+Earlier papers on three and four branch vertices
+\cite{three,four} classify by the number of vertices of
+degree at least three. The size restrictions of the present
+paper do not replace those results. When they hold the
+reconstruction permits internal branching, and when
+they do not hold an earlier low-branch-vertex theorem may
+still apply. Heil and Ji's finite verification through
+order 29 \cite{heilji} is separate from the general proofs here.
+Other criteria, including Zeng's isolated-core setting
+\cite{zeng} and the diameter-six result \cite{diametersix},
+may also cover particular instances.
+The star-cut and tied-largest-branch results of \cite{starcuts}
+use different hypotheses. In particular, when \(u>q>c\)
+in the present geometry, no threshold gives the all-large
+star-cut configuration: at threshold at least \(v\) there
+is at most one large edge; at threshold at least \(c\)
+and less than \(v\) the center fails the strict size bound;
+below \(c\), the three edges corresponding to \(u,M,v\)
+give a three-edge path in the contracted tree. Nor do the
+unequal orders \(M,v\) give a tie at the centroid. The
+results here do not supersede the star-cut or the tied
+maximum theorems and do not use any of these three preceding
+papers as a proof dependency.
+
+The joint marked coefficients used here retain other component
+variables and their multiplicities; they are not an assertion
+that two distinguished parts alone determine the required
+polynomials. Tang's connected two-block slices and related
+question provide a distinct comparison
+\cite[Section~4.5, pp.~80--83]{tang}; we do not resolve that
+question, assert priority over all related work, or resolve
+Stanley's question for general trees.
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and takes responsibility for the
+mathematical claims and sources. OpenAI Codex assisted with
+symbolic exploration, finite checks, proof review, and
+manuscript drafting and revision. The general theorems are
+proved by the identities and comparisons above; no finite
+search or numerical result is used as a proof of a general
+statement.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{tang}
+M. Tang, \emph{On the chromatic symmetric functions of trees},
+Ph.D. thesis, University of Washington, 2026.
+\href{https://hdl.handle.net/1773/57462}{hdl:1773/57462}.
+
+\bibitem{davis}
+C. Davis, \emph{Three ways to identify a tree at its centroid},
+Solved conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/centroid-layers/}
+{Canonical page and source history}.
+
+\bibitem{davis-two}
+C. Davis, \emph{Recognizing trees with two copies of a rooted branch},
+Solved conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/two-branches/}
+{Canonical page and source history}.
+
+\bibitem{burghart}
+F. Burghart,
+\emph{Polynomial invariants for rooted trees related to their random destruction},
+\href{https://arxiv.org/abs/2302.08394v3}{arXiv:2302.08394v3}, 2024.
+
+\bibitem{ancty-ancestor}
+AnctyEnly453, \emph{Aggregated ancestor-count extraction from unrooted \(U\)},
+\texttt{tree-csf-research}, revision \texttt{10594c6}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_centroid_ancestor_extraction.md}{Research note}.
+
+\bibitem{ancty-kernel}
+AnctyEnly453, \emph{Linear ancestor counts: the order-15, largest-order-7 case},
+\texttt{tree-csf-research}, revision \texttt{10594c6}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_ancestor_linear_kernel_15_7.md}{Research note};
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_ancestor_linear_probe.json}{finite probe}.
+
+\bibitem{ancty-five}
+AnctyEnly453, \emph{The five-layer boundary for a unique largest centroid branch},
+\texttt{tree-csf-research}, revision \texttt{10594c6}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_unique_maximum_five_layers.md}{Research note}.
+
+\bibitem{ancty-residual}
+AnctyEnly453, \emph{Largest-branch recovery with known residual forest},
+\texttt{tree-csf-research}, revision \texttt{10594c6}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_maximum_branch_known_residual.md}{Research note}.
+
+\bibitem{ancty-mass}
+AnctyEnly453, research note on maximum branches and residual mass,
+\texttt{tree-csf-research}.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/main/general_maximum_branch_residual_mass.md}{Research note}.
+
+\bibitem{atwell2}
+C. Atwell,
+\emph{Chromatic Symmetric Reconstruction at the Unique-Largest-Cut Boundary},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25238794}{doi:10.5281/zenodo.25238794}.
+
+\bibitem{atwell3}
+C. Atwell,
+\emph{First-Order Compensation Rigidity in Chromatic Symmetric Tree Reconstruction},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25239905}{doi:10.5281/zenodo.25239905}.
+
+\bibitem{atwell4}
+C. Atwell,
+\emph{Logarithmic Fringe Extraction in Chromatic Symmetric Tree Reconstruction},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25240991}{doi:10.5281/zenodo.25240991}.
+
+\bibitem{atwell5}
+C. Atwell,
+\emph{Higher-Order Fringe Extraction and Compensation Rigidity in Chromatic Symmetric Tree Reconstruction},
+Version 0.3, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25241750}{doi:10.5281/zenodo.25241750}.
+
+\bibitem{atwell7}
+C. Atwell,
+\emph{Multiplicity and Degree Constraints in Chromatic Symmetric Tree Reconstruction},
+version 0.5, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25292693}{doi:10.5281/zenodo.25292693}.
+
+\bibitem{atwell8}
+C. Atwell,
+\emph{All-Order Logarithmic Marker Separation in Chromatic Symmetric Tree Reconstruction},
+version 0.17, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25293566}{doi:10.5281/zenodo.25293566}.
+
+\bibitem{atwell9}
+C. Atwell,
+\emph{Chromatic Symmetric Reconstruction of Trees with Three Mixed-Balance Maximum Centroid Branches},
+version 1.0, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25390596}{doi:10.5281/zenodo.25390596}.
+
+\bibitem{heilji}
+S. Heil and C. Ji,
+\emph{On an algorithm for comparing the chromatic symmetric functions of trees},
+\href{https://arxiv.org/abs/1801.07363v2}{arXiv:1801.07363v2}, 2018.
+
+\bibitem{zeng}
+Z. Zeng,
+\emph{Multiplicity-isolated cores and chromatic symmetric reconstruction of trees},
+\href{https://arxiv.org/abs/2608.18179v1}{arXiv:2608.18179v1}, 2026.
+
+\bibitem{diametersix}
+Kyf-eng, \emph{Diameter-six chromatic trees},
+\href{https://github.com/Kyf-eng/diameter-six-chromatic-trees/tree/v1.1.0}
+{Research repository, release v1.1.0}.
+
+\bibitem{three}
+Carptopus,
+\emph{Trees with three branch vertices are determined by their chromatic symmetric functions},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{four}
+Carptopus,
+\emph{Trees with four branch vertices are determined by their chromatic symmetric functions},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25411511}{doi:10.5281/zenodo.25411511}.
+
+\bibitem{starcuts}
+Carptopus,
+\emph{Chromatic symmetric reconstruction from star cuts and tied largest branches},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25490356}{doi:10.5281/zenodo.25490356}.
+
+\end{thebibliography}
+
+\end{document}
