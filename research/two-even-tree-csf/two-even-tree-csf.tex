@@ -1,0 +1,1340 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\DeclareMathOperator{\ord}{ord}
+
+\title{Chromatic symmetric reconstruction of trees with two
+even-degree vertices at distance two}
+\author{Carptopus}
+\date{26 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(T\) be a tree whose only even-degree vertices are at distance
+two. The ordinary chromatic symmetric function determines \(T\)
+among all trees if neither edge of their path bisects \(T\).
+Other edges may bisect the tree. When a path edge does bisect \(T\),
+reconstruction still holds if, on the side of the even-degree
+endpoint incident to that edge, all but at most one of its branches
+are single leaves. In particular, it holds if either even-degree
+vertex has degree two. Cutting the two path edges gives three
+rooted trees. When the end trees have different orders, the
+invariant gives, separately for each of the three trees, the
+integer frequency of each order of a subtree cut off away from
+the root. The proof combines a two-state specialization of a
+marked component count with factorization and a degree-bounded
+elimination of the largest unknown branch.
+\end{abstract}
+
+\section{Introduction}
+
+Stanley \cite{stanley} asked whether the chromatic symmetric
+function distinguishes all trees. Here the two vertices of even
+degree provide an intrinsic path that can be detected without
+labeling either vertex. We use the term \emph{station} for one of
+the rooted components obtained by cutting every edge of this path;
+its root is its vertex on the path. For distance two write the
+stations as \(A,C,B\) in path order, with respective orders
+\(p,m,q\) and \(p\le q\). An edge \emph{bisects} a tree if its
+deletion produces components of equal order. A \emph{direct branch}
+of a rooted tree is a component of the deletion of its root,
+rooted at the vertex adjacent to the deleted root. More generally,
+a \emph{descendant subtree} at a nonroot vertex consists of that
+vertex and all its descendants. Its order is the size of the
+component cut off from the root by removing the edge to its parent.
+
+\begin{theorem}[Reconstruction]\label{thm:main}
+Let \(T\) be a finite tree with exactly two even-degree vertices,
+at distance two. The ordinary chromatic symmetric function
+determines \(T\) among all finite trees in either of the following
+cases:
+\begin{enumerate}
+\item \(q\ne p+m\), equivalently neither of the two path edges
+bisects \(T\);
+\item \(q=p+m\) and at most one direct branch of \(B\) is not a
+single vertex.
+\end{enumerate}
+In particular it determines \(T\) if either even-degree vertex
+has degree two.
+\end{theorem}
+
+\begin{theorem}[Integer branch counts]\label{thm:counts}
+If \(p<q\), the ordinary chromatic symmetric function determines,
+separately in each of \(A,C,B\), the number of descendant subtrees
+of each order, counted by their parent edges.
+\end{theorem}
+
+No station, root, or ordering is supplied as part of the invariant in
+these statements. The frequency tables in Theorem~\ref{thm:counts}
+do not themselves encode how the descendant subtrees are nested.
+For the remaining bisection case we obtain necessary conditions
+for any nonisomorphic competitor, not a decision for the whole
+case. We also give a reconstruction statement and a depth statistic
+for particular purposes at arbitrary distance.
+
+\section{Information from the ordinary invariant}\label{sec:input}
+
+For a tree \(T\) of order \(n\), use its cut polynomial
+\[
+ \mathcal U_T(\boldsymbol{\xi})=
+ \sum_{F\subseteq E(T)}
+       \prod_{D\in\pi(T-F)}\xi_{|D|},
+\]
+where \(\pi(T-F)\) denotes the components. In the power-sum
+expansion of \(X_T\) \cite[Theorem~2.5]{stanley} the term
+with \(\ell\) components has sign \((-1)^{n-\ell}\), so
+\(\mathcal U_T\) and \(X_T\) determine one another on trees.
+Set \(\xi_i=\zeta^i u_0^{i-1}+v_0^{i-1}\).
+Color retained components by the two summands, and fix the set
+\(W\) of vertices with the first color. With
+\(k=|W|\), \(e=|E(T[W])|\), and \(b=|\partial W|\) the sum over
+cuts for this \(W\) is
+\(\zeta^k(1+u_0)^e(1+v_0)^{n-1-e-b}\).
+Thus \(\mathcal U_T\) determines every triple count
+\((k,e,b)\): after changing variables to \(1+u_0,1+v_0\),
+their exponents and \(k\) are distinct. In particular the terms
+with \(k=1\) give the degree sequence, while the terms with
+\(e=k-1\) and \(k>0\) count nonempty connected vertex sets.
+For ordinary degree and subtree statistics, see
+\cite[Theorem~6]{degseq} and \cite[Proposition~5.3]{liutang}.
+
+Suppose \(r,s\) are the only even-degree vertices. Since
+\(\sum_{v\in W}\deg_T(v)=2e+b\), the parity of \(k-b\)
+is the parity of \(|W\cap\{r,s\}|\). In particular the ordinary
+invariant gives two separate subset polynomials \(E,O\), each
+with weight \(\zeta^k y^e a^b\), for which respectively an
+even or an odd number of \(r,s\) are selected. It gives the sum
+over the two equal-state assignments and the sum over the two
+unequal-state assignments, not the four assignments separately.
+
+For a single cut, a side of order \(k\) has degree sum
+\(2(k-1)+1\) in \(T\), so that \(k\) is even exactly when the
+side contains one even-degree vertex. The number of one-edge
+cuts into two even parts is therefore \(d=\operatorname{dist}_T(r,s)\).
+If a cut yields only even components, every deleted edge
+separates two unions of those components, so every deleted edge
+lies on the path. Conversely every subset of the path edges
+yields even components, since each station has even order.
+Indeed the removal of the path edges leaves all vertices with
+odd degree in their station, and each station has at least two
+vertices. The cut with \(d+1\) even parts reads out the multiset of
+station orders. When \(d=2\), it also determines \(m\) and
+\(\{p,q\}\): the two single path cuts give unordered sides
+\(\{p,n-p\}\) and \(\{q,n-q\}\). If another assignment of the same
+station-order multiset had a different middle order, it would
+share one end order and replace the other by that middle order.
+After canceling the shared single cut as a multiset element, the
+replaced orders would be equal or sum to \(n\); the latter is
+impossible since there is a third positive order.
+
+For any rooted tree \(D\) let \(S_D(x,w)\) count its connected
+vertex sets containing the root by size \(x\) and by the number
+of boundary edges within \(D\), marked by \(w\). The recursion
+\begin{equation}\label{eq:root}
+ S_D=x\prod_{R}(w+S_R)
+\end{equation}
+runs over the direct branches. Over either \(\mathbb Q\) or
+\(\mathbb F_2\) each \(w+S_R\) is monic in \(x\), becomes
+\(x^{|R|}\) at \(w=0\), and has \(x\)-constant term \(w\).
+Eisenstein's criterion at \(w\), unique factorization with
+multiplicity, and induction on the tree order recover \(D\)
+from \(S_D\) even over \(\mathbb F_2\). Compare
+\cite[Definition~2, Theorem~9 and Proposition~12]{burghart}.
+Below a station letter may denote its polynomial \(S_D\)
+when used algebraically in \(x,w\).
+
+\section{Separating the two end trees}\label{sec:norm}
+
+\begin{lemma}[Known internal stations]\label{lem:norm}
+Take a tree with two specified distinct vertices, and cut their
+path into rooted stations. Suppose the ordered sequence of
+internal stations is known and is unchanged up to rooted
+isomorphism by reversal. The two subset polynomials \(E,O\) for
+equality or inequality of the two specified vertex states determine
+the unordered pair of rooted end trees. No degree condition is
+required in this lemma.
+\end{lemma}
+
+\begin{proof}
+For a station \(D\), let \(D_i\) be the subset polynomial counting
+only its vertices and edges when the root has state \(i\in\{0,1\}\)
+(state \(1\) means selected). The weight is \(\zeta^k y^e a^b\)
+as above. Write \(s_0\) for the total order of the internal stations.
+The transfer matrix for fixed end states includes every path
+edge and the entire weight of the internal stations, but no
+weight internal to either end station. By reversal it has entries
+\(\begin{psmallmatrix}D_0^*&G\\G&D_1^*\end{psmallmatrix}\),
+where \(G\ne0\) because an unequal end-state assignment has a
+nonzero contribution. Put \(L=O/G\). Then
+\[
+ \begin{split}
+ E&=D_0^* A_0B_0+D_1^* A_1B_1,\qquad
+ L=A_1B_0+A_0B_1,\\
+ E^2-D_0^*D_1^*L^2&=N_A N_B,\qquad
+ N_R=D_0^*R_0^2-D_1^*R_1^2.
+ \end{split}
+\]
+If \(h_0=s_0+2|R|\), the \(\zeta\)-constant term of \(N_R\)
+is \(1\), and its top term is \(-y^{h_0-1}\zeta^{h_0}\):
+the full selection includes the path and internal edges
+and the edges of two copies of \(R\). Modulo \(a\), only
+the all-zero and all-one assignments on these connected pieces
+survive, giving \(1-y^{h_0-1}\zeta^{h_0}\).
+The exponent pair is primitive, so a Laurent monomial change
+of variables turns this binomial into \(1-z_0\) in a Laurent
+polynomial ring over \(\mathbb Q\). It is irreducible in the
+ordinary polynomial ring as well because its constant term is
+\(1\). A factorization before specialization would keep the
+\(\zeta\)-degrees of both factors at \(a=0\), because the leading
+coefficient survives. One would have \(\zeta\)-degree zero and
+divide the constant term \(1\). Thus \(N_R\) is irreducible,
+and the product determines the two normalized factors with
+multiplicity.
+
+If \(N_R=N_{R'}=N\), the orders of \(R,R'\) are equal, say \(b_0\).
+Multiplying the defining congruences for \(R,R'\) by
+\((R'_1)^2,R_1^2\), respectively, and subtracting gives
+\[
+ D_0^*(R_0R'_1-R_1R'_0)(R_0R'_1+R_1R'_0)=0\pmod N.
+\]
+The \(\zeta\)-degrees of these factors are at most \(s_0\)
+and \(2b_0-1\), respectively, strictly less than \(\deg_\zeta N\).
+The first and third factors are nonzero. Hence \(R_1/R_0=R'_1/R'_0\).
+For completeness, specialize \(y=1\). Then
+\[
+ \frac{R_1}{R_0}=\zeta\prod_{J}
+                 \frac{J_1+aJ_0}{J_0+aJ_1},
+\]
+over the direct branches \(J\). The numerator branch factor is
+monic in \(\zeta\), has constant term \(a\), and reduces to
+\(\zeta^{|J|}\) modulo \(a\). By Eisenstein it is irreducible over
+\(\mathbb Q(a)\). The denominator is its reciprocal polynomial
+by complementation, hence is likewise irreducible. No numerator
+factor is associated to any denominator factor, since their
+constant-to-leading coefficient ratios are \(a\) and \(1/a\).
+From the ratio we recover the monic branch factors with
+multiplicities. Each and its reciprocal give two linear equations
+for \(J_0,J_1\) with determinant \(1-a^2\). Recursing on the
+smaller trees recovers the rooted end tree. For rooted Ising
+completeness and irreducibility, see Law
+\cite[\S4.3.1, Theorem~4.8 and Lemma~4.9, pp.~94--95]{law},
+and for reciprocation by complementation see \cite[p.~78]{law}.
+Tang \cite[Lemma~5.6 and proof of Theorem~5.7, pp.~89--91]{tang}
+uses analogous reciprocal factors and a leading- and
+constant-coefficient pairing at a specific specialization.
+The norm step here separates the two ends from the two
+aggregated inputs.
+\end{proof}
+
+
+\begin{corollary}\label{cor:comb}
+If a tree has exactly two even-degree vertices and each interior
+vertex of their path has exactly one neighbor off the path,
+which is a leaf, then its ordinary chromatic symmetric function
+determines it among all finite trees. This includes distance one.
+\end{corollary}
+
+\begin{proof}
+For distance \(d\ge2\), the number of single cuts on the path
+which give a side of order two is precisely the number of end
+stations of order two: any side containing two stations has at
+least four vertices. By Section~\ref{sec:input}, this count and
+the multiset of all station orders force every internal station
+to have order two in any competitor. Each such rooted station
+is an edge rooted at one endpoint, so the internal sequence is
+known and symmetric. For \(d=1\) the sequence is empty. In each
+case Lemma~\ref{lem:norm} applies to the ordinary \(E,O\).
+\end{proof}
+
+\section{An arithmetic criterion for the middle station}\label{sec:arithmetic}
+
+It is useful to count subsets relative to the orientation away
+from a station root. Let \(P_D,Q_D\) count them with root
+unselected, selected, respectively, using \(t\) per selected
+vertex, \(u\) per parent-to-child transition \(0\to1\) and \(v\)
+per transition \(1\to0\). Thus the change of variables
+\[
+ a=v,\qquad y=v/u,\qquad \zeta=tu/v
+\]
+sends \(D_0,yD_1\) to \(P_D,Q_D\), respectively: the number of
+edges entering the selected set is \(k-e-\mathbf1_{\{\text{root selected}\}}\).
+The recursion over direct branches is
+\begin{equation}\label{eq:PQ}
+ P_D=\prod_R(P_R+uQ_R),\qquad
+ Q_D=t\prod_R(vP_R+Q_R).
+\end{equation}
+At \(u=0\) these are \(1,S_D(t,v)\), respectively. For
+distance two, the transfer coefficient for opposite end states is
+\(a(C_0+yC_1)\). Consequently the ordinary invariant gives
+\begin{equation}\label{eq:odd}
+ W=(P_C+Q_C)(Q_AP_B+P_AQ_B),
+\end{equation}
+obtained from \(yO/a\).
+
+\begin{lemma}[Arithmetic separation]\label{lem:arithmetic}
+In distance two the middle station, and hence the whole tree, is
+determined if \(p=q\), or if \(p\ne q\) and either
+\(v_2(m)\ne v_2(|q-p|)\) or \(\gcd(m,|q-p|)\) is a power of two.
+\end{lemma}
+
+\begin{proof}
+Write \(H=P_C+Q_C\) and \(Z=Q_AP_B+P_AQ_B\), so \(W=HZ\).
+Use \(\mathbb Q[u,v][t]\). The polynomial \(H\) is monic of
+degree \(m\) in \(t\) and has constant term \(1\). If \(H\ne H'\)
+for a competitor, equal orders and \(HZ=H'Z'\) give a
+positive-degree monic irreducible factor \(R\) of \(H\)
+dividing \(Z'\) (take a factor with greater multiplicity in \(H\)).
+It specializes at \((u,v)=(0,0)\) without losing degree.
+The specializations of \(H,Z'\) are \(1+t^m,t^p+t^q\).
+These are coprime for \(p=q\); otherwise a shared
+root has both \(m\)-th and \(|q-p|\)-th power equal to \(-1\).
+The two exponents must have equal \(2\)-adic valuation,
+since the order of the root of unity has valuation one more
+than either exponent. When the valuations are equal and
+\(g=\gcd(m,|q-p|)\), the monic gcd is \(1+t^g\):
+both exponents divided by \(g\) are odd, and a B\'ezout
+combination for \(g\) has coefficients of odd sum. All these
+nonzero roots are simple in \(1+t^m\).
+
+On the curve \(v=1+ut-t\), \eqref{eq:PQ} gives
+\((P_D,Q_D)=(1+ut)^{|D|-1}(1,t)\) by induction.
+On this curve \(R\) divides both
+\((1+t)(1+ut)^{m-1}\) and \(2t(1+ut)^{p+q-2}\).
+As its \(t\)-constant term is a nonzero rational constant
+(it divides \(H(0,u,v)=1\)), \(R\) specializes to a constant
+times a power of \(1+ut\). If \(g\) is a power of two,
+\(1+t^g\) is irreducible over \(\mathbb Q\) by translation
+by \(1\) and Eisenstein at \(2\). Then \(R(t,0,0)=1+t^g\),
+since the specialization is monic of positive degree.
+In particular \(R\) has constant term \(1\), and the curve
+gives \(R(1,0,0)=1\), contradicting \(1+1^g=2\).
+Thus \(H=H'\) in all the stated cases. At \(u=0\),
+\(H=1+S_C(t,v)\), which identifies the middle station by
+\eqref{eq:root}. Lemma~\ref{lem:norm} identifies the ends.
+\end{proof}
+
+\section{A marked component and depth statistics}\label{sec:depth}
+
+Return to a tree with exactly two even-degree vertices, now at
+arbitrary distance \(d\). Let the station polynomials be
+\(S_0,\ldots,S_d\). Write \(D_{i,h}\) for the sum of the rooted
+connected-set polynomials of the descendant subtrees at depth \(h\)
+in station \(i\), where \(h\ge1\). Put
+\[
+ D_i(z)=\sum_{h\ge1}D_{i,h}z^{h-1},\qquad
+ G_0=\sum_{i=0}^dD_i(1).
+\]
+The polynomials \(N_0,N_1\) count the nonempty connected sets
+\(S\) by \(x^{|S|}w^{|\partial S|}\) for which
+\(|S\cap\{r,s\}|\) is even and odd, respectively. Both are
+ordinary data by Section~\ref{sec:input}.
+
+\subsection{Two-state specialization}
+
+For independent \(z,\mu\), define
+\[
+ \pi=\bigl((1+\mu)/2,(1-\mu)/2\bigr),\qquad
+ K=zI+(1-z)\mathbf 1\pi,\qquad
+ w=-(1-z)\mu,\qquad \delta=\mu^{-2}-1.
+\]
+On a rooted tree use the root weights \(\pi\) and the transition
+weights \(K\) on edges directed away from the root. The two
+states have signs \(\sigma=1,-1\). The weights, or expectations
+with these weights, can be taken in the rational function field.
+The identities \(\pi_iK_{ij}=\pi_jK_{ji}\) make the joint weight
+independent of the choice of root, and
+\(K^j=z^jI+(1-z^j)\mathbf 1\pi\), including \(j=0\).
+
+Let \(\lambda=1/K_{00}\). Set \(b_*=-\lambda K_{10}\),
+\(t_*=-\lambda K_{11}\), \(t_* u_*=\lambda K_{01}\), and
+specialize all cut variables to
+\[
+ \xi_i=t_*^i u_*(1-u_*)^{i-1}+b_*(1-b_*)^{i-1}.
+\]
+For a fixed state assignment on any tree \(D\), the component
+color expansion gives root weight \((b_*,t_*u_*)\) and edge
+weight matrix
+\(\begin{psmallmatrix}1&t_*u_*\\ b_*&t_*\end{psmallmatrix}\),
+in parent-to-child order. Indeed, a change of state requires a cut,
+with the first vertex of a new component contributing \(b_*\) or
+\(t_*u_*\); an edge within one state can be retained or cut,
+whose weights sum to \(1\) or \(t_*\). The root weight of state
+\(i\) is \(-(1-z)\lambda\pi_i\sigma_i\), and the edge weight
+from \(i\) to \(j\) is \(\lambda K_{ij}\sigma_i\).
+The exponent of a vertex sign is its number of children plus one
+if it is the root. Hence a sign survives exactly at each
+even-degree vertex. In particular, under this specialization,
+\begin{equation}\label{eq:markov}
+ \mathcal U_D(\boldsymbol{\xi})=
+ -(1-z)\lambda^{|D|}
+ \mathbb E_D\!\prod_{\deg_D v\ \mathrm{even}}\sigma_v .
+\end{equation}
+
+Apply the same specialization to
+\(\sum_{k=1}^n x^k\lambda^{k-n}\partial_{\xi_k}\mathcal U_T\),
+with differentiation done before specialization. The derivative
+marks a component \(S\) of order \(k\) and removes its factor.
+For a specified nonempty connected set \(S\), all its internal
+edges must remain and all its boundary edges must be cut, so all
+other contributions are the ordinary cut polynomials of the
+components of \(T-S\). Each such component has a unique
+vertex \(v\) adjacent to \(S\): its degree parity is reversed
+relative to the original tree. Equation~\eqref{eq:markov} thus
+makes the marked polynomial \(J\) a sum with base weight
+\(x^{|S|}w^{|\partial S|}\), multiplied in each complement
+component by \(\mu^{-1}\) times the expectation of the product
+of the sign at \(v\) and the signs at original even-degree
+vertices in that component. Repeated signs cancel.
+
+If a complement component contains no original even-degree
+vertex, the multiplier is \(1\). If it contains one at distance
+\(j\) from \(v\), the multiplier is \(\mu(1+\delta z^j)\)
+by \(K^j\). If it contains both, and \(v\) has distance \(h-1\)
+from the path with projection at index \(i\), the multiplier is
+\[
+ \mu^2\bigl[1+\delta\{z^d+
+          z^{h-1}(z^i+z^{d-i}-2z^d)\}\bigr].
+\]
+To see this, condition on the sign \(\sigma\) at the projection.
+The three signs are conditionally independent on their three
+arms of lengths \(h-1,i,d-i\), a zero-length arm taking the
+fixed value \(\sigma\). The conditional means are
+\(\mu+z^j(\sigma-\mu)\) for those lengths \(j\).
+Expanding the product uses
+\(\mathbb E(\sigma-\mu)=0\),
+\(\mathbb E(\sigma-\mu)^2=1-\mu^2\), and
+\(\mathbb E(\sigma-\mu)^3=-2\mu(1-\mu^2)\).
+
+\subsection{Comparison at distance two}
+
+Define \(f_0=1\), and \(f_\ell=w\mu(1+\delta z^{\ell-1})\)
+for \(\ell\ge1\). A marked component meeting the path intersects
+it in an interval \([i,j]\) and contributes
+\(f_i f_{d-j}\prod_{k=i}^j S_k\) to \(J\). The factor \(w\)
+in \(f_\ell\) marks the cut path edge and the neighboring
+complement root is \(\ell-1\) edges from the missing end.
+A marked component off the path has a unique vertex closest
+to the path, at depth \(h\) in some station \(i\). One boundary
+edge outside its descendant subtree gives the extra factor \(w\).
+Combining that decomposition with the three-sign formula gives
+\begin{equation}\label{eq:off}
+ \begin{split}
+ J={}&\sum_{0\le i\le j\le d} f_i f_{d-j}\prod_{k=i}^j S_k\\
+ &+w\mu^2\Bigl[(1+\delta z^d)G_0+
+       \delta\sum_{i=0}^d(z^i+z^{d-i}-2z^d)D_i(z)\Bigr].
+ \end{split}
+\end{equation}
+It is convenient to take
+\[
+ \mathcal F=\frac{J-\mu^2N_0-\mu N_1}{1-\mu^2}.
+\]
+This is an integer polynomial in \(x,w,z\). In its path terms
+an interval containing both ends has multiplier \(1\);
+one containing just one end has multiplier
+\(-(1-z)z^{\ell-1}\), where \(\ell\) is the number of edges to
+the missing end. An interval containing neither end has
+multiplier
+\[
+ w^2(z^{i-1}+z^{d-j-1})+
+ ((1-z)^2-w^2)z^{i+d-j-2}.
+\]
+These follow by subtracting the respective ordinary terms
+and using \(w\mu\delta=-(1-z)(1-\mu^2)\).
+The terms off the path are
+\begin{equation}\label{eq:Foff}
+ wz^dG_0+w\sum_{i=0}^d(z^i+z^{d-i}-2z^d)D_i(z).
+\end{equation}
+The recovery is an identity in independent \(w,z\), since the
+change \(w=-(1-z)\mu\) is invertible over \(\mathbb Q(z)\).
+
+For \(d=2\), write \(M=A+B\), \(U_h=D_{0,h}+D_{2,h}\),
+\(V_h=D_{1,h}\), and \(U(z)=D_0(z)+D_2(z)\), \(V(z)=D_1(z)\).
+Then
+\begin{equation}\label{eq:N}
+ N_0=ABC+w^2C+wG_0,\qquad N_1=wM(1+C).
+\end{equation}
+Use \(\Delta\) for the difference between any two trees with
+the same \(X_T\), in the order unprimed minus primed. In
+\(\mathcal F\) the path terms for \(d=2\) are
+\[
+ ABC-(1-z)(MC+zM)+(w^2+(1-z)^2)C.
+\]
+Subtracting \(N_0\), using \(M(1+C)\) to eliminate \(MC\), and
+comparing the two trees gives the following identities after
+canceling \(1-z\):
+\begin{align}
+ \Delta\bigl(M(1+C)\bigr)&=0, \label{eq:K}\\
+ (1-z)\Delta(M+C)&=
+ w\Delta\bigl((1+z)G_0-(1+z)U(z)-2zV(z)\bigr). \label{eq:depth}
+\end{align}
+In particular,
+\begin{align}
+ \Delta(U_{h+1}+U_h+2V_h)&=0 \qquad (h\ge2),\label{eq:high}\\
+ \Delta(M+C)&=w\Delta V(-1). \label{eq:alternate}
+\end{align}
+The first is the coefficient of \(z^h\), the second is obtained
+at \(z=-1\) and canceling \(2\) over the integers.
+
+\begin{lemma}[Middle branch counts modulo two]\label{lem:parity}
+If \(p<q\), then every descendant-subtree order frequency in
+the middle station is determined modulo two.
+\end{lemma}
+
+\begin{proof}
+In \(\mathbb F_2[x,w]\) put \(d_1=[w]\Delta C\). A connected
+set containing the root with one boundary edge is the complement
+of a descendant subtree. With \(K_0=1+x^m\) and
+\(H_0=K_0+x^p+x^q\), equations \eqref{eq:alternate} and
+\eqref{eq:K} at \(w\)-degree one give
+\[
+ [w]\Delta M=d_1+x^m d_1(1/x),\qquad
+ H_0d_1=K_0x^m d_1(1/x).
+\]
+If \(d_1\ne0\), multiplying the second identity by its
+reciprocal under \(x\mapsto1/x\) yields
+\(H_0(x)H_0(1/x)=K_0(x)K_0(1/x)\).
+The largest exponent on the right is \(m\). If \(q>m\)
+the largest exponent on the left is \(q\); if \(q=m\)
+it is \(p\). If \(q<m\), expansion followed by cancellation
+of \(x^{-p-q}(x^p+x^q)\) would give
+\[
+ (1+x^m)(1+x^{p+q-m})+(x^p+x^q)=0.
+\]
+For \(p+q\ne m\) the lowest exponent occurs only once; when
+\(p+q=m\) the product is zero and \(x^p+x^q\ne0\).
+Thus \(d_1=0\). Its coefficients, reversing order within
+\(x^m\), are precisely the claimed frequency differences.
+\end{proof}
+
+\begin{corollary}[A depth statistic at arbitrary distance]\label{cor:long}
+For \(L\ge d+2\), the ordinary invariant gives the integer polynomial
+\[
+ \sum_{i=0}^d
+  \bigl(D_{i,L-i}+D_{i,L-d+i}-2D_{i,L-d}\bigr).
+\]
+Modulo two this is the sum of the depth-\(L\) descendant polynomials
+in the whole tree rooted first at one even-degree vertex and then
+at the other.
+\end{corollary}
+
+\begin{proof}
+Each interval multiplier in \(\mathcal F\) has \(z\)-degree
+at most \(d\). Thus \([z^{L-1}]\mathcal F/w\) is given by
+\eqref{eq:Foff} and equals the displayed polynomial. A vertex
+off the path at depth \(h\) in station \(i\) has distances
+\(h+i\) and \(h+d-i\) from the two ends. At the stated depth
+the orientations away from either end agree with the station
+orientation in its descendant subtree. Reducing the integer
+statistic modulo two gives the claimed combined sum, not a
+list of individual descendant polynomials.
+\end{proof}
+
+\section{A common end and a bisecting path edge}\label{sec:anchor}
+
+In this section, when comparing end stations, the labels \(A,B\)
+need not be ordered by size.
+
+\begin{lemma}[A common end station]\label{lem:anchor}
+Suppose two trees with the same ordinary invariant have their
+two even-degree vertices at distance two, and their end stations
+of order \(p\) agree as rooted trees under a matching of the
+stations by order. Unless they are isomorphic, \(q=p+m\),
+\(m\equiv2\pmod 4\), and their two even-degree vertices have
+equal degrees. In particular, a common larger end suffices
+without any restriction on the station orders.
+\end{lemma}
+
+\begin{proof}
+With notation \eqref{eq:PQ}, put \(\alpha=P_A\), \(\beta=Q_A\),
+\(\eta=u/v\), and \(\rho=uv\). In addition to \eqref{eq:odd},
+the ordinary same-state polynomial after the substitution
+of Section~\ref{sec:arithmetic} gives
+\[
+ E=\alpha P_B(P_C+\rho Q_C)+
+       \eta\beta Q_B(\rho P_C+Q_C).
+\]
+For example, the unselected ends and selected middle root give
+two boundary edges, hence \(v^2Q_C/y=\rho Q_C\); with all
+three roots selected the three factors \(1/y\) from the root
+polynomials and the two factors \(y\) from path edges give
+\(\eta=1/y\). The other two assignments give the displayed
+expression. Direct multiplication now gives
+\begin{equation}\label{eq:anchor}
+ \begin{split}
+ (\alpha^2+\eta\beta^2)E-(1+\rho)\eta\alpha\beta W&=L_B L_C,\\
+ L_B&=\alpha P_B-\eta\beta Q_B,\\
+ L_C&=\alpha^2(P_C+\rho Q_C)-\eta\beta^2(\rho P_C+Q_C).
+ \end{split}
+\end{equation}
+Work in \(\mathbb Q[\eta,v,t]\) with \(u=\eta v\).
+The two factors have \(t\)-constant term \(1\), top term
+of coefficient \(-\eta\), and \(t\)-degrees \(p+q\) and
+\(2p+m\). At \(v=0\) they become \(1-\eta t^{p+q}\) and
+\(1-\eta t^{2p+m}\). Each specialization is primitive and
+linear in \(\eta\), hence irreducible. As \(t\)-degree is
+preserved, any factorization before specialization would have
+a \(t\)-constant factor dividing \(1\). Thus each factor is
+irreducible. The common end makes the left side of
+\eqref{eq:anchor} agree for the two trees. The ordered factors
+either agree correspondingly or are exchanged, with normalization
+by their constant terms.
+
+If \(L_C=L_{C'}\), this equality gives
+\[
+ (\alpha^2-u^2\beta^2)\Delta P_C=
+ \bigl((u/v)\beta^2-uv\alpha^2\bigr)\Delta Q_C.
+\]
+At \(u=0\), \(P_C=1\), \(Q_C=S_C(t,v)\), and the coefficient
+of \(u\) in \(P_C\) is \(V(1)\) at \(x=t,w=v\):
+one entrance from a parent means one connected selected set
+not containing the root, identified by its closest vertex to
+the root, without counting the entrance edge in its subtree
+polynomial. Taking this coefficient gives
+\[
+ w\Delta V(1)=(A^2-w^2)\Delta C.
+\]
+Over \(\mathbb F_2\), \eqref{eq:alternate} uses the same
+\(V(1)=V(-1)\), so \(\Delta B=(1+A^2+w^2)\Delta C\).
+Since \eqref{eq:K} also gives
+\((1+C')\Delta B=(A+B)\Delta C\) in this field, elimination
+forces \(\Delta C=0\): its multiplier has \(x\)-constant term
+\(1+w^2\ne0\). Then \(\Delta B=0\) modulo two, and
+\eqref{eq:root} gives rooted isomorphisms of the stations.
+
+For a nonisomorphic competitor, therefore, the factor matching
+must exchange two \emph{distinct} factors. Degree comparison
+gives \(q=p+m\). For a station \(R\), let \(f_R(t)\) be the
+sum of \(t^j\) over all descendant subtrees of order \(j\),
+with multiplicity. Reducing modulo \(v^2\) gives
+\[
+ P_R=1+\eta v f_R(t),\qquad
+ Q_R=t^{|R|}(1+v f_R(1/t))\pmod{v^2}.
+\]
+Indeed, a single transition selects one side of its edge.
+The linear coefficient in \(v\) of \(L_B=L_{C'}\) now gives
+\begin{equation}\label{eq:reciprocal}
+ f_B-f_A-f_{C'}=t^{p+q}(f_B-f_A-f_{C'})(1/t).
+\end{equation}
+The coefficients on the left sum to
+\((q-1)-(p-1)-(m-1)=1\). All descendant orders in a station
+are odd: a cut internal to the station separates sides
+whose station degree sums are odd, and all station degrees
+are odd. In the reciprocal polynomial, terms off the
+central exponent occur in equal pairs. The central exponent
+\((p+q)/2=p+m/2\) must therefore be odd, giving \(m\equiv2\pmod4\).
+
+Finally, on \(\rho=uv=1\) a transition contributes \(v^{i-j}\)
+from state \(i\) to state \(j\). Hence
+\(Q_R/P_R=t v^{b_R}\) for \(b_R\) the number of children of
+the station root (the other vertex factors are the same
+for both root states). The exchanged equality becomes
+\[
+ P_A P_B(1-t^2v^{b_A+b_B-2})=
+ P_A^2P_{C'}(1+t v^{b_{C'}})(1-t^2v^{2b_A-2}).
+\]
+For any fixed real \(v>1\), each other factor is strictly
+positive on \(t>0\), since the subset weights are positive.
+The unique positive roots of the two binomials must coincide,
+giving \(b_B=b_A\). The degrees in the whole tree add one
+on both ends, so they are equal. The same applies to the
+primed tree by the exchanged equality in the other direction.
+\end{proof}
+
+\begin{lemma}[The small end of a bisecting path]\label{lem:small}
+If \(q=p+m\) with \(p<q\), any tree with the same ordinary
+invariant has the same rooted small end \(A\).
+\end{lemma}
+
+\begin{proof}
+Use \(K_*=M(1+C)\), which is common by \eqref{eq:K}. If
+\(C=C'\), Lemma~\ref{lem:norm} applies, so suppose
+\(\Delta C\ne0\). By \eqref{eq:N},
+\(\deg_x\Delta(ABC)\le q-1\), since every term of \(G_0\)
+comes from a proper descendant subtree. Also
+\begin{equation}\label{eq:ABC}
+ ABC=AK_*-AM-A^2 C.
+\end{equation}
+If \(p\le m\) and \(\Delta A\ne0\), the contribution
+\(\Delta A\,K_*\) has degree at least \(1+q+m\), whereas the
+other two differences have degree at most \(p+q\).
+This contradicts \(\deg_x\Delta(ABC)\le q-1\). If \(p>m\),
+then \((1+C')\Delta M=-M\Delta C\) implies
+\(\deg_x\Delta M=p+\deg_x\Delta C\ge p+1\).
+But \eqref{eq:alternate} forces \(\deg_x\Delta M\le m-1\):
+both \(\Delta C\) and \(w\Delta V(-1)\) have degree at most
+\(m-1\). This contradiction ends the case \(p>m\).
+\end{proof}
+
+\begin{proposition}[A distinguished order in the bisection case]
+\label{prop:cross}
+Suppose \(q=p+m\) and two nonisomorphic trees have the same
+ordinary invariant. The factors in \eqref{eq:anchor}, formed
+using their common small end, are distinct and exchanged.
+In each tree there is exactly one edge with smaller side of
+order \(j_*=p+m/2\). The two edges so specified belong to the
+same station in the two trees and cut off a descendant subtree
+at the same depth.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{lem:small} and \ref{lem:anchor} give the
+exchange and \(m\equiv2\pmod4\). In \eqref{eq:reciprocal}
+the coefficient at \(j_*\) is odd. There is no \(A\) term at
+this order, and \(j_*>q/2\) and \(j_*>m/2\). Equal-order
+descendant subtrees are disjoint, since any strict containment
+would decrease the order. Thus each of \(B,C'\) has at most
+one such subtree; exactly one of them has one. By
+Lemma~\ref{lem:parity} the middle count agrees modulo two,
+and hence in integers here. Thus each of \(B,C\) contains
+the same number of such subtrees as its primed counterpart,
+by applying the exchange also in the other direction. There is
+exactly one in the two stations of each tree. Each station
+descendant subtree is the smaller cut side since its order is
+less than \(q=n/2\); path cuts have even sides whereas \(j_*\)
+is odd.
+
+For the depth statement, let \(u_h,v_h\) be the differences in
+the numbers of subtrees of order \(j_*\) at depth \(h\) in
+\(B,C\), respectively. From \eqref{eq:high} at \(w=0\),
+we have \(u_{h+1}+u_h+2v_h=0\) for \(h\ge2\).
+If the subtrees are in \(B\), then \(v_h=0\) and
+descending induction from the largest depth gives \(u_h=0\)
+for \(h\ge2\). If they are in \(C\), then \(u_h=0\) and
+the equation gives \(v_h=0\) there. In either case equality
+of the total counts supplies equality also at depth one.
+\end{proof}
+
+\section{Divisors and integer frequency recovery}\label{sec:counts}
+
+Assume that the two trees compared are not isomorphic but
+have the same ordinary invariant. We order \(p\le q\) again,
+and abbreviate \(D=C-C'\), \(h=q-p\). By
+Lemma~\ref{lem:norm}, \(D\ne0\); by
+Lemma~\ref{lem:arithmetic}, \(p<q\), the two integers
+\(m,h\) have the same \(2\)-adic valuation, and
+\(g=\gcd(m,h)\) is not a power of two. Put
+\(\epsilon=2^{v_2(m)}\).
+
+\begin{lemma}[A divisor and a degree bound]\label{lem:divisor}
+Let \(R\) be the monic gcd of \(M,1+C'\) in
+\(\mathbb Q[w][x]\), of degree \(r_0\), and let
+\(L_*=(1+C')/R\). With \(k=m-\deg_xD\), one has
+\begin{equation}\label{eq:bound}
+ L_*\mid D,\quad
+ 1\le k\le r_0-3\le g-\epsilon-3,\quad
+ \deg_x\Delta M=q-k,\quad h\le m.
+\end{equation}
+If \(h=m\), then \(p<k\).
+\end{lemma}
+
+\begin{proof}
+Both inputs to the gcd are monic in \(x\), so we can normalize
+it to be monic. Equation \eqref{eq:K} gives
+\((1+C')\Delta M=-MD\) and thus \(L_*\mid D\).
+At \(w=0\), \(R\) retains its degree and divides
+\(\gcd(x^p+x^q,1+x^m)=1+x^g\), as in
+Lemma~\ref{lem:arithmetic}. Its \(x\)-constant term divides
+\(1\), and is \(1\) because a rational monic factor of
+\(1+x^g\) is a product of cyclotomic factors of index
+greater than one, each of constant term \(1\).
+
+In each station the root has an odd number of children and
+all other vertices have even numbers of children.
+On the two lines \(w=\pm1-x\), recursion \eqref{eq:root}
+makes each true descendant polynomial equal to \(x\), by
+induction; the station polynomial itself is \(\pm x\).
+On each line \(R\) divides both \(\pm2x\) and \(1\pm x\),
+so its constant normalization forces it to be \(1\).
+In particular \(R(1,0)=1\). The irreducible polynomial
+\(1+x^\epsilon\) cannot divide \(R(x,0)\): all factors of
+the monic integral polynomial \(1+x^g\) that are monic over
+\(\mathbb Q\) are integral, and that factor has value \(2\)
+at \(x=1\). Thus \(r_0\le g-\epsilon\).
+
+Since \(D\) vanishes on both lines and at \(x=0\), it is
+divisible by \(x((x+w)^2-1)\). None of these three prime
+factors divides \(L_*\), whose specializations are \(1\pm x\)
+on the two lines and \(1\) at \(x=0\). It follows that
+\[
+ D=L_* x((x+w)^2-1)J_*
+\]
+for a nonzero polynomial \(J_*\). Degree comparison gives
+\(k\le r_0-3\), and \(k\ge1\) by monicity of \(C,C'\).
+The identity with \(M\) then gives \(\deg_x\Delta M=q-k\).
+Equation \eqref{eq:alternate} gives \(q-k\le m-1\), as its
+right side and \(D\) both have degree at most \(m-1\).
+If \(h>m\), then \(m,h\) are different odd multiples of
+\(g\), so \(q=p+h\ge p+m+2g\), contradicting \(k<g\).
+If \(h=m\), the same bound \(q-k\le m-1\) gives \(p<k\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}]
+An isomorphic competitor gives identical frequencies in all
+stations, since the orders of the ends differ. Otherwise
+put \(d_1=[w]D\) now over the integers.
+Lemma~\ref{lem:parity} gives that its coefficients are even.
+For a branch order \(j>m/2\), each middle station has at most
+one subtree of that order, since equal-order subtrees are
+disjoint. The corresponding differences are therefore zero
+in integers. The exponent in \(d_1\) of a branch order \(j\)
+is \(m-j\). Hence if \(d_1\ne0\), its order at \(x=0\)
+is at least \(m/2\).
+
+If \(h<m\), then \(m/g\) is odd and at least \(3\).
+By Lemma~\ref{lem:divisor}, \(L_*(x,0)\) divides \(d_1\):
+in \(D=L_* (D/L_*)\), the second factor vanishes at \(w=0\)
+since \(D(x,0)=0\) and \(L_*(x,0)\ne0\).
+The divisor has constant term \(1\) and degree \(m-r_0\).
+Thus a nonzero quotient has order at least \(m/2\) and
+degree at most \(r_0-1\), impossible since \(r_0\le g-\epsilon\).
+
+If \(h=m\), Lemma~\ref{lem:small} gives a common small end.
+Over \(\mathbb F_2\), \eqref{eq:high} forces
+\(\Delta U_\ell(x,0)=0\) for every \(\ell\ge2\), by descending
+induction. Only the larger end contributes to this difference.
+For any order \(j>q/2\), each tree has at most one such
+subtree in \(B\); the coefficient of \(x^j\) is therefore
+zero over the integers at each of those depths. By
+\eqref{eq:high}, the middle coefficients
+\([x^j]\Delta V_\ell(x,0)\) are then zero at every
+\(\ell\ge2\). The total middle count at \(j\) agrees since
+\(j>m/2\), so the depth-one coefficient also agrees.
+Consequently \(\deg_x\Delta V(-1)|_{w=0}\le q/2\).
+At \(w\)-degree one, \eqref{eq:K} gives
+\([w]\Delta M=-x^p d_1\), since \(x^q=x^p x^m\).
+Equation \eqref{eq:alternate} gives
+\((1-x^p)d_1=\Delta V(-1)|_{w=0}\).
+If \(d_1\ne0\), the left side has degree at least
+\(p+m/2>q/2\), a contradiction.
+
+Thus \(d_1=0\), and \eqref{eq:K} implies
+\([w]\Delta M=0\). Put \(a_1=[w]\Delta A=-[w]\Delta B\).
+Taking the first \(w\)-coefficient of \(N_0\) in
+\eqref{eq:N} gives
+\[
+ x^{m+p}(x^h-1)a_1(x)+(x^p-x^q)a_1(1/x)=0.
+\]
+Here the \(G_0\) coefficients at \(w=0\) count descendants
+by order, whereas a one-boundary coefficient of a station
+counts their complements. Canceling \(x^p(x^h-1)\) gives
+\(x^m a_1(x)=a_1(1/x)\); the two sides have disjoint
+exponent ranges because \(a_1\) has only positive powers.
+Hence \(a_1=0\), giving all three integer tables.
+\end{proof}
+
+\begin{example}
+The frequency table alone is not a complete invariant of a
+station. Hang a leaf and two nine-vertex branches at a root.
+In the first station the two branches have, at their roots,
+eight leaves, and two leaves together with two three-vertex
+rooted stars, respectively. In the second station each of
+the two branches has five leaves and one three-vertex rooted
+star at its root. The three-vertex stars are rooted at their
+centers. Both stations have only odd degrees and have two
+descendant subtrees of order nine, two of order three, and
+fifteen of order one, but are not rooted-isomorphic. This is
+not a pair with the same ordinary chromatic symmetric function:
+the first station has a degree-nine vertex and the second does
+not, so their ordinary functions already differ on degrees.
+\end{example}
+
+\section{Eliminating every nonbisecting competitor}\label{sec:nonbalanced}
+
+Suppose \(q\ne p+m\) and there is a nonisomorphic competitor.
+All degrees in this section are in \(x\) unless otherwise
+specified; the zero polynomial has degree \(-\infty\).
+Continue to use the notation of Lemma~\ref{lem:divisor}.
+In particular \(h<m\), \(m-h\ge2g\), and \(k<g\).
+
+\subsection{The two end differences and a largest branch}
+
+Lemma~\ref{lem:anchor} implies that \(\Delta A\ne0\).
+With \(K_*=M(1+C)\), \eqref{eq:ABC} gives
+\begin{equation}\label{eq:ABdiff}
+ \Delta(ABC)=
+ \Delta A\,[K_*-M-(A+A')C]-A'\Delta M-(A')^2D.
+\end{equation}
+The bracket is monic of degree \(q+m\); the last two terms
+have degrees \(p+q-k\) and \(2p+m-k\) respectively, the
+latter being greater since \(h<m\).
+From \eqref{eq:depth} at \(z=0\) and \eqref{eq:N}, one also has
+\[
+ \Delta(ABC)=-(1+w^2)D-\Delta M-w\Delta U_1.
+\]
+Its degree is at most \(\max(m-k,q-1)\), strictly less than
+\(2p+m-k\), using \(m-h\ge2g>k\). Thus the first term
+of \eqref{eq:ABdiff} must cancel the top term of the last.
+The resulting degree relations are
+\begin{equation}\label{eq:enddiff}
+ \deg\Delta A=p-h-k,\qquad p>h+k,\qquad
+ \deg\Delta B=q-k .
+\end{equation}
+The strict inequality follows from the absence of any
+\(x\)-constant term in \(\Delta A\); the last relation then
+uses \(\deg\Delta M=q-k\).
+
+Let \(t_C\) be the largest order of a direct branch of \(C\).
+It is the maximum order among all its descendant subtrees,
+so is common by Theorem~\ref{thm:counts}. If \(q\ne m\),
+\eqref{eq:alternate} gives
+\begin{equation}\label{eq:largest}
+ t_C\ \ge\ \deg \Delta(M+C)=\max(q,m)-k.
+\end{equation}
+The unequal degrees \(q-k,m-k\) cannot cancel; every term
+of \(V(-1)\) has order at most \(t_C\).
+More generally, if the direct branches of \(C,C'\) have
+common rooted branches of total order \(b_c\), counted with
+the lesser multiplicities, then \(b_c+k+3\le r_0\).
+Indeed the product of their factors \(w+S_R\) in
+\eqref{eq:root} divides \(C,C'\), hence \(D\), and is
+coprime to \(1+C'\). It is also coprime to
+\(x((x+w)^2-1)\) since on the two lines \(w=\pm1-x\)
+each factor is the constant \(\pm1\) and at \(x=0\)
+each factor is \(w\). It therefore divides \(J_*\) in the
+proof of Lemma~\ref{lem:divisor}. This bound measures common
+whole direct branches, not the number of vertices moved
+within an altered branch.
+
+\begin{lemma}[Reading the top of the largest branch]\label{lem:largest}
+Suppose a vertex of a tree of order \(n\) is the attachment
+vertex of a unique largest direct branch \(Y\) of order \(t\).
+Given \(t\), the ordinary invariant determines all the coefficients
+\([x^{t-j}]S_Y(x,w)\) for \(0\le j\le k<t\) if \(2t+k<n\).
+\end{lemma}
+
+\begin{proof}
+For a rooted tree \(R\) let \(\mathcal P_R\) be its cut polynomial
+with the root component's factor omitted in every monomial.
+Use weight \(i\) for \(\xi_i\), and set
+\(\mathcal H_R=\mathcal P_R+\mathcal U_R\).
+When the entire tree \(T\) is rooted at the attachment vertex,
+\(\mathcal P_T=\prod_R\mathcal H_R\) over its direct branches,
+according to retention or deletion of the attachment edge.
+For \(j\le t+k\), a component of order \(n-j>t\) must contain
+that root, and consequently occurs only once in any cut.
+Thus the weight-\(j\) part of \(\mathcal P_T\) is
+\(\partial_{\xi_{n-j}}\mathcal U_T\).
+Only the unique whole branch \(Y\) can give a component of
+order \(t\) off the root. In the product for \(\mathcal P_T\),
+\(\partial_{\xi_t}\mathcal H_Y=1\), and the other factors do
+not involve \(\xi_t\). Thus in formal series by weight,
+\[
+ \frac{\partial_{\xi_t}\mathcal P_T}{\mathcal P_T}
+       =\frac1{\mathcal H_Y}.
+\]
+The left side is known through weight \(k\); the denominator
+has constant term \(1\). Inverting and using \(k<t\)
+gives \(\mathcal P_Y\) through weight \(k\), since
+\(\mathcal U_Y\) is homogeneous of weight \(t\).
+In its weight-\(j\) part set \(\xi_i=w(1-w)^{i-1}\).
+The root component then has order \(t-j\); for each connected
+component of its complement all cuts within it sum to \(w\),
+by the binomial identity on its edges. This gives exactly
+\([x^{t-j}]S_Y\). This is an application of existing
+largest-branch extraction. For large-root-component and
+known-branch extraction, see \cite[\S\S1, 4, and~5]{ancestor};
+its \S5 points to the unique-maximum case in
+\cite[\S\S2 and~4, equations (3) and~(6)]{uniquemaximum}.
+For a strict centroid with a unique largest branch, the latter
+extracts through weight \(n-2t\). Davis
+\cite[\emph{One largest branch}]{davis} obtains the cutoff
+\(\min(t-1,n-t-c-1)\), where \(c<t\) is the maximum order
+of a direct branch on the two sides rooted at the cut endpoints.
+Both bounds include the truncation \(k<t\), \(2t+k<n\)
+used here. The derivation above is included for completeness.
+\end{proof}
+
+Root the full tree at the root of \(C\). Its largest direct
+branch has order \(t=\max(q,t_C)\). If \(t=q\), then \(B\)
+is the unique maximum because \(p<q\) and \(t_C\) is odd
+whereas \(q\) is even. The relation \(n-2q=m-h\ge2g>k\),
+with \(k<q\) by \eqref{eq:enddiff}, allows
+Lemma~\ref{lem:largest} to contradict \(\deg\Delta B=q-k\).
+Thus \(t=t_C>q\) and \(m>q\). By \eqref{eq:largest},
+\(t\ge m-k>2m/3\), since \(g\le m/3\). The \(t\)-vertex
+branch is unique in each tree; write its rooted polynomials
+as \(Y,Y'\), and put \(\ell=m-t\), so \(1\le\ell\le k\).
+
+If \(2t+k<n\), the same lemma gives
+\(\deg(Y-Y')<t-k\); here \(k<t\) since \(t>q>k\).
+Writing \(C=x(w+Y)F\) and \(C'=x(w+Y')F'\), the two
+polynomials \(F,F'\) are monic of degree \(\ell-1\).
+The identity
+\[
+ D=x(w+Y)(F-F')+xF'(Y-Y')
+\]
+has second term of degree less than \(m-k\). If \(F-F'\)
+is nonzero, the first term has degree at least \(t+1>m-k\);
+if it is zero the entire right side has degree less than \(m-k\).
+Neither gives \(\deg D=m-k\). We have therefore forced
+\begin{equation}\label{eq:nearhalf}
+ p+q+2\ell\le m+k.
+\end{equation}
+This deduction neither assumes that the root of \(C\) is a
+centroid nor rules out a bisection elsewhere in the tree.
+
+\subsection{Depth and simultaneous elimination}
+
+From \eqref{eq:high}, \(\deg\Delta V_j\le q-1\) for \(j\ge2\),
+because \(U_j,U_{j+1}\) count only proper descendants of
+the end stations. The branches other than \(Y\) or \(Y'\)
+at depth one have total order \(\ell-1<q\). Consequently
+in degrees \(q\) and higher the entire contribution to
+\(\Delta V(-1)\) is from \(Y-Y'\). By
+\eqref{eq:enddiff} and \eqref{eq:nearhalf},
+\(m-k\ge p+q+2\ell-2k>q\). Thus \eqref{eq:alternate}
+also shows \(\deg(Y-Y')=m-k\). As an intermediate
+consequence, \(D=xF(Y-Y')+x(w+Y')(F-F')\) implies
+\(\deg(F-F')=2\ell-k-1\), since the first term has
+degree \(\ell+m-k>m-k\) and its top term must cancel.
+Hence \(2\ell\ge k+1\), so \eqref{eq:nearhalf} denies a
+competitor whenever \(m\le p+q\).
+
+To exclude even the case \(m>p+q\), put \(P=xF\), \(Q=xF'\),
+and \(H=D-w(Y-Y')\). These \(P,Q\) are monic of degree
+\(\ell\). Equation \eqref{eq:alternate} rewrites \(H\) as
+\[
+ H=w\bigl(\Delta V(-1)-(Y-Y')\bigr)-\Delta M,
+\]
+so \(\deg H\le q-1\) by the high-degree comparison.
+The inequalities \(p>h+k\) and \eqref{eq:nearhalf} give
+\(m>q+2\ell+h\ge q+2\ell+g\).
+By Lemma~\ref{lem:divisor}, \(L_*\) divides \(D\) and \(1+C'\),
+and has degree \(m-r_0\ge m-g\). In the polynomial ring,
+without dividing modulo \(L_*\), compute
+\[
+ PQH=PQD-w(QC-PC')\equiv w(Q-P)\pmod{L_*}.
+\]
+Indeed \(P(w+Y)=C\), \(Q(w+Y')=C'\), and
+\(C\equiv C'\equiv-1\pmod{L_*}\).
+Both sides have degree less than \(m-g\), since
+\(\deg PQH\le 2\ell+q-1\) and \(\deg(Q-P)\le\ell-1\).
+The congruence is equality. If \(H\ne0\) its left side has
+degree at least \(2\ell\), impossible. Then \(H=0\), \(P=Q\),
+and \(D=P(Y-Y')=w(Y-Y')\). Since \(P-w\ne0\), this forces
+\(D=0\), a contradiction. This proves
+Theorem~\ref{thm:main}(1).
+
+\section{The bisecting case with few nonleaf branches}\label{sec:balanced}
+
+\begin{proposition}[A necessary condition on direct branches]
+\label{prop:matching}
+Suppose \(q=p+m\) and a nonisomorphic tree has the same
+ordinary invariant. Put \(d_0=\ord_x(C-C')\), where the
+order of the zero polynomial is \(+\infty\). In every
+bijection between the direct branches of \(B,B'\), at least
+two paired rooted polynomials differ in a coefficient of
+degree strictly less than \(d_0\).
+\end{proposition}
+
+\begin{proof}
+The small station agrees by Lemma~\ref{lem:small}. Both
+end roots have the same number \(b\) of children by
+Lemma~\ref{lem:anchor}, also common across the two trees.
+Put \(D=C-C'\ne0\) and \(\mathcal S=(A+B)/(1+C')\) in
+formal series in \(x\). Equations \eqref{eq:K} and
+\eqref{eq:depth} at \(z=0\), using \eqref{eq:N}, give
+\begin{equation}\label{eq:direct}
+ \Delta B=-\mathcal S D,\qquad
+ w\Delta U_1=(A-1)\Delta B+(A^2-1-w^2)D .
+\end{equation}
+For the second equality, the first difference identity also
+gives \(\Delta(BC)=-\Delta B-A D\) by the common small
+end, and \(\Delta(ABC)+(1+w^2)D+\Delta M+w\Delta U_1=0\).
+Thus \(\Delta U_1\) here is precisely the difference of the
+sums of all direct branch polynomials at the larger end.
+Since \(\mathcal S=2xw^b+O(x^2)\), if
+\(D_0=[x^{d_0}]D\ne0\), then
+\[
+ [x^{d_0}]w\Delta U_1=-(1+w^2)D_0,\qquad
+ [x^{d_0+1}]\Delta B=-2w^bD_0.
+\]
+If all elementary symmetric polynomials of degree at least
+two in the direct branch polynomials agreed at degree
+\(d_0\) in \(x\), the second coefficient by \eqref{eq:root}
+would be \(w^{b-1}[x^{d_0}]\Delta U_1\). But multiplying
+this equality by \(w\) would imply
+\((1-w^2)w^{b-1}D_0=0\), impossible. In particular \(d_0\ge2\),
+because every product of at least two branch polynomials is
+divisible by \(x^2\).
+
+In any matching of the branches, if there is exactly one
+paired difference before \(d_0\), it cannot cancel in the
+sum, whose order is \(d_0\) by \eqref{eq:direct}. If there
+is no such pair, each product difference involving at least
+two matched factors has order at least \(d_0+1\), because
+the other factors are divisible by \(x\). This contradicts
+the elementary symmetric coefficient condition just proved.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+In the bisection case a nonisomorphic competitor would
+have the same \(b\) at both ends of both trees. If either
+even-degree vertex has degree two then \(b=1\), inconsistent
+with Proposition~\ref{prop:matching}.
+More generally, \(\Delta U_1\) has order \(d_0\ge2\), so
+the two sums of direct branch polynomials at the larger end
+have identical \(x\)-coefficients. Each direct branch contributes
+\(w^j\) to this coefficient, where \(j\) is the number of
+children of its own root. In particular, the constant term
+in \(w\) gives the number of direct leaves. If all but at most
+one direct branch of \(B\) is a leaf, one can match these
+leaves exactly in \(B'\) and have at most one remaining pair.
+Again this contradicts Proposition~\ref{prop:matching}.
+\end{proof}
+
+The remaining bisection case allows at least two nonleaf
+direct branches at the large end, equal even degrees at
+least four, and only the distinct-factor exchange of
+Proposition~\ref{prop:cross}, with its specified order and
+depth. These are necessary restrictions on a hypothetical
+competitor, not examples of equal ordinary invariants.
+One other sufficient condition, not an extraction result,
+illustrates the remaining issue. If the ordinary invariant
+determined the unrooted connected-set polynomial
+\(I_C=C+wV(1)\) of the middle station modulo two, then
+\eqref{eq:alternate} would give \(\Delta M=0\) modulo two.
+By \eqref{eq:K}, \(M\Delta C=0\) modulo two; here
+\(M(x,0)=x^p+x^q\ne0\) for \(p<q\).
+The rooted factorization and Lemma~\ref{lem:norm} would
+finish the reconstruction. The depth equations alone are
+not asserted to determine \(I_C\).
+
+\section{Relation to earlier results}
+
+\paragraph{Rooted and marked methods.}
+Law \cite[\S4.3.1, Theorem~4.8 and Lemma~4.9, pp.~94--95]{law}
+proves rooted Ising completeness and irreducibility; the
+reciprocal identity by complementation appears on p.~78 of
+the same work. Tang
+\cite[Lemma~5.6 and proof of Theorem~5.7, pp.~89--91]{tang}
+uses analogous reciprocal factors and a leading- and
+constant-coefficient pairing at a specific specialization.
+Burghart's rooted connected-set invariant \cite{burghart}
+yields the rooted recursion used here; its use over
+\(\mathbb F_2\) above is explicit. Tang
+\cite[Theorems~5.7, 5.22, 5.34, and~5.37]{tang}
+studies rooted ratios, path transfer, and ordered
+two-terminal invariants. Our transfer argument separates the
+ends from two sums indexed by equal and unequal states and
+does not assume an ordered two-terminal invariant. The
+ordinary derivative in Section~\ref{sec:depth} is related to
+the marked-component statistics in Wang, Yu, and Zhang
+\cite[Lemma~2.1 in the arXiv version]{wyz}; the use here is
+the specialization by the original even-degree vertices and
+the ensuing depth identities. The general subset statistics
+of \cite{degseq,liutang}, the single-root factorizations,
+and the transfer framework are prior tools.
+
+\paragraph{Known structural cases.}
+The two-branch-vertex theorem of Wang, Yu, and Zhang
+\cite[Theorem~1.2 in the arXiv version]{wyz} limits the
+number of vertices of degree at least three, not the number of
+even-degree vertices. So do the three- and four-branch-vertex
+theorems \cite{threebranch,fourbranch}. Their instances inside
+our classes are already covered. The proper-tree and skeleton
+weight assumptions in Zeng and Awan
+\cite[Theorem~1.1]{zeng}\cite[Theorem~1]{awan}
+are not implied by the parity condition here.
+Davis's centroid criteria \cite[conditions (1)--(3)]{davis}
+already cover the all-leaf large end of
+Theorem~\ref{thm:main}(2). The extra branch allowed by that
+theorem need not have bounded depth. Davis's two-arm separation
+requires \(2L+\ell\le n\) in its arm notation \cite{arms};
+the rejoining criterion uses a common deletion forest
+\cite{rejoining}. Neither is an assumption of
+Theorem~\ref{thm:main}. Where the common end in
+Lemma~\ref{lem:anchor} is a known maximum branch at a
+centroid, known-branch extraction such as
+\cite[\S4]{ancestor} can already apply; the lemma does not
+require a common end to be a maximum branch at a centroid.
+Atwell's v0.5 abstract \cite{atwell} describes a sufficient
+condition with maximum branch order \(b\) and multiplicity \(k\),
+\(2b<n\) and \(2k\ge b\), and the first \(k-1\) moments of the
+maximum-branch one-cut spectra. Our comparison is to the
+abstract only. Those restrictions and moments are not an
+unconditional recovery of three separate frequency tables,
+and the strict size inequality does not hold at the
+large-end bisection considered here.
+
+\paragraph{Earlier results of this project.}
+The star-cut theorem \cite[Theorem~1]{starcuts} already
+identifies three-station paths when a common order threshold
+separates the stations from all their direct branches at the
+roots. Its criteria for tied largest branches remain separate.
+The unequal-large-branch work \cite{unequal} uses one- and
+two-cut frequencies and size or capacity conditions at a
+most balanced edge. Where those conditions already give the
+required nested counts, they can cover individual cases of
+the reconstruction and some of the more specific readings
+above; the two-cut criterion is not used to mark the
+bisecting path edge here. The contraction-sum paper
+\cite{contraction} gives structural criteria from joint
+two-component counts and extracts those counts from a
+different input, the sum over ordinary unmarked edge
+contractions, under an order bound. The present results use
+the full ordinary invariant and do not reconstruct from
+that contraction sum.
+
+The visible-core paper \cite{visible} gives sufficient
+conditions on the visibility of boundary pieces, repeated
+interfaces, and sparse leaf-count exceptions on a skeleton.
+The station-path paper \cite{stationpaths} uses equal orders
+with specified numbers of stations, a common scale, or
+conditions on end orders. The intrinsic path here is supplied
+by degree parity instead. In the shared examples the previous
+criteria may already reconstruct the tree, but none of their
+general statements is replaced. In particular
+Corollary~\ref{cor:comb} does not require its end stations to
+obey an order scale or to have visible labels. Conversely it
+does not settle paths with an arbitrary unknown internal
+sequence. The results here do not decide all trees with two
+even-degree vertices at distance two, all trees with exactly
+two even-degree vertices, or Stanley's question in general.
+The comparisons do not assert priority over unexamined
+versions or unpublished work.
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and takes responsibility for the
+mathematical claims and sources. OpenAI Codex assisted with
+symbolic exploration, proof review, and manuscript drafting and
+revision. The results follow from the general arguments above;
+no finite enumeration is used in place of a general proof.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic
+polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{degseq}
+J. Aliste-Prieto, J.~L. Martin, J.~D. Wagner, and J. Zamora,
+\emph{Chromatic symmetric functions and polynomial invariants of trees},
+\href{https://arxiv.org/abs/2402.10333v2}{arXiv:2402.10333v2}, 2024.
+
+\bibitem{liutang}
+R.~I. Liu and M. Tang, \emph{Generalized degree polynomials of trees},
+\href{https://arxiv.org/abs/2411.18972v2}{arXiv:2411.18972v2}, 2026.
+
+\bibitem{burghart}
+F. Burghart,
+\emph{Polynomial invariants for rooted trees related to their random destruction},
+\href{https://arxiv.org/abs/2302.08394v3}{arXiv:2302.08394v3}, 2024.
+
+\bibitem{law}
+Hiu-Fai Law,
+\emph{Trees and graphs: congestion, polynomials and reconstruction},
+DPhil thesis, University of Oxford, 2011.
+\href{https://doi.org/10.5287/ora-xq7ybbmz9}{doi:10.5287/ora-xq7ybbmz9}.
+
+\bibitem{ancestor}
+AnctyEnly453, \emph{Ancestor-count extraction and largest-branch
+certification in the triple-largest-branch range}
+(in Chinese, translated title),
+\emph{tree-csf-research}, revision \texttt{10594c6}, 2026.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_centroid_ancestor_extraction.md}{Research note}.
+
+\bibitem{uniquemaximum}
+AnctyEnly453, \emph{The unique largest centroid branch:
+quotient extraction and full rooted recovery}
+(in Chinese, translated title),
+\emph{tree-csf-research}, revision \texttt{10594c6}, 2026.
+\href{https://github.com/AnctyEnly453/tree-csf-research/blob/10594c6942ceac9dd95c1ae29ecf67719c67505f/general_unique_maximum_branch.md}{Research note}.
+
+\bibitem{tang}
+M. Tang, \emph{On the chromatic symmetric functions of trees},
+Ph.D. thesis, University of Washington, 2026.
+\href{https://hdl.handle.net/1773/57462}{hdl:1773/57462}.
+
+\bibitem{wyz}
+Y. Wang, X. Yu, and X.-D. Zhang,
+\emph{A class of trees determined by their chromatic symmetric functions},
+Discrete Math. \textbf{347} (2024), 114096.
+\href{https://arxiv.org/abs/2308.03980v3}{arXiv:2308.03980v3}.
+
+\bibitem{threebranch}
+Carptopus, \emph{Trees with three branch vertices are determined by
+their chromatic symmetric functions}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{fourbranch}
+Carptopus, \emph{Trees with four branch vertices are determined by
+their chromatic symmetric functions}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25411511}{doi:10.5281/zenodo.25411511}.
+
+\bibitem{zeng}
+Z. Zeng, \emph{Multiplicity-isolated cores and chromatic symmetric
+reconstruction of trees},
+\href{https://arxiv.org/abs/2608.18179v1}{arXiv:2608.18179v1}, 2026.
+
+\bibitem{awan}
+S.~A. Awan, \emph{First-derivative chromatic symmetric reconstruction
+for proper trees},
+\href{https://arxiv.org/abs/2609.13464v2}{arXiv:2609.13464v2}, 2026.
+
+\bibitem{davis}
+C. Davis, \emph{Three ways to identify a tree at its centroid},
+Solved Conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/centroid-layers/}{Project page}.
+
+\bibitem{arms}
+C. Davis, \emph{Recovering unequal core shapes across a balanced
+tree edge}, Solved Conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/balanced-arms/}{Project page}.
+
+\bibitem{rejoining}
+C. Davis, \emph{How a common edge deletion constrains a Stanley
+counterexample}, Solved Conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/edge-rejoining/}{Project page}.
+
+\bibitem{atwell}
+C. Atwell, \emph{Multiplicity and Degree Constraints in Chromatic
+Symmetric Tree Reconstruction}, v0.5, Zenodo, 2026 (abstract).
+\href{https://doi.org/10.5281/zenodo.25292693}{doi:10.5281/zenodo.25292693}.
+
+\bibitem{starcuts}
+Carptopus, \emph{Chromatic symmetric reconstruction from star cuts
+and tied largest branches}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25490356}{doi:10.5281/zenodo.25490356}.
+
+\bibitem{unequal}
+Carptopus, \emph{Two-cut data and chromatic symmetric reconstruction
+with unequal large branches}, v0.2-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25497458}{doi:10.5281/zenodo.25497458}.
+
+\bibitem{contraction}
+Carptopus, \emph{Two-component statistics and tree reconstruction
+from an unweighted contraction sum}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25497225}{doi:10.5281/zenodo.25497225}.
+
+\bibitem{visible}
+Carptopus, \emph{Visible cores and sparse weight exceptions in
+chromatic symmetric reconstruction of trees}, v0.1-beta, 2026.
+\href{https://github.com/Carptopus/MathExplore-Notes/tree/838e9c3957ede6c339d0380ec7a044509bd88504/research/visible-cores-tree-csf}{MathExplore Notes, revision \texttt{838e9c3}}.
+
+\bibitem{stationpaths}
+Carptopus, \emph{Chromatic symmetric reconstruction of paths of
+rooted trees}, v0.1-beta, 2026.
+\href{https://github.com/Carptopus/MathExplore-Notes/tree/838e9c3957ede6c339d0380ec7a044509bd88504/research/station-paths-tree-csf}{MathExplore Notes, revision \texttt{838e9c3}}.
+
+\end{thebibliography}
+\end{document}
