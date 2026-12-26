@@ -1,0 +1,1280 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\qi}[1]{[#1]_q}
+\newcommand{\ind}[1]{\mathbf 1_{#1}}
+
+\title{One large part and two-part coefficients for augmented
+directed circular squares}
+\author{Carptopus}
+\date{Version 0.1-beta}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a nonnegative weighted orientation formula for the elementary
+coefficient indexed by \((L,2^k,1^j)\), \(L\ge3\), under local
+hypotheses that hold for directed circular squares augmented by forward
+three-step arcs. For these graphs we give sufficient conditions for
+unimodality and handle a central difference for the one-part coefficient
+when there are two or three added arcs. Deleting a color of maximum
+multiplicity then shows that the directed circular cube on \(4m+c\)
+vertices, \(m\ge2\) and \(0\le c\le3\), has nonnegative, palindromic
+and unimodal elementary coefficients for all length-\(m\) partitions
+with exactly one part at least \(4\). Separately, for a circular square
+on \(N\ge8\) vertices with any two distinct forward three-step arcs
+added, we prove coefficientwise nonnegativity for every two-part
+partition, including the equal split. Its cube consequence for
+\(4m+2\) vertices covers length-\(m\) partitions with exactly two
+parts different from \(1\), without a claim of unimodality. The
+two-part proof combines finite exact certificates and monic
+recurrences with a bound uniform in the smaller part.
+\end{abstract}
+
+\section{Setting and scope}\label{sec:intro}
+
+For a graph \(G\) with a reference orientation, let
+\[
+ X_G(\mathbf x;q)=\sum_{\kappa\ {\rm proper}}
+  q^{\#\{u\to v\text{ in the reference orientation}:\kappa(u)<\kappa(v)\}}
+       \prod_{u\in V(G)}x_{\kappa(u)}.
+\]
+For an orientation \(D\) of the same graph, write \(\asc(D)\) for
+the number of edges of \(D\) agreeing with the reference arcs, and
+write \(U(G)=\sum_D q^{\asc(D)}\) over acyclic orientations with
+exactly one sink. A singleton contributes \(1\). We use \(e_\lambda\)
+for a product of elementary symmetric functions, with \(e_0=1\),
+and \([e_\lambda]\) for its coefficient in the elementary basis.
+Polynomial inequalities are coefficientwise; palindromicity about
+a specified center and unimodality are both understood with zero
+padding. We allow the zero polynomial.
+
+Use \(C_n^{(a)}\) for the digraph with arcs \(i\to i+j\) on
+\(\mathbb Z/n\mathbb Z\) for \(1\le j\le a\). We use only orders
+where these arcs orient a simple graph. An \emph{augmented square}
+is \(C_N^{(2)}\) with a subset of forward three-step arcs added.
+Every reference arc in these graphs and in the cubes below spans
+a forward interval all of whose pairs have the forward arc in
+that interval. This circular interval clique property passes to
+induced subgraphs. In particular every vertex's reference
+in-neighbors form a clique, and so do its reference out-neighbors.
+By Ellzey's circular indifference criterion and symmetry theorem,
+\(X_R\) is symmetric for every induced subgraph \(R\); the
+single-sink formula gives \([e_{|R|}]X_R=U(R)\) for nonempty \(R\)
+\cite[Theorem 5.5, Corollary 5.7, Theorem 6.5 and Corollary 6.6]{Ellzey}.
+For a symmetric \(X_G\), reversal of the order of a finite alphabet
+gives
+\(X_G(\mathbf x;q)=q^{|E(G)|}X_G(\mathbf x;q^{-1})\) in that
+alphabet and hence in symmetric functions
+\cite[Proposition 2.7]{Ellzey}.
+
+\begin{theorem}[Cube coefficients]\label{thm:cube}
+Let \(m\ge2\).
+\begin{enumerate}
+\item For \(n=4m+c\), \(0\le c\le3\), and \(\lambda\vdash n\) of
+length \(m\) with exactly one part at least \(4\), the coefficient
+\([e_\lambda]X_{C_n^{(3)}}\) is nonnegative, palindromic and
+unimodal about \(3n/2\).
+\item For \(n=4m+2\) and \(\lambda\vdash n\) of length \(m\) with
+exactly two parts different from \(1\), the coefficient
+\([e_\lambda]X_{C_n^{(3)}}\) is nonnegative.
+\end{enumerate}
+\end{theorem}
+
+Ellzey's conjecture concerns positivity and unimodality of all
+elementary coefficients for a more general digraph class. The
+known orientation formula for the sum of coefficients of a fixed
+length does not distinguish individual partitions
+\cite[Conjecture 1.4 and Theorem 6.5]{Ellzey}; see also
+\cite[Section 5.5, in particular Conjecture 5.5.1, Theorem 5.5.7 and
+Corollary 5.5.8]{EllzeyThesis}.
+The unweighted case of the individual coefficients here is
+covered by Vailaya's proper circular arc theorem
+\cite[Theorem 21]{Vailaya}. The square theorem
+\cite[Theorem 1]{Square} gives the weighted conclusion for all
+partitions of unaugmented directed squares; by maximum-color
+deletion it already implies the \(c=0\) case of
+Theorem~\ref{thm:cube}(1). The square paper's switching identity
+\cite[Theorem 2]{Square} concerns an exchange between parts \(1\)
+and \(2\) on that unaugmented family.
+
+For \(c=2\) the previous cube paper \cite[Theorems 1 and 2]{Cube}
+already gives positivity and unimodality for the length-\(m\)
+partitions without a \(1\) and for the partitions
+\((3m+1-j,3,2^j,1^{m-2-j})\), \(0\le j\le m-2\).
+The latter are the one-\(3\) subfamily of
+Theorem~\ref{thm:cube}(1). In particular, the present result at
+\(c=2\) extends beyond those two families to partitions with a
+\(1\) and at least two \(3\)'s, for example \((11,3,3,1)\) at
+\(n=18\). The previous paper also covers all of
+Theorem~\ref{thm:cube}(2) when \(m=2\), and the subfamily with
+smaller nonunit part \(3\), by its second theorem. The present
+two-part result in particular treats the both-at-least-\(5\) range
+at \(m\ge3\). It does not supply unimodality in that range. Neither
+result here subsumes the previous no-\(1\) theorem. The arguments
+do not settle the whole longest layer, general three-part
+coefficients on augmented squares, or the full conjecture.
+The orientation formula below extends the one-\(2\) case
+of the previous cube paper's orientation proof
+\cite[Section 4, Lemma 3]{Cube}. Neither alternating-path
+switching, which occurs in the symmetry argument of
+\cite[Theorem 5.5]{Ellzey}, nor encoding orientations by
+local counts, as in the linear setting of \cite[Section 9]{AP},
+is claimed as new. The specific weighted formula, comparison
+at the center, and two-domain bounds are the subjects here.
+
+\section{A weighted formula for one large part}\label{sec:formula}
+
+In this section suppose \(G\) has minimum degree at least \(3\).
+Assume that each reference in- and out-neighborhood is separately
+a clique and that every nonempty induced subgraph \(R\) has
+symmetric \(X_R\) with \([e_{|R|}]X_R=U(R)\). In particular these
+hypotheses hold for the augmented squares used here. For each
+acyclic single-sink orientation \(D\) of \(G\), let \(S\) be its
+sources, and let \(Y\) consist of vertices with a nonempty set of
+incoming neighbors all lying in \(S\). Set \(s=|S|\) and let
+\(K=G[S\cup Y]\) denote the induced underlying graph.
+Both \(S\) and \(Y\) are independent: an edge within \(Y\)
+would give a vertex of \(Y\) an incoming neighbor outside \(S\).
+At any vertex an independent set uses at most one neighbor on
+each reference side. Thus \(K\) is a union of alternating paths
+and even cycles, with isolated vertices only in \(S\).
+Also \(Y\ne\varnothing\): a source after deletion of \(S\) is in
+\(Y\). The minimum degree excludes \(S\cup Y=V(G)\).
+
+Let \(\mathcal C\) be the path components of \(K\) with both
+ends in \(Y\). For \(C\in\mathcal C\) put \(a_C=|C\cap Y|\ge2\)
+and let \(b_0=|Y|-\sum_{C\in\mathcal C}a_C\).
+Define
+\[
+ P_D(x)=(1+x)^{b_0+|\mathcal C|-1}
+       \prod_{C\in\mathcal C}
+         \big((1+x)^{a_C-1}-x^{a_C-1}\big).
+\]
+The exponent \(b_0+|\mathcal C|-1\) is nonnegative because
+\(Y\ne\varnothing\). Each product factor has nonnegative integer
+coefficients. The degree is \(|Y|-|\mathcal C|-1\le s-1\):
+only components in \(\mathcal C\) have more vertices of \(Y\)
+than of \(S\), and then by exactly one.
+
+\begin{theorem}\label{thm:weight}
+With the hypotheses above, for \(L\ge3\), \(k,j\ge0\) and
+\(L+2k+j=|V(G)|\),
+\[
+ [e_L e_2^k e_1^j]X_G
+  =\sum_{\substack{D\ {\rm acyclic,\ single\ sink}\\s\ge k+1}}
+      q^{\asc(D)}[x^k]P_D(x)\binom{s-1-k}{j}.
+\]
+In particular the coefficient is nonnegative.
+\end{theorem}
+
+\begin{proof}
+Put the two smallest letters \(A,B\) before all letters of an
+alphabet \(Z\), with \(A<B\) in the color order. Write
+\(w=A+B\), \(u=AB\), and \(t=1+w\). Splitting colorings by their
+vertex set \(T\) in the first alphabet gives the sum of
+\(q^{\out(T)}X_{G[T]}(A,B;q)X_{G-T}(Z;q)\), where
+\(\out(T)\) counts reference arcs from \(T\) to its complement.
+To extract one large elementary factor, specialize the elementary
+generating function of \(Z\) to
+\[
+ E_Z(z)=1+\frac{v\sum_{\ell\ge3}y^\ell z^\ell}{1+wz+uz^2},
+ \qquad v^2=0.
+\]
+This is a formal specialization of the elementary generators.
+Multiplying by \(1+wz+uz^2\) gives the generating function on
+the combined alphabet, so the coefficient of \(v y^L u^k w^j\)
+on the left is exactly the desired coefficient. In the split
+expansion, \(G-T\) must be nonempty and only its one-part term
+can contribute. The power of \(z\) needed from the inverse
+denominator is \(|V(G)|-|T|-L\); this is automatic on taking
+\([u^kw^j]\) because \(X_{G[T]}(A,B;q)\) is homogeneous of
+degree \(|T|\), counting \(u\) as degree \(2\). Thus the desired
+coefficient is \([u^kw^j]\mathcal F/(1+w+u)\), where
+\[
+ \mathcal F=\sum_{T:G-T\ne\varnothing}
+        q^{\out(T)}X_{G[T]}(A,B;q)\,U(G-T).
+\]
+
+Orient edges within \(T\) from the lower to the higher color
+and all crossing edges from \(T\) outwards. Each vertex of
+\(T\) has an exterior neighbor: the two color classes are
+independent, so its degree in \(G[T]\) is at most \(2\).
+Together with a single-sink orientation of \(G-T\) this gives
+a single-sink acyclic orientation of \(G\), with exactly the
+product weight. In the reverse direction \(T\) is closed under
+incoming neighbors; a nonsource in \(T\) belongs to \(Y\) and
+has color \(B\). For any selected set \(J\subseteq Y\), precisely
+its neighbors \(N_K(J)\) in \(S\) must be included as mandatory
+sources of color \(A\). The other sources may be absent or take
+either color; every vertex outside \(T\) keeps its outgoing edges
+when \(T\) is deleted. This gives
+\[
+ \mathcal F=\sum_D q^{\asc(D)}
+    \sum_{J\subseteq Y} A^{|N_K(J)|}B^{|J|}t^{s-|N_K(J)|}.
+ \tag{1}\label{eq:F}
+\]
+
+Consider the nonempty components of \(K[J\cup N_K(J)]\);
+all have edges. Their union is closed under incoming edges of
+\(D\). On any component that is a path with an odd number of
+vertices, reverse all the internal edges, and select the new
+second-layer vertices of that component in place of the old
+ones. The component interchanges its roles of sources and
+second-layer vertices. All its edges to the outside still point
+outward, no outside vertex changes source status, and every
+vertex within has an external neighbor by the minimum degree.
+The result is therefore acyclic and preserves the sink. Outside
+vertices can change second-layer status, but the other selected
+components remain selected and are unchanged. The same selected
+vertex set \(J\cup N_K(J)\) is recovered (with the new \(J\) and
+\(K\)); the reversal is inverted on the same marked components.
+At each internal vertex of an alternating path the two path
+neighbors are independent, hence on opposite reference sides.
+The reference edges consequently point consistently along the
+path. Since an odd-vertex path has an even number of edges,
+exactly half agree with the alternating actual orientation,
+before and after reversal. The weight in \(q\) is unchanged.
+
+First reverse all selected paths with both ends in the second
+layer. Call the resulting pairs \((D,J)\) canonical. The
+preimages of a canonical pair are obtained by independently
+choosing any of its selected paths with both ends in the source
+layer and reversing them. If such a path has \(h\) selected
+second-layer vertices in the canonical pair, the two monomials
+add to \(A^{h+1}B^h+A^hB^{h+1}=wu^h\).
+The number of optional sources is unchanged by reversal. An
+even path or even cycle has equal side sizes and contributes
+only its power of \(u\). If a canonical pair has \(p_0\) selected
+paths with both ends in the source layer, \eqref{eq:F} becomes
+\[
+ \sum_{(D,J)\ {\rm canonical}} q^{\asc(D)}
+       u^{|J|}t^{s-|J|}(1-t^{-1})^{p_0}.
+\]
+
+Now expand the last factor and reverse again exactly the paths
+chosen for a factor \(-t^{-1}\). If \(f\) such paths were
+chosen, the resulting pair \((D',J')\) has \(s'=s-f\) sources
+and \(|J'|=|J|+f\). The chosen paths are precisely the selected
+paths with both ends in the second layer of the result, so no
+extra marking is needed to invert the operation. Set \(x=u/t\);
+the contribution of the resulting pair is
+\(q^{\asc(D')}t^{s'}(-1)^f x^{|J'|-f}\).
+A selected path with both ends in the second layer is an
+entire component of the full \(K\): its second-layer vertices
+already have all their source neighbors, and every source
+along it already has two neighbors in the path. Conversely a
+component \(C\in\mathcal C\) produces such a path exactly when
+all its second-layer vertices are selected. Thus at fixed
+resulting \(D'\) its signed generating factor is
+\[
+ (1+x)^{a_C}-x^{a_C}-x^{a_C-1}
+   =(1+x)\big((1+x)^{a_C-1}-x^{a_C-1}\big).
+\]
+Outside these components all second-layer vertices are freely
+selected. Consequently
+\[
+ \mathcal F=\sum_D q^{\asc(D)}t^s(1+x)P_D(x).
+\]
+These regroupings were over all orientations; they did not
+divide an individual summand of \eqref{eq:F} by \(1+w+u\).
+Now divide by \(1+w+u=t(1+x)\). The coefficient of \(u^k\)
+contains \(t^{s-1-k}[x^k]P_D(x)\), and by the degree bound it
+vanishes unless \(s\ge k+1\). Taking the coefficient of \(w^j\)
+proves the formula.
+\end{proof}
+
+\section{Unimodality on augmented squares}\label{sec:unimodal}
+
+In this section let \(H\) be a square on \(N\ge6\) vertices
+with \(c\) distinct added forward three-step arcs and no
+opposite pairs of reference arcs. At \(N=6\) we use only \(c=0\).
+Write \(M=2N+c\). By Theorem~\ref{thm:weight} and color reversal,
+its coefficients of shape \((L,2^k,1^j)\), \(L\ge3\), are
+nonnegative and palindromic without further restrictions.
+
+\begin{theorem}\label{thm:criteria}
+For \(L+2k+j=N\) and \(L\ge3\), the coefficient
+\([e_Le_2^ke_1^j]X_H\) is unimodal about \(M/2\) under the
+corresponding condition
+\[
+ \lfloor c/2\rfloor\le j\quad(k=0),\qquad
+ 2\lfloor c/2\rfloor\le 2k+j\quad(k>0).
+\]
+\end{theorem}
+
+\begin{proof}
+Use the source-restricted difference lemma of the previous cube
+paper \cite[Section 5, Lemma 4; source label \texttt{lem:diff}]{Cube}.
+Its input is a nonempty induced circular interval digraph on \(v\)
+vertices and \(e\) edges, with a set of allowed sources, and the
+count \(B\) of its acyclic single-sink orientations weighted
+with an extra factor \(q^F\). A gap is open if no reference arc
+crosses it along its forward interval. The lemma applies if the
+graph has no open gap, or if it is connected and there is an
+open cut with both resulting endpoints allowed as sources.
+It gives
+\[
+ (1-q)B=L_0-H_0,\quad L_0,H_0\ge0,\quad
+ \deg L_0\le F+e-v+1,\quad \min\deg H_0\ge F+v.
+\]
+The singleton case has the same decomposition directly. It
+suffices that the low degree bound is at most \(\lceil M/2\rceil\)
+and the high degree bound at least \(\lfloor M/2\rfloor+1\),
+or equivalently, with \(\epsilon=c\bmod 2\), that
+\[
+ |2F-(M-e)|+e\le 2v-2+\epsilon.                 \tag{2}\label{eq:center}
+\]
+Then differences through the lower center are nonnegative and
+after the upper center are nonpositive. When \(M\) is odd the
+two central values are equal by palindromicity of the total
+coefficient; the individual restricted counts need not have
+equal central values.
+
+For \(k>0\), group the terms in Theorem~\ref{thm:weight} by
+the two fixed sets \(S,Y\). The nonnegative multiplier is
+constant in each group. A nonzero multiplier requires
+\(s\ge k+j+1\) and \(|Y|\ge k+1\). Set \(A_0=S\cup Y\) and
+\(h=|A_0|\ge 2k+j+2\). The edges inside \(A_0\) go from \(S\)
+to \(Y\), and crossing edges point out of \(A_0\). Let \(F\)
+be the number of agreeing edges among these forced edges.
+The remaining graph is nonempty. To recover exactly the two
+layers, its sources must be neighbors of \(Y\): every remaining
+vertex has an incoming predecessor in \(Y\) or in the remainder
+precisely when deletion of \(S\) leaves exactly \(Y\) as sources.
+Conversely, restoring the forced edges to such an orientation
+gives \(S,Y\) and preserves the single sink, since all vertices
+of \(A_0\) have a neighbor outside \(A_0\).
+If the remaining graph is disconnected it has no single-sink
+orientation. If it is connected and a gap opens, at least
+two deleted vertices occur in that gap because every one- or
+two-step arc is present. Three consecutive deleted vertices are
+impossible since they form a clique while \(A_0\) is bipartite.
+Hence the gap has exactly two deleted vertices, one from each
+layer. Both endpoints are within two original steps of the
+deleted \(Y\)-vertex. Therefore they are allowed sources.
+
+Let \(e_{A_0}^0\) count ordinary square edges within \(A_0\), and
+\(c_R\) added arcs within the remaining graph. Its vertex and
+edge counts satisfy
+\[
+ v=N-h,\qquad e=2N-4h+e_{A_0}^0+c_R.
+\]
+For ordinary cut edges the net reference flow out of \(A_0\)
+is zero, since the square is balanced at every vertex.
+The added cut arcs contribute at most \(c-c_R\) to the absolute
+imbalance. Internally, on a path component of \(K\) the
+reference direction is consistent along the path and the forced
+directions alternate, so the absolute imbalance is at most
+one, while a cycle has zero imbalance. Thus the number of
+ordinary internal edges plus the absolute imbalance of all
+internal edges is at most \(h\). In total
+\[
+ |2F-(M-e)|+e_{A_0}^0+c_R\le h+c.
+\]
+Substitution into \eqref{eq:center} reduces the desired
+inequality to \(h+c\le 2h-2+\epsilon\), which follows from the
+condition on \(2k+j\).
+
+For \(k=0\), \(P_D(0)=1\), so group by \(S\) alone, with
+\(s\ge j+1\). Deleting the independent set \(S\) leaves the
+successor cycle of the retained vertices (two original steps
+can bridge any deleted vertex). The allowed sources are the
+neighbors of \(S\). If \(\alpha,\beta\) count added arcs out
+of and into \(S\), respectively, then
+\[
+ F=2s+\alpha,\qquad e=2N+c-4s-\alpha-\beta,\qquad v=N-s.
+\]
+The two bounds are \(N+c+1-s-\beta\) and \(N+s+\alpha\).
+The condition \(s\ge\lfloor c/2\rfloor+1\) puts these on the
+required sides of the center. This proves the claim for the
+sum of the nonnegative multiples of the groups.
+\end{proof}
+
+\begin{theorem}[Central difference for the one-part coefficient]\label{thm:central}
+Suppose \(c=2\) and \(N\ge8\), or \(c=3\) and \(N\ge9\).
+Then \(U(H)\) is unimodal about \(M/2\), and
+\([q^{N+1}](1-q)U(H)>0\).
+\end{theorem}
+
+\begin{proof}
+Let \(W_+\) count the orientations in \(U(H)\) in which every
+nonsink has an outgoing edge agreeing with the reference,
+and \(W_-\) those in which every nonsink has an outgoing edge
+opposing it; both retain the original weights. We claim
+\[
+ (1-q)U(H)=W_- -qW_+.
+ \tag{3}\label{eq:outdiff}
+\]
+In the open case of the cited source-restricted lemma the two
+terms were the counts with sink at the first and last vertices,
+respectively (the latter multiplied by \(q\)). The last-sink
+condition is equivalent to every nonsink having an outgoing
+edge to the right. Indeed, if the sink is last, follow a directed
+path from a nonsink to the sink until it first travels to the
+right of the starting vertex. The edge making this crossing
+spans the start, so the crossing's endpoint is adjacent to the
+start by the interval clique property. Acyclicity forces that
+edge from the start towards the endpoint. In the reverse
+direction the last vertex itself has no right neighbor, so
+must be the sink. The left-end case is analogous. This argument
+applies with any source restriction. In each closed branch of
+the lemma, the first source \(x\) in a fixed priority order
+is deleted. The new allowed set consists of the former allowed
+vertices later than \(x\), together with all neighbors of \(x\):
+those neighbors lose their incoming edge from \(x\) and need
+not have been sources before deletion. Each of the two new
+endpoints, if a gap opens, was a neighbor of \(x\).
+The deleted source has both kinds of outgoing edges, since the
+closed reference digraph has each successive arc, and no
+remaining vertex loses an outgoing edge. Thus each condition
+in \eqref{eq:outdiff} is preserved exactly in the disjoint
+branches, proving the claim.
+
+In \(W_+\), each nonsink contributes at least one agreeing
+outgoing edge, and an actual source contributes at least two.
+Thus its least possible degree is \(N\). Up to degree \(N\),
+the differences in \eqref{eq:outdiff} are nonnegative. It
+remains only to compare \([q^{N+1}]W_-\) with \([q^N]W_+\);
+the rest follows by palindromicity. For \(W_-\) reverse the
+reference arcs and index the vertices forward in that new
+reference order. The target degree in this reversed reference
+is \(M-(N+1)=N+c-1\). In either order let \(E\) be the set of
+added-arc starts, of size \(c\).
+
+For an orientation let \(r_i\) be its number of agreeing outgoing
+edges at \(i\). The codes here have \(r_t=0\) at the designated
+sink \(t\) and \(r_i>0\) otherwise. Such a code determines at
+most one acyclic orientation. To see this, in the currently
+retained digraph call \(i\) \emph{full} if
+\(r_i=d_{\rm ref}^+(i)\) on the retained vertices. A source
+must be full. A full vertex is not a source if and only if
+some other full vertex points to it by a reference arc.
+For the nontrivial implication, take the earliest incoming
+reference predecessor \(j\) of \(i\) in an actual topological
+order, among those whose edge to \(i\) agrees. There is one
+because \(i\) is full and not a source. Any reference successor
+of \(j\) between \(j\) and \(i\) in the reference interval
+is adjacent to \(i\), and cannot precede \(j\) topologically
+by this choice. Any reference successor of \(j\) beyond \(i\)
+is a reference successor of \(i\) by the interval clique
+property and follows \(i\) topologically. So \(j\) is full.
+This comparison uses the forward windows of length at most
+three, and continues to hold under deletion. Deleting a source
+leaves all other codes unchanged. A deterministic priority on
+the deletable vertices therefore recovers the orientation.
+
+Conversely, start with \(r_t=0\) and
+\(1\le r_i\le d_{\rm ref}^+(i)\) at all other vertices. If
+one can repeatedly delete a non-\(t\) full vertex without a
+full reference predecessor until only \(t\) remains, the code
+is realized. At each step point its edges toward retained
+vertices. The code bounds continue to hold, since any
+remaining vertex losing a reference successor was not full.
+The deletion order realizes the code, is acyclic, and the
+positive codes rule out any other sink.
+
+For \(W_+\) at degree \(N\), there is exactly one code \(2\)
+and all other nonsink codes are \(1\). An actual source must
+be at the code \(2\), and cannot be an added-arc start.
+The upper bound is therefore \((N-c)(N-1)\).
+For \(W_-\) in the reversed reference, choose \(c\) ordinary
+starts \(B\subseteq V(H)\setminus E\), and choose \(t\) with
+\[
+ t\notin B\cup(B+1),\qquad
+ B\not\subseteq (E+1)\cup\{t+1:t-1\in E\}.
+ \tag{4}\label{eq:codes}
+\]
+Here the final set is empty if \(t-1\notin E\); additions are
+modulo \(N\). Give the points in \(B\) code \(2\), the sink
+code \(0\), and all others code \(1\). The sum is \(N+c-1\).
+If a non-\(t\) full vertex exists but none is deletable, there
+is a cycle of full vertices following reference arcs (a full
+\(t\) has reference out-degree zero). Such a cycle must cross
+the retained vertex \(t\). The start of the crossing arc has
+at least two retained reference successors, including \(t\),
+so its code is \(2\) and it is ordinary. The crossing is
+therefore a two-step arc with \(t\) immediately after its
+start, contrary to \eqref{eq:codes}. If no non-\(t\) full
+vertex exists while some nonsink remains, then all of \(B\)
+has been deleted: any surviving vertex of \(B\) would be full.
+All remaining nonsinks have at least two reference successors.
+A deleted gap following a retained nonsink must have size one
+and follow some vertex of \(E\), in order for the nonsink to
+see two retained successors within its window. A deleted gap
+following \(t\) must also have size one, with the predecessor
+of \(t\) equal to \(t-1\in E\), so that predecessor can see
+both \(t\) and the first retained vertex beyond the gap.
+This would put all \(B\) in the excluded union of
+\eqref{eq:codes}. Both obstructions are impossible.
+
+Different choices yield distinct orientations. At most one
+\(B\) satisfies \(B\subseteq E+1\), and for each other \(B\)
+there are at least \(N-2c\) choices before the second exclusion
+in \eqref{eq:codes}. A further excluded pair has \(t\in E+1\),
+\(t\notin B\), and \(B=((E+1)\setminus\{t\})\cup\{t+1\}\),
+so there are at most \(c\) such pairs. The lower bound is
+\[
+ \left(\binom{N-c}{c}-1\right)(N-2c)-c.
+\]
+Subtracting the upper bound \((N-c)(N-1)\) and writing
+\(z=N-6-c\ge0\), we obtain, for \(c=2\) and \(c=3\) respectively,
+\[
+ 12+23z+\tfrac{13}{2}z^2+\tfrac12 z^3,\qquad
+ 6+42z+\tfrac{113}{6}z^2+3z^3+\tfrac16 z^4.
+\]
+Both are strictly positive. This gives the asserted central
+difference and unimodality.
+\end{proof}
+
+\section{Deletion of a color of maximum multiplicity}\label{sec:deletion}
+
+We recall the maximum-color deletion of \cite[Section 2]{Cube},
+with the total gap excess extended from \(2\) to \(c\).
+For \(n=4m+c\), \(0\le c\le3\), every independent set in
+\(C_n^{(3)}\) has size at most \(m\), since consecutive points
+in the set are at least four steps apart (and such sets of
+size \(m\) exist). Separate the largest color \(y\) from
+the remaining alphabet \(\mathbf x\).
+Since \(e_i(\mathbf x+y)=e_i(\mathbf x)+y e_{i-1}(\mathbf x)\),
+the maximum length \(\ell\) of a nonzero coefficient in the
+elementary expansion equals its degree in \(y\): at length
+\(\ell\), subtracting \(1\) from every part and dropping zeros
+is injective, by padding back to length \(\ell\). Thus
+\([y^m]\) extracts precisely the length-\(m\) coefficients
+with this shifted partition. If \(I\) is a labeled independent
+set of size \(m\), then its largest-color contribution has
+shift \(q^{3m}\), from the three incoming arcs at each
+vertex of \(I\). Consequently
+\[
+ [y^m]X_{C_n^{(3)}}(\mathbf x+y;q)
+   =q^{3m}\!\sum_{\substack{I\ \mathrm{independent}\\|I|=m}}
+           X_{C_n^{(3)}-I}(\mathbf x;q).                  \tag{5}\label{eq:deletion}
+\]
+Each labeled set occurs once. The circular gaps of \(I\) have
+sizes \(4+\delta_i\) with \(\sum_i\delta_i=c\). The graph on
+the \(N=3m+c\) remaining points contains all one- and two-step
+arcs in that order, since two free steps cross at most one
+deleted point. A three-step arc in the free order survives
+exactly when its four points were originally consecutive. In
+each gap there are \(3+\delta_i\) consecutive free points,
+giving exactly \(\delta_i\) such arcs. Hence each summand is
+an augmented square with \(c\) added arcs. For \(c=2\) this is
+the same family of summands as the explicit average of
+\cite[Section 2.2, equation (2)]{Cube}:
+\[
+ [y^m]X_{C_{4m+2}^{(3)}}(\mathbf x+y;q)
+   =\frac{4m+2}{2}\,q^{3m}\sum_{a=0}^{m} X_{H_{3a+1,\,3(m-a)+1}},
+ \tag{6}\label{eq:average}
+\]
+where \(H_{d,r}\) denotes the square on \(N=d+r\) with
+added arcs \(0\to3\), \(d\to d+3\), all indices modulo \(N\).
+Indeed one gap of excess \(2\) gives adjacent starts, counted
+by the two rotated end terms; for two gaps of excess \(1\),
+root at the marked vertex before either of them. If the other
+gap is \(a\) gaps later, the distance between starts is \(3a+1\);
+each marked set is rooted twice.
+
+For Theorem~\ref{thm:cube}(1), a part at least \(4\) becomes
+\(L\ge3\), while \(k\) parts \(3\) and \(j\) parts \(2\) give
+\((2^k,1^j)\). For \(k+j>0\) the appropriate sufficient
+condition in Theorem~\ref{thm:criteria} holds for all four
+values of \(c\). When \(k=j=0\) that theorem still applies
+for \(c\le1\); for \(c=2,3\) the sizes \(N=3m+c\) meet the
+hypotheses of Theorem~\ref{thm:central}. All summands in
+\eqref{eq:deletion}, including the shift, have common center
+\((2N+c)/2+3m=3n/2\), proving the first assertion.
+For the second assertion the shifted partition is
+\((N-b,b)\) for some \(1\le b\le\lfloor N/2\rfloor\). It will
+follow from the two-part theorem below.
+
+\section{Two-part coefficients: reduction and transfer}\label{sec:pair}
+
+\begin{theorem}\label{thm:pair}
+Let \(N=d+r\ge8\) with \(d,r\ge1\). For \(1\le b\le N/2\),
+\([e_b e_{N-b}]X_{H_{d,r}}\) is nonnegative.
+\end{theorem}
+
+Together with \eqref{eq:deletion} or \eqref{eq:average}, this
+proves Theorem~\ref{thm:cube}(2). The proof of
+Theorem~\ref{thm:pair} occupies the rest of this section and the
+next two. We distinguish exact finite checks from the recurrences
+used to extend them.
+
+\subsection{A common single-sink subtraction}
+
+Set \(b'=N-b\) and
+\(C_b(d,r)=(1+\ind{b=b'})[e_b e_{b'}]X_{H_{d,r}}\).
+Split the colors into two ordered alphabets, the marked vertex
+set \(S\) taking colors in the first alphabet. In the elementary
+expansion the tensor coefficient of \(e_b\otimes e_{b'}\) can
+arise from \(e_N\), once, and from \(e_b e_{b'}\), with the
+multiplicity in the definition of \(C_b\). With \(H=H_{d,r}\),
+the split into induced subgraphs therefore gives
+\[
+ C_b(d,r)=
+   \sum_{|S|=b}q^{\out(S)}U(H[S])U(H[V(H)\setminus S])-U(H).
+ \tag{7}\label{eq:subtract}
+\]
+The positive term enumerates two internally acyclic orientations
+with one internal sink in each domain and all cross edges
+directed from marked to unmarked. Integrality follows from the
+elementary basis of symmetric functions over \(\mathbb Z[q]\).
+Thus proving \(C_b(d,r)\ge0\) also proves the equal-split case.
+Rotating interchanges \(d\) and \(r\). For \(b=1,2\) the
+conclusion follows directly from Theorem~\ref{thm:weight}, with
+\((k,j)=(0,1),(1,0)\) respectively.
+
+\subsection{An exact two-domain transfer}\label{sec:transfer}
+
+For \(b=3,4\) we use \eqref{eq:subtract} directly. The
+following transfer also supplies single-sink counts for the
+large-\(b\) comparison. Scan vertices in order \(0,1,\ldots,N-1\),
+introducing all edges at the introduction of their later
+endpoint in this scan. Keep a bag of introduced vertices that
+may still be needed. Throughout ordinary steps this is the
+ordered bag \((0,1,i-2,i-1)\) just before introducing \(i\).
+Within a fixed bag, a state records the domain of each vertex,
+the strict reachability relation within each domain (including
+paths through forgotten vertices), which vertices already have
+an internal outgoing edge, the number of marks used in total,
+and the numbers of already forgotten internal sinks in the two
+domains. The initial bag is empty and all counts are zero.
+
+For a new vertex, try both domains, not exceeding the limit
+\(b\) on total marks. Choose all internal incident edge directions
+and force the cross edges as in \eqref{eq:subtract}. A cycle is
+possible only inside one domain. If the new vertex's old
+successors together with their reachable vertices contain an
+old predecessor, reject; otherwise all old predecessors and
+their ancestors gain reachability to the new vertex and to
+that successor closure. Update internal outgoing flags, then
+register every forgotten vertex without such an edge as an
+internal sink and restrict reachability to the retained bag.
+Reject more than one forgotten sink in either domain. Also
+reject a nonzero but incomplete collection of marks when no
+mark remains in the bag, since new marked vertices would then
+be disconnected from those already forgotten. None of these
+rejections discards a valid terminal orientation. The weight
+of the step is \(q\) to the number of agreeing directions
+among the introduced edges, including crossing edges.
+With empty terminal bag, assign \(+1\) to \(b\) marks and one
+sink in each domain, \(-1\) to zero marks and one unmarked
+sink, and zero to the other states. Induction on the scan
+shows that every orientation counted in \eqref{eq:subtract}
+follows one path with its exact weight. Restricting to
+zero marks and assigning \(+1\) at the single-sink terminal
+instead gives \(U(H)\).
+
+Here are the operations used in the certificate. A triple
+\((u,f,K')\) uses decimal bit masks: \(u\) identifies old
+neighbors, \(f\) the subset with reference arcs from old to
+new, and \(K'\) lists the retained positions after appending
+the new vertex. Bag positions start at \(0\).
+\[
+\begin{array}{c|l}
+\text{operation} & \text{ordered triples}\\ \hline
+\mathrm{HEAD} &
+ (0,0,(0)),\ (1,1,(0,1)),\ (3,3,(0,1,2)),\ (7,7,(0,1,2,3))\\
+\mathrm{CONTACT} & \mathrm{HEAD},\ (14,14,(0,1,3,4))\\
+\mathrm{STEP} & (12,12,(0,1,3,4))\\
+\mathrm{EXTRA} & (12,12,(0,1,2,3,4)),\ (28,28,(0,1,4,5))\\
+\mathrm{END} & (13,12,(0,1,3,4)),\ (15,12,())\\
+\mathrm{FOUR} & (13,12,(0,1,2,3,4)),\ (31,28,())\\
+\mathrm{FIVE} & (12,12,(0,1,2,3,4)),\ (29,28,(0,1,4,5)),\ (15,12,())\\
+\mathrm{TWO} & (15,12,(0,1,3,4)),\ (15,12,())\\
+\mathrm{THREE} & (13,12,(0,1,3,4)),\ \mathrm{END}
+\end{array}
+\]
+The \(\mathrm{HEAD}\) introduces the clique \(0,1,2,3\),
+including \(0\to3\); \(\mathrm{CONTACT}\) introduces \(4\)
+as well, with \(1\to4\), and forgets \(2\).
+Let \(h,h_c\) be the resulting rows and \(M_0,G_0\) the
+ordinary step and two-step extra-arc operation.
+For \(d,r\ge4\) the value is \(hM_0^{d-2}E_r\), with final
+bag \((0,1,d,d+1)\) just before the tail \(E_r\). If \(r\ge6\),
+the tail is \(G_0M_0^{r-6}e\): first introduce \(d+2,d+3\)
+including \(d\to d+3\), and use \(\mathrm{END}\) (including
+terminal evaluation \(e\)) for the last two vertices. The
+ordinary wrap edges are from \(N-2\) to \(0\) and from
+\(N-1\) to \(0,1\). The operations \(\mathrm{FOUR}\) and
+\(\mathrm{FIVE}\) give \(E_4,E_5\), where the extra-arc
+operation overlaps that wrap ending. If \(d=1\), use
+\(h_cM_0^{r-6}e\).
+Finally, in the layouts \(r=2,3\) and \(d\ge8-r\), after
+\(hM_0^{d-4}\) the bag is \((0,1,d-2,d-1)\).
+The first of the final \(r\) vertices is \(d\), and its extra
+arc is \(d\to3-r\), in addition to the ordinary edges.
+For \(r=2\) this is the extra wrap to \(1\) in
+\(\mathrm{TWO}\); for \(r=3\) it is the wrap to \(0\) in
+\(\mathrm{THREE}\), followed by the ordinary ending.
+Rotation and these layouts cover every required graph.
+
+\subsection{Recurrences and a positive continuation test}\label{sec:continue}
+
+The certificates close the states of \(h,h_c\) under
+\(\mathrm{STEP}\) and \(\mathrm{EXTRA}\), preserving
+multiplicities of edges of the transfer. Put \(p=1+q\) and
+\[
+ P(X)=(X-p)^3(X-qp)^3(X-q)^2(X+q)^2
+                (X^2-q)^2(X^2-q^3)^2 .
+\]
+They verify \(h_*M_0^aP(M_0)=0\) for each
+\(h_*\in\{h,h_c\}\), with \(a=6\) for \(b=3\) and \(a=8\)
+for \(b=4\). These are finite vector identities; the
+closed state sets have 1889 and 3051 states and 4959 and
+8057 ordinary transitions, respectively, counting
+transitions with multiplicity. The \(b=3\) identity also
+holds in the zero-mark sector: total marks cannot decrease,
+so projecting onto zero marks commutes with taking the
+zero-to-zero ordinary transfer on this sector.
+
+For fixed parity of a varying distance let \(Z\) be the
+forward two-step shift and put
+\[
+ L_0(Z)=(Z-p^2)^3(Z-q^2p^2)^3,\qquad
+ D_0(Z)=\prod_{a=1}^3(Z-q^a).
+\]
+Since \(P(X)\) divides \(L_0(X^2)D_0(X^2)^2\), on each parity
+subsequence the monic recurrence is \(L_0D_0^2\) wherever
+the one-step \(P\)-recurrence holds. For \(I\subseteq\{1,2,3\}\)
+write \(F_I=\prod_{a\in I}(1-q^a Z^{-1})\) and
+\(F=F_{\{1,2,3\}}\). A filter reads zero below the stated
+starting value of its axis. Far enough from that cut, each
+applied factor removes one matching recurrence factor
+\(Z-q^a\): one uses \(1-q^a Z^{-1}=Z^{-1}(Z-q^a)\)
+and checks the earliest read against the valid recurrence
+interval. Filters on two axes commute. Each filter can
+be inverted on a parity half-line with the same zero boundary
+by a product of geometric series \(\sum_{i\ge0}q^{ai}Z^{-i}\).
+Thus if a filtered sequence is nonnegative, so is its
+inverse, coefficient by coefficient. If a row is cut and
+filtered again, invert that last filter on its own half-line
+first and leave the preceding values unchanged.
+
+In the infinite pieces below we verify equality with the
+following sequence, using local indices \(s=i\) in one
+dimension and \(s=i+j\) in a two-axis parity quadrant.
+The graph order is \(N=N_0+2s\):
+\[
+ R_s=q^6p^{2s+f}
+          \frac{K_s(q)-q^{t+2s}K_s(q^{-1})}{1-q},
+ \quad K_s=K_0+sK_1+\binom{s}{2}K_2,\quad
+ t=2N_0+3-12-f.                                     \tag{8}\label{eq:ref}
+\]
+For each piece the scripts generate candidates
+\(f,K_0,K_1,K_2\) and check them rather than relying on
+the generating algorithm. They check \(f\ge0\),
+\(t\ge k_0=\max_i\deg K_i\), and all prefix sums of the
+coefficients of each \(K_i\) are nonnegative. For
+\(t+2s>2k_0\), the coefficients after division by \(1-q\)
+are prefix sums of \(K_s\), their plateau, and their reversed
+values, proving nonnegativity. Remaining \(s\ge0\) with
+\(t+2s\le2k_0\) are a finite, directly checked interval.
+Along either axis \eqref{eq:ref} is a combination over
+\(\mathbb Q(q)\) of \(p^{2s}\) and \((q^2p^2)^s\) times
+polynomials of degree at most two in \(s\), hence satisfies
+\(L_0\). Equality everywhere follows by testing the
+required consecutive initial values of the other sequence's
+monic recurrence. For a two-axis quadrant the test is a
+Cartesian initial rectangle: extend the rows in the
+rectangle, then extend the columns. In particular no
+positivity claim for an unsampled range relies on interpolating
+the signs of sampled terms.
+
+\section{Two-part coefficients with small side three or four}
+\label{sec:small}
+
+\subsection{Small side three}
+
+The transfer for \(b=3\) and its vector identities are checked
+by \texttt{reverse\_certificate.py}. For \(d,r\ge4\) the
+\(P\)-recurrence starts at \(8\) on either varying axis:
+\(hM_0^{d-2}\) uses at least six ordinary steps from \(d=8\),
+and in the other axis use rotation. In the contact row
+\(d=1\) it starts at \(r=12\). Apply one \(F\) on each axis
+of the region \(d,r\ge4\), padded by zeros below \(4\);
+in the contact row use one \(F\) only along \(r\), padded by
+zeros below \(7\). On \(d,r\ge14\), the first filtered
+sequence satisfies the order-nine recurrence \(L_0D_0\) along
+both axes (earliest read \(14-6=8\)). For the four parity
+quadrants starting at \(d,r\in\{14,15\}\), a \(9\)-by-\(9\)
+initial rectangle in each quadrant agrees with
+\eqref{eq:ref}. This proves nonnegativity of the filtered
+interior.
+
+By symmetry the remaining region consists of the rows
+\(d=4,\ldots,13\) and contact row \(d=1\). Keep the first
+filtered values for \(r<12\) and apply an additional \(F\)
+to each tail beginning at \(12\), re-padding there. For
+\(r\ge24\) the first filter is read no earlier than the
+second cut, and the original values are read no earlier
+than \(24-12=12\), so the tail now satisfies the order-six
+recurrence \(L_0\). The certificate checks the finite prefixes
+through \(r=23\) (217 values), and checks the six initial
+values of \eqref{eq:ref} in each of the two parity tails of
+every row, starting at \(24,25\). First invert the tail
+filters, then the filters of the whole noncontact region
+and contact row. This proves the sign for those layouts.
+
+The remaining layouts are the short distances \(2,3\).
+For \(r=2,3\) use \(d\ge8-r\), the corresponding ending in
+Section~\ref{sec:transfer}, and the recurrence along \(d\)
+from \(d=10\) (\(d-4\ge6\)). The script
+\texttt{wrap\_edges.py} applies \(F\) starting at \(8-r\),
+then \(F\) on the tail from \(12\); from \(24\) the earliest
+original value is at least \(12\), giving \(L_0\) again.
+It tests the finite prefixes through \(23\) (18 and 19
+values) and the six values per parity starting at \(24,25\)
+for each of the two short distances. The same inversion
+proves \(C_3(d,r)\ge0\).
+
+\subsection{Small side four}
+
+The script \texttt{small\_side.py 4} changes the mark
+ceiling, unfinished-mark test and positive terminal from
+\(3\) to \(4\) in the transfer. The branch with zero marks
+is unchanged. The vector identities now start at eight
+ordinary steps, so the \(P\)-recurrence begins at \(10\)
+on either varying axis with both distances at least \(4\),
+and at \(14\) on the long axis with short distance \(1,2,3\)
+(the wrap rows already have it from \(12\)).
+Filter both axes once in the region \(d,r\ge4\), and just
+the long axis in the separate short-distance rows \(1,2,3\),
+padded below \(8-d\) at short distance \(d\).
+For \(d,r\ge16\) the two filter recurrences are \(L_0D_0\),
+since \(16-6=10\). The four parity quadrants beginning
+at \(16,17\) have their \(9\)-by-\(9\) initial rectangles
+checked against \eqref{eq:ref}. For the remaining rows
+\(1\le d\le15\), by symmetry, re-pad at \(r=14\) and filter
+the tail a second time along \(r\). From \(r=26\) the earliest
+read of the original sequence is \(26-12=14\), within all
+applicable recurrence ranges, so the order is six with
+annihilator \(L_0\). The finite prefixes through \(25\)
+and the two six-term parity tests per row beginning at
+\(26,27\) certify these rows. Invert the filters in reverse
+order to conclude \(C_4\ge0\). The same certificate can be
+run with \(b=2\) as a check; the \(b=2\) proof is already
+given by Theorem~\ref{thm:weight}.
+
+\section{Two-part coefficients with small side at least five}
+\label{sec:large}
+
+Here \(5\le b\le b'=N-b\). We prove a uniform lower bound
+on the positive side of \eqref{eq:subtract}, then compare
+it with a uniform bound on its single-sink subtraction.
+Let \(d\le r\) by rotation, and write \(U(N,d)=U(H_{d,N-d})\).
+Use \(\qi{a}=1+q+\cdots+q^{a-1}\), \(p=\qi2\), and
+\(A_3=\qi3\).
+
+\subsection{Selecting open color domains}\label{sec:templates}
+
+First take \(N\ge16\). Represent a mark set by a circular
+binary word, \(1\) for a mark and \(0\) otherwise. Suppose
+each color has exactly one vertex with no same-color reference
+successor. Then in its induced circular order the color domain
+is cut open immediately after this vertex: a crossing arc
+would give the last vertex a successor by the interval clique
+property. Each pair of consecutive vertices of the induced
+linear order is adjacent, again by that property. Hence the
+domain is a connected natural unit interval graph in its
+reference order. The one-part product formula
+\cite[Lemma 62 and Proposition 63]{AP}, with the one-sink
+interpretation, gives the contribution of the mark set as
+\[
+ \qi b\qi{b'}\,q^{\out(S)}\prod_{i:h_i>0}\qi{h_i},
+ \tag{9}\label{eq:ap}
+\]
+where \(h_i\) is the actual same-color reference outdegree.
+
+Keep only the following words, with the start taken at the
+main \(1\)-run:
+\[
+ 1^\alpha\, L_1\,0^\beta\,R_1.
+\]
+Before doubling, \(L_1\) has \(j\) pairs \(01\) and \(R_1\)
+has \(k-j\) pairs \(10\), \(0\le j\le k\le3\).
+At most two of these \(2k\) short runs may be doubled
+from one point to two. Use all remaining points in the
+main runs, requiring \(\alpha\ge2,\ \beta\ge3\).
+Every doubled short run must be crossed by at least one
+added arc, meaning an arc from the previous point to the
+next point after the run. Neither added arc may cross the
+main \(1\)-run (this is possible only for \(\alpha=2\));
+the main \(0\)-run cannot be crossed. A one-point short
+run is already crossed by an ordinary two-step arc.
+Consequently each color has exactly one break, across
+the main run of the opposite color. Conversely the
+two uncrossed runs identify the main runs uniquely, and
+thus fix the template and its start. For each template,
+the two added arcs start at \(i,i+d\pmod N\) in its
+coordinates. Summing over \(i\) accounts for the labeled
+positions of the main \(1\)-run on \(H_{d,r}\) exactly once;
+this remains true at \(d=r\). There is no division by
+rotations. All contributions are among the positive terms
+of \eqref{eq:subtract}.
+
+We can extract \(\qi b\qi{b'}p^{N-14}\) from the sum of
+these contributions. In the ordinary square, at least
+\((\alpha-2)+(\beta-2)\ge N-12\) vertices in the main
+runs have same-color outdegree two. Adding the two arcs
+can reduce the number of such vertices by at most two.
+For a point \(i\) let \(w_i\) be its color, \(a_i\) the
+number of equal colors among the next two points, and
+\(z_i=\ind{w_{i+3}=w_i}\). Put
+\[
+ x=\sum_{i:w_i=1}(2-a_i),\qquad u_0=\#\{i:a_i=2\}.
+\]
+For the two arc starts \(i,j\) the normalized contribution
+\(W(i,j)\) is zero if a required crossing is missing
+or the main \(1\)-run is crossed. Otherwise it is
+\[
+ q^{x+\sum_{v=i,j} w_v(1-z_v)}\,
+ p^{u_0-N+14+\sum_{v=i,j}z_v(\ind{a_v=1}-\ind{a_v=2})}\,
+ A_3^{\sum_{v=i,j}z_v\ind{a_v=2}}.
+ \tag{10}\label{eq:wordweight}
+\]
+Indeed \(\out(S)\) is the ordinary crossing count \(x\)
+plus the added outgoing crossing arcs, and an added
+same-color arc changes a factor \(1\) to \(p\) if the old
+outdegree is one, or \(p\) to \(A_3\) if it is two.
+The formula is unchanged when an arc starting in a
+monochromatic four-point window is represented by a
+virtual location \(*\), which is not a required or forbidden
+crossing. Let \(E_0\) be the set of all other locations,
+\(W_0=W(*,*)\), \(W_i=W(i,*)\). Expanding each \(W(i,i+d)\)
+by its two one-location corrections and their mixed difference
+gives the exact normalized rotation sum
+\[
+ NW_0+2\sum_{i\in E_0}(W_i-W_0)+
+ \sum_{\substack{i,j\in E_0\\ j-i=d\bmod N}}
+             \big(W(i,j)-W_i-W_j+W_0\big).
+ \tag{11}\label{eq:cluster}
+\]
+This expansion uses virtual locations only as algebraic
+values, not as additional layouts.
+
+\subsection{Reducing the lower bound to four template tables}
+\label{sec:tables}
+
+Split the templates into four classes of part sizes:
+\(b=5,6,7\) fixed, or \(b\ge8\). In the first three
+classes \(b'\ge9\); in the fourth both part sizes are
+at least \(8\). Since the short runs of each color use at
+most five points, a main run whose length varies in its
+class always has length at least three. Changing such a
+length does not change whether the template is admissible,
+nor \(x,u_0-N\) or the local data in \eqref{eq:wordweight}:
+an inserted point adds just one monochromatic window;
+the last three positions of the run have the same data
+as before, indexed from its end, and any preceding window
+spans at most its first three positions. The crossing
+requirements likewise remain at their corresponding
+positions. In particular the values in \eqref{eq:cluster}
+are unchanged other than the multiplicity \(N\) and the
+distance conditions.
+
+For fixed \(b=5,6,7\), the special positions lie in a
+single interval from the last three points of the main
+\(0\)-run through the start of the next main \(0\)-run
+(excluding that start). Its length is at most
+\(3+b+5\le15\). For \(b\ge8\) use two intervals: the last
+three points of the main \(1\)-run with \(L_1\), and the
+last three of the main \(0\)-run with \(R_1\). Each has
+length at most \(3+6+2=11\), and they are disjoint.
+For an ordered pair within one interval the forward
+distance is either a fixed \(h\), or \(N-h\) for the
+opposite order. Across intervals, from the first to
+the second the distance is \(b'+\delta\), and from the
+second to the first it is \(b+\delta'\), with offsets
+independent of the variable lengths. The latter assertion
+follows by measuring from the ends of the main runs:
+the arc between the positions traverses only one of the
+variable main runs, up to fixed offsets. These rules already
+hold at the shortest allowable lengths.
+
+The script \texttt{opening.py} computes the template
+tables from representative part sizes \((b,40)\) for
+fixed \(b\) and \((40,40)\) for the fourth class. The
+representative order exceeds \(32\), so a same-interval
+short distance \(h\le16\) is unambiguously assigned to
+the \(d\)- or the \(r\)-condition; across intervals
+subtracting \(40\) gives the offset. By \eqref{eq:cluster},
+the exact normalized sum over words in each class, for
+its true sizes \(b,b'\), is
+\[
+ NS_0+T_0+J_d(d)+J_r(r)+J_b(d-b)+J_{b'}(d-b').
+ \tag{12}\label{eq:tables}
+\]
+Here \(S_0\) sums \(W_0\) over its templates, \(T_0\) sums the
+one-location corrections, and each of the four tables
+sums the corresponding mixed differences, keyed by its
+distance condition. Missing keys are zero, and conditions
+that simultaneously hold are added, not identified.
+
+Set \(\ell=\min(d,8)\). To obtain a lower bound on the
+constant term in \(N\) in \eqref{eq:tables}, start with
+\(T_0\); add \(J_d(\ell)\) if \(\ell<8\), or the
+coefficientwise minimum of \(J_d\) over indices at least
+\(8\) otherwise. Add the minimum of \(J_r\) for indices
+at least \(8\) since \(r\ge8\). Add the minima of both
+cross-interval tables, restricting indices to at most
+\(\ell-8\) if \(\ell<8\) and both parts vary, since
+both sizes are at least \(8\). For each minimum include
+the zero polynomial, covering absent keys. The result
+is a polynomial \(T_\ell\) (not assumed nonnegative)
+such that \(NS_0+T_\ell\) is a lower bound for
+\eqref{eq:tables}. Let \(a=\min(b,8)\). We have
+\(\qi b\qi{b'}\ge\qi a\qi{N-a}\): for \(v\ge u+2\),
+\[
+ \qi{u+1}\qi{v-1}-\qi u\qi v=q^u\qi{v-u-1}.
+\]
+First decrease this factor in the nonnegative true
+normalized sum, then replace the latter by its lower bound.
+Thus the positive side of \eqref{eq:subtract} is at least
+\[
+ p^{N-14}\qi a\qi{N-a}(NS_0+T_\ell).
+ \tag{13}\label{eq:lower}
+\]
+
+\subsection{The single-sink upper bound and its comparison}
+\label{sec:bounds}
+
+We show first that \(U(N,d)\le U(N,8)\) whenever
+\(d,r\ge8\). Define
+\[
+ G(d,r)=U(d+r,8)-U(d+r,d).
+\]
+Both terms satisfy \(P\) along each axis from \(8\),
+by the zero-mark projection of the two-domain identity
+with exponent six. For the first term use the fixed
+other distance \(8\), so the variable distance is \(N-8\),
+at least \(8\). Thus the two-axis recurrence on each
+parity is \(L_0D_0^2\). The procedure
+\texttt{majorant} in \texttt{opening.py} applies
+\(F_{\{1,3\}}\) on each axis, padded below \(8\).
+At \(d,r\ge12\) (earliest read \(12-4=8\)) the operator
+is
+\[
+ L_0(Z)(Z-q)(Z-q^2)^2(Z-q^3),
+\]
+of order ten. The four parity quadrants starting at
+\(12,13\) are checked by a \(10\)-by-\(10\) rectangle each,
+against \eqref{eq:ref}. By symmetry the remaining rows
+have \(d=8,9,10,11\); the \(d=8\) row is identically
+zero before and after the first filters. For \(d=9,10,11\)
+apply another \(F_{\{1,3\}}\) to the tail from \(12\)
+along \(r\), re-padding there. At \(r\ge16\) the earliest
+original read is \(16-8=8\), and the order-eight operator
+is \(L_0(Z)(Z-q^2)^2\). Check the finite prefix
+\(8\le r<16\) and eight initial conditions of
+\eqref{eq:ref} on each parity from \(16,17\).
+The continuation and inverse filters from
+Section~\ref{sec:continue} give \(G(d,r)\ge0\).
+
+In particular \(U(N,d)\le U(N,\ell)\) for
+\(\ell=\min(d,8)\) and \(N\ge16\). For each of the four
+classes and each \(\ell=1,\ldots,8\), the second inequality
+to verify is
+\[
+ V(N)=p^{N-14}\qi a\qi{N-a}(NS_0+T_\ell)-U(N,\ell)\ge0
+ \qquad (N\ge16).
+ \tag{14}\label{eq:compare}
+\]
+The first term satisfies \(P\) because
+\(\qi{N-a}=(1-q^{N-a})/(1-q)\); it is a sum over
+\(\mathbb Q(q)\) of \(p^N,(qp)^N\) times polynomials of
+degree at most one in \(N\). The single-sink term also
+satisfies \(P\) from \(N=16\), since the ordinary-step
+exponents in the contact, wrap, and other cases are
+respectively \(N-7,\ N-\ell-4,\ N-\ell-2\), each at least
+six for its stated range of \(\ell\). Apply \(F\) from
+\(16\), then re-pad and apply \(F\) from \(24\).
+From \(N=34\) the earliest original read is \(34-12=22\),
+and the second filter does not read earlier than its cut.
+Hence each resulting sequence satisfies \(L_0\) on each
+parity. The procedure \texttt{compare} checks the finite
+values at \(16\le N<34\) and six initial conditions of
+\eqref{eq:ref} on each parity at \(34,35\).
+Inverting the filters proves \eqref{eq:compare}.
+Together \eqref{eq:subtract}, \eqref{eq:lower}, and
+\eqref{eq:compare} imply \(C_b(d,r)\ge0\) for all
+\(5\le b\le N/2,\ N\ge16\).
+
+\subsection{Short orders by sink-set inclusion--exclusion}
+
+Only \(10\le N\le15\) remains for \(b\ge5\). For a vertex
+set \(B\), let \(A(B)\) count all acyclic orientations of
+the induced graph by \(q^{\asc}\), with \(A(\varnothing)=1\).
+For a nonempty independent \(I\subseteq B\), force \(I\)
+to be sinks and write
+\(a_I=q^{\#\text{ reference arcs from }B\setminus I\text{ into }I}
+ A(B\setminus I)\).
+Then \(A(B)=\sum_I(-1)^{|I|-1}a_I\) for nonempty \(B\)
+and \(U(H[B])=\sum_I(-1)^{|I|-1}|I|a_I\).
+Indeed an orientation with \(s\) sinks contributes its
+weight with multipliers \(1\) and \(\ind{s=1}\),
+respectively, by the binomial theorem. This gives a direct
+finite evaluation of \eqref{eq:subtract}, independent of
+the bag transfer. The \texttt{corner} procedure checks
+all \(36\) short-distance layouts for \(10\le N\le15\),
+and also \(N=16,d=8\) as a comparison. It checks agreement
+of the subtracted \(U(H)\) with the ordinary transfer.
+This completes the proof of Theorem~\ref{thm:pair}.
+
+\appendix
+\section{Exact certificates for the two-part proof}\label{app:certificates}
+
+The checks enter the proof only through the finite vector
+identities, initial conditions, prefix checks, and coefficient
+minima specified in Sections~\ref{sec:continue}--\ref{sec:large}.
+These are integer computations. The scripts evaluate at \(q=Q\),
+where \(Q=2^{300}\), using powers of \(Q\) to pack coefficients.
+For an integer polynomial with sum of absolute coefficients less
+than \(Q/2\), signed base-\(Q\) decoding recovers the coefficients
+uniquely. Also two such polynomials evaluating equally at \(Q\)
+are identical: their constant-term difference is divisible by
+\(Q\) and has absolute value less than \(Q\), so is zero;
+subtract the constant term, divide by \(Q\), and repeat.
+The candidate-generation divisions are not used as evidence
+of any identity.
+
+For the finite transfer checks on \(N\) vertices, the total
+number of possible marked orientation paths is bounded by
+\(2^N2^{2N+2}\), using one mark per vertex and one direction
+per edge; the zero-mark sector is included. Each binomial
+filter increases the absolute coefficient sum by at most a
+factor of two. The \(b=3\) initial windows use at most
+\(70\) vertices and at most nine binomial factors; the
+wrap windows use at most \(38\) vertices. For \(b=4\) the
+corresponding bound is \(66\) vertices and nine factors.
+The vector identities use at most \(29\) or \(31\) introduced
+vertices (at most five in the head, six or eight additional
+steps, and degree \(18\) for \(P\)); the fourteen polynomial
+factors of \(P\), counted with multiplicity, cost at most
+\(3^{14}\) in absolute coefficient sum. All of these bounds
+are strictly below \(Q/2\), and the independently proposed
+comparison polynomials are also checked against the
+half-base bound.
+
+For the two-axis upper-bound computation of
+Section~\ref{sec:bounds}, \(N\le62\). A single-sink count
+has absolute coefficient sum at most \(2^{2N+2}\), and
+the difference of two such counts with at most six binomial
+filters is bounded by \(2^{133}\). For the lower-bound
+tables, \eqref{eq:wordweight} has absolute coefficient
+sum less than \(2^{20}\) on the representative words
+(the exponent of \(p\) is at most \(16\) and the exponent
+of \(A_3\) at most \(2\), also checked for the virtual
+locations). There are at most \(150\) templates per class
+and at most \(80^2\) ordered pairs of positions per
+template. Each mixed difference has at most four
+summands. For \(16\le N\le45\) the absolute sums of
+coefficients of \(NS_0,T_0\), and each table summed in
+absolute value over its keys are each less than \(2^{44}\).
+Coefficientwise minima taken together with zero do not
+increase this table bound. Multiplying by
+\(p^{N-14}\qi a\qi{N-a}\) costs at most \(2^{31}45^2\);
+then subtracting the single-sink count and applying the
+two filters in \eqref{eq:compare} stays below \(2^{110}\).
+In the short-order sink-set calculation the packed
+intermediates need not be decoded; the final signed
+combination in \eqref{eq:subtract} has absolute
+coefficient sum at most \(2^{3N+2}\). These bounds
+justify both the finite sign tests and the use of decoded
+coefficients to compute table minima.
+
+An independent control for the small-side transfer enumerates
+topological orders at \(N=8\) and deduplicates the induced
+orientations. When \(b\le4\), the internal sink of the marked
+domain always has an exterior neighbor in \(H_{d,r}\), by
+minimum degree four. It follows that each positive
+two-domain orientation is globally single-sink. For a
+fixed global orientation its marked domain is precisely
+the set of ancestors, including itself, of a vertex with
+an ancestor set of size \(b\): the marked domain is
+closed under incoming edges and its internal sink is
+reachable from every marked point. Conversely such an
+ancestor set is internally single-sink, and the
+complement is closed under outgoing edges and retains
+the global sink, since the latter's ancestor set is
+the entire graph. This independently yields
+\eqref{eq:subtract} at order eight. The checks also
+require rejection of prescribed perturbations of a
+comparison polynomial or input coefficient.
+
+The relative paths below are from the directory containing
+this manuscript and its accompanying \texttt{verification}
+tree. Run these commands serially, with standard CPython
+(the recorded checks used 3.13.11) and with assertions
+enabled. The graph operations are those of
+Section~\ref{sec:transfer}. The transfer primitives are in
+the following module (path split at the directory separator):
+\begin{quote}
+\texttt{verification/CIRCULAR-CUBE-TWO-CHORD/}\\
+\texttt{mixed\_projected\_transfer.py}
+\end{quote}
+The optional \(b=2\) command runs the analytic case as an
+additional check.
+
+\begin{small}
+\begin{verbatim}
+python -B -X utf8 verification/CIRCULAR-CUBE-REVERSE-0001/reverse_certificate.py
+python -B -X utf8 verification/CIRCULAR-CUBE-REVERSE-0001/wrap_edges.py
+python -B -X utf8 verification/CIRCULAR-CUBE-ALL-PAIRS-0001/small_side.py 4
+python -B -X utf8 verification/CIRCULAR-CUBE-ALL-PAIRS-0001/opening.py tail
+python -B -X utf8 verification/CIRCULAR-CUBE-ALL-PAIRS-0001/opening.py corner
+python -B -X utf8 verification/CIRCULAR-CUBE-ALL-PAIRS-0001/small_side.py 2
+\end{verbatim}
+\end{small}
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted in deriving arguments, drafting the
+manuscript, checking proofs, and writing verification code.
+Carptopus is the author and is responsible for the mathematical
+claims, the proofs, the text, and the verification materials.
+This version has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{AP}
+P.~Alexandersson and G.~Panova,
+\emph{LLT polynomials, chromatic quasisymmetric functions and graphs with cycles},
+Discrete Math.\ \textbf{341} (2018), 3453--3482.
+\href{https://arxiv.org/abs/1705.10353v2}{arXiv:1705.10353v2}
+(numbering as in this version).
+
+\bibitem{Square}
+Carptopus, \emph{Elementary positivity and unimodality for directed
+circular squares}, version 0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.24751240}{doi:10.5281/zenodo.24751240}.
+
+\bibitem{Cube}
+Carptopus, \emph{Elementary positivity and unimodality in two
+families for directed circular cubes}, version 0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.24971451}{doi:10.5281/zenodo.24971451}.
+
+\bibitem{Ellzey}
+B.~Ellzey, \emph{A directed graph generalization of chromatic
+quasisymmetric functions}, 2017.
+\href{https://arxiv.org/abs/1709.00454v2}{arXiv:1709.00454v2}.
+
+\bibitem{EllzeyThesis}
+B.~Ellzey, \emph{On the Chromatic Quasisymmetric Functions of
+Directed Graphs}, Ph.D.\ thesis, University of Miami, 2018.
+\href{https://scholarship.miami.edu/esploro/outputs/doctoral/On-Chromatic-Quasisymmetric-Functions-of-Directed/991031447876902976}
+{University of Miami repository}.
+
+\bibitem{Vailaya}
+A.~Vailaya, \emph{Proper circular arc graphs are \(e\)-positive},
+2026. \href{https://arxiv.org/abs/2609.33124v3}{arXiv:2609.33124v3}.
+\end{thebibliography}
+
+\end{document}

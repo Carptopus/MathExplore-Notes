@@ -1,0 +1,11 @@
+cube-extensions.tex -text
+cube-extensions.pdf binary
+SHA256SUMS -text
+verification.zip binary
+verification/README.md -text
+verification/LICENSE-CODE-MIT.txt -text
+verification/CIRCULAR-CUBE-ALL-PAIRS-0001/opening.py -text
+verification/CIRCULAR-CUBE-ALL-PAIRS-0001/small_side.py -text
+verification/CIRCULAR-CUBE-REVERSE-0001/reverse_certificate.py -text
+verification/CIRCULAR-CUBE-REVERSE-0001/wrap_edges.py -text
+verification/CIRCULAR-CUBE-TWO-CHORD/mixed_projected_transfer.py -text
