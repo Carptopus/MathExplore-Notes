@@ -1,0 +1,1605 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\comp}{\operatorname{comp}}
+
+\title{Visible cores and sparse weight exceptions in chromatic symmetric reconstruction of trees}
+\author{Carptopus}
+\date{26 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give sufficient conditions for an ordinary chromatic symmetric
+function to determine a tree among all trees. First, split a tree
+into rooted pieces by cutting every edge with both sides at least
+a size threshold. If the linear labels of the leaf pieces are unique
+and each pair spans no third label, a normalized logarithm recovers
+their distances, the whole quotient tree, and the total size along
+each leaf path. Under additional conditions it recovers the rooted
+pieces as well. In trees obtained by attaching leaves to a skeleton,
+we give criteria for absorbing repeated leaf classes, including
+attachments of unbounded depth, and for assembling blocks whose
+centres may have the same weight as some skeleton leaves. Finally,
+on an arbitrary skeleton, give every vertex a positive number of
+new leaves. If exactly one or two vertices differ from a common
+background count that occurs at least once, the ordinary invariant
+determines the whole tree. This includes two equal exceptions and
+two exceptions with cancelling weight differences.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite tree \(G\), use the cut polynomial
+\[
+ U_G=\sum_{F\subseteq E(G)}\prod_{D\in\comp(V(G),F)}x_{|D|},
+\]
+where isolated vertices are counted. By Stanley's power-sum
+formula \cite[Theorem~2.5]{stanley}, \(U_G\) and \(X_G\) determine
+each other: for a partition with \(k\) parts on \(n\) vertices the
+sign is \((-1)^{n-k}\). All comparisons in this paper are with
+arbitrary trees of the same invariant. No weighted tree, marked
+vertex, or cut correspondence is furnished with the invariant.
+
+Two mechanisms are central. In Sections~\ref{sec:visible}--\ref{sec:blocks},
+large-component layers give linear labels, even when the interior
+labels repeat. A logarithm detects when two labels first occur
+together on a connected set. It also permits the contribution from
+an already reconstructed side to be subtracted before finding a new
+vertex. Sections~\ref{sec:bags} and \ref{sec:blocks} give two different
+ways to create or use labels when the original boundary repeats.
+In Section~\ref{sec:sparse}, there may be no visible boundary at all:
+weight exceptions, wherever located, are detected by projecting away
+the uniform-weight contribution. The different separation hypotheses
+are substantive; none of the results asserts reconstruction of all
+proper trees or of all trees. We discuss overlap with earlier results
+in Section~\ref{sec:related}.
+
+\section{A visible boundary of rooted pieces}\label{sec:visible}
+
+Fix an integer \(s\ge2\). Let \(G\) be made from a tree \(H\) with
+\(N\ge3\) vertices by replacing each vertex \(v\) with a rooted tree
+of order \(a_v\ge s\), and joining the roots according to the edges
+of \(H\). Call the rooted trees \emph{pieces}. Each child subtree
+at a piece root is required to have order strictly less than \(s\).
+Work over \(K=\Q(x_1,\ldots,x_{s-1})\), writing \(X_i=x_i\) for
+\(i\ge s\). For a piece let \(B_v(t)\) be its cut polynomial with
+the root component counted by \(t^{\text{order}}\) instead of by
+\(x_{\text{order}}\). All non-root components have size less than
+\(s\). Write
+\[
+ B_v(t)=t^{a_v}F_v(t^{-1}),\qquad F_v(0)=1,
+ \qquad Y_v=L_+(B_v),
+\]
+where \(L_+(t^i)=X_i\) for \(i\ge s\) and is zero otherwise.
+Let \(L_-(t^i)=x_i\) for \(1\le i<s\) and zero otherwise. The
+monic linear form \(Y_v\), with highest index \(a_v\), is the
+\emph{label} of the piece. All coefficients \([z^d]F_v(z)\) with
+\(0\le d\le a_v-s\) are thus read from its label.
+
+\begin{theorem}[Visible boundary]\label{thm:visible}
+Suppose each leaf label in \(H\) occurs just once in \(H\), and
+the \(K\)-linear span of any two leaf labels contains no label of
+a third vertex. Then \(U_G\) determines \(H\) with the positions
+of the leaf labels, as well as the sum of the piece orders along
+each leaf-to-leaf path.
+
+It determines \(G\) if every leaf \(u\), with neighbour \(v\),
+satisfies at least one of the following conditions (which may vary
+with \(u\)):
+\begin{enumerate}
+\item \(Y_u\) determines the rooted piece among the allowed pieces
+of order \(a_u\);
+\item \(a_u-a_v\ge s-1\).
+\end{enumerate}
+Alternatively, the conclusion about \(G\) holds if all leaf
+pieces have order \(c\), all their neighbours have order \(b<c\),
+and all leaf labels together are linearly independent. Interior
+pieces need not have orders at most \(c\).
+\end{theorem}
+
+\subsection{The decomposition and rooted information}
+
+Call an edge thick if its deletion leaves two sides of size at
+least \(s\). In \(G\) precisely the \(N-1\) inter-piece edges
+are thick. The two-component data give this count. In a competing
+tree there is a cut with \(N\) components of size at least \(s\),
+because there is such a monomial in \(U_G\). Consider the tree of
+components of that cut. The minimal subtree joining the \(N\)
+large components has at least \(N-1\) edges, all thick in the
+original tree. It must have exactly \(N-1\) and no intervening small
+components. Restoring all cut edges except these gives \(N\) pieces
+of size at least \(s\). In any piece two different attachment
+vertices would have a thick edge between them: the two outward
+inter-piece sides each contain at least \(s\) vertices. Therefore
+all attachments are at one root, and a child subtree of size at
+least \(s\) would again give a thick edge. This proves the same
+decomposition for every competitor.
+
+Write \(U_j\) for the part of \(U_G\) of total degree \(j\) in
+the large variables and set \(U_j=0\) for \(j<0\). Each large
+component contains at least one piece root, so
+\(U_N=\prod_v Y_v\). Monic linear factorization recovers the
+label multiset. More generally, \(\sum_{j=0}^N q^{N-j}U_j\)
+is a sum over partitions of \(H\) into connected sets \(I\),
+with one factor per set,
+\begin{equation}\label{eq:stationblock}
+ q^{|I|-1}\left(L_+\left(\prod_{v\in I}B_v\right)
+                +qL_-\left(\prod_{v\in I}B_v\right)\right).
+\end{equation}
+Indeed forming the set of roots \(I\) costs \(|I|-1\) in the
+deficit in large components, and a small root component costs
+one more. All other components are accounted for in the small
+variables of the \(B_v\)'s.
+
+We recall the rooted factorization that we will also use later
+\cite[\S2]{starcuts}; see also \cite[Theorem~9]{burghart}.
+For a rooted tree \(D\), the polynomial of connected vertex sets
+containing the root, counted by order \(t\) and boundary edges \(b\),
+is \(S_D=t\prod_i(b+S_{D_i})\), with \(D_i\) the child subtrees.
+Each \(b+S_{D_i}\) is monic in \(t\), has constant term \(b\),
+and reduces to \(t^{|D_i|}\) modulo \(b\), so is irreducible by
+Eisenstein and Gauss. Factoring gives the child polynomials and
+recursively the rooted tree. The whole \(B_v\), even with all
+small variables equal to \(z\), suffices: for a connected root set
+of size \(k\) and boundary size \(e\), the contribution is
+\(t^k z^e(1+z)^{a_v-k-e}\). The boundary edges must be cut, the
+internal edges kept, and the other edges independently cut or kept.
+For each \(k\), divide by \((1+z)^{a_v-k}\) and put
+\(b=z/(1+z)\) to recover \(S_D\).
+
+\subsection{Connected sets in a normalized logarithm}
+
+Consider more generally a connected-set partition sum with
+block weights \(q^{|I|-1}(M_I+O(q))\) and singleton labels
+\(Z_v=M_{\{v\}}\ne0\). The coefficients of the positive-order
+corrections in the unnormalized block weights are polynomials
+in the linear coordinates, as in both \eqref{eq:stationblock}
+and \eqref{eq:functional}. Divide the partition sum by
+\(\prod_v Z_v\) and write \(C_j\) for the coefficient of \(q^j\)
+in its formal logarithm. An activity is either a nonsingleton
+block divided by the product of its labels, or a singleton's
+positive-order correction divided by its label. Activities have
+positive \(q\)-order, at least \(|I|-1\) on a nonsingleton support
+\(I\).
+The normalized sum is the sum of products of activities with
+pairwise disjoint supports, including the empty product.
+
+To see exactly what the logarithm retains, first give each activity
+an independent symbol. In a monomial of the logarithm whose
+occurrences split into two nonempty disjoint-support families,
+set all symbols outside those families to zero. The partition sum
+factors into two sums, so the monomial has coefficient zero in
+the logarithm. In general the coefficient of a monomial depends
+only on its activity multiplicities and their intersection graph,
+because terms outside that monomial may be set to zero. A singleton
+family of one activity has coefficient one. Thus only families
+with connected intersection graph contribute. Their union is
+connected and contains at most \(j+1\) vertices in degree \(j\):
+add supports in a connected order, gaining at most \(|I|-1\)
+new vertices after the first. At equality only leading terms of
+nonsingleton activities occur. If the union is a path, the edge
+sets of these supports partition its edges, so the supports are
+successive nonempty edge segments, meeting only at successive
+endpoints. These facts apply equally to any subtree using the same
+block rules. The connectivity principle is the standard one for
+the logarithm of a disjoint-support partition sum \cite{cluster};
+the use of particular label coefficients and the extremal support
+size will be important here.
+
+We give the two coefficient operations used below. The linear
+variables are indexed by positive integers and labels are linear
+forms. Suppose each vertex has a positive integer mass \(D_v\),
+its label uses only indices at most \(D_v\), and \(M_I\) uses
+only indices at most \(D(I)=\sum_{v\in I}D_v\). Assume \(M_I\)
+is linear, with
+coefficient one at the variable of index \(D(I)\) whenever
+\(D(I)>B\), for a fixed bound \(B\). The variables of index
+greater than \(B\) are all available. These hypotheses hold for
+\eqref{eq:stationblock} with \(D_v=a_v\) and \(B=s-1\).
+
+\paragraph{Two labels give a distance.}
+For two uniquely occurring independent labels \(Z_u,Z_v\), assume
+that no other label is in their span and that \(D_u,D_v>B\).
+Use \(Z_u,Z_v\) as coordinates, completing them using coordinates
+of index at most \(\max(D_u,D_v)\) and leaving higher ones unchanged.
+All other labels are units in the formal expansion at
+\(Z_u=Z_v=0\) over the field of the remaining coordinates. Take
+the coefficient of \(Z_u^{-1}Z_v^{-1}\) in \(C_j\). The block
+weights before normalization are polynomial in these coordinates,
+so the denominators of the activities contain only labels.
+Families missing either vertex contribute zero. Before
+\(j=d_H(u,v)\), no connected union can contain both. At that
+degree the union is precisely
+their path \(P\). If \(A=D(P)\), the coefficient at index \(A\)
+in the extracted expression is
+\[
+ \left.\left(\prod_{z\in P\setminus\{u,v\}}Z_z\right)^{-1}
+ \right|_{Z_u=Z_v=0}.
+\]
+It is nonzero. Indeed a proper segment and every denominator use
+only indices less than \(A\), and the entire path already costs
+\(j\) as a single activity. Variables of index greater than \(A\)
+are absent. The first nonzero layer gives the distance, and its
+highest index above the two eliminated coordinates gives \(A\).
+
+In a comparison, the two uniquely labelled vertices need not
+initially be known to be leaves in the competitor. The distances
+among any set of marked vertices determine their minimal spanning
+subtree, with unit edge lengths. To verify this, list all integral
+positions along each marked path. For a path from \(u\) to \(v\),
+the projection of a mark \(w\) on the path is at distance
+\((d(u,w)+d(u,v)-d(v,w))/2\) from \(u\), and its distance from
+the path is then known. Thus each listed position has a known
+vector of distances to the marks. The distance between two
+positions is the largest absolute difference of their coordinates:
+one can extend the path between the positions towards a mark in
+the minimal subtree. Identifying equal vectors and joining pairs
+at distance one recovers the subtree, including degree-two
+vertices. When the marks are all original leaves, this subtree
+has all \(N\) vertices, hence fills the competitor as well.
+
+\paragraph{A known side yields the next vertex.}
+Suppose one side \(J\) of an edge of the reconstructed tree
+is completely known, and \(w\) is the other endpoint. Choose an
+original leaf \(u\) in \(J\) with unique label and \(D_u>B\).
+Any label proportional to \(Z_u\) must have the same highest
+index \(D_u>B\), where both labels are monic, so it would
+equal \(Z_u\). By uniqueness no other vertex has such a label.
+Let \(P\) be the \(u,w\) path, \(j=d_H(u,w)\), and
+\(A=D(P\setminus\{w\})\). Subtract \(C_j(J)\) from \(C_j(H)\)
+and take the coefficient of \(Z_u^{-1}\) with a linear coordinate
+elimination using only indices at most \(D_u\). Write an overbar
+for evaluation at \(Z_u=0\). The remaining families touching \(u\)
+must leave \(J\) and contain \(P\); hence are precisely the
+leading segment families on \(P\). Each endpoint belongs to just
+one activity. The highest variable has index \(A+D_w\), with
+coefficient \(1/\prod_{z\in P\setminus\{u\}}\overline Z_z\).
+We read \(D_w\) and \(\overline Z_w\), which is nonzero by
+uniqueness of \(Z_u\), without needing to lift it back to \(Z_w\).
+Multiply the expression by \(\overline Z_w\). The remaining
+denominators have indices at most \(A\). At index \(A+D_w-d\),
+\(0\le d<D_w\), only the last segment in each family can
+contribute; all segments not containing \(w\) have mass at most
+\(A\). A proper last segment omits mass \(h>0\), so its
+coefficient has deficit \(d-h<d\) in that segment. In
+\eqref{eq:stationblock} the coefficient of a segment of mass
+\(M\) at index \(M-e\) is \([z^e]\prod F_v(z)\) whenever
+the index is above \(B\). Induction on \(d\) now subtracts all
+proper segment terms, whose family coefficients depend only on
+the segment intersections. The full path term then gives the
+next coefficient of \(F_w\), because the other \(F_v\)'s have
+constant term one and are known. This gives all of \(F_w\),
+whose degree is at most \(a_w-1\). The same argument applies to
+other block rules if the full segment coefficient has a monic
+triangular dependence on the piece's coefficients in descending
+degree, as will be verified below.
+
+\subsection{Starting the piece reconstruction}
+
+The distance operation proves the first part of
+Theorem~\ref{thm:visible}, by the forced decomposition and the
+leaf-spanning argument. To get the whole tree it suffices to start
+with all leaf pieces: root \(H\) at an interior vertex and work in
+child-before-parent order, finding each new piece from a complete
+child side by the preceding operation. The first leaf condition
+gives a starting piece by definition.
+
+For the other starting conditions, let \(u\) be a leaf of size
+\(c\) and \(v\) its neighbour of size \(b<c\). The degree-one
+logarithmic coefficient is
+\[
+ C_1=\sum_i\frac{L_-(B_i)}{Y_i}
+      +\sum_{ij\in E(H)}\frac{L_+(B_i B_j)}{Y_iY_j}.
+\]
+The single residue at \(Y_u=0\), eliminating \(X_c\), has highest
+index \(c+b\), with coefficient \(1/Y_v\). In particular even
+before assuming \(b<c\) in the competitor the highest index
+determines \(b\) there, and with \(b<c\) the neighbour label is
+unaffected by elimination. Indices \(c+b-d>c\) for \(0\le d<b\)
+give \([z^d](F_uF_v)/Y_v\). If \(c-b\ge s-1\), \(F_u\) is
+known through deficit \(b-1\), so \(F_v\) is obtained in full.
+
+Once \(B_v\) is known, the full leaf piece is forced, even if its
+label did not suffice. To show this, compare two possibilities
+\(B_u,B'_u\) from equal input. The residue equation gives, for
+\(\Delta=B_u-B'_u\),
+\[
+ L_+(\Delta B_v)+Y_vL_-(\Delta)=\gamma Y_u .
+\]
+The coefficient of \(X_c\) shows that \(\gamma\) is a polynomial
+in small variables, so we can set them all to \(z\). At \(t=1\)
+both leaf polynomials equal \((1+z)^{c-1}\). Since \(\Delta\)
+has only powers of \(t\) below \(s\), this specialization makes
+\(L_-(\Delta)=0\). If the specialized \(\Delta\) were nonzero,
+its first nonzero \(z\)-coefficient \(f(t)\) has \(f(1)=0\).
+On that layer the equation compares \(t^b f(t)\) with a scalar
+multiple of \(t^c\): no power is truncated, since \(b\ge s\),
+and \(\gamma\) has no earlier nonzero coefficient, by monicity.
+At \(t=1\) the scalar vanishes, a contradiction. The rooted
+factorization above now identifies the leaf.
+
+For the uniform alternative, the residue at each leaf first
+certifies the corresponding neighbour order \(b\). Let \(M\)
+be the order of \(G\), and \(F=\prod_v F_v\). For \(0\le d<b\),
+the coefficient of \(X_{M-d}\) in \(U_1\) gives \([z^d]F\):
+any proper connected set of pieces leaves out at least one leaf
+piece. In \(U_2\), differentiation by \(X_{M-c-d}\) gives
+\[
+ \sum_{u\text{ leaf}}Y_u[z^d](F/F_u).
+\]
+Indeed the marked set cannot contain all pieces, or there would
+be no second large component. If it omits two or more pieces,
+then it omits two leaves, or an omitted component contains an
+original leaf and its neighbour, so the loss is at least \(c+b\).
+For the latter assertion, a component outside a nonempty
+connected set has one attachment to the set; if it has two or
+more vertices it contains an original leaf whose neighbour also
+lies in the component. Thus exactly one leaf is omitted in the
+derivative formula, with derivatives counting the marked role
+even for equal component sizes. Linear independence gives each
+coefficient, and division of truncated series gives each \(F_u\)
+through deficit \(b-1\). The neighbour and then the leaf are
+reconstructed as above. This finishes the proof of the theorem.
+
+\begin{corollary}\label{cor:proper}
+Say a tree is proper if every nonleaf has a leaf neighbour. Its
+weighted skeleton is the tree induced by the nonleaves, with
+weight one plus the number of leaf neighbours. If the skeleton
+has at least three vertices and every leaf weight is unique
+throughout the skeleton, the proper tree is determined by its
+ordinary chromatic symmetric function among all trees.
+\end{corollary}
+\begin{proof}
+Use \(s=2\). Every piece is a rooted star, with label
+\(L_+(t(t+x_1)^{a_v-1})\) whose highest index is the weight
+\(a_v\). These labels for different weights are linearly
+independent by triangularity, and each determines its rooted
+piece. Apply Theorem~\ref{thm:visible}.
+\end{proof}
+
+\begin{example}
+For a nonproper family take \(s=3\), any quotient tree with at
+least three vertices, and leaf pieces that are root stars of
+distinct orders \(4,5,\ldots\). Take all interior pieces to have
+the same odd order, larger than every leaf-piece order, with
+all child subtrees of order two. An interior piece root has no
+leaf neighbour in the assembled tree: its children each have a
+child, and all neighbouring piece roots are nonleaves. Thus the
+tree is not proper. The two-label span condition follows by
+highest indices.
+The coefficient of \(X_{a_u-1}\) at a leaf equals
+\((a_u-1)x_1\), forcing all \(a_u-1\) non-root vertices to be
+root children of size one. Thus all leaves can start reconstruction
+even when they are much smaller than their neighbours. Any adjacent
+interior pieces have the same label.
+\end{example}
+
+\section{Absorbing repeated leaf classes}\label{sec:bags}
+
+We now use \(s=2\), writing \(x=x_1\). Given a weighted skeleton
+with at least two vertices and weights at least two, its ordinary
+tree is obtained by attaching \(a_v-1\) leaves at each vertex of
+weight \(a_v\). The forced decomposition in
+Section~\ref{sec:visible} shows that every competitor is proper
+with the same skeleton size and weight multiset. The argument
+there for the decomposition also applies to a two-vertex
+skeleton; one can equivalently count the edges between nonleaves
+and use an all-large cut. At \(x=0\), all ordinary leaf edges
+must be kept, and the degree-one deficit layer, normalized by
+the highest layer, is
+\begin{equation}\label{eq:weightededges}
+ \sum_{uv\in E(H)}\frac{X_{a_u+a_v}}{X_{a_u}X_{a_v}}.
+\end{equation}
+Its Laurent monomials give the counts of each unordered pair of
+endpoint weights, since the numerator index exceeds both
+denominator indices.
+
+\subsection{One functional for cutting and joining}
+
+Retain independent \(x\) and use the triangular coordinates
+\begin{equation}\label{eq:triangular}
+ Y_i=L_+(t(t+x)^{i-1})+qx^i \quad (i\ge2),\qquad
+ \Lambda(T^i)=Y_i,\qquad \rho=1-x/T,
+\end{equation}
+where \(L_+(t^i)=X_i\) for \(i\ge2\) and is zero otherwise.
+The symbol \(T\) here is a polynomial variable. Extend \(\Lambda\)
+linearly and let each vertex carry \(P_v=T^{a_v}\) initially.
+The entire deficit polynomial \(\sum_{j=0}^N q^{N-j}U_j\)
+is the connected-set partition sum with block factor
+\begin{equation}\label{eq:functional}
+ q^{|I|-1}\Lambda\left(\rho^{|I|-1}\prod_{v\in I}P_v\right).
+\end{equation}
+For \(k=|I|\) and \(A=\sum_{v\in I}a_v\), inside the functional
+is \(T^{A-k+1}(T-x)^{k-1}\). Substituting \(T=t+x\) and
+multiplying by \(t/(t+x)\) gives \(t^k(t+x)^{A-k}\), the choice
+of ordinary leaf edges in the root component. The added \(q\)
+term in \eqref{eq:triangular} is evaluation at \(T=x\) times
+\(q\), hence accounts for a singleton shrinking to size one
+and vanishes on larger blocks. The triangular change of basis
+and the equivalent cut/join rule are closely related to the
+undotting identity for marked graphs \cite[eq.~(12)]{marked}
+and the rooted product for the rooted \(U\)-polynomial
+\cite[Lemma~5]{rootedU}.
+
+Suppose some vertices are all leaves and carry a common \(P\).
+Impose \(\Lambda(P)=qy\) for a fresh variable \(y\). Cutting
+one such leaf gives \(qy\), and keeping its edge adds a factor
+\(q\rho P\) inside the enlarged block. Dividing the result by
+\(q\) per removed vertex gives the same rule
+\eqref{eq:functional} on the remaining tree, with each neighbour
+that lost \(k\) such leaves updated from \(Q\) to
+\(Q(y+\rho P)^k\). This follows by summing all subsets of the
+removed leaves attached to each block, including the choices to
+cut each of them. The same argument applies simultaneously to
+several leaf classes with different \(P,y\). All new vertex
+polynomials are monic, have minimum degree at least two, and
+can be used in \eqref{eq:functional}; even after multiplying by
+\(\rho^{|I|-1}\) no power below two occurs.
+
+We record why the distance and attachment operations still
+apply. In the uses below \(\Lambda\) is linear in the remaining
+\(Y_i\)'s plus a term of order \(q\). Its value at \(q=0\),
+\(\lambda\), sends \(T^i\) to a linear form of indices at most
+\(i\), sending it to \(Y_i\) unchanged for \(i>B\), where \(B\)
+is the largest eliminated index. For \(D_v=\deg P_v\), the
+label is \(Z_v=\lambda(P_v)\) and the leading block form is
+\(\lambda(\rho^{|I|-1}\prod_{v\in I}P_v)\), satisfying the
+hypotheses of Section~\ref{sec:visible}. For an index \(i>B\),
+its coefficient is precisely the coefficient of \(T^i\) before
+applying \(\lambda\). In descending degree the factor
+\(\rho^{|I|-1}\) starts with one, and all other vertex polynomials
+are monic. Thus the next-vertex operation recovers coefficients
+of the original \(P_w\), not just its projected label. In
+particular the top degree of \(P_w\) may have been eliminated;
+the degree of the whole path, and all the indices used in the
+induction, exceed \(A\ge D_u>B\).
+
+\subsection{Simultaneous absorption}
+
+Let \(C\) be a nonempty finite set of weights, all occurring, and
+assume every vertex of a weight in \(C\) is a skeleton leaf.
+Deleting these leaves leaves a tree \(J\) with at least three
+vertices. Write \(a_v\) for a remaining weight and \(m_{v,c}\)
+for the number of its deleted neighbours of weight \(c\). Define
+\[
+ P_v=T^{a_v}\prod_{c\in C}(y_c+T^{c-1}(T-x))^{m_{v,c}},
+ \qquad D_v=a_v+\sum_{c\in C}c m_{v,c},
+\]
+and let \(\pi\) delete terms of \(T\)-degree in \(C\). Consider
+the eligible tuples \((a,(m_c)_{c\in C})\), using an occurring
+non-\(C\) weight \(a\) and \(0\le m_c\le\) the total number of
+weight-\(c\) vertices. Use the field \(\Q(x,(y_c)_{c\in C})\).
+
+\begin{theorem}[Simultaneous leaf absorption]\label{thm:bags}
+Suppose each leaf of \(J\) has a tuple unique throughout \(J\)
+and has degree \(D_v>\max C\). Suppose distinct eligible tuples
+give nonproportional projected polynomials \(\pi P\), and the
+span of any two projected leaf polynomials of \(J\) contains
+no third vertex's projected polynomial. Then the original
+proper tree is determined by its ordinary invariant.
+
+In particular, if all original skeleton leaves have one common
+weight \(c\), no interior vertex has that weight, and deleting
+the leaves leaves at least three vertices, it suffices that the
+pair \((a_v,m_{v,c})\) of every remaining leaf be unique
+throughout the remaining tree. No inequality between \(c\) and
+the other weights is required.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:weightededges} the total degree at each weight
+\(c\in C\) equals the number of its vertices; the connected
+competitor thus has only leaves at those weights. Apply
+\eqref{eq:functional} with \(Y_c=qy_c\) simultaneously. Afterwards
+\(\lambda(P_v)\) is \(\pi P_v\) in linear coordinates, and the
+lowest degree term, of degree \(a_v\notin C\), guarantees it is
+nonzero. The zero layer is the product of these labels and gives
+the multiset of eligible tuples by linear factorization and
+nonproportionality. With \(B=\max C\), the distance operation
+then recovers \(J\) and the leaf positions. The tuples supply
+complete leaf polynomials, so the next-vertex operation and
+child-before-parent order give every vertex polynomial. The tuple
+is unique by the nonproportionality assumption (or by the
+factorization below). Reattaching the deleted leaves recovers
+the skeleton, and the ordinary leaves are then restored by
+weight.
+
+For the special case we verify the needed independence. More
+generally, the unprojected polynomials of distinct tuples are
+distinct, and any three are linearly independent. Indeed, the
+monic polynomials \(f_c=y_c+T^{c-1}(T-x)\) are irreducible in
+\(T\) over the displayed field by Gauss: in the polynomial
+ring they are monic linear in their independent \(y_c\), with
+constant coefficient in that variable independent of \(y_c\).
+They are mutually coprime and coprime to \(T\). Distinct monic
+products therefore cannot be proportional. In a dependence of
+three products, divide out the common factor; the resulting
+products must be pairwise coprime, since every coefficient in
+the dependence is nonzero. Pure powers of \(T\) would be
+independent, so one product has a factor \(f_c^m\), \(m\ge1\),
+not occurring in the other two. Write it as \(A f_c^m\) and
+write \(g_c=T^{c-1}(T-x)\). Comparing its coefficients in
+\(y_c\) modulo the span of the other two products over the field
+without \(y_c\), that span contains \(A,Ag_c,\ldots,Ag_c^m\).
+Their degrees are distinct, hence \(m=1\) and the span is
+\(A\langle1,g_c\rangle\). Coprimality makes \(A\) a constant
+in \(T\). Neither of the other two products can have a factor
+\(f_d\) with \(d\ne c\): comparing coefficients in \(y_d\) would
+put two polynomials of degrees differing by \(d\) in
+\(\langle1,g_c\rangle\), whose only nonzero degrees are \(0,c\).
+Nor is a nonconstant power of \(T\) in that span, since
+\(c\ge2\) and \(x\) is independent. Both products would then
+be constant, a contradiction.
+
+When \(C=\{c\}\), the lowest term has degree \(a\ne c\), and
+any other degree is at least \(a+c-1>c\); projection does
+nothing. Every leaf of \(J\) has lost at least one neighbour
+because every original leaf was deleted, so its degree in the
+polynomial exceeds \(c\). This proves the special case. The same
+independence check works when all deleted weights are smaller
+than all remaining weights, for then projection is again the
+identity.
+\end{proof}
+
+Projection cannot be dropped from the general criterion. For
+example, when \(C=\{3,6,7\}\) and \(a=4\), the difference term
+\(T^4 T^{2}(T-x)\) uses only degrees 6 and 7. The projected
+tuples with zero or one attachment of weight 3 (and no others)
+are proportional. Conversely, for a simple family covered by
+the theorem, give all vertices of an arbitrarily branching
+\(J\) weight 2 and give its leaves respectively \(1,2,\ldots\)
+new skeleton leaves of weight 5. The original skeleton leaves
+repeat, as do the interior weights; they are not supplied as
+distinguished vertices.
+
+\subsection{Iterating the operation}
+
+Start with the monomials \(T^{a_v}\). A deletion step chooses all
+vertices carrying one polynomial \(P\), requires them to be
+leaves, and leaves at least three vertices. Update the remaining
+polynomials by the above leaf rule with a new variable \(y\),
+and impose \(\Lambda(P)=qy\). Let \(B\) be the largest degree
+of a previously removed polynomial, initially zero. Labels at
+each step are the images under the current \(\lambda\).
+
+\begin{theorem}[Iterated absorption]\label{thm:iterate}
+Assume there is a finite sequence of deletion steps of strictly
+increasing removed degree. Before each step assume the labels
+of distinct actual polynomials are nonzero, pairwise
+nonproportional, and any three are linearly independent. Suppose
+these label conditions also hold on the final tree, each of its
+leaf labels occurs only once, and every final leaf polynomial
+has degree greater than the last removed degree. Then the
+original proper tree is determined by its ordinary invariant.
+No test on a competing tree or on hypothetical attachments is
+needed.
+\end{theorem}
+
+\begin{proof}
+The equations \(\Lambda(P)=qy\) successively eliminate the
+coordinate of the leading degree of \(P\): it is monic and its
+degree is above all old eliminations. Thus \(\lambda\) is
+triangular with unchanged coordinates above \(B\). The equations
+and their substitutions are common to a pair of competitors
+whenever the same polynomials are being deleted.
+
+We inductively know that the competitors have the same
+multiset of current polynomials, true initially by the skeleton
+weight multiset. From the degree-one deficit layer after dividing
+by the zero layer, subtract singleton corrections, known from
+the multiset and \(\Lambda\). What remains is
+\[
+ \sum_{ij\in E}\frac{\lambda(\rho P_i P_j)}{Z_iZ_j}.
+\]
+If the selected type is \(P\) of degree \(D>B\), the coefficient
+of the double pole along \(Z_P=0\) at index \(2D\) gives the
+number of edges with both ends of type \(P\). That highest index
+survives elimination. Such edges are absent in the given tree,
+since it contains at least three vertices and type \(P\) is all
+leaves. For another type \(Q\), use the coefficient of
+\(Z_P^{-1}Z_Q^{-1}\) in the two-coordinate expansion. Other
+labels are units and a term with two \(Q\)'s has no negative
+power of \(Z_P\). The mixed coefficient at index
+\(D+\deg Q\) gives the number of \(PQ\) edges, since that index
+exceeds both label degrees and \(B\). Hence the total degree
+at type \(P\) in a competitor equals its multiplicity. Each of
+its vertices is a leaf, so the common absorption formula applies.
+
+To match the updated types, write \(\overline Z_Q\) for the
+projection modulo the old \(Z_P\). The other types have nonzero,
+pairwise nonproportional projections. With the fresh variable
+\(y\), the new label of \(Q(y+\rho P)^k\) has leading coefficient
+\(\overline Z_Q\) at \(y^k\): the new functional at \(q=0\)
+is independent of \(y\). Distinct old types therefore give
+nonproportional new labels, by taking the highest coefficient
+in \(y\) of their exterior product. For the same \(Q\), different
+positive \(k\) give distinct highest indices \(\deg Q+kD>D\),
+also distinct from any index for \(k=0\). Thus all new types
+are read without a candidate enumeration from the common zero
+layer by linear factorization. This closes the induction.
+
+In the final tree, apply the distance and next-vertex operations
+for \eqref{eq:functional}. Final leaf labels already identify
+their types and hence their full polynomials. Having recovered
+all polynomials and positions, undo the steps in reverse order:
+each updated type determines \((Q,k)\) uniquely by the preceding
+argument. Reinsert \(k\) leaves of the same removed type at the
+vertex. Leaves of any one type at the same vertex are
+interchangeable, and subsequent reverse steps restore their
+earlier decorations. Thus both competitors give the same
+ordinary tree.
+\end{proof}
+
+\begin{corollary}[Repeated attachments of different depths]\label{cor:repeated}
+Take distinct \(a,c\ge2\), and use a rooted attachment \(A_1\)
+consisting of a vertex of weight \(c\). Build \(A_{i+1}\) by
+joining a root of weight \(a\) to \(k_i\ge1\) copies of \(A_i\),
+for \(1\le i<L\). Their total weights satisfy \(D_1=c\) and
+\(D_{i+1}=a+k_iD_i\). Start with any tree \(J\) of at least
+three vertices, all of weight \(a\), and attach \(m_{v,i}\)
+copies of \(A_i\) at each \(v\), where \(L\) is the largest
+depth used. Let \(M_{v,h}=(m_{v,1},\ldots,m_{v,h})\) and
+\(W_{v,h}=a+\sum_{i\le h}m_{v,i}D_i\). Assume:
+\begin{enumerate}
+\item For \(1\le h<L\), every nonzero prefix has
+\(W_{v,h}>D_{h+1}\). For \(1\le h\le L\), distinct prefixes
+have distinct values of \(W_{v,h}\).
+\item Every leaf of \(J\) has a nonzero final vector that is
+unique throughout \(J\).
+\end{enumerate}
+Then the resulting proper tree is determined by its ordinary
+invariant. In particular, if all attachments are of depth
+\(L\), only the positivity and global uniqueness of their counts
+at the leaves of \(J\) are required.
+\end{corollary}
+
+\begin{proof}
+Successively peel the roots of \(A_i\) after the previous
+layers have been removed. These roots have types
+\(P_1=T^c\), \(P_{i+1}=T^a(y_i+\rho P_i)^{k_i}\), of degrees
+\(D_i\). After step \(h\), every unfinished attachment has
+only undecorated vertices of weight \(a\) and frontier vertices
+of the next type; the type at \(v\in J\) is
+\(T^a\prod_{i\le h}(y_i+\rho P_i)^{m_{v,i}}\). A nonzero
+prefix has degree above the next removed type and these degrees
+distinguish the prefixes. At the final step such a degree is
+above \(D_L\), either by the preceding prefix bound or by the
+first positive attachment being at depth \(L\). The coordinate
+\(Y_a\) was never eliminated: \(a\ne c\) and \(D_i>a\) for
+\(i\ge2\). Hence all distinct actual types at each stage have
+distinct visible highest indices and are linearly independent.
+The final leaf condition gives the remaining hypotheses of
+Theorem~\ref{thm:iterate}.
+\end{proof}
+
+\begin{example}
+Take \(a=2,c=5\) and \(k_i=1\). Let \(J\) have two adjacent
+degree-three vertices, each with two leaf neighbours. At the
+two leaves on one side attach \(1,4\) chains of depth \(L\),
+and at the other leaves use \(2,3\) chains. For \(L\ge3\),
+one absorption step leaves four groups of tips still carrying
+the same next type; the final reconstruction uses the distinct
+counts after \(L\) stages. The chain weight is \(2L+3\), so
+the central edge has equal sides of weight \(6+5(2L+3)\) and
+is the unique largest smaller-side cut. Mixed depths are also
+possible: for arbitrarily large \(L\), give the leaves of \(J\)
+different chosen depths, using a positive count at each chosen
+depth so that the corresponding \(a+m_{v,i}D_i\)'s are distinct
+and above \(D_L\). One may also mix several depths at a vertex
+by making its first nonzero prefix exceed all final weights of
+the previously assigned vertices. In contrast, if a repeated
+type occurs at internal vertices too, a step cannot simply
+assign all its copies to parents as leaves.
+\end{example}
+
+\section{Assembling centre blocks with repeated interfaces}\label{sec:blocks}
+
+Suppose a proper skeleton uses two distinct weights \(a,c\ge2\),
+and the weight-\(c\) vertices are independent. Call a weight-\(c\)
+vertex of skeleton degree at least two a \emph{centre}, and
+the others \emph{private leaves}. Assume every weight-\(a\)
+vertex neighbours exactly one centre. Deleting all edges between
+weight-\(a\) vertices leaves the blocks: a centre, its
+weight-\(a\) neighbours (\emph{interfaces}), and their private
+leaves. Each block has at least two interfaces. Let
+\(m_{U,k}\) be the number of interfaces in block \(U\) having
+exactly \(k\) private leaves. The edges between blocks form a
+tree, and may use any interface of a block, multiple times if
+needed.
+
+\begin{theorem}[Centre blocks]\label{thm:blocks}
+The ordinary invariant determines the proper tree among all
+trees under any one of the following hypotheses on its blocks.
+\begin{enumerate}
+\item Within each block the private-leaf counts are distinct,
+and the sets of counts of different blocks are different.
+\item The centres have equal degree, the vectors \(m_U\) are
+distinct, and no three are affinely collinear.
+\item The vectors \(m_U\) are pairwise nonproportional and no
+three are affinely collinear; the line through any two contains
+no standard unit vector. Moreover, the private-leaf counts
+occurring anywhere in the skeleton contain no two consecutive
+integers.
+\end{enumerate}
+The last hypothesis allows unequal centre degrees and
+repetitions within a block, but is not an unconditional
+extension of either of the first two cases.
+\end{theorem}
+
+\subsection{Zero cost after eliminating the centre weight}
+
+The competitor has a proper skeleton with the same weight
+multiset and, by \eqref{eq:weightededges}, its weight-\(c\)
+vertices are independent. Apply \eqref{eq:functional} to both
+trees with \(Y_c=q\), let \(\lambda=\Lambda|_{q=0}\), and put
+\(g=\rho T^c\). If there are \(m\) weight-\(c\) vertices,
+divide the result by \(q^m\) and write \(F_i\) for its
+\(q^i\)-coefficient. Each weight-\(c\) vertex either contributes
+\(q\) as an isolated vertex or has at least one retained edge,
+charging \(q\) to one of its incident edges. Independence
+prevents double charging an edge. At zero remaining cost retain
+no \(aa\) edge and let each \(c\) vertex choose nothing or just
+one neighbour. A weight-\(a\) vertex receiving \(j\) choices
+contributes \(A_j=\lambda(T^a g^j)\); use these as independent
+linear coordinates, since their highest indices \(a+cj\)
+are all distinct and none is \(c\). In \(F_0\), setting
+\(A_j=u^j\) gives \(\prod_{v:\,a_v=c}(1+\deg(v)u)\), so the
+centre count and their degree multiset are known.
+
+For each \(k\ge0\) put \(L_k=\sum_j\binom{k}{j}A_j\), another
+triangular set of coordinates. The contribution at an interface
+with \(k\) private leaves is \(L_k\) until its centre chooses
+that interface, which replaces it by \(L_{k+1}-L_k\).
+In case (1), a block with count set \(S\) contributes the factor
+\begin{equation}\label{eq:blockirreducible}
+ B_S=(1-|S|)\prod_{k\in S}L_k
+        +\sum_{k\in S}L_{k+1}\prod_{i\in S\setminus\{k\}}L_i .
+\end{equation}
+This factor is irreducible. If \(K=\max S\), its coefficient
+at \(L_{K+1}\) is the product of \(L_i\) for \(i\in S\setminus
+\{K\}\). For each such \(i\), setting \(L_i=0\) in the
+constant coefficient leaves precisely the nonzero term for
+choosing \(i\). Hence the linear polynomial in \(L_{K+1}\) is
+primitive and irreducible. The monomial with least sum of
+indices recovers \(S\), since selection increments one index.
+After cutting the known number of \(aa\) edges in a competitor,
+its number of connected blocks equals that of the original
+tree. Each contributes a nonconstant factor, homogeneous of
+degree its number of weight-\(a\) vertices. Consequently each
+factor is exactly one of the irreducible factors above, up to a
+scalar. It has degree at least two, and thus the corresponding
+block has a centre (a connected block with only private leaves
+would have just one weight-\(a\) vertex). The known total
+number forces exactly one centre per block. Connectivity then
+forces every interface in the block to neighbour that centre.
+A repeated count \(k\) within a block would make its factor
+divisible by \(L_k\) in the analogue of
+\eqref{eq:blockirreducible} with the sum over individual
+interfaces, contradicting irreducibility of degree at least
+two. The sets of counts in corresponding blocks agree.
+
+For case (2), let \(d\ge2\) be the common centre degree, and
+in the competitor let \(b_i,k_i\) count centre and private-leaf
+neighbours of a weight-\(a\) vertex \(i\). A derivative of the
+zero layer gives
+\begin{equation}\label{eq:degree-test}
+ \left.\frac{\sum_j t^j\partial F_0/\partial A_j}{F_0}
+ \right|_{A_j=u^j}
+ =\sum_i\left(1+\frac{t-u}{1+du}\right)^{b_i}
+        \left(1+\frac{t-u}{1+u}\right)^{k_i}.
+\end{equation}
+Indeed the derivative distinguishes one weight-\(a\) vertex;
+choices selecting it give \(t\) instead of \(u\). A centre
+neighbour therefore gives the relative factor
+\((1+(d-1)u+t)/(1+du)\), and a private leaf the same formula
+with \(d=1\). The coefficient of \((t-u)^2\), multiplied by
+\((1+du)^2\) and evaluated at \(u=-1/d\), is
+\(\sum_i\binom{b_i}{2}\). It is zero in the original tree.
+Since the sum of centre degrees equals the number of interfaces,
+the competitor must also have every \(b_i=1\).
+
+For case (3) we use a different test, not assuming a common
+degree. Write \(z_j=L_{j+1}/L_j\), and use independent rational
+coordinates \(L_0,z_0,z_1,\ldots\). In the \(L\)-coordinates,
+a centre of degree \(d\) has constant choice \(1-d\), or one
+choice of weight one per neighbouring weight-\(a\) vertex that
+increments its index. This is the same rule as above: a centre
+either does nothing or acts by shift minus identity at one
+neighbour, and shifts commute even when centres share a
+neighbour. The unique term of lowest sum of indices is
+\(\prod_i L_{k_i}\) times \(\prod_{v\text{ centre}}(1-\deg v)\),
+which is nonzero. Thus the multiplicities \(n_j\) of the private
+counts \(k_i=j\) are known. Let \(H_0=F_0/\prod_i L_{k_i}\);
+if vertex \(i\) is selected by \(s_i\) centres, its factor in
+this expression is \(z_{k_i}\cdots z_{k_i+s_i-1}\). At all
+\(z=1\), each centre's signed total is one. For one particular
+vertex with \(b_i\) centre neighbours, the marginal polynomial
+counting selections into that vertex is \(t^{b_i}\): each such
+centre contributes \((1-d)+(d-1)+t=t\). Consequently
+\[
+ (\partial_{z_j}H_0)(\boldsymbol 1)
+   =\#\{i:k_i\le j<k_i+b_i\}.
+\]
+The value is \(n_j\) in the original tree. If a competitor had
+\(b_i\ge2\), it would give a positive value at \(k_i+1\), where
+\(n_{k_i+1}=0\) by the gap assumption on occurring counts.
+Hence all \(b_i\le1\) and their sum forces all to equal one.
+
+In all three cases the blocks are therefore forced. Write
+\begin{equation}\label{eq:affineblock}
+ P_U=1+\sum_j m_{U,j}(z_j-1),\qquad
+ F_0=\left(\prod_{U,j}L_j^{m_{U,j}}\right)\prod_U P_U .
+\end{equation}
+These formulas come from the centre choosing at most one of its
+interfaces. In cases (2) and (3) they also recover the vectors:
+in the \(L_0,z_j\) coordinates the first factor is a monomial,
+and every \(P_U\) is an affine nonmonomial linear polynomial
+normalized by \(P_U(\boldsymbol 1)=1\). Factorization gives the
+forms, with multiplicities, in both trees. Each actual block is
+now individually determined before any \(aa\) edges are assembled.
+
+\subsection{Adjacency and ordered interface types}
+
+Compute and subtract the complete contribution to \(F_1\) when
+no \(aa\) edge is retained; it is determined by the individual
+blocks. The rest keeps exactly one such edge, with each weight-\(c\)
+vertex making a zero-cost choice. Its two weight-\(a\) endpoints,
+with \(i,j\) received choices, contribute
+\(R_{i+j}=\lambda(\rho T^{2a}g^{i+j})\) in place of \(A_i A_j\).
+The \(R_h\)'s and \(A_j\)'s are jointly independent linear
+coordinates. Usually the highest index \(2a+ch\) of \(R_h\)
+differs from every \(a+cj\), and the \(R_h\) have distinct
+highest indices. If \(c=2a\), the exceptional \(R_0\) is
+\(-xY_{2a-1}\) with an unused index. If \(a=bc\) with \(b\ge2\),
+replace \(R_h\) by \(R_h-A_{h+b}\), whose highest index is
+\(2a+ch-1\) with coefficient \((b-1)x\), from the difference of
+the powers \(\rho^{h+1}\) and \(\rho^{h+b}\). These are all
+the possible collisions since \(a\ne c\). Only finitely many
+coordinates are needed; if desired, adjoin unused higher
+indices as independent variables.
+
+Expand in these linear coordinates, send \(R_h\) to \(t^h\),
+and divide by \(F_0\). The result is
+\begin{equation}\label{eq:edgefunction}
+ E(t)=\sum_{Uk\sim Vl}D_{U,k}(t)D_{V,l}(t),\qquad
+ D_{U,k}(t)=\frac{w^k}{L_k}\left(1+\frac{w-z_k}{P_U}\right),
+ \qquad w=1+t,
+\end{equation}
+where an edge between a type-\(k\) interface in \(U\) and a
+type-\(l\) interface in \(V\) contributes once. In fact the
+private leaves at the marked interface now give \((1+t)^k\),
+and the relative contribution from the centre choosing it
+changes from \(z_k-1\) to \(t\). This computation distinguishes
+one specified interface, not all interfaces with its count.
+
+The case hypotheses ensure that, for distinct blocks \(U,V\),
+the affine equations \(P_U=P_V=0\) have a codimension-two
+intersection, on which all other \(P_W\) and all \(z_i\) are
+nonzero as functions. Indeed every form equals one at
+\(\boldsymbol 1\), and a third would vanish identically on
+the intersection only if its vector is an affine combination
+of \(m_U,m_V\) (a coordinate \(z_i\) has vector \(e_i\)).
+In case (1) the block vectors are distinct \(0\)--\(1\) vectors
+of sum at least two; two such vectors are independent and their
+line contains no third vertex of the cube. In case (2), the
+common coordinate sum \(d\ge2\) rules out the unit vectors,
+and distinctness and no affine collinearity give the other
+conditions. Case (3) assumes the three properties directly.
+
+Multiply \(E(t)\) by \(P_U P_V\) and restrict to this intersection,
+after cancelling denominators. The result is zero unless there
+is an edge between the blocks, in which case it is
+\[
+ \frac{w^{k+l}(w-z_k)(w-z_l)}{L_kL_l}.
+\]
+It is nonzero in the function field of the intersection with
+independent \(w\). It recovers \(k+l\) from the multiplicity of
+the zero at \(w=0\) and the unordered pair of roots \(z_k,z_l\).
+If \(z_i=z_j\) there for \(i\ne j\), then \(z_i-z_j\) is a
+linear combination of \(P_U,P_V\); the coefficient sum is zero
+by evaluation at \(\boldsymbol 1\). Hence \(e_i-e_j\) is
+parallel to \(m_U-m_V\), which allows at most one unordered
+pair of different indices to coincide. With the known sum
+\(k+l\) we can distinguish the multiplicities of the two
+possible indices within that pair. This gives the unordered
+types at all block edges.
+
+If two competitors disagreed on any ordered types, their
+difference at such an edge would be, up to sign,
+\[
+ \frac{w^{k+l}}{L_kL_l}(z_l-z_k)(P_U^{-1}-P_V^{-1}).
+\]
+The difference edges form a subforest of the common block
+tree. At a leaf block \(U\) of a nonempty such forest, multiply
+the difference by \(P_U\) and restrict to \(P_U=0\). Only its
+one difference edge survives; it is nonzero, since no other
+block form or \(z_i\) vanishes identically there and
+\(z_l-z_k\) cannot be a scalar multiple of \(P_U\) by its
+value at \(\boldsymbol 1\). This contradicts equality of
+\(E\). Thus all ordered interface types are determined. In
+case (1) this already determines each actual interface.
+
+\subsection{Identifying repeated interfaces}
+
+From \(F_2\) subtract the contributions of zero or one retained
+\(aa\) edge, now known: when retaining a single edge, any one
+of its specified type interfaces in either isolated block may
+be used, since they are interchangeable in that isolated block.
+What remains retains two \(aa\) edges and only zero-cost
+choices at the weight-\(c\) vertices. Extend the \(A_j,R_h\)
+to a set of independent linear coordinates and take only terms
+of total \(R\)-degree two. Two retained edges on disjoint actual
+endpoints give two \(R\) factors; if they share an endpoint,
+there is a single linear factor
+\(\lambda(\rho^2T^{3a}g^j)\) instead, which cannot contribute
+degree two. Other components contribute only \(A_j\). After
+this linear-coordinate extraction, send \(R_h\) to \(t^h\)
+and divide by \(F_0\) as before. Subtract the products of four
+known \(D\)'s for pairs of edges on four distinct blocks. The
+remaining contributions are indexed by block paths \(V-U-W\).
+Let the outer types be \(i,j\) and the types in \(U\) be
+\(k,l\). If the two interfaces at \(U\) are distinct vertices,
+the term is
+\begin{equation}\label{eq:twopath}
+ D_{V,i}(t)D_{W,j}(t)\frac{w^{k+l}}{L_kL_l}
+                  \left(1+\frac{2w-z_k-z_l}{P_U}\right).
+\end{equation}
+This follows by marking both interfaces in the central block:
+its centre may choose only one, so the changes to its two
+choice terms add. If the interfaces coincide, the term is zero
+by the degree-two extraction.
+
+Multiply the remaining sum by \(P_V P_W\) and restrict to
+\(P_V=P_W=0\). Since \(V,W\) are at distance two, only their
+one two-edge path can involve both of them. If
+\eqref{eq:twopath} is present the result is nonzero: the outer
+residues are nonzero and the central bracket has coefficient
+\(2/P_U\) at \(w\). We have therefore read whether any pair
+of connections at a block share an actual interface. The
+equivalence classes of sharing an interface give all its used
+interfaces; the known type counts give the unused ones. This
+determines the assembled skeleton up to the irrelevant
+permutations of interfaces and private leaves, proving
+Theorem~\ref{thm:blocks}.
+
+\begin{example}
+Take five blocks in a star, with interface multiset
+\((0,0,1,2)\) at its central block and \((0,0,1,i)\) at its
+outer blocks for \(i=3,4,5,6\). All cross-edges use type 0.
+At the central block assign the outer indices to its two
+type-0 interfaces as \(\{3,4\}\mid\{5,6\}\) or
+\(\{3,5\}\mid\{4,6\}\). The block vectors satisfy case (2),
+and the two arrangements have the same \(F_0,F_1\) and the same
+degree counts even within each interface type. The restriction
+at blocks 3 and 4 in the two-edge test is zero in the first
+arrangement and nonzero in the second. This comparison concerns
+the indicated transformed layers, not all other invariants.
+For case (3), for example, one may give each block at least two
+type-0 interfaces and one interface of its own positive even
+type. Distinct blocks have distinct private coordinates, and
+their vectors satisfy all three affine conditions, allowing
+unequal centre degrees.
+\end{example}
+
+\section{One or two weight exceptions on an arbitrary skeleton}\label{sec:sparse}
+
+\begin{theorem}[Sparse weight exceptions]\label{thm:sparse}
+Let \(H\) be any tree on at least two vertices. Attach \(w_v-1\)
+new leaves at every vertex \(v\), with integers \(w_v\ge2\).
+Suppose that for some \(a\ge2\) at least one vertex has \(w_v=a\)
+and exactly one or exactly two vertices have \(w_v\ne a\).
+Then the resulting tree is determined by its ordinary chromatic
+symmetric function among all trees. The exceptions may have
+equal weights or different weights, and their positions are
+unrestricted. The skeleton, weight multiset, and background
+weight need not be supplied with the input.
+\end{theorem}
+
+\subsection{Separating uniform and exceptional contributions}
+
+As in Section~\ref{sec:bags}, the skeleton order \(n\) and the
+weight multiset are the same for any competitor. If the multiset
+admits more than one choice of \(a\), fix the same choice in
+both trees. Set \(x_1=1\), let \(w=1+t\), \(u=t(1+t)^{a-1}\),
+and temporarily denote by \(\eta\) the linear map
+\(t^i\mapsto x_i\) for \(i\ge1\). A component of \(k\) skeleton
+vertices with total deviation \(h=\sum_v(w_v-a)\) contributes
+\begin{equation}\label{eq:Vkh}
+ V_{k,h}=\eta(u^k w^h).
+\end{equation}
+Indeed it has \(k(a-1)+h\) ordinary leaf edges, each of which may
+be kept or cut. Even when \(h<0\), the expression inside \(\eta\)
+is a polynomial for every actual component. It vanishes at
+\(t=0,-1\), since \(w_v\ge2\) at every vertex. Thus deleting
+its \(t^1\)-coefficient is injective on the space spanned by
+these polynomials. Substituting
+\(x_i\mapsto x_i+(-1)^{i+1}\) for \(i\ge2\) removes the
+constant part of every \(V_{k,h}\), by the vanishing at \(-1\).
+Independent polynomials in the span now give independent
+linear coordinates. Write \(Y_k=V_{k,0}\) and extend these to
+a linear coordinate system. It suffices to use a finite space
+containing all terms present; the notation for all \(k\ge1\)
+merely makes the choice of background coordinates uniform.
+
+Grade the polynomial by degree in the coordinates complementary
+to the \(Y_k\)'s. On any single linear factor, projection to
+the complement corresponds to quotienting by the span of the
+\(u^k\)'s. We may test independence further in
+\[
+ \mathcal E=\Q(w)/\Q(u),
+\]
+a vector space over \(\Q(u)\); use brackets for classes in it.
+For any nonzero integer \(h\), \([w^h]\ne0\). The two points
+\(w=0,1\) give \(u=0\); \(w^h\) at \(w=1\) is regular and
+equals one, but at \(0\) is either zero or has a pole. A
+rational function of \(u\) that is regular above \(w=1\) is
+regular at \(u=0\) and has the same value above \(w=0\).
+For a fixed nonzero \(h\), the vectors \(u^k[w^h]\) are therefore
+linearly independent over \(\Q\) as \(k\) varies. We do not
+assert independence over \(\Q(u)\) of these vectors with
+varying \(k\).
+
+With one exception of deviation \(h\), the degree-one complement
+part determines, for every background monomial, the size of
+the exceptional component and its joint count with the other
+component sizes. This is the rooted cut data of the skeleton.
+For a fixed root component of size \(i\), give all other
+components a common variable \(y\). For a connected root set
+with boundary \(e\), the result has weight
+\(y^e(1+y)^{n-i-e}\), by cutting its boundary and freely cutting
+the complementary forest. Dividing by \((1+y)^{n-i}\) and
+putting \(b=y/(1+y)\) gives the connected-root-set polynomial,
+which recovers the rooted skeleton by Eisenstein factorization
+as in Section~\ref{sec:visible}. This proves the one-exception
+case.
+
+\subsection{Polarizing the two exceptional components}
+
+Let two exceptions have deviations \(p,q\ne0\), with
+\(p,q\ge2-a\), at points \(r,s\). Here \(q\) denotes a weight
+deviation, not the layer variable used in earlier sections.
+Degree two in complement coordinates comes only from cuts in
+which the two exceptions are in different components. For a
+fixed background monomial \(Y_\mu\), compare two candidate
+trees and let \(f_{ij}\) be the difference of counts with sizes
+\(i,j\) at \(r,s\), respectively. The polynomial
+\(F(U,V)=\sum_{i,j} f_{ij}U^i V^j\) is homogeneous of degree
+\(n-|\mu|\), where \(|\mu|\) is the sum of the indices of its
+factors. Polarize the quadratic expression and in each slot
+apply the map to \(\mathcal E\) using \(U=u(w_1),V=u(w_2)\)
+in independent variables. With \(\alpha=[w^p]\),
+\(\beta=[w^q]\), equality gives
+\begin{equation}\label{eq:polarized}
+ F(U,V)\alpha_1\otimes\beta_2
+    +F(V,U)\beta_1\otimes\alpha_2=0.
+\end{equation}
+This is a tensor identity: in each slot fix a basis over
+\(\Q(u)\), and extend scalars in the two coordinate arrays to
+\(\Q(U,V)\). No classes within a slot are multiplied.
+If \(\alpha,\beta\) are independent over \(\Q(u)\), the
+two tensors are independent, giving \(F=0\).
+
+Otherwise put \(\beta=R(u)\alpha\) with \(R\ne0\). If
+\(F\ne0\), then \(R(V)/R(U)=-F(V,U)/F(U,V)\) is homogeneous
+of degree zero. Simultaneous scaling of \(U,V\) therefore
+preserves the ratio, so \(R\) cannot have a nonzero finite zero
+or pole (over an algebraic closure, arbitrary nonzero scaling
+would preserve its divisor away from zero and infinity).
+Thus \(R(u)=C u^h\) for \(C\in\Q\setminus\{0\}\) and
+\(h\in\mathbb Z\). By exchanging \(p,q\) if needed assume
+\(h\ge0\). We have
+\[
+ w^q-C u^h w^p\in\Q(u).
+\]
+If \(h>0\), the second term tends to zero at \(w=0,1\): at
+zero its order is \(h(a-1)+p\ge1\). But the first term has
+value one at \(1\), and zero or a pole at \(0\), a contradiction.
+For \(h=0\) any negative exponent gives a pole at zero unless
+\(p=q,C=1\). For positive exponents the two evaluations give
+\(C=1\). If the exponents differ, order them as \(q>p>0\).
+The difference \(w^q-w^p\) has a simple zero at \(1\), so as
+a function of \(u\) it has a simple zero at zero. Its order
+at \(w=0\) thus forces \(p=a-1\). Dividing by \(u\) gives
+\(1+w+\cdots+w^{q-p-1}\), whose values at zero and one must
+be equal; hence \(q=a\).
+
+Consequently the separated counts are determined in order
+except for \(p=q\) or \(\{p,q\}=\{a-1,a\}\). In those cases
+\(\alpha=\beta\), and \eqref{eq:polarized} gives
+\(F(U,V)+F(V,U)=0\). Thus the unordered separate-component
+counts are determined, including the diagonal (where the
+polarization doubles its count). In particular cancellation
+\(p+q=0\) does not impede recovery of the ordered separate
+counts, since \(p,q\ne0\) and neither exceptional pair of
+cases can then occur.
+
+\subsection{Path recovery from ordered separation alone}
+
+Suppose the separate counts are ordered. Ignoring other
+component sizes gives the polynomials \(C_r(z,b),C_s(z,b)\)
+of connected sets containing one designated point and not
+the other, counted by size and boundary. For example fix the
+size \(i\) of the component at \(r\), sum its known separate
+counts, and put a variable \(y\) for each of the other
+components, including the one at \(s\). For each eligible set
+of size \(i\) and boundary \(e\), the contribution is
+\(y^e(1+y)^{n-i-e}\) by the same complementary forest argument.
+The division and substitution above recover the boundary count.
+
+Let \(r=v_0,\ldots,v_\ell=s\) be the path. For each off-path
+branch \(D\), rooted at its attachment-side vertex in the
+branch, write \(L_D=b+z\prod L_{D'}\) over its child branches.
+Set \(A_i=\prod_{D\text{ at }v_i}L_D\). Every connected set
+containing \(r\) but not \(s\) has a path prefix with one
+forward boundary edge, so
+\begin{equation}\label{eq:ordered-peel}
+ C_r=bzA_0 Q_1,
+ \qquad Q_\ell=1,
+ \qquad Q_i=1+z A_iQ_{i+1}\quad(1\le i<\ell).
+\end{equation}
+The \(L_D\)'s are irreducible as above and have constant term
+\(b\) in \(z\). No \(Q_i\) has such a factor, because
+\(Q_i(0,b)=1\). Factor \(C_r/(bz)\) to recover \(A_0\) as the
+product, with multiplicities, of its monic rooted branch factors
+and divide to get \(Q_1\). Next factor \((Q_1-1)/z\), and
+continue until the quotient is one. This recovers all rooted
+branches at \(v_0,\ldots,v_{\ell-1}\), including empty lists;
+the identical calculation from \(s\) supplies those at
+\(v_\ell\). If the points are adjacent the initial quotient is
+already one. Thus the ordered marked skeleton is determined,
+without using cuts in which the exceptions are together.
+
+\subsection{The two cases with unordered separation}
+
+If \(p=q\), subtract the original-coordinate contribution of
+all separated components, known from their unordered counts.
+For a fixed background monomial the degree-one complement part
+now determines the coefficient of the single component with
+deviation \(2p\), since \([w^{2p}]\ne0\). This gives the
+counts with both exceptions together.
+
+For the remaining case take \(p=a-1,q=a\). We have
+\(w^q=w^p+u\), so \(V_{j,q}=V_{j,p}+Y_{j+1}\). Subtract the
+known unordered contribution
+\(V_{i,p}V_{j,p}Y_\mu\) with its full original coordinates and
+separated count. The remaining separated terms have form
+\(V_{i,p}Y_{j+1}Y_\mu\), and together terms have form
+\(V_{k,p+q}Y_\nu\). In the degree-one complement part fix one
+actual background monomial of index sum \(d\). A separated
+term must have \(i=n+1-d\), and a together term \(k=n-d\).
+At these fixed indices the two vectors are independent over
+\(\Q\) when both occur. Otherwise after cancelling \(u^k\)
+there would be a constant \(C\in\Q\) such that
+\(w^{p+q}-Cuw^p\in\Q(u)\), impossible since it is zero at
+\(w=0\) and one at \(w=1\). Each separate vector is nonzero
+as well. The coefficients here are rational numbers after
+fixing the background monomial; independence over the field
+\(\Q(u)\) is not needed and need not hold. For instance, at
+\(a=2\) one has \([w^3]=(1+u)[w]\). Thus the together counts
+are determined also in this case.
+
+\subsection{Recovering the unordered pair of positions}
+
+In both unordered cases we now know the whole cut polynomial
+of the skeleton with each component counted by size \(i\) and
+the number \(j\in\{0,1,2\}\) of exceptions in it. For every
+component make the substitution
+\(z^i h^j u_0^{i-1}+v_0^{i-1}\). The expanded polynomial is
+\begin{equation}\label{eq:subset}
+ \sum_{S\subseteq V(H)} z^{|S|}h^{|S\cap\{r,s\}|}
+ (1+u_0)^{e(S)}(1+v_0)^{n-1-e(S)-|\partial S|},
+\end{equation}
+where \(e(S)\) is the number of induced edges and \(\partial S\)
+is the edge boundary. To see this, group by the union \(S\) of
+the chosen components. Every edge crossing the boundary is
+absent, while each internal edge of either side can be kept or
+cut. Components are trees, so exponents \(i-1\) count the
+retained edges of each component. Shifting the variables
+\(u_0,v_0\) recovers the joint counts by these statistics.
+
+We explain how these anonymous two-point statistics determine
+two singly rooted trees. For the related transfer matrix and
+determinant, see \cite[Theorem~5.22 and the proof of
+Theorem~5.37(iii)]{tang}; for ordered two-point distinction see
+\cite[Theorem~5.34]{tang}. From
+the terms with two selected exceptions and \(e(S)=|S|-1\) we
+read the polynomial of connected sets containing both points:
+\[
+ C(z,b)=z^{\ell+1}\prod_D L_D(z,b).
+\]
+Here \(\ell\) is their path length and \(D\) ranges over the
+off-path rooted branches. The least \(z\)-degree gives
+\(\ell+1\); factorization gives all the branches with
+multiplicities but does not assign them to path vertices.
+
+For a rooted tree \(D\) let \(P_D^+,P_D^-\) count all vertex
+subsets by \(z^{|S|}b^{|\partial S|}\) according as the root is
+present or absent (the boundary here is inside \(D\)). Let the
+ordered two-point table on \(H\) be
+\(M=\bigl(\begin{smallmatrix}A&B\\C'&D_0\end{smallmatrix}\bigr)\),
+with the first entry in either dimension meaning selected.
+We know \(A,D_0,B+C'\) from \eqref{eq:subset}. Put
+\(F_D=P_D^++bP_D^-\), \(G_D=P_D^-+bP_D^+\), and
+\[
+ V_i=\operatorname{diag}\left(z\prod_{D\text{ at }v_i}F_D,
+                                  \prod_{D\text{ at }v_i}G_D\right),
+ \qquad K_0=\begin{pmatrix}1&b\\ b&1\end{pmatrix}.
+\]
+The table is \(V_0 K_0 V_1\cdots K_0 V_\ell\), by summing
+over all path selections and then over each independent
+branch. Its determinant is
+\[
+ z^{\ell+1}(1-b^2)^\ell\prod_D F_DG_D,
+\]
+which uses just the recovered multiset of branches. Thus
+\(BC'=AD_0-\det M\) is known, and the sum and product give
+\(\{B,C'\}\) as an unordered multiset of roots in the rational
+function field. We obtain the two singly rooted polynomials
+\(\{A+B,A+C'\}\), including when they agree.
+
+For completeness, the singly rooted polynomial \(P^+\) is a
+complete invariant (compare \cite[Theorem~4.8]{law} and
+\cite[Theorem~9]{burghart}). Complementation gives
+\(P^-=z^nP^+(1/z,b)\), and
+\(P^+=z\prod_i(P_i^++bP_i^-)\) over the child subtrees.
+Each factor is monic in \(z\), has constant term \(b\), and
+reduces modulo \(b\) to the pure power of degree the child
+order. Hence it is irreducible by Eisenstein. The reversal in
+\(z\) of that factor gives \(P_i^-+bP_i^+\); solving the two
+equations, whose determinant is \(1-b^2\), gives the child
+polynomials. Recurse to recover the rooted tree.
+
+Knowing two single-vertex orbits and their distance determines
+the pair orbit in a tree \cite[Lemmas~5.31--5.33]{tang}. Here
+is a proof for clarity. Subdivide every edge once; the centre
+is then a unique vertex, and automorphisms correspond to
+those of the original tree because the original vertices are
+exactly those at even distance from any fixed leaf. Distances
+between original vertices double. Root at the unique centre.
+The depths of an ordered pair and their distance determine the
+depth of their lowest common ancestor. Move the first vertex
+to the desired first vertex by an automorphism; the common
+ancestor is now the correct vertex by depth. If the second
+vertex is an ancestor of the first it is already forced. If
+the first is an ancestor of the second, any automorphism
+moving the second to its target fixes that first ancestor.
+Otherwise the source and target branches of the second at the
+common ancestor both exclude the first vertex. An automorphism
+moving the second to its target fixes the common ancestor by
+depth. Restrict it to the relevant branch if the two branches
+are the same; otherwise exchange these two branches using its
+restriction and the inverse restriction. This moves the second
+without moving the first and proves the assertion. The two
+rooted polynomials above give the two orbits up to order, and
+the path length then specifies the unordered pair.
+
+For equal deviations this completes the reconstruction. For
+the exceptional unequal deviations \(p=a-1,q=a\), the pair
+has weights \(2a-1,2a\) in some order. Start with a common
+base tree having both weights \(2a-1\) and all other weights
+\(a\); the two candidates each add one ordinary leaf to one
+of the two vertices in this base. For vertex \(v\), let
+\(P_v^+,P_v^-\) now count subsets in the base by size and
+boundary, with variables \(z,b\). Upon adding the leaf the
+unrooted subset polynomial becomes
+\((z+b)P_v^++(1+zb)P_v^-\), by selecting or omitting the leaf.
+This unrooted polynomial is determined from the ordinary
+invariant by the unmarked version of \eqref{eq:subset}. Since
+\(P_v^++P_v^-\) is fixed, equal inputs for additions at \(r,s\)
+imply \((z-1)(1-b)(P_r^+-P_s^+)=0\). Rooted completeness
+gives an automorphism of the base sending \(r\) to \(s\),
+so the candidates are isomorphic. Only such an automorphism
+of the base is needed, not a prescribed symmetry of a
+labelled skeleton. Compare the terminal attachment tests in
+\cite[\S\S1--2]{romman} and \cite[Theorem~3]{yan-reduction}.
+This completes the proof of Theorem~\ref{thm:sparse}.
+
+The projection is useful precisely when simpler arithmetic
+separation fails. For example, take background weight 4 and
+exceptions of weights 2 and 6 at any two distinct vertices.
+A component containing both deviations is indistinguishable
+from an ordinary component in \eqref{eq:Vkh}; the ordered
+separated data still suffice by \eqref{eq:ordered-peel}. At
+background weight 2, two exceptions of weight 4 give
+\(p=q=2\) and \(w^2=u+w\); one should subtract the separated
+terms before extracting the two-together counts. We have not
+used any weight-one skeleton vertices. With zero exceptions
+the positive complement layers disappear altogether, so the
+argument provides no substitute for a marked component in the
+uniform case.
+
+\section{Relation to earlier results}\label{sec:related}
+
+\paragraph{Earlier results of this project.}
+The decomposition into rooted pieces and the rooted factorization
+in Section~\ref{sec:visible} build on the star-cut work
+\cite[\S\S2--3]{starcuts}. Its star reconstruction theorem already
+covers a three-piece path, and more generally a star of pieces,
+without the leaf-label conditions used here. Its tied-largest-branch
+criteria remain separate. The three- and four-branch-vertex
+theorems \cite{three,four} impose a bound on vertices of ordinary
+degree at least three, not a visibility or weight condition; their
+instances inside the present classes are already covered, and
+their general statements are not replaced. The contraction-sum
+work \cite{contraction} starts from the sum of ordinary, unmarked
+edge contractions, extracts joint two-component data, and gives
+criteria both from those data and, with the required order bound,
+from the contraction sum. Ordinary \(X\) provides the cut data
+directly when comparing such structural cases here; we do not
+infer the present full layer operations from the contraction sum.
+The unequal-large-branch result \cite{unequal} uses two-cut
+size frequencies and additional capacity tests, along with the
+ordinary invariant for whole-tree reconstruction. The two retained
+inter-block edges in Section~\ref{sec:blocks} instead belong to
+a transformed layer in which cuts inside other pieces are still
+summed. They are not an observation from just two deleted edges
+of the original tree. None of the five preceding papers is
+superseded by the present results.
+
+\paragraph{Visible and repeated boundaries.}
+On proper trees, Atwell's Theorem~2.1 \cite{atwellII} specifies a
+single connected repeated-weight core in (C1), with attachments
+at its ends in (C4$'$); the skeleton leaves in that class are
+outside the core and have globally unique weights. For recognition
+from the \emph{full} ordinary function, Corollary~\ref{cor:proper}
+contains that range without the attachment-weight isolation or
+periphery mass bounds of (C2)--(C3). For example, the path of
+weights \(4,2,2,3,3,5\) satisfies our uniqueness condition but
+not (C1). This example is already distinguished within the
+proper-caterpillar class by \cite{proper}. The diameter and leaf
+count \(\ell\) are determined by \(X_G\), so every competitor
+also has \(n-\ell=6\) and satisfies
+\(\operatorname{diam}(G)-1=n-\ell\), the criterion separating
+caterpillars from other trees of order \(n\ge4\) with at least
+two nonleaves \cite[Corollary~5 and Proposition~10]{mmw}.
+The decomposition in Section~\ref{sec:visible} at \(s=2\) also
+forces any competitor of this example to be proper. We do not
+extend Atwell's finite-layer bound.
+Recovery of a tree from leaf distances has a precedent in his
+Lemma~5.1; compare also Atwell's use of logarithms in
+fringe extraction \cite{atwellIV}. The distance result here obtains those distances
+from the first two-label Laurent terms, without asking for an
+external distance table. The one-sided argument further recovers
+the unknown piece label and its missing coefficients, even if
+the unknown piece is larger than those previously recovered.
+
+Zeng \cite[Theorem~1.1]{zeng} and Awan \cite[Theorem~1]{awan}
+allow repeated skeleton leaves under uniqueness of the nonleaf
+skeleton weights; Awan uses weaker input than the full ordinary
+function. Those results are complementary to ours, not subsumed
+by it. Atwell's earlier separated repeated-weight conditions
+\cite{atwellI} and the signature and arithmetic conditions in
+the joint-core notes \cite[\S\S2--3]{davis} already permit some
+repetitions and apply to some individual examples. Our absorption
+criteria concern the certification of whole leaf classes inside
+every competitor, their consecutive elimination, and the
+reattachment after reconstruction. Leaf absorption and rooted
+products themselves already occur in \cite{marked,rootedU,orellana}.
+Internal star shapes have precedents for grouping leaves into
+interface counts \cite{davissix}. If collapsing the absorbed
+attachments at a larger size threshold gives a star of pieces,
+the star-cut theorem may already identify the tree; it is not
+necessary here that the final tree be a star. Having repeated
+rooted branches alone does not replace the projection and leaf
+hypotheses.
+
+\paragraph{Block assembly.}
+Our hypotheses are different from recognizing blocks using a
+unique weight, a third weight, or a unique internal degree
+signature \cite[\S\S2--3]{davis}. For example, in case (1) of
+Theorem~\ref{thm:blocks} one can take arbitrarily many blocks
+with sets \(\{0,1,i\}\), \(i\ge2\) distinct, so that all centres
+have the same degree and the blocks form any tree. The two
+weights can both repeat at internal vertices. The one-block
+case has ordinary diameter at most six and is not a new
+small-diameter result \cite{davissix,feng}.
+Using two edges to detect common incidence has precedents,
+including for endpoints with unique weights \cite[\S2]{atwellI};
+the issue here is identifying which two out-edges meet the same
+interface even when all four original endpoints have weight
+\(a\). Generalized subset-degree statistics and certain
+degree-marked path counts are already available
+\cite[Theorem~6]{degseq}\cite[Theorem~3.4]{liutang}; we do not
+attribute their recovery to the block method. Neither centre recognition with arbitrary
+unequal degrees and gaps removed, nor assembly with arbitrary
+coincident affine block forms, is proved here.
+
+\paragraph{Sparse exceptions.}
+Some placements on arbitrary skeletons were already recovered
+via arithmetic separation, including a single extra leaf at
+one vertex, and two exceptions in the separated example with
+background weight \(2d\), exceptional weights \(3d,4d\), and
+\(d\ge |V(H)|+1\) \cite[``Centered weight tags can root the
+entire core'']{davis}. Such tagging works more generally when
+one deviation is distinct modulo the background from zero, or
+for two deviations when the four membership sums are distinct
+modulo the background. This is not a first arbitrary-skeleton
+point-location result. Theorem~\ref{thm:sparse} does not require
+arithmetic separation: it handles, for instance, a single
+exception that is a multiple of the background, two equal
+exceptions, and deviations whose sum vanishes. It uses the
+ordinary function to obtain the marked data rather than
+assuming a two-point invariant as input. The rooted recovery,
+two-point position and distance arguments, and final leaf
+comparison have the precedents cited in the proof. Proper
+caterpillars, small-diameter ranges (including diameter seven
+\cite{yan-diameter}), and the intersection with the earlier
+project criteria are already covered as applicable.
+For comparison, identifying proper trees with a uniformly
+positive number of attached leaves on an arbitrary skeleton
+is equivalent to the original tree question; see
+\cite[Theorem~4.11 and Corollary~4.12]{orellana}. The sparse
+theorem does not cover that range or claim priority over all
+equivalent formulations of its sufficient conditions.
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and takes responsibility for the
+mathematical claims and sources. OpenAI Codex assisted with
+symbolic exploration, finite checks, proof review, and
+manuscript drafting and revision. The examples illustrate the
+hypotheses; no finite computation is used as a proof of a
+general statement.
+
+\begin{thebibliography}{99}
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{starcuts}
+Carptopus, \emph{Chromatic symmetric reconstruction from star cuts
+and tied largest branches}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25490356}{doi:10.5281/zenodo.25490356}.
+
+\bibitem{three}
+Carptopus, \emph{Trees with three branch vertices are determined
+by their chromatic symmetric functions}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{four}
+Carptopus, \emph{Trees with four branch vertices are determined
+by their chromatic symmetric functions}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25411511}{doi:10.5281/zenodo.25411511}.
+
+\bibitem{contraction}
+Carptopus, \emph{Two-component statistics and tree reconstruction
+from an unweighted contraction sum}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25497225}{doi:10.5281/zenodo.25497225}.
+
+\bibitem{unequal}
+Carptopus, \emph{Two-cut data and chromatic symmetric reconstruction
+with unequal large branches}, v0.2-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25497458}{doi:10.5281/zenodo.25497458}.
+
+\bibitem{proper}
+J. Aliste-Prieto and J. Zamora,
+\emph{Proper caterpillars are distinguished by their symmetric chromatic function},
+\href{https://arxiv.org/abs/1208.2267v1}{arXiv:1208.2267v1}, 2012.
+
+\bibitem{mmw}
+J.~L. Martin, M. Morin, and J.~D. Wagner,
+\emph{On distinguishing trees by their chromatic symmetric functions},
+\href{https://arxiv.org/abs/math/0609339v3}{arXiv:math/0609339v3}, 2007.
+
+\bibitem{rootedU}
+J. Aliste-Prieto, A. de Mier, and J. Zamora,
+\emph{On the smallest trees with the same restricted \(U\)-polynomial
+and the rooted \(U\)-polynomial},
+\href{https://arxiv.org/abs/2002.08186v1}{arXiv:2002.08186v1}, 2020.
+
+\bibitem{marked}
+J. Aliste-Prieto, A. de Mier, R. Orellana, and J. Zamora,
+\emph{Marked graphs and the chromatic symmetric function},
+\href{https://arxiv.org/abs/2202.11787v1}{arXiv:2202.11787v1}, 2022.
+
+\bibitem{degseq}
+J. Aliste-Prieto, J.~L. Martin, J.~D. Wagner, and J. Zamora,
+\emph{Chromatic symmetric functions and polynomial invariants of trees},
+\href{https://arxiv.org/abs/2402.10333v2}{arXiv:2402.10333v2}, 2024.
+
+\bibitem{liutang}
+R.~I. Liu and M. Tang, \emph{Generalized degree polynomials of trees},
+\href{https://arxiv.org/abs/2411.18972v2}{arXiv:2411.18972v2}, 2026.
+
+\bibitem{burghart}
+F. Burghart,
+\emph{Polynomial invariants for rooted trees related to their random destruction},
+\href{https://arxiv.org/abs/2302.08394v3}{arXiv:2302.08394v3}, 2024.
+
+\bibitem{law}
+Hiu-Fai Law, \emph{Trees and graphs: congestion, polynomials and reconstruction},
+DPhil thesis, University of Oxford, 2011.
+\href{https://doi.org/10.5287/ora-xq7ybbmz9}{doi:10.5287/ora-xq7ybbmz9}.
+
+\bibitem{tang}
+M. Tang, \emph{On the chromatic symmetric functions of trees},
+Ph.D. thesis, University of Washington, 2026.
+\href{https://hdl.handle.net/1773/57462}{hdl:1773/57462}.
+
+\bibitem{atwellI}
+Casey Atwell, \emph{Congruence-class Gram reconstruction for proper
+trees: multiple repeated-weight classes without a common-divisor
+hypothesis}, v1.3.1, 2026.
+\href{https://zenodo.org/records/23627747/files/02_Stanley_Manuscript_Source_v1.3.1.tex}{Source at Zenodo record 23627747}.
+
+\bibitem{atwellII}
+C. Atwell, \emph{Chromatic symmetric reconstruction of proper trees
+with leaf-observed repeated-weight cores}, v1.0.2, 2026.
+\href{https://doi.org/10.5281/zenodo.24163712}{doi:10.5281/zenodo.24163712}.
+
+\bibitem{atwellIV}
+C. Atwell, \emph{Logarithmic fringe extraction in chromatic
+symmetric tree reconstruction}, 2026.
+\href{https://doi.org/10.5281/zenodo.25240991}{doi:10.5281/zenodo.25240991}.
+
+\bibitem{zeng}
+Z. Zeng, \emph{Multiplicity-isolated cores and chromatic symmetric
+reconstruction of trees},
+\href{https://arxiv.org/abs/2608.18179v1}{arXiv:2608.18179v1}, 2026.
+
+\bibitem{awan}
+S.~A. Awan, \emph{First-derivative chromatic symmetric reconstruction
+for proper trees},
+\href{https://arxiv.org/abs/2609.13464v2}{arXiv:2609.13464v2}, 2026.
+
+\bibitem{davis}
+C. Davis, \emph{Stanley's tree-isomorphism conjecture: joint core
+profile from separated leaf weights}, Solved conjectures project,
+research notes, 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/d63e966fcee6a368f4856f4e8db3a056e40b2a49/results/stanley-joint-core-reconstruction/PROOF.md}{Revision d63e966}.
+
+\bibitem{davissix}
+C. Davis, Solved conjectures project, research notes on proper
+trees of diameter six, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/proper-diameter-six/}{Canonical note and source history}.
+
+\bibitem{feng}
+Keyang Feng, \emph{Reconstructing trees of diameter six from the
+ordinary chromatic symmetric function}, v1.1.0, 2026.
+\href{https://github.com/Kyf-eng/diameter-six-chromatic-trees/blob/v1.1.0/paper/paper.tex}{Tagged manuscript source}.
+
+\bibitem{orellana}
+R. Orellana and M. Tomba,
+\emph{Proper implies improper for the chromatic symmetric function},
+\href{https://arxiv.org/abs/2611.18940v1}{arXiv:2611.18940v1}, 2026.
+
+\bibitem{romman}
+A. Romman, \emph{Two-site branch exchanges and a finite three-site
+search in Stanley's tree isomorphism question}, 2026.
+\href{https://doi.org/10.5281/zenodo.25175571}{doi:10.5281/zenodo.25175571}.
+
+\bibitem{yan-reduction}
+S. Yan, \emph{Four structural reductions for the chromatic symmetric function
+of a tree}, v1.0.0, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25647288}{doi:10.5281/zenodo.25647288}.
+
+\bibitem{yan-diameter}
+S. Yan, \emph{Trees of diameter seven are determined by their chromatic
+symmetric functions}, v1.0.0, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25647819}{doi:10.5281/zenodo.25647819}.
+
+\bibitem{cluster}
+R. Fern\'andez and A. Procacci,
+\emph{Cluster expansion for abstract polymer models.
+New bounds from an old approach},
+\href{https://arxiv.org/abs/math-ph/0605041v2}{arXiv:math-ph/0605041v2}, 2006.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1493 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\title{Chromatic symmetric reconstruction of paths of rooted trees}
+\author{Carptopus}
+\date{26 December 2026 \quad (v0.1-beta)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Join the roots of a sequence of rooted trees along a path, and forget
+the path and all roots. We prove that the ordinary chromatic symmetric
+function determines the resulting tree among all trees if the rooted
+trees have equal order and there are exactly seven or at least nine of
+them. At a fixed scale \(s\), when the orders are multiples of \(s\)
+and each branch at a root has fewer than \(s\) vertices, the invariant
+determines the sequence of orders up to reversal. It also determines
+the whole tree for every nonpalindromic sequence and for a class of
+palindromic sequences with asymmetric one-cut data. More generally, for
+palindromic orders nonincreasing toward the center, a large enough gap at
+the ends, or a strict gap with distinguishable end labels, suffices
+without a divisibility condition. In all cases we first constrain arbitrary tree
+competitors. Finally we give pairs that agree on arbitrarily many
+layers near the maximum number of large components but differ in the
+full invariant.
+\end{abstract}
+
+\section{Introduction and statements}
+
+All graphs in the proofs are finite trees. A \emph{station path} is
+built from \(n\) rooted trees (the \emph{stations}), of orders
+\(a_1,\ldots,a_n\), by joining successive roots with an edge. All
+identification statements concern the resulting unrooted tree;
+neither the station roots nor the joining edges are marked in the
+input. A \emph{branch at a root} is a component after deleting the
+root. We say a station satisfies the \emph{scale \(s\) condition} if
+its order is at least \(s\) and every branch at its root has order
+less than \(s\).
+
+For a tree \(T\), use
+\[
+ U_T=\sum_{F\subseteq E(T)}\ \prod_{D\in\pi(T-F)}x_{|D|},
+\]
+where \(\pi(T-F)\) is the collection of components. In Stanley's
+power-sum expansion of the chromatic symmetric function \(X_T\)
+\cite[Theorem~2.5]{stanley}, a partition with \(\ell\) parts
+has the sign \((-1)^{|T|-\ell}\). This makes \(X_T\) and \(U_T\)
+equivalent on trees. Assign weight \(j\) to \(x_j\), as distinguished
+from ordinary degree, which counts factors with multiplicity.
+
+For a rooted tree \(A\), let \(P_A\) be its cut enumerator with
+the factor for the root component omitted in every term. In a
+station at scale \(s\), \(P_A\) uses only \(x_1,\ldots,x_{s-1}\).
+Write \([P]_d\) for the weight \(d\) part. The following label
+is a linear form in variables \(x_j\) for \(j\ge s\), with
+coefficients in the ring of small variables:
+\begin{equation}\label{eq:label}
+ Y_A=\sum_{0\le d\le |A|-s} [P_A]_d\,x_{|A|-d}.
+\end{equation}
+This label may omit information about the rooted tree.
+
+\begin{theorem}[Equal orders]\label{thm:equal}
+Let \(n=7\) or \(n\ge9\), and let \(m\ge1\). A station path
+of \(n\) arbitrary rooted trees of order \(m\) is determined by
+its ordinary chromatic symmetric function among all trees.
+\end{theorem}
+
+\begin{theorem}[Orders divisible by a common scale]\label{thm:multiple}
+Let \(s\ge2\) and \(n\ge2\) be integers. Take a station path of
+orders \(sm_1,\ldots,sm_n\), with \(m_i\) positive integers,
+whose stations satisfy the scale \(s\) condition.
+\begin{enumerate}
+\item Every tree with the same \(X_T\) has a scale \(s\) station
+path with the same sequence of orders up to reversal.
+\item If \((m_1,\ldots,m_n)\) is not palindromic, \(X_T\)
+determines the whole tree.
+\item Suppose the sequence is palindromic, \(n\ge3\), and
+\(m_1\ge2\). Then \(X_T\) determines the sequence of each
+station's \(P_A\) truncated to weights \(<s\), up to a single
+global reversal. It determines the whole tree if, at each
+proper prefix mass \(c\) in units of \(s\), the first and last
+segments of mass \(c\) have different sums of the ordinary-degree
+one parts of their station polynomials.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Orders nonincreasing toward the center]\label{thm:inward}
+Let \(s\ge2\) and \(n\ge3\) be integers. Take a station path
+with palindromic orders \(a_1,\ldots,a_n\) satisfying
+\[
+ c=a_1>a_2\ge a_3\ge\cdots\ge a_{\lceil n/2\rceil}\ge s,
+\]
+and suppose each station satisfies the scale \(s\) condition.
+The ordinary chromatic symmetric function determines the tree
+among all trees if either \(c-a_2\ge s-1\) or the end labels
+\(Y_{A_1},Y_{A_n}\) are different. There is no divisibility
+requirement on the orders.
+\end{theorem}
+
+\begin{theorem}[A limit of fixed-depth data]\label{thm:barrier}
+For every integer \(s\ge4\) and \(k\ge0\) there are two scale
+\(s\) station paths on the same number \(n\) of stations, with the
+same nonconstant palindromic order sequence, the same sequence
+of weight-\(<s\) station polynomials, and the same multiset of
+full rooted station types, whose \(U_T\) agree on the layers with
+\(n,n-1,\ldots,n-k\) components of order at least \(s\), but
+differ in \(U_T\). The layers retain all information about the
+small components. In the family constructed here, the first
+differing layer has \(n-(n-3)/2\) large components.
+\end{theorem}
+
+\paragraph{Relation to previous results.}
+The root polynomials use the rooted \(U\)-polynomial of
+Aliste-Prieto, de Mier and Zamora \cite[Theorem~9]{rooted};
+we also use the one-small-variable specialization from
+\cite[Section~2]{starcut}. For equal orders the uniqueness of
+connected equipartitions is known \cite[Proposition~2]{equipart};
+the issue here is how to constrain the competitor and then
+order the rooted pieces. Part-size filtering appears, for
+example, in \cite[Lemma~2.5]{arunkumar}. The same gap polynomials
+used below occur in Davis's balanced-edge work \cite{davis}.
+
+The weighted-path invariant alone can have collisions
+\cite[Theorem~4.12 and Example~4.13]{weighted}. The proof below
+uses further observations in the ordinary unweighted invariant.
+For proper caterpillars, order minus spine length and the
+asymmetry of compositions already occur in the reconstruction
+of Aliste-Prieto and Zamora \cite[Theorem~3.3 and
+Lemmas~3.4--3.5]{proper}; the scale \(2\) path case falls in
+that class. Tang \cite[pp.~140--146]{tang} treats restricted
+concatenations, and Atwell \cite[Theorem~4.2]{atwell} uses
+distinguishable peripheral labels for a class of leaf-decorated
+skeletons. Orellana and Tomba \cite[Theorems~4.10--4.11]{orellana}
+use fixed rooted products. Yan \cite[Theorem~2]{yanreductions}
+recognizes a uniform rooted product and recovers the quotient
+invariant; arbitrary stations of the same order need not be
+copies of a single rooted tree as required for a uniform product.
+The diameter-seven class is covered by Yan's separate preprint
+\cite{yandiam}; there is no fixed diameter bound here.
+
+The star-cut criterion of \cite[Theorem~1]{starcut} already covers a
+scale \(s\) path with three stations when \(s\ge2\) (use threshold
+\(s-1\)). Three singleton stations give the three-vertex path,
+which does not require this criterion. The star hypothesis does not
+apply to the path quotient on more than three stations at this
+threshold. Branch-count results
+\cite{threebranch,fourbranch} cover trees with at most four vertices
+of degree at least three, without the station hypotheses, whereas
+station paths can have arbitrarily many such vertices.
+The results on unequal large branches \cite[Sections~5 and 7]{unequal}
+use related cut counts but impose size and multiplicity tests at
+a most balanced edge. The reconstruction criteria in
+\cite[Theorems~2 and 3]{contraction} use pair counts and branch
+bounds; its separate recovery of pair counts from the contraction
+sum addresses a different input. None of these earlier
+reconstruction criteria is used as a black box below.
+For example, take an even number \(n\ge10\) of four-vertex
+stars with a mix of leaf and center roots. There are at least
+\(n\) branch vertices and a bisecting edge, outside the branch
+counts just cited and the strict split inequalities of the
+unequal-branch and contraction-sum criteria. For a star-cut
+threshold below 4 the long path remains; at a threshold at
+least 4 the quotient is a path, and its positive number of
+edges, if any, is odd by pairing cuts on either side of the
+bisecting edge. Thus it cannot be a star with at least two
+edges. A bisecting edge also forces a single branch of order
+at least half the tree at every vertex, so there are no tied
+largest branches. These comparisons distinguish the scopes;
+they do not assert priority for the individual tools.
+
+\section{Root polynomials and forcing the station decomposition}
+
+For an integer \(a\ge1\) define the linear operation \(J_a\) on
+polynomials of weight \(<a\) by \(J_a P=\sum_d x_{a-d}[P]_d\).
+If a rooted tree has child subtrees \(C\), its omitted-factor
+polynomial is
+\begin{equation}\label{eq:rootprod}
+ P_A=\prod_C (P_C+J_{|C|}P_C).
+\end{equation}
+Indeed, the edge to a child can be retained or deleted. Each
+factor is \(x_{|C|}\) plus a polynomial in strictly smaller
+variables, and hence is irreducible, being monic linear in
+\(x_{|C|}\). Unique factorization gives the child orders and the
+factors. Taking terms with weight \(<|C|\) in a factor gives
+\(P_C\), since \(J_{|C|}P_C\) is homogeneous of weight \(|C|\).
+Recursion determines the rooted tree. All \(P_A\) have constant
+term 1 and weights at most \(|A|-1\). In particular \(P_A\)
+is homogeneous in neither convention in general.
+
+In a station path, cutting some joining edges partitions the
+sequence into consecutive intervals. If \(I\) is one such interval,
+its contribution, summing all cuts inside its stations, is
+\begin{equation}\label{eq:segment}
+ J_{a(I)}\Big(\prod_{i\in I}P_{A_i}\Big),\qquad
+ a(I)=\sum_{i\in I}a_i.
+\end{equation}
+The roots of its stations all lie in the same component. The
+formula is the product of omitted-factor polynomials with the
+missing component factor put back. Multiplying the contributions
+of the intervals and summing over all joining-edge cuts gives
+\(U_T\). When selecting components of prescribed orders, we may
+mark them by roles using partial derivatives; multiple roles
+of the same order select ordered distinct components.
+
+\begin{lemma}[Forcing a scale decomposition]\label{lem:coarse}
+Suppose \(T\) is made from \(n\ge2\) rooted trees satisfying the
+scale \(s\) condition, with their roots joined along the edges of
+some tree. For any tree with the same \(U_T\), cutting all edges
+having at least \(s\) vertices on each side leaves \(n\) stations.
+The joining edges meet each station at a single root, and each
+station satisfies the scale \(s\) condition. The multiset of
+station labels \eqref{eq:label}, and hence orders, is determined.
+\end{lemma}
+
+\begin{proof}
+Call an edge with at least \(s\) vertices on each side coarse.
+The one-cut data give the number of coarse edges, which is
+\(n-1\) in \(T\): the joining edges are coarse and the others are
+not. The cut of all joining edges has \(n\) large components,
+where large means order at least \(s\). Thus a competitor has a
+cut with \(n\) large components. In the tree obtained by
+contracting its cut components, the minimal subtree connecting
+these \(n\) components has at least \(n-1\) edges, all originally
+coarse (each separates two of the large components). Hence it
+has exactly \(n-1\) edges and only the \(n\) designated nodes.
+Restoring all other cut edges gives \(n\) components, each large.
+If two interfaces in one component are distinct, an edge on the
+path between them is coarse, since each side contains another
+large component. The same contradiction holds for the root edge
+of any branch of order at least \(s\) at the common interface.
+
+Let \(U_j\) denote the part of \(U_T\) with \(j\) large factors
+(including multiplicity). Every large component contains a root.
+Consequently \(U_n=\prod_i Y_{A_i}\): all coarse edges are cut
+and each root component is large. In
+\(K[x_s,x_{s+1},\ldots]\), where \(K=\mathbb Q(x_1,\ldots,x_{s-1})\),
+each factor is linear and monic in its highest-index variable.
+Unique factorization recovers the multiset with that normalization.
+\end{proof}
+
+\section{The equal-order case}\label{sec:equal}
+
+For Theorem~\ref{thm:equal}, use the threshold \(m\). The same
+coarse-edge argument applies also when \(m=1\), with the field
+of small variables then \(\mathbb Q\). The competitor has \(n\)
+stations each of order \(m\). Exactly two coarse edges split off
+order \(m\), as witnessed by the one-cut data. These correspond
+to the two leaf edges of the quotient on \(n\) stations, so
+the quotient is a path. It remains to compare two sequences
+of rooted station polynomials \(P_i,P'_i\).
+
+\subsection{Data for intervals and gaps}
+
+Let \(C_{I,d}=[\prod_{i\in I}P_i]_d\). A component of
+order \(xm-d\), with \(x\ge2\) and \(0<d<m\), contains at
+least \(x\) roots; a component of order \(gm\) contains at
+least \(g\). This holds because both components must contain a
+root and their roots form consecutive intervals. When the total
+of these lower bounds is \(n\), each marked component uses
+exactly that many roots. A component of full order \(gm\) then
+loses no vertices, and a component of order \(xm-d\) has
+contribution \(C_{I,d}\) after removing the marked factor.
+In particular a marked deficient component and a full component
+of order \((n-x)m\) give the sum of \(C_{I,d}\) for the first
+and last \(x\) stations, for \(2\le x<n\). For \(x=n\)
+one mark gives \(C_{[n],d}\).
+
+Mark components of orders \(xm-d,ym-e\), where \(x,y\ge2\),
+\(x+y\le n\), and \(0<d,e<m\). After marking, replace
+\(x_{gm}\) by \(z_g\), of auxiliary weight \(g\), and keep
+auxiliary weight exactly \(n-x-y\). The same root capacity
+is saturated. The remaining full components arise by further
+cutting the three gaps around the marked intervals. A gap of
+length \(g\) contributes
+\[
+ H_g=\sum_{\alpha\models g}\prod_j z_{\alpha_j},\qquad H_0=1,
+\]
+with the sum over ordered compositions of \(g\).
+Since \(H_g=z_g+\text{a polynomial in lower }z_j\), these
+give triangular coordinates. The coefficient of \(H_aH_bH_c\),
+padding with zeros when necessary, is the sum of \(C_{I,d}C_{J,e}\)
+over both orders of the marked intervals and distinct
+permutations of the gaps \((a,b,c)\). We can multiply by the
+factorial of each gap multiplicity to sum over all six
+permutations. Equal marked orders still have two separate roles.
+
+\begin{lemma}[The three-gap equations]\label{lem:gaps}
+Let \(n=7\) or \(n\ge9\). Suppose a symmetric matrix \(R\)
+over a rational polynomial ring has indices \(0,\ldots,n\),
+zero row \(0\), and is invariant under replacing either index
+\(i\) by \(n-i\). For all \(x,y\ge2\) and \(a,b,c\ge0\)
+with \(x+y+a+b+c=n\), suppose
+\[
+ \sum_{\operatorname{perm}(a,b,c)} B_{xy}(a,c)=0,\qquad
+ B_{xy}(a,c)=R_{a+x,c+y}-R_{a+x,c}-R_{a,c+y}+R_{a,c}.
+\]
+Then \(R=0\).
+\end{lemma}
+
+\begin{proof}
+Zero gaps give \(R_{xx}=0\) for \(2\le x\le n-2\).
+For gaps \((0,0,z)\), \(z>0\), substitution gives
+\(R_{xy}=R_{xz}+R_{yz}\) when \(x+y+z=n\).
+If all three lengths are at least two, cycling this identity
+makes all three entries zero. Fold indices into
+\(0,\ldots,h\), \(h=\lfloor n/2\rfloor\). Only
+\(t_j=R_{1j}\) and, in the even case, \(u=R_{h-1,h}\)
+can remain, since all other off-diagonal pairs not involving 1
+have sum at most \(n-2\).
+
+With \(z=1\) the relation gives \(t_x+t_{x+1}=0\)
+for \(2\le x<h\), except at \(x=h-1\) in the even
+case, which gives \(u=t_{h-1}+t_h\). For odd \(n\),
+\(x=y=h\) gives \(2t_h=0\), so \(t_2,\ldots,t_h=0\).
+In the even case \(h\ge5\). Using \(x=y=2\) and
+gaps \((0,1,n-5)\) gives \(t_5-t_2-t_3=0\),
+so \(t_5=0\). If \(h=5\), using \(x=2,y=5\)
+and gaps \((0,1,2)\) gives
+\(t_2-t_3-t_4-t_5+u=0\), implying \(t_2=0\)
+and hence \(t_3,t_4,t_5,u=0\). If \(h\ge6\) the
+recursion already gives \(t_2,\ldots,t_{h-1}=0\), leaving
+\(t_h=u\).
+
+For all \(n\) in the lemma, \(x=2,y=n-4\) with
+gaps \((0,1,1)\) gives \(t_1-t_2-2t_3-t_4=0\),
+where \(t_4=t_3\) for \(n=7\) by reflection. Thus \(t_1=0\).
+Finally, for even \(n\) with \(h\ge6\), use \(x=y=2\)
+and gaps \((1,h-5,h)\). No gap or gap plus two
+is \(h\pm1\), so there is no \(u\) contribution.
+Only \(R_{a,c}\) with \(\{a,c\}=\{1,h\}\) contributes
+\(t_h\), with positive multiplicity. Its vanishing completes
+the proof.
+\end{proof}
+
+\subsection{Recovering the station polynomials}
+
+Write \(p_{i,d}=[P_i]_d\) as its symmetric part
+\((p_{i,d}+p_{n+1-i,d})/2\) and antisymmetric part
+\(q_{i,d}=(p_{i,d}-p_{n+1-i,d})/2\).
+Set \(v_{j,d}=\sum_{i\le j}q_{i,d}\), so
+\(v_{0,d}=v_{n,d}=0\) and \(v_{n-j,d}=v_{j,d}\).
+If lower weights agree at each station of two competitors, the
+only unknown contribution to \(C_{I,d}\) is
+\(\sum_{i\in I}p_{i,d}\). The single-mark sums give the
+prefix sums of the symmetric parts, for lengths \(2,\ldots,n-1\),
+and the full sum. The length-one sum follows by subtraction
+and symmetry, so all symmetric parts agree by differencing.
+
+If all weights are symmetric for both trees, this already gives
+equality. Otherwise let \(w\) be the first weight that is
+antisymmetric somewhere in either tree. At this weight
+\(C_{I,w}=L_I+\sum_{i\in I}q_{i,w}\), where \(L_I\)
+agrees between the trees and is invariant under reflection
+of \(I\). In the two marked sums with weight \(w\) on
+both intervals, the terms linear in \(q\) cancel by reflection.
+With the length \(x\) interval on the left, the antisymmetric
+interval sums are \(v_{a+x,w}-v_{a,w}\) and
+\(-v_{c+y,w}+v_{c,w}\). Reversing the order of the intervals
+gives the same aggregate contribution by reflection. The
+two-tree difference gives Lemma~\ref{lem:gaps} with
+\(R_{ij}=v_{i,w}v_{j,w}-v'_{i,w}v'_{j,w}\).
+Equality of the outer products gives \(v'_w=\pm v_w\):
+use the diagonal at a nonzero coordinate and then its row.
+Reverse the competitor if necessary.
+
+At a higher weight \(e\), assume agreement at all smaller
+weights. The single marks again give agreement of the symmetric
+part. In the mixed double marks, \(C_{J,e}-C'_{J,e}\)
+is an antisymmetric interval sum, while the common \(L_I\)
+at weight \(w\) is still reflection invariant. The same
+reflection cancellation gives the gap equations for
+\(v_{i,w}\delta_j\), where \(\delta_j=v_{j,e}-v'_{j,e}\).
+Using the marks with the two lengths exchanged and reversing
+the gaps gives the equations for its transpose. The symmetric
+sum is zero by Lemma~\ref{lem:gaps}. Its diagonal at a nonzero
+coordinate of \(v_w\), and then that row, force \(\delta=0\).
+This finishes induction through \(m-1\); there are no positive
+weights to recover for \(m=1\). Formula~\eqref{eq:rootprod}
+now proves Theorem~\ref{thm:equal}.
+
+\section{The order sequence at a divisible scale}\label{sec:sequence}
+
+Assume the hypotheses of Theorem~\ref{thm:multiple} and measure
+station masses in units of \(s\), with total mass \(N=\sum_i m_i\).
+Lemma~\ref{lem:coarse} leaves a tree quotient \(Q\) on \(n\)
+stations, not yet known to be a path in the competitor. Since
+the orders of its stations are multiples of \(s\), any cut of
+only coarse edges gives parts divisible by \(s\). Conversely,
+if all component sizes in a cut are multiples of \(s\), each
+side of every cut edge is a union of such components and so
+has order at least \(s\). Thus the all-divisible terms give
+the cut polynomial of the quotient with masses \(m_i\).
+
+For an edge of \(Q\) with side masses \(p,q=N-p\), let the
+station counts of the respective sides be \(j,n-j\).
+For fixed \(p,q\), the one-cut multiplicity is known. When
+\(p\ge2\), sum the counts of cuts with parts
+\((sp-r,sq,r)\) over \(1\le r<s\). A large component of order
+\(sp-r\) requires roots of total mass at least \(p\), and
+the full component of order \(sq\) requires at least \(q\).
+These requirements exhaust all station mass. Thus exactly
+one coarse edge is cut and one edge inside the \(p\)-side is
+cut, with \(sp-j\) choices per such side. When \(p=q\) this
+counts both sides. For \(p=1\) the side has exactly one station.
+This determines the sums of the station counts of the indicated sides.
+
+When \(p,q\ge2\), sum over the \emph{distinct partitions} of the
+form \((sp-r,sq-u,r,u)\), \(1\le r,u<s\), each once.
+The same capacity argument forces precisely one coarse cut and
+one internal cut on each side. The resulting sum is the sum of
+\((sp-j)(sq-n+j)\) over the corresponding coarse edges. Thus
+we recover the sum of \(j(n-j)\) by subtracting the constant
+and linear parts using the station-count sums. This works for
+\(p=q\) as well, since in that case the linear expression in
+the two side counts is constant. If one mass is 1, every term
+\(j(n-j)\) is \(n-1\). Adding gives the sum of the distances
+between all unordered pairs of vertices of the unweighted
+quotient: each edge contributes the pairs that it separates.
+
+Among trees on \(n\) vertices that sum is maximized uniquely
+by a path. Indeed, remove a leaf and use induction for the
+remaining distance sum. The \(i\)-th smallest distance from
+the leaf to the other vertices is at most \(i\): the distances
+to a farthest vertex contain every intermediate integer.
+Equality in the resulting bound forces a leaf-to-vertex
+distance \(n-1\), hence a path. Therefore the quotient of any
+competitor is a path.
+
+Let \(F(z)\) be the sum of \(z^c\) over prefix masses \(c\),
+including \(0\) and \(N\), and let \(F^*(z)=z^N F(1/z)\).
+The one-cut side masses give \(F+F^*\). From the quotient
+two-cut terms, count parts of mass \(p\) with multiplicity.
+A prefix or suffix of \(j\) stations appears as an end part
+in \(n-j-1\) such cuts. Sum these over ends of mass \(p\)
+using their multiplicities and station-count sums and subtract.
+What remains counts all strictly internal intervals of mass
+\(p\), each in its unique two-boundary cut. Add the proper
+end intervals and the full interval to obtain the multiset
+of all positive differences of prefix masses. These differences,
+their negatives, and the \(n+1\) zero differences give \(FF^*\).
+Two polynomials with known sum and product are determined as an
+unordered pair over the integral domain \(\mathbb Q[z]\), by
+factoring the quadratic in a second variable. The exponents
+of \(F\) in increasing order and their successive differences
+give the station masses. This proves part 1 of
+Theorem~\ref{thm:multiple}.
+
+\section{First differences of the station polynomials}
+\label{sec:first}
+
+From now until Section~\ref{sec:long}, the orders are multiples
+of \(s\), and competitors are aligned using
+Section~\ref{sec:sequence}. Write \(P_i,P'_i\) for their
+station polynomials. If they differ, let \(A\ge1\) be the
+lowest ordinary degree of any difference. Fix a weight \(d\)
+at that degree and write \(u_i=[P_i-P'_i]_{A,d}\), where
+\([\,\cdot\,]_{A,d}\) selects both ordinary degree and weight.
+Use \(u(I)=\sum_{i\in I}u_i\). Then \(u_i\ne0\)
+requires \(sm_i>d\). All variables in the \(P_i\) are small.
+
+For a fixed cut of the path, compare the portions of
+\eqref{eq:segment} with total small-variable degree \(A\)
+and weight \(d\). Any root component contributing a small
+factor uses one of these \(A\) factors, so the station
+polynomials are used only in lower degrees there and such terms
+cancel. In the difference each remaining term puts \(u(I)\)
+in one interval \(I\) and assigns it the large root factor
+\(x_{s m(I)-d}\), where \(m(I)=a(I)/s\); all other intervals
+have full order. With one large part this gives
+\(\sum_i u_i=0\), since \(sN-d\ge s\) whenever some
+\(u_i\ne0\) (there is at least one other station).
+
+\subsection{Interval and complementary cut equations}
+
+For a path cut with \(b\) intervals, multiply the just described
+difference by \(\tau^{n-b}(1-\tau)^{b-1}\), where \(0<\tau<1\).
+This is the probability of retaining each path edge independently
+with probability \(\tau\), and is determined by the number of
+large factors. An interval \(I\) is a part with probability
+\(\tau^{|I|-1}(1-\tau)^{c(I)}\), where \(c(I)\) is the number
+of its boundaries in the path. We obtain, also when taking
+individual coefficients of the \(u_i\),
+\begin{equation}\label{eq:interval}
+ \sum_{I:\,m(I)=t}
+ u(I)\tau^{|I|-1}(1-\tau)^{c(I)}=0
+ \quad\text{for every }t .
+\end{equation}
+Here and below \(|I|\) denotes the number of stations rather
+than their total order. To see \eqref{eq:interval} for
+\(d=hs+r\), \(1\le r<s\), the damaged factor is the unique
+nonmultiple of \(s\) among the large factors. It is visible for
+\(t\ge h+2\); below that mass only \(h+1\) could support
+\(u(I)\ne0\). The sum of \eqref{eq:interval} over all \(t\)
+is zero because each cut has \(\sum_I u(I)=0\), filling in
+that one mass. The same argument restricted to two intervals
+gives zero total end-interval difference at each mass. For
+\(d=hs\) (necessarily \(h\ge1\)), all damaged factors with
+nonzero coefficient remain large. Replace each resulting
+large-variable monomial linearly by the sum of \(z^j\) over
+its factors \(x_j\), with multiplicity. In any fixed cut,
+the full-order baseline vanishes against \(\sum_I u(I)=0\).
+The replacement of a damaged factor yields
+\((z^{-d}-1)u(I)z^{s m(I)}\). Canceling the common factor
+proves \eqref{eq:interval}, and likewise its version restricted
+to exactly two intervals.
+
+Write \(L_i,R_i\) for the masses of the first and last \(i\)
+stations, with \(L_0=R_0=0\). Put \(v_c=u(I)\) for the
+proper left end interval of mass \(c\), or zero if none,
+and put \(v_0=v_N=0\). The right end interval of the same
+mass has sum \(-v_{N-c}\), with zero if it is absent. The
+two-interval equation therefore says \(v_c=v_{N-c}\).
+In particular if \(v_c\ne0\), both end intervals exist,
+and their difference sums are \(v_c,-v_c\).
+
+\begin{lemma}[An unequal-count cut]\label{lem:mismatch}
+If the mass sequence is nonpalindromic and \(u\) is a nonzero
+vector satisfying the preceding zero-sum, reflection and
+interval equations, there exists \(L_i=R_j=c\) with \(i\ne j\)
+and \(v_c\ne0\). This conclusion holds over \(K\), and the
+equations are preserved by linear combinations over \(K\).
+\end{lemma}
+
+\begin{proof}
+If necessary reverse both sequences to arrange that at the first
+different count \(k\) we have \(b=L_k<R_k\). This occurs at
+or before \(\lfloor n/2\rfloor\). Hence \(b<N/2\), and
+all end masses below \(b\) occur at identical counts from both
+ends. Let \(D\) be the first positive index with \(v_D\ne0\);
+reflection gives \(D\le N/2\).
+For an omitted mass \(c\), \(0<c<N\), apply
+\eqref{eq:interval} to intervals with mass \(N-c\), and write
+\(y=1/\tau\). After removing a common factor and sign, it reads
+\begin{equation}\label{eq:omitted}
+ \sum_{L_i+R_j=c}(v_{L_i}-v_{R_j})
+ y^{i+j}(1-1/y)^{[i>0]+[j>0]}=0.
+\end{equation}
+The two omitted end intervals are disjoint because their total
+mass is less than \(N\). At \(c=D\), the terms with both
+indices positive vanish, so the two end occurrences of \(D\)
+have a common station count \(p\).
+
+Inductively for \(D<c<D+b\), each nonzero summand from
+one of the two \(v\)'s with \(i,j>0\) has that mass at least
+\(D\), and the other mass is strictly below \(b\). The first
+mass, being less than \(c\), has matching counts by induction;
+the other has matching counts by the choice of \(b\). Exchanging
+the two omitted masses cancels the summand, so the remaining
+terms force matching counts whenever \(v_c\ne0\).
+At \(c=D+b<N\) the same cancellations leave the contribution
+\(-v_Dy^{p+k}(1-1/y)^2\) from \(L_k=b,R_p=D\):
+there is no right interval of mass \(b\).
+Consequently, for the two end occurrences of \(c\) one has
+\(v_c(y^i-y^j)=v_D(y^{p+k}-y^{p+k-1})\).
+The right side is nonzero, proving the claim.
+\end{proof}
+
+\subsection{Two damaged parts and a shift equation}
+
+For a fixed integer \(h\ge0\), let \(V_c^r\) be the
+left-end sum of differences of bidegree \((A,hs+r)\), for
+\(1\le r<s\). For an end mass \(c\) that occurs at both
+ends, let \(\Delta_c^r\) be the left end's sum of the weight
+\(r\) one-cut terms minus the right end's, using the average
+between the two competitors. Set it to zero if either end is
+absent. In this notation \(V_c^r=V_{N-c}^r\). If the
+two end counts are \(i,j\), then
+\begin{equation}\label{eq:counts}
+ B_c:=\sum_{r=1}^{s-1}\Delta_c^r/x_r=j-i.
+\end{equation}
+Indeed, each internal edge of the selected stations contributes
+one term \(x_r\) according to its side away from the root,
+so the respective coefficient sums are \(sc-i,sc-j\).
+Missing end masses have \(B_c=0\). All missing or out-of-range
+prefix values are set to zero.
+
+If \(h=0\), at masses \(c,N-c\ge2\) we have
+\begin{equation}\label{eq:shift}
+ V_c^r\Delta_c^g+\Delta_{c-h}^r V_{c-h}^g=0
+ \qquad (1\le r,g<s).
+\end{equation}
+If the degree-\(A\) differences have no weight below \(s\)
+(so \(A\ge2\)), then for \(h\ge1\) the same identity holds
+whenever \(c\ge h+2\) and \(N-c\ge2\).
+In both cases read the portion of small-variable bidegree
+\((A+1,hs+r+g)\) with two large factors
+\[
+ x_{s(c-h)-r}\,x_{s(N-c)-g}.
+\]
+Use ordered roles when the two orders agree. Both are nonmultiples
+of \(s\), so each requires a loss. If any root interval itself
+became small, there would be at most \(A\) factors from the
+station polynomials, too few for a difference of degree \(A\)
+and a second damaged part. Thus we need just two root intervals.
+The difference uses degree \(A\) on one and degree 1 on the
+other; for \(A=1\) this is the identity
+\(uv-u'v'=(u-u')(v+v')/2+(u+u')(v-v')/2\).
+When the first part carries the degree-\(A\) term, the other
+can lose at most \(s-1\), hence loses \(g\), and the uncut
+masses are \(c,N-c\). In the reverse allocation they are
+\(c-h,N-c+h\), and the first part loses \(r\). At mass
+\(c\) the left and right first-difference sums are \(V_c^r\)
+and \(-V_c^r\), while the difference of the complementary
+one-cut sums is \(-\Delta_c^g\) by pairing each interval
+with its physical complement. At mass \(c-h\), the difference
+is on the complementary side, giving the same negative sign
+for the second term of \eqref{eq:shift}. If an end occurrence
+is missing, its corresponding \(V\) vanishes, as does the sum
+from that allocation. This proves the identity.
+
+\subsection{An integer step on the mass axis}
+
+Once all degree-\(A\) differences are known to be of weight
+divisible by \(s\), take a nonzero such difference of weight
+\(hs\) and use \(u_i,v_c\) for it. Thus \(A\ge2\) and
+the degree-one parts \(F_{i,g}=[P_i]_{1,g}=[P_i']_{1,g}\)
+agree. Write \(F_g(I)=\sum_{i\in I}F_{i,g}\) and set
+\[
+ w_{i,g}=[P_i-P'_i]_{A+1,hs+g}-u_i F_{i,g}.
+\]
+In the product for an interval \(I\), the difference in
+bidegree \((A+1,hs+g)\) is
+\(\sum_{i\in I}w_{i,g}+u(I)F_g(I)\):
+a cross-station difference of degree \(A\) has weight a
+multiple of \(s\), and the one additional factor has weight
+between 1 and \(s-1\). Contributions where a root interval
+becomes small again cannot differ. Indeed, the degree in station
+polynomials is then at most \(A\); a difference uses all \(A\)
+factors in one station and loses a multiple of \(s\). Every
+root interval would then have a positive multiple of \(s\) as
+its remaining order, not a small order.
+
+The single large factor \(x_{s(N-h)-g}\) gives
+\(\sum_i w_{i,g}=0\), as \(\sum_i u_i=0\) and there
+are at least two stations of mass at least \(h+1\) supporting
+nonzero differences. Let \(H_{c,g}\) be the sum of the
+\(w_{i,g}\) over both proper end intervals of mass \(c\)
+(counting each occurrence, missing ones contributing zero).
+Set
+\[
+ Z_{c,g}=\sum_{I\text{ an end interval of mass }c}u(I)F_g(I).
+\]
+Taking complements gives \(H_{N-c,g}=-H_{c,g}\).
+Also \(Z_{c,g}=v_c\Delta_c^g\) and \(Z_{N-c,g}=Z_{c,g}\):
+at \(N-c\) the difference of one-cut sums between left and
+right is unchanged by complementary pairing, and \(v\)
+is reflection invariant. At a missing end this assertion
+just uses \(v_c=0\).
+
+For \(h+2\le c\le N-1\), take the two marked orders
+\(s(c-h)-g,s(N-c)\) with the small-variable bidegree above.
+The first part is nondivisible by \(s\), the second is
+divisible. If all the loss is in the first, it came from
+mass \(c\), giving \(H_{c,g}+Z_{c,g}\). Otherwise the first
+lost \(g\) using one cut and the other lost \(hs\) with a
+degree-\(A\) difference. The first interval has mass \(c-h\)
+and the second its complement, giving \(-Z_{c-h,g}\).
+There is no other differing contribution, by the degree and
+weight restrictions. Thus
+\begin{equation}\label{eq:integer}
+ H_{c,g}+Z_{c,g}-Z_{c-h,g}=0.
+\end{equation}
+Add this at \(c\) and \(N-c\) to obtain
+\begin{equation}\label{eq:diffusion}
+ 2Z_{c,g}=Z_{c-h,g}+Z_{c+h,g},
+ \qquad h+2\le c\le N-h-2 .
+\end{equation}
+We will use the following elementary observation. A finitely
+supported sequence of polynomials satisfying this form of
+second-difference equation at every nonzero site (for a fixed
+positive step \(h\)) vanishes. For a nonzero coefficient,
+take the smallest site attaining its maximum absolute value.
+The preceding value has strictly smaller absolute value and
+the following value has at most the maximum, a contradiction.
+
+\subsection{Nonpalindromic orders}
+
+For \(h=0\) in \eqref{eq:shift}, set
+\(A_c=\sum_r V_c^r/x_r\), using the field \(K\).
+Divide by \(x_rx_g\) and sum over \(r,g\) to get
+\(2A_cB_c=0\); then divide by \(x_g\) and sum over \(g\)
+to get \(V_c^r B_c+\Delta_c^r A_c=0\). These identities
+exclude any \(V_c^r\ne0\) at a site with \(B_c\ne0\).
+Indeed at such a site both \(c,N-c\) are at least two, since
+the two counts at mass 1 must both equal one, and complementary
+counts differ as well. By Lemma~\ref{lem:mismatch} there
+are no degree-\(A\) differences of weight \(<s\).
+In particular \(A\ge2\).
+
+Now use \eqref{eq:shift} with \(h\ge1\) and the same
+definition of \(A_c\) for these residues. Summing gives
+\[
+ A_c B_c+B_{c-h} A_{c-h}=0.
+\]
+At any nonzero product \(A_cB_c\) the two counts differ,
+and both mass-\(c\) ends have a difference supported on a
+station of mass at least \(h+1\). Mass exactly \(h+1\)
+would make both ends single stations, and the same applies to
+the complementary mass. So \(c,N-c\ge h+2\), and the
+equation applies. At the smallest nonzero product it gives a
+contradiction. It follows by Lemma~\ref{lem:mismatch} that
+\(A_c=0\) throughout. Summing \eqref{eq:shift} over \(g\)
+after division by \(x_g\) now gives \(V_c^r B_c=0\)
+at every possible nonzero product, because the same bounds
+hold there. Another application of the lemma excludes every
+nonzero \(V^r\).
+
+Only weights \(hs\) remain at degree \(A\). For each such
+weight, set \(W_c=\sum_g Z_{c,g}/x_g=v_c B_c\).
+A nonzero \(W_c\) again has \(c,N-c\ge h+2\), so
+\eqref{eq:diffusion} and the finite support observation imply
+\(W=0\). Lemma~\ref{lem:mismatch} contradicts this if
+\(u\ne0\). There is no first difference, and root-polynomial
+completeness proves Theorem~\ref{thm:multiple}(2).
+
+\section{Palindromic orders at a divisible scale}\label{sec:pal}
+
+Keep the hypotheses of Theorem~\ref{thm:multiple}, now with a
+palindrome, \(n\ge3\), and end mass \(e=m_1\ge2\). Let
+\(\mathcal B=\{L_i:1\le i<n\}\) be the proper prefix masses.
+It is also the set of proper suffix masses and is invariant
+under \(c\mapsto N-c\).
+
+\subsection{The entire low-weight sequence}
+
+Substitute \(x_j\mapsto t^j x_j\) in each station polynomial
+and work modulo \(t^s\). Denote the full product by \(F(t)\)
+and the products over the left and right end intervals of
+mass \(c\in\mathcal B\) by \(A_c(t),D_c(t)\). Write their
+half-sum and half-difference as \(p_c,q_c\). The coefficient
+with the single large part \(sN-d\), \(0<d<s\), gives
+the weight-\(d\) part of the full product. In fact the large
+part can only come from the full interval, since all station
+orders are at least \(s\). Marking the part \(sc-d\) and
+the full part \(s(N-c)\) gives the corresponding coefficient
+of \(A_c+D_c\). The two require mass at least \(c,N-c\),
+which saturates the available mass. All constants are known
+to be 1. So \(F,p_c\) are known. Complementary pairing gives
+\[
+ A_{N-c}=F/D_c,\qquad D_{N-c}=F/A_c,\qquad
+ A_cD_c=Fp_c/p_{N-c}.
+\]
+Quotients here are of series with unit constant coefficient.
+
+In two independent variables \(t,u\), with each truncated
+modulo its \(s\)-th power, mark parts \(sc-d,s(N-c)-l\)
+for \(1\le d,l<s\). Again the capacities are saturated;
+the two marked losses are exactly \(d,l\). The marked parts
+are large because both \(c\) and \(N-c\) are at least two.
+These observations, with the known zero-weight rows and
+columns, give
+\begin{align*}
+ A_c(t)D_{N-c}(u)+D_c(t)A_{N-c}(u)
+ &=2p_c(t)p_{N-c}(u)-2q_c(t)q_{N-c}(u).
+\end{align*}
+Using \(q_{N-c}=Fq_c/(A_cD_c)\), this gives
+\(q_c(t)q_c(u)\). Equality for a competitor implies
+\(q'_c=\epsilon_c q_c\), \(\epsilon_c=\pm1\), wherever
+\(q_c\ne0\): compare a nonzero coefficient's square and
+then its products with all other coefficients. Moreover
+\(\epsilon_{N-c}=\epsilon_c\).
+
+We show that signs cannot differ at two nonzero cut positions.
+If they do, choose \(x,y\) with opposite signs for which
+the sum of their lowest nonzero weights \(a,b\) is minimal.
+By reflecting within complementary pairs, take \(x+y<N\)
+(equality would make the two positions complementary). Put
+\(z=N-x-y\). Mark two deficient parts \(sx-d,sy-l\)
+(\(0<d,l<s\)) and a full part \(sz\), using the three
+separate roles also in case of coincidences. Saturation
+gives three intervals with those original masses. An ordering
+of the three masses is possible exactly when the first and
+last are in \(\mathcal B\). Sum pairs of reflected arrangements,
+dividing by two, and record the two deficiency weights
+with \(t,u\). When \(x,y\) are at the ends, the contribution
+is \(p_x(t)p_y(u)-q_x(t)q_y(u)\).
+When \(x\) is an end and \(y\) is in the middle, there is
+a pair of arrangements if \(z\in\mathcal B\), contributing
+\[
+ \frac{F(u)}2\left(
+ \frac{A_x(t)}{A_x(u)D_z(u)}
+ +\frac{D_x(t)}{D_x(u)A_z(u)}\right).
+\]
+The other middle arrangement is obtained by exchanging
+\((x,t)\) and \((y,u)\). These expressions need only
+be compared where both deficiency weights are positive.
+
+Let \(R_{ij}(t,u)=q_i(t)q_j(u)-q'_i(t)q'_j(u)\), and
+let \(\pi\) select total degree \(a+b\) in \(t,u\), with
+both individual degrees positive and less than \(s\).
+In the reflected average after substituting \(p_i\pm q_i\),
+only even numbers of \(q\) factors remain. A differing term
+must contain two \(q\)'s of opposite signs, because the sign
+product of any even number from a single sign class is \(+1\).
+At total degree \(a+b\), only these two factors can occur
+and all unit factors contribute their constants. In the
+middle-arrangement expression the term with a factor from
+each variable gets its positive sign from expanding
+\(1/D_z=1/(p_z-q_z)\) in the first summand, and the same
+sign in the second summand. Products involving only one
+variable are discarded. Thus
+\[
+ \pi\left(-R_{xy}(t,u)+
+ {\bf 1}_{z\in\mathcal B}\big(R_{xz}(t,u)+R_{yz}(u,t)\big)\right)=0 .
+\]
+Add the version with \(t,u\) exchanged. If \(z\notin\mathcal B\)
+this says the symmetrized \(R_{xy}\) projects to zero.
+If \(z\in\mathcal B\), it is at least two; cycling the
+choice of full part gives all three equations of the form
+\(-S_{xy}+S_{xz}+S_{yz}=0\), where \(S\) denotes the
+symmetrized projection. Again \(S_{xy}=0\). But the
+coefficient of \(t^a u^b\) in \(S_{xy}\) is twice the
+product of the leading nonzero coefficients of \(q_x,q_y\),
+or four times if \(a=b\). For \(a\ne b\) the crossed
+product vanishes by one of the two lower bounds on the
+weights. This contradiction puts all nonzero cut signs
+in the same class. After one reversal if needed, all
+prefix products agree and their successive ratios (using
+also the full product) give the entire truncated station
+sequence.
+
+\subsection{Recovering the high-weight terms with one-cut asymmetry}
+
+Now assume the extra one-cut condition in
+Theorem~\ref{thm:multiple}(3). In the notation of
+\eqref{eq:shift}, \((\Delta_c^r)_{1\le r<s}\) is nonzero
+at every \(c\in\mathcal B\). Its values agree in both trees
+because of the just-proved low-weight reconstruction, which
+also makes all degree-one parts agree and excludes all
+differences of weight \(<s\).
+
+Suppose a first difference of degree \(A\ge2\) has some
+weight \(hs+r\) with \(h\ge1\) and \(1\le r<s\).
+At fixed \(h\) write \(V_c=(V_c^r)_r\). A smallest
+nonzero site \(c\) has mass at least \(h+1\). If
+\(c\ge h+2\), equation \eqref{eq:shift} applies (since
+\(c\le N-e\)) and forces \(V_c=0\) by \(\Delta_c\ne0\).
+Thus \(c=h+1\). This prefix has only one station, since
+it supports a difference at a station of mass at least \(h+1\).
+Therefore \(c=e,\ h=e-1\). From any nonzero site
+\(t<N-e\), applying \eqref{eq:shift} at \(t+h\)
+forces \(V_{t+h}\ne0\), since \(h+2\le t+h\le N-2\).
+The progression cannot pass \(N-e\), so it reaches \(N-e\)
+and every intervening step is a cut in \(\mathcal B\).
+Hence all interior stations have mass at most \(h\).
+Only the end stations can carry these differences and
+\(V_c\) is constant, say \(V\ne0\), on all proper cut
+sites. There are no extra cut sites: the smallest site \(t\)
+outside the progression would have \(e<t<N-e\), and
+\eqref{eq:shift} forces \(t-h\) to be another such cut
+site, a contradiction. The mass sequence must be
+\((e,h,\ldots,h,e)\).
+
+In this sequence compare \(n-1\) large parts
+\[
+ x_{se-r}\,x_{se-g}\,(x_{sh})^{n-3},
+ \qquad 1\le r,g<s,
+\]
+at small-variable bidegree \((A+1,hs+r+g)\).
+The two nonmultiple parts require losses in different root
+intervals; as for \eqref{eq:shift}, a contribution with a
+small root interval has too few station factors to differ.
+Thus the cut merges precisely one adjacent pair of stations.
+The degree-\(A\) loss is on a part of original mass \(e+h\)
+and the one-cut loss is on a part of mass \(e\). To see
+this, the degree-one interval must have lost \(r\) or \(g\)
+according to the assigned role, and the other loses \(hs+g\)
+or \(hs+r\) by total weight. The only possibilities merge
+one end with its adjacent interior station and leave the
+opposite end alone. This remains true for \(n=3\).
+Counting the two deficient parts by ordered roles, the
+left merge contributes \(V^rF_{n,g}+V^gF_{n,r}\),
+and the right merge contributes
+\(-V^r F_{1,g}-V^g F_{1,r}\). Equality forces
+\(V^r\Delta_e^g+V^g\Delta_e^r=0\).
+Choosing a nonzero \(\Delta_e^g\), first set \(r=g\) and
+then vary \(r\) to force \(V=0\). So no such first difference
+with nonzero residue is possible.
+
+For a remaining weight \(hs\), use
+\eqref{eq:integer}--\eqref{eq:diffusion}. A nonzero
+\(Z_{c,g}\) must have \(c,N-c\ge h+1\). At equality
+on either side, the corresponding end interval is a single
+station of mass \(h+1\); then \(e=h+1\).
+At \(c=N-1\) there is no cut, so in
+\eqref{eq:integer} both \(H_{N-1,g}\) and \(Z_{N-1,g}\)
+vanish. This use of the equation is valid since
+\(N\ge2(h+1)+1\), from the two end stations and at least
+one interior station. It yields \(Z_{N-e,g}=0\) and by
+reflection \(Z_{e,g}=0\). Thus every nonzero site satisfies
+\eqref{eq:diffusion}; the finite support argument rules it out.
+Since \(Z_{c,g}=v_c\Delta_c^g\) and some \(\Delta_c^g\)
+is nonzero at every cut, the first difference vanishes.
+This proves the rest of Theorem~\ref{thm:multiple}.
+
+\section{Recovery from long end intervals}\label{sec:long}
+
+We prove Theorem~\ref{thm:inward}. For an order-\(a_i\)
+station put \(P_i=P_{A_i}\), and introduce a polynomial in
+an independent variable \(t\),
+\[
+ B_i(t)=\sum_d [P_i]_d\,t^{a_i-d}.
+\]
+It is monic in \(t\) of degree \(a_i\); the exponent now
+marks the \emph{retained} root-component order rather than
+the weight of a loss. Define linear maps \(L_+(t^j)=x_j\)
+for \(j\ge s\), \(L_-(t^j)=x_j\) for \(1\le j<s\),
+and zero otherwise, with coefficients in the small variables.
+In this section write \(Y_i=L_+(B_i)\). For a consecutive
+interval \(I\), \(L_+(\prod_{i\in I}B_i)\) and
+\(L_-(\prod_{i\in I}B_i)\) give the two contributions with
+large and small root components, respectively.
+
+\begin{lemma}[Completeness after specialization]\label{lem:onedim}
+For any rooted tree \(A\) of order \(a\), the polynomial
+\(B_A(t)\) after setting every omitted-component variable
+to \(z\) is a complete rooted invariant. At \(t=1\)
+this specialization is \((1+z)^{a-1}\).
+\end{lemma}
+
+\begin{proof}
+For a connected vertex set \(C\) containing the root, let
+\(\partial C\) be the edges with exactly one endpoint in \(C\).
+To make \(C\) the root component, cut all its boundary edges,
+retain all inside edges, and choose arbitrary cuts in the
+complement. Thus \(C\) contributes
+\(t^{|C|}z^{|\partial C|}(1+z)^{a-|C|-|\partial C|}\).
+This is an invertible substitution from
+\(S_A(y,p)=\sum_C y^{|C|}p^{|\partial C|}\):
+the specialized \(B_A(t)\) is
+\((1+z)^a S_A(t/(1+z),z/(1+z))\).
+The connected-set polynomial satisfies
+\(S_A=y\prod_D(p+S_D)\) over the root's child subtrees \(D\).
+The factor \(p+S_D\) is monic of \(y\)-degree \(|D|\),
+every lower coefficient is divisible by \(p\), and its
+constant is exactly \(p\). It is therefore irreducible by the
+Eisenstein criterion over \(\mathbb Q[p]\). Unique factorization
+followed by recursion recovers \(A\), as in \cite[Section~2]{starcut}.
+At \(t=1\), every deleted edge contributes one \(z\), since
+the number of omitted components equals the number of cuts.
+\end{proof}
+
+\subsection{Orders and readable intervals}
+
+Lemma~\ref{lem:coarse} forces the multiset of station orders.
+In the original tree, both sides of any coarse edge have order
+at least \(c=a_1\). In the competitor a leaf station is one
+entire side of a coarse edge; only the two stations of order
+\(c\) can be leaves. The quotient is therefore a path.
+For the original path let \(D_i=\sum_{j\le i}a_j\), and
+put \(D_0=0\), \(M=D_n\), \(h=\lfloor n/2\rfloor\).
+The one-cut data give the set of proper end orders, which
+by palindromicity is just \(\{D_1,\ldots,D_{n-1}\}\).
+The competitor's \(n-1\) strictly increasing proper prefix
+orders fill this set in either direction, giving the same
+order sequence.
+
+For \(1\le i\le h\) the two end windows of length \(i\)
+have order \(D_i\), strictly greater than any interior
+window of that length. In fact, each superlevel set of the
+palindromic order sequence is the whole path or two equal
+end blocks of length \(\ell\le h\). An end window of length
+\(i\) attains \(\min(i,\ell)\) intersections with such
+a two-block set, and no window exceeds it: a window meeting
+both blocks contains the whole middle and can take at most
+\(i-(n-2\ell)\le\ell\) sites there. At the highest level
+only the two ends occur, yielding strictness for internal
+windows. The same comparison bounds the order of every window
+of length \(i-1\) by \(D_{i-1}\).
+
+First suppose \(c-a_2\ge s-1\), and set
+\[
+ d_1^*=a_2,\qquad d_i^*=a_i\quad(2\le i\le h).
+\]
+For \(0\le d<d_i^*\), the order \(D_i-d\) is at least \(s\)
+and needs at least \(i\) stations in a component. For \(i\ge2\)
+it exceeds \(D_{i-1}\); for \(i=1\) use \(c-a_2+1\ge s\).
+Mark \(x_{D_i-d}\) in \(U_{n-i+1}\) and divide by \(U_n\).
+Each of the \(n-i\) unmarked large components must occupy
+a station, so the mark uses exactly \(i\) stations and each
+other station supplies its label. The result sums over all
+length-\(i\) intervals, with contribution for \(I\)
+\begin{equation}\label{eq:longmark}
+ \frac{[\prod_{j\in I}P_j]_{d-\delta(I)}}{\prod_{j\in I}Y_j},
+ \qquad \delta(I)=D_i-a(I).
+\end{equation}
+Negative weights give zero. Likewise mark \((i,d)\) and
+\((j,f)\) in \(U_{n-i-j+2}\) and divide by \(U_n\):
+this sums the products of \eqref{eq:longmark} over disjoint
+ordered intervals of the two indicated lengths. Even when
+the marks coincide, differentiating twice counts distinct
+components in ordered roles. If both intervals are end
+intervals, they are at opposite ends. The saturation argument
+excludes any extra root interval with a small root component.
+
+\subsection{Orienting both ends at increasing weights}
+
+Let \(P_{i,d}^{\rm L},P_{i,d}^{\rm R}\) denote the end
+contributions in \eqref{eq:longmark}. At weight zero,
+interior windows contribute zero, and the marks give all
+end sums and all cross products summed over the two directions:
+\[
+ P_{i,0}^{\rm L}+P_{i,0}^{\rm R},
+ \qquad
+ P_{i,0}^{\rm L}P_{j,0}^{\rm R}
+ +P_{i,0}^{\rm R}P_{j,0}^{\rm L}.
+\]
+Consequently the differences of the end values have a known
+outer product; in the fraction field they are determined up
+to a common sign, including the case in which they vanish.
+Since the end values at zero weight are reciprocal products
+of the labels, successive ratios recover all labels in order,
+with a possible central one recovered from \(U_n\). Thus we
+orient the competitor up to a reversal when needed.
+
+At positive weight \(d<a_2\), read only lengths with
+\(d_i^*>d\); they form an initial segment of the possible
+lengths. Assume all station coefficients below weight \(d\)
+are equal in the chosen orientation, and that if no earlier
+end differences were nonzero, those coefficients and labels
+are reflection invariant. Subtract interior contributions
+from the single marks: they depend only on lower weights
+because \(\delta(I)>0\). This gives every readable end sum.
+
+If an earlier end difference is nonzero, take the earliest
+such weight \(f\), with a length \(j\) at which the difference
+is nonzero. Use double marks \((i,d),(j,f)\); \(j\) need not
+be readable at weight \(d\), and \(i+j\le n\).
+When the first interval is interior its contribution is
+already determined, as is the contribution at the second
+mark of lower weight \(f\). When the first is at an end
+and the second interior, the second involves only weights below
+\(f\), or contributes zero if \(f=0\). Those weights (and the
+labels for \(f>0\)) are reflection invariant by the choice of
+\(f\) and the induction hypothesis, so the sum of these mixed
+terms is determined by the first end sum. Removing those terms
+leaves the symmetric cross product of the first end values
+with the two known, unequal end values of the second mark.
+This determines the two values at \((i,d)\) separately.
+
+If there is no earlier nonzero end difference, use all
+readable same-weight double marks. For two interior intervals
+both contributions are known; for one interior interval
+reflection pairs its known contribution with the known end
+sum because lower weights and labels are symmetric.
+The remaining cross products give the end-difference outer
+product at weight \(d\). If it is nonzero, make a common
+choice of orientation with the competitor (reversing it does
+not change already recovered symmetric terms). If zero, the
+end values remain symmetric.
+
+At each readable length \(i\), remove the known label
+denominator from the end data, then use the ratio of consecutive
+end products through weight \(d\) to obtain that station's
+coefficient. The previous length is still readable. Unread
+noncentral stations have order at most \(d\), so their
+weight-\(d\) coefficient vanishes. For odd \(n\), the central
+station is recovered from the full product \(G=\prod_iP_i\):
+for every \(0\le d<c\),
+\begin{equation}\label{eq:longfull}
+ [x_{M-d}]U_T=[G]_d .
+\end{equation}
+The marked size exceeds \(M-c\), the maximum possible order
+of a proper interval, and all root-free components have order
+less than \(s\). Here the coefficient in \(x_{M-d}\) has
+only small variables left. With the other stations recovered
+through weight \(d\), divide the corresponding products to
+recover the central coefficient. This completes the induction,
+including reflection symmetry if all end differences so far
+are zero. Every interior station has order at most \(a_2\),
+so its entire polynomial is now known.
+
+\subsection{Completing the two end stations}
+
+We use first the case of distinct end labels; this argument only
+requires \(c>a_2\ge s\), not the larger gap. In addition to
+the top layer, the formula for the next layer is
+\begin{equation}\label{eq:layer}
+ \frac{U_{n-1}}{U_n}=
+ \sum_i\frac{L_-(B_i)}{Y_i}
+ +\sum_{i=1}^{n-1}\frac{L_+(B_iB_{i+1})}{Y_iY_{i+1}}.
+\end{equation}
+Indeed, either all coarse edges are cut and one small root
+component occurs, or one edge is kept and all root components
+are large. Suppose the labels and interior station polynomials
+agree along the path. Write \(A(t),D(t)\) for the end \(B\)
+polynomials and use primes for the competitor. Multiply the
+difference of \eqref{eq:layer} by \(Y_1\) and reduce modulo
+the linear form \(Y_1\) in the large variables over \(K\).
+Only terms using this end remain, because all other labels
+are nonproportional to \(Y_1\) (the other end is different
+and interior stations have smaller orders). Clearing \(Y_2\)
+in the quotient gives
+\begin{equation}\label{eq:endlinear}
+ L_+\big((A-A')B_2\big)+Y_2 L_-(A-A')=\lambda Y_1.
+\end{equation}
+The left is linear in large variables, so the multiplier
+\(\lambda\) is a scalar in \(K\); its coefficient at \(x_c\)
+shows that \(\lambda\) is actually a small-variable polynomial.
+
+Set all small variables to \(z\). Then \(L_-(A-A')=0\):
+the high coefficients of \(A,A'\) agree and their values at
+\(t=1\) are equal by Lemma~\ref{lem:onedim}. If the specialized
+\(A-A'\) has a first nonzero \(z\)-degree \(r\), its coefficient
+\(v(t)\) is supported at \(t^1,\ldots,t^{s-1}\) and has
+\(v(1)=0\). In \eqref{eq:endlinear} the \(z^r\) terms on
+the left correspond to \(t^{a_2}v(t)\); there is no truncation.
+The right has no earlier \(z\)-degree, by the monic coefficient
+at \(x_c\), and at degree \(r\) it corresponds to a scalar
+multiple of \(t^c\). Evaluation at \(t=1\) forces that
+scalar, and hence \(v\), to vanish. Thus the specialized
+\(A,A'\) agree, so the root types agree by
+Lemma~\ref{lem:onedim}; the opposite end is analogous.
+
+For equal end labels, keep \(c-a_2\ge s-1\).
+All four end omitted-factor polynomials have a common
+truncation to weights \(\le c-s\), say \(P\). The product
+of the two tails above this truncation has weights at least
+\(2(c-s+1)\ge c\) since \(a_2\ge s\). By
+\eqref{eq:longfull} and division by the known interior
+product we recover the product of the two end polynomials
+through weight \(c-1\). Subtract \(P^2\) and divide by
+\(P\), a unit at weight zero. This gives the sum of the two
+tails in its full range (no end polynomial has weight \(\ge c\)).
+Therefore \(A+D=A'+D'\) in independent variables.
+
+To finish, substitute \(x_j=z+\epsilon w_j\) in the whole
+cut polynomial and compare coefficients of \(\epsilon\), using
+independent \(w_j\) for all \(j\). If the mark comes from a
+root-free component, then all root components contribute \(z\).
+For a fixed coarse cut the contributions of interior marks
+cancel and those of end marks cancel by the known sum of the
+end polynomials and their equal unmarked evaluations.
+For a mark on an interval's root component, encode \(w_j\)
+by \(t^j\). Its value is the product of the specialized
+\(B\)'s on the marked interval times a contribution from the
+complement. If that complement has \(m\) vertices on \(r\)
+nonempty sides, it contributes \(z^r(1+z)^{m-r}\): each
+side has an arbitrary cut of a tree, with one component before
+cutting. The necessary boundary edges of the interval are
+already cut. An interval containing neither end cancels;
+the only one containing both ends is the whole path.
+
+Write \(H\) for the specialized product of the interior
+station polynomials, \(m=n-2\), and let \(L_k,R_k\)
+be the products of the first or last \(k\) interior station
+polynomials, respectively (empty products equal 1). Put
+\[
+ f_k^{\rm L}=z(1+z)^{c+\deg_t L_k-1},\qquad
+ f_k^{\rm R}=z(1+z)^{c+\deg_t R_k-1}.
+\]
+For a left-end interval alone the complement removes \(k\)
+interior stations on the right and the right end, and the
+root-marked contribution is \(A H f_k^{\rm R}/R_k\);
+similarly for a right-end interval. With \(A,D,A',D'\)
+now specialized too, subtract the two readings and divide by
+\(H\). The equality of end sums gives
+\[
+ (A-A')\left(
+ D-A'+\sum_{k=0}^{m}
+       \left(\frac{f_k^{\rm R}}{R_k}-\frac{f_k^{\rm L}}{L_k}\right)
+ \right)=0.
+\]
+If \(A=A'\), also \(D=D'\). Otherwise the bracket vanishes,
+and the polynomial part in \(t\) over \(\mathbb Q(z)\)
+gives \(D=A'\): the \(k=0\) terms cancel and all other terms
+are proper fractions. Thus the two end types have been
+exchanged and the remaining rational sum is zero.
+
+Multiply that sum by \(H/[z(1+z)^{c-1}]\).
+The \(k=0,m\) contributions cancel. This gives
+\[
+ \sum_{k=1}^{m-1}(1+z)^{\deg_t R_k}H/R_k
+ =
+ \sum_{k=1}^{m-1}(1+z)^{\deg_t L_k}H/L_k .
+\]
+Multiplying each side by \(z/(1+z)\) and adding \(H\)
+gives the specialized rooted polynomials of the two
+rootings of the interior tree, at its left and right
+interfaces. For example, a cut in which the left-rooted
+component fails to reach the last \(k\) interior stations
+has a first severed path edge just before these \(k\) stations,
+which contribute \(z(1+z)^{\deg_t R_k-1}\); the reached
+stations contribute \(H/R_k\). By Lemma~\ref{lem:onedim}
+there is an automorphism carrying the left interface to the
+right one. The coarse edges of the interior tree still form a
+path quotient, so the right interface goes to the left one
+(for \(m=1\) they coincide). This extends to the original
+trees after the end exchange. Compare prior results on
+two-site exchange \cite[Sections~1--2]{romman} and
+sum-of-orientations tail rigidity \cite[Theorem~2]{yanreductions}.
+Here the preceding steps constrain an arbitrary competitor
+to an unordered pair of ends, rather than supplying it with
+the two end types to exchange.
+
+\subsection{Strict end gap with different labels}
+
+It remains to start the preceding recovery when
+\(0<c-a_2<s-1\) and \(Y_1\ne Y_n\).
+Let \(b=a_2\). Weight-zero marks still work for all lengths,
+because \(c>b\); they give the ordered labels up to reversal.
+For each \(0\le d<b\), \eqref{eq:longfull} gives \([G]_d\).
+In \(U_2\), differentiate with respect to \(x_{M-c-d}\).
+The result is
+\[
+ Y_1[G/P_1]_d+Y_n[G/P_n]_d .
+\]
+Indeed \(M\ge2c+b\), so the mark is large. Any interval
+missing at least two stations has order at most \(M-c-b\):
+it omits either the two ends or the first two stations on at
+least one side. The full interval cannot have a second
+large component. Thus the mark comes from one of the two
+\((n-1)\)-station intervals, leaving a single large station
+component outside. The end labels are monic in \(x_c\);
+distinct labels of this kind are linearly independent over \(K\).
+The two coefficients are therefore determined in the oriented
+sequence. Divide the corresponding series through weight \(b-1\)
+to get both end \(P_i\) to that weight.
+
+For \(2\le i\le h\), \eqref{eq:longmark} still applies
+through weight \(a_i-1\). At each weight subtract interior
+terms from the single marks using lower weights. Double-mark
+with \((1,0)\): the complete single station selected by that
+mark must be an end station. The terms where the other
+interval is interior use only lower known weights, and if the
+other interval is an end interval, its partner is the opposite
+end. Thus \(1/Y_1\ne1/Y_n\) separates the two end values
+at each readable length. Take prefix ratios, and recover
+any central coefficient by \eqref{eq:longfull}, just as
+above. With the interior fully recovered, the distinct-label
+argument \eqref{eq:endlinear} determines the end types.
+This proves Theorem~\ref{thm:inward}.
+
+\section{A fixed-depth obstruction}\label{sec:barrier}
+
+We first construct different order-\(2s\) stations with
+identical terms of weight \(<s\). Let \(C,D\) be the path
+on \(s-1\) vertices rooted at an end and at the second vertex,
+respectively, where \(s\ge4\). At the root of \(D\), attach a
+whole child subtree \(C\) and two new leaves, obtaining \(X\).
+Swap \(C,D\) in this construction to obtain \(Y\).
+Both stations satisfy the scale \(s\) condition. By
+\eqref{eq:rootprod}, using \(U_C=U_D\) for the underlying
+path, we have
+\begin{equation}\label{eq:control}
+ P_X-P_Y=(1+x_1)^2 U_C (P_D-P_C).
+\end{equation}
+The polynomial \(U_C\) is homogeneous of weight \(s-1\)
+and \(P_D-P_C\) has first nonzero weight 1: its coefficient
+at \(x_1\) is 1 since the second-vertex rooting has one more
+leaf away from its root. Hence the first differing weight is
+exactly \(s\), and the station labels differ already at
+coefficient \(x_s\) in \eqref{eq:label}. This gives a limit
+on the low-weight reconstruction even at an individual station.
+For instance, the two station types can be used at the ends
+of order sequence \(s(2,3,3,2)\) without being distinguished
+by their weight-\(<s\) truncations.
+
+Let \(Z\) be a root-centered star of order \(3s\).
+Use letters for rooted types and powers for repetitions, and
+consider the station words
+\begin{equation}\label{eq:words}
+ ZX^L YX^{L+2}Z,\qquad ZX^{L+1}YX^{L+1}Z
+\end{equation}
+with \(L\ge k+1\). They have \(n=2L+5\) stations and
+the order sequence \((3s,2s,\ldots,2s,3s)\).
+Their rooted station multisets coincide, and
+\eqref{eq:control} ensures identical low-weight sequences.
+
+For either word form the polynomial
+\[
+ \mathcal P(q)=\sum_{j=0}^n q^j\,U_{n-j}/U_n
+\]
+over the fraction field of the component variables, with
+\(U_n=\prod_iY_i\). Use \(B_i,L_+,L_-\) from
+Section~\ref{sec:long}. A consecutive interval \(I\) of
+length \(\ell\) gives a term
+\[
+ q^{\ell-1}\frac{L_+(\prod_{i\in I}B_i)}{\prod_{i\in I}Y_i}
+ \quad\text{or}\quad
+ q^\ell\frac{L_-(\prod_{i\in I}B_i)}{\prod_{i\in I}Y_i},
+\]
+depending on its root size class. This records which joining
+edges are cut and whether each root component is large.
+An ordinary singleton interval with large root component
+contributes 1. Thus \(\mathcal P\) is the sum over collections
+of pairwise disjoint nontrivial interval choices, weighting
+each by the product of their terms. Adjacency is allowed and
+all uncovered stations are the singleton large choices.
+
+In the formal logarithm \(\log\mathcal P\), a multiset of
+interval choices can contribute only if its intersection graph
+is connected, counting repeated copies of an interval choice
+as intersecting. To see this, attach a distinct formal marker
+to each positioned interval and size-class choice. Set to
+zero all markers outside the proposed multiset. If there are
+two classes not intersecting across the classes, the
+collection generating function factors into the generating
+functions of the classes. Its logarithm is their sum, and the
+proposed mixed monomial cannot occur. This is the usual
+formal connected expansion \cite[formulas (2.3)--(2.4)]{cluster}.
+A connected family of intervals of lengths \(\ell_i\) has
+union an interval of length at most \(1+\sum_i(\ell_i-1)\),
+as they can be added successively with nonempty intersection.
+Hence \([q^j]\log\mathcal P\) is a linear combination of
+counts of consecutive station words of lengths at most
+\(j+1\). For a given union word the weights and the
+coefficient depend only on the choices and intersections
+inside that union, not on its position or the word outside.
+
+The words \eqref{eq:words} have the same counts of all
+windows of length at most \(L+1\). A window meeting an end
+letter \(Z\) has the same contents in both; a window meeting
+the unique \(Y\) does not meet \(Z\) and occurs once for
+each offset of \(Y\) in the window; all others are constant
+words in \(X\). Thus the logarithms coincide through \(q^L\),
+as do \(\mathcal P\) by exponentiation and the layers after
+restoring their common \(U_n\).
+
+At length \(L+2\) the signed window-count difference (first
+word minus second) is precisely
+\[
+ ZX^LY-ZX^{L+1}-X^{L+1}Y+X^{L+2}.
+\]
+Look at \([q^{L+1}]\log\mathcal P\). The shorter
+union words cancel, and a family spanning a window of
+length \(L+2\) can use only large-root choices to meet
+that \(q\)-degree bound. Differentiate with respect to
+\(x_D\), where \(D=(2L+5)s\) is the order of the
+window \(ZX^LY\). No proper interval of a window has that
+order, nor does any window without \(Z\) reach that order.
+The denominators contain no \(x_D\). The only surviving terms
+in the difference come from the full-order choice of one
+whole interval in each of the two \(Z\)-windows, and give
+\[
+ \frac{1}{Y_Z Y_X^L Y_Y}-\frac{1}{Y_Z Y_X^{L+1}}\ne0.
+\]
+Through preceding degrees the logarithms agree, so this is
+also the derivative of the first differing coefficient in
+the normalized generating polynomials. In the unnormalized
+layer it is \(Y_ZY_X^{L+1}(Y_X-Y_Y)\).
+Thus the first differing layer is \(U_{n-L-1}\),
+with \(L+1=(n-3)/2\), proving Theorem~\ref{thm:barrier}.
+
+The window-count argument uses the same type of word statistic
+as \(k\)-abelian equivalence \cite[Section~2]{words}.
+There are other delay constructions for truncations by the
+total number of deleted edges \cite[Theorem~12]{rooted}
+or retained edges \cite[Proposition~4.1 and Theorem~3]{awan}.
+The layers here instead count large components and keep all
+cuts within stations. The agreement of initial layers does
+not give equality of the full chromatic symmetric functions,
+and does not preclude using further layers or a different
+threshold. In particular the full reconstruction of
+Theorem~\ref{thm:inward} applies to the entire order sequence
+used in \eqref{eq:words}. The preceding theorems do not
+decide the unrestricted question for trees.
+
+\section*{AI-assisted research and writing}
+
+Carptopus is the author and takes responsibility for the
+mathematical claims and sources. OpenAI Codex assisted with
+symbolic exploration, proof review, and manuscript drafting
+and revision. The general theorems follow from the arguments
+given above; no finite enumeration or numerical test is used
+as a substitute for a general proof.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{A symmetric function generalization of the chromatic polynomial of a graph},
+Adv. Math. \textbf{111} (1995), 166--194.
+\href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}.
+
+\bibitem{rooted}
+J. Aliste-Prieto, A. de Mier, and J. Zamora,
+\emph{On the smallest trees with the same restricted \(U\)-polynomial
+and the rooted \(U\)-polynomial},
+\href{https://arxiv.org/abs/2002.08186v1}{arXiv:2002.08186v1}, 2020.
+
+\bibitem{equipart}
+N. Apollonio, R.~I. Becker, I. Lari, F. Ricca, and B. Simeone,
+\emph{Bicolored graph partitioning: or, how to win elections},
+technical report RT 5/2008.
+\href{https://www.dss.uniroma1.it/sites/default/files/vecchie-pubblicazioni/RT_5_2008_Apollonio.pdf}{Report}.
+
+\bibitem{arunkumar}
+G. Arunkumar, N. Narayanan, Raghavendra Rao B.~V., and S.~S. Sawant,
+\emph{Proper \(q\)-caterpillars are distinguished by their chromatic
+symmetric functions},
+\href{https://arxiv.org/abs/2307.02234v2}{arXiv:2307.02234v2}, 2023.
+
+\bibitem{davis}
+C. Davis, \emph{Recovering unequal core shapes across a balanced tree edge},
+Solved conjectures project, research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/stanley-tree-subdivisions/balanced-arms/}
+{Canonical page and source history}.
+
+\bibitem{weighted}
+F. Aliniaeifard, V. Wang, and S. van Willigenburg,
+\emph{Extended chromatic symmetric functions and equality of ribbon Schur functions},
+Adv. Appl. Math. \textbf{128} (2021).
+\href{https://arxiv.org/abs/2010.00147v2}{arXiv:2010.00147v2}.
+
+\bibitem{proper}
+J. Aliste-Prieto and J. Zamora,
+\emph{Proper caterpillars are distinguished by their symmetric chromatic function},
+\href{https://arxiv.org/abs/1208.2267v1}{arXiv:1208.2267v1}, 2012.
+
+\bibitem{tang}
+M. Tang, \emph{On the chromatic symmetric functions of trees},
+Ph.D. thesis, University of Washington, 2026.
+\href{https://hdl.handle.net/1773/57462}{hdl:1773/57462}.
+
+\bibitem{atwell}
+C. Atwell, \emph{Chromatic symmetric reconstruction of proper trees
+with leaf-observed repeated-weight cores}, v1.0.2, 2026.
+\href{https://doi.org/10.5281/zenodo.24163712}{doi:10.5281/zenodo.24163712}.
+
+\bibitem{orellana}
+R. Orellana and M. Tomba,
+\emph{Proper implies improper for the chromatic symmetric function},
+\href{https://arxiv.org/abs/2611.18940v1}{arXiv:2611.18940v1}, 2026.
+
+\bibitem{yanreductions}
+S. Yan, \emph{Four structural reductions for the chromatic symmetric function
+of a tree}, v1.0.0, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25647288}{doi:10.5281/zenodo.25647288}.
+
+\bibitem{yandiam}
+S. Yan, \emph{Trees of diameter seven are determined by their chromatic
+symmetric functions}, v1.0.0, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25647819}{doi:10.5281/zenodo.25647819}.
+
+\bibitem{starcut}
+Carptopus, \emph{Chromatic symmetric reconstruction from star cuts
+and tied largest branches}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25490356}{doi:10.5281/zenodo.25490356}.
+
+\bibitem{threebranch}
+Carptopus, \emph{Trees with three branch vertices are determined
+by their chromatic symmetric functions}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.22813491}{doi:10.5281/zenodo.22813491}.
+
+\bibitem{fourbranch}
+Carptopus, \emph{Trees with four branch vertices are determined
+by their chromatic symmetric functions}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25411511}{doi:10.5281/zenodo.25411511}.
+
+\bibitem{unequal}
+Carptopus, \emph{Two-cut data and chromatic symmetric reconstruction
+with unequal large branches}, v0.2-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25497458}{doi:10.5281/zenodo.25497458}.
+
+\bibitem{contraction}
+Carptopus, \emph{Two-component statistics and tree reconstruction
+from an unweighted contraction sum}, v0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25497225}{doi:10.5281/zenodo.25497225}.
+
+\bibitem{romman}
+A. Romman, \emph{Two-site branch exchanges and a finite three-site
+search in Stanley's tree isomorphism question}, 2026.
+\href{https://doi.org/10.5281/zenodo.25175571}{doi:10.5281/zenodo.25175571}.
+
+\bibitem{cluster}
+R. Fern\'andez and A. Procacci,
+\emph{Cluster expansion for abstract polymer models.
+New bounds from an old approach},
+\href{https://arxiv.org/abs/math-ph/0605041v2}{arXiv:math-ph/0605041v2}, 2006.
+
+\bibitem{words}
+J. Karhum\"aki, A. Saarela, and L.~Q. Zamboni,
+\emph{On a generalization of Abelian equivalence and complexity of infinite words},
+\href{https://arxiv.org/abs/1301.5104v1}{arXiv:1301.5104v1}, 2013.
+
+\bibitem{awan}
+S.~A. Awan, \emph{First-derivative chromatic symmetric reconstruction
+for proper trees},
+\href{https://arxiv.org/abs/2609.13464v2}{arXiv:2609.13464v2}, 2026.
+\end{thebibliography}
+\end{document}
