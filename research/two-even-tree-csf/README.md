@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 26 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 26 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25653635) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25653634) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/afdd00a349dddf266acff1177f82921286bd3044/research/two-even-tree-csf).
+
 [PDF](two-even-tree-csf.pdf) · [LaTeX source](two-even-tree-csf.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
