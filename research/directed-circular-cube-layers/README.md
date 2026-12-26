@@ -39,6 +39,13 @@ scopes. External mathematical review and formal peer review are pending. The
 claims should not be described as externally validated or as a complete
 solution of the full directed circular cube problem.
 
+The later [One large part and two-part coefficients for augmented directed
+circular squares](https://doi.org/10.5281/zenodo.25660973) extends this line
+to all residues \(n=4m+c\) for the one-large-part family and proves
+nonnegativity for a two-nonunit-part family at \(c=2\), including cases
+outside the two families above. It does not subsume the no-part-1 family and
+does not claim unimodality for its two-part coefficients.
+
 ## Verification and build
 
 The verification scripts use Python and SymPy. From the repository root, run:

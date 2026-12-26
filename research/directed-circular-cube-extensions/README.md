@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint. Internally audited; external review pending.
 
+Public preprint v0.1-beta, 26 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25660973) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25660972) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/ac091bbca39c0fc09bef21d8e594fc4abfa0cb1c/research/directed-circular-cube-extensions).
+
 [PDF](cube-extensions.pdf) · [LaTeX source](cube-extensions.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS) ·
 [Verification files](verification/README.md) ·

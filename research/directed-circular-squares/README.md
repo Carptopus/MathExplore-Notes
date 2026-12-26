@@ -11,6 +11,12 @@ The later directed circular cube preprint extends this setting by adding
 forward step 3: [Elementary positivity and unimodality in two families for
 directed circular cubes](https://doi.org/10.5281/zenodo.24971451).
 
+A subsequent preprint returns to squares augmented by forward three-step
+arcs and proves one-large-part and two-nonunit-part coefficient statements,
+including their directed circular cube consequences: [One large part and
+two-part coefficients for augmented directed circular
+squares](https://doi.org/10.5281/zenodo.25660973).
+
 [PDF](directed-circular-squares.pdf) · [LaTeX source](directed-circular-squares.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
