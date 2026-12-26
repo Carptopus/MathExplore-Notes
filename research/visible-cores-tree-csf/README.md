@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 26 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 26 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25653874) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25653873) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/838e9c3957ede6c339d0380ec7a044509bd88504/research/visible-cores-tree-csf).
+
 [PDF](visible-cores-tree-csf.pdf) · [LaTeX source](visible-cores-tree-csf.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt)
 

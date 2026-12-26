@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 26 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 26 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25653902) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25653901) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/838e9c3957ede6c339d0380ec7a044509bd88504/research/station-paths-tree-csf).
+
 [PDF](station-paths-tree-csf.pdf) · [LaTeX source](station-paths-tree-csf.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt)
 
