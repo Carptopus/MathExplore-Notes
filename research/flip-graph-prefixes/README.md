@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 27 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 27 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25674150) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25674149) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/ffe835319bb52d8f22ba951830c390a94265424b/research/flip-graph-prefixes).
+
 [PDF](flip-graph-prefixes.pdf) · [LaTeX source](flip-graph-prefixes.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
