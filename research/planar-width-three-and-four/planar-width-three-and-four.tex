@@ -1,0 +1,1195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\range}{range}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Flt}{\mathrm{Flt}}
+
+\title{Planar lattice width with three or four interior lattice points}
+\author{Carptopus}
+\date{Version 0.1-beta}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a planar convex body with at most four interior lattice
+points has lattice width at most $4$. The bound is attained with three
+and with four interior lattice points, so $\Flt(2,3)=\Flt(2,4)=4$.
+Among bodies with at most three interior lattice points, equality has
+exactly two classes up to integer affine unimodular equivalence.
+There is no polygonal or rationality assumption. The proof uses the
+integer gaps occupied by sections of the body on exterior lattice
+lines, together with separating lines through excluded lattice points.
+As a consequence, for each $4<s\le14/3$, the minimum number of interior
+lattice points at width $s$, or at width at least $s$, is five.
+\end{abstract}
+
+\section{Results and preliminaries}
+
+Throughout, a convex body is a compact convex subset of $\R^2$ with
+nonempty interior. For a nonzero integer linear form $\lambda$ set
+\[
+ w_\lambda(K)=\max_K\lambda-\min_K\lambda,
+ \qquad w(K)=\min_{\lambda\in\Z^2\setminus\{0\}}w_\lambda(K),
+\]
+where $\Z^2$ in the minimum is identified with the integer forms in the
+given coordinates. The minimum exists since $K$ contains a disk of
+positive radius. Write $\range$ for maximum minus minimum on a finite
+list. Put $i(K)=|\operatorname{int}K\cap\Z^2|$ and
+$\Flt(2,k)=\sup\{w(K):i(K)\le k\}$. Boundary lattice points are not
+counted. An integer affine unimodular map has linear part in
+$\mathrm{GL}_2(\Z)$ and translation in $\Z^2$; it preserves both
+$w(K)$ and $i(K)$. Write $\Delta_2=\conv\{(0,0),(1,0),(0,1)\}$.
+
+\begin{theorem}\label{thm:main}
+If $i(K)\le4$, then $w(K)\le4$, and this bound is attained with
+exactly four interior lattice points. If $i(K)\le3$, then $w(K)=4$
+if and only if $K$ is integer affine unimodularly equivalent to one of
+\[
+ 4\Delta_2,\qquad T=\tfrac13\conv\{(-5,1),(7,-5),(1,7)\}.
+\]
+Both representatives have exactly three interior lattice points.
+In particular $\Flt(2,3)=\Flt(2,4)=4$.
+\end{theorem}
+
+\begin{corollary}\label{cor:five}
+For every $4<s\le14/3$, the minimum of $i(K)$ over bodies with
+$w(K)\ge s$ is five. The same minimum is obtained with $w(K)=s$.
+\end{corollary}
+
+\paragraph{Relation to earlier work.}
+Averkov, Codenotti, Freyer and Huang determine $\Flt(2,1)$ and discuss
+the values and extremizers for $k=0,2$
+\cite[\S1.2.2, Theorems A, B and 1.1]{ACFH}. Their
+Proposition~2.2 with $d=m=2$ gives the upper bounds $2+4/\sqrt3$
+and $6$ for $k=3$ and $4$, respectively; their Proposition~2.21
+and (2.8) already relate the suprema for exactly and at most $k$
+interior points. The collinear case below uses the integer version of
+the generalized flatness constant of Codenotti, Hall and Hofscheier
+\cite{CHH}. For lattice polygons, the width recursion of Castryck and
+Cools \cite[Theorem 4]{CC} already gives the bounds in the noncollinear
+cases here: the interior polygons in our normalizations have width
+one or two, and the exceptional standard-simplex dilates can be
+checked directly. With three noncollinear interior points the interior
+polygon is a unimodular triangle, so in the lattice-polygon class
+equality occurs only for $4\Delta_2$. The four-point example below is
+the polygon whose width is computed in \cite[proof of Theorem 3]{CC}.
+Bohnert's area bounds \cite[Theorem 1.2]{Bohnert}, combined with
+the lower bound $3w(K)^2/8$ for the area
+\cite[(1.2)]{ACFH}, do not exclude widths just greater than $4$
+for three or four interior points. The fixed-denominator enumerations
+of Bohnert and Springer \cite[Theorem 1.1]{BS} apply to rational
+polygons, rather than to arbitrary real convex bodies. We do not
+claim that either equality shape in Theorem~\ref{thm:main} is new;
+the five-point example in Corollary~\ref{cor:five} is explicitly
+identified with an entry of the published enumeration.
+The triangle $T$ is a translate of a reflected double of the
+triangle $\conv\{(-1,-1),(0,1),(1,0)\}$ in the area discussion
+of \cite[(1.2)]{ACFH}; the translation here is real, not integral.
+
+\paragraph{Proof outline.}
+Section~\ref{sec:three} analyzes width \emph{at least} $4$ with three
+interior points and forces the two equality bodies. With four
+noncollinear interior points, the interior lattice points have three
+possible convex hulls. Sections~\ref{sec:triangles} and~\ref{sec:square}
+treat the triangular and square hulls, respectively. In the square
+case the proof splits according to whether the same point crosses
+two adjacent exterior lines. Section~\ref{sec:sharp} gives the
+four- and five-point examples and proves the corollary. The upper
+bounds and the three-point equality classification do not use a
+finite enumeration.
+
+\paragraph{Sections and separation.}
+When a line meets $\operatorname{int}K$, its closed section is the
+closure of its interior section. In fact, the segment from an
+interior point of $K$ to any point of $K$, except possibly its latter
+endpoint, is in $\operatorname{int}K$. If a lattice line meets
+$\operatorname{int}K$ but contains no interior lattice point of $K$,
+the interior section lies in a single open gap between consecutive
+lattice points. Its closed section lies in the closed gap. Also, any
+point outside $\operatorname{int}K$
+admits a line through it with $K$ on one side, and points of
+$\operatorname{int}K$ satisfy the resulting half-plane inequality
+strictly. These facts will allow strict inequalities at interpolated
+interior points even when extremal points of $K$ lie on its boundary.
+
+\begin{lemma}\label{lem:line}
+If the interior lattice points of $K$ are collinear (including the
+case of fewer than three points), then $w(K)\le10/3$.
+\end{lemma}
+\begin{proof}
+For $p\in\operatorname{int}K$ and $0<\eta<1$, the closed body
+$p+\eta(K-p)$ is contained in $\operatorname{int}K$. It therefore
+does not contain a unimodular triangle with integer vertices.
+Apply \cite[Theorem 1.1 and Lemma 2.2]{CHH} to this closed body,
+using the constant for \emph{integer} translations of unimodular
+copies of $\Delta_2$, not for real translations. Its width is
+$\eta w(K)\le10/3$. Let $\eta$ tend to $1$.
+\end{proof}
+
+\section{Three interior points: the bound and equality}\label{sec:three}
+
+Suppose $i(K)\le3$ and $w(K)\ge4$. By Lemma~\ref{lem:line} there
+are three noncollinear interior lattice points. Their closed hull
+lies in $\operatorname{int}K$ and has no other lattice point, so
+Pick's formula makes it a unimodular triangle. Use coordinates
+$(x,y,z)$ with $x+y+z=1$ and integer lattice identified by the first
+two coordinates. In these coordinates the three interior lattice
+points are $e_x,e_y,e_z$, the unit vectors. All permutations of
+these coordinates act by integer affine unimodular maps; integer
+affine forms have the same widths as their linear parts.
+
+Put $a=-\min_K x$, $b=-\min_K y$, $c=-\min_K z$ and permute to
+make $a$ largest. If $a\le1$, then $K$ lies in the triangle
+$x,y,z\ge-1$. Width at least $4$ forces the maximum of each
+coordinate to be $3$; those three maxima can only be attained
+at the three vertices of the triangle. Thus $K$ is the triangle,
+which is a lattice translate of $4\Delta_2$ in $(x,y)$.
+
+\subsection{The deepest section and its gap}
+
+Assume now that $a>1$ and take $P=(-a,Y,1+a-Y)\in K$.
+On $x=-1$ the interior $y$-section occupies a gap $(j,j+1)$.
+For any point $(-d,Y',1+d-Y')\in K$ with $d>1$, the segments to
+$e_z$ and $e_y$ give the interior section values $Y'/d$ and
+$1+(Y'-1)/d$. Therefore
+\begin{equation}\label{eq:three-gap}
+ jd<Y'<jd+1.
+\end{equation}
+At $P$ we also have $-a\le Y\le1+2a$. This leaves only
+$j=-1,0,1,2$. Interchanging $y$ and $z$ sends $j$ to $1-j$,
+so it suffices to consider $j=0,-1$.
+
+Write $t=Y-ja\in(0,1)$, $h=y+jx$, $M=\max_K x$ and
+$L=(M+1)/(a-1)$. For $x<-1$ equation~\eqref{eq:three-gap} gives
+$0<h<1$. For a point with $x\ge-1$, use the intersection of its
+segment to $P$ with $x=-1$ to get
+\begin{equation}\label{eq:three-fan}
+ -\frac{t(x+1)}{a-1}\le h\le1+\frac{(1-t)(x+1)}{a-1}.
+\end{equation}
+Consequently $4\le w_h(K)\le1+L$ and $M\ge3a-4$; the width
+in $x$ also gives $M\ge4-a$. At $x=M$ we have
+$-L<h\le1+a-(1-j)M$, the upper inequality from $z\ge-a$.
+Thus $((1-j)(a-1)-1)M<a^2$. For $j=0$ and $a>2$ this gives
+$2(a-1)(a-4)<0$ using $M\ge3a-4$; hence $a<4$ in this case.
+For $j=-1$ and $a>3/2$ the same substitution gives
+$(a-1)(5a-12)<0$; hence $a<12/5$ in that case.
+
+\subsection{Excluding the outer gap}\label{sec:outer-three}
+
+Suppose $j=-1$ and let $N=\max_K y$,
+$m=\max(4-a,3a-4)$ and $n=4-a$. Thus $M\ge m>1$ and
+$N\ge n>1$. For extremal points $U,V$ with $x_U=M$, $y_V=N$,
+\eqref{eq:three-fan} gives
+\[
+ y_U\ge M-\frac{t(M+1)}{a-1},\qquad
+ x_V\ge\frac{N(a-1)}{a-t}-1.
+\]
+The second inequality applies because $x_V>-1$: otherwise
+$y_V-x_V\le1$ by the gap constraint. The excluded point
+$(1,1,-1)$ has a separating inequality
+$u(x-1)+v(y-1)\le0$ on $K$, with $u,v>0$ by evaluation at the
+interior points $e_x,e_y$. At $U,V$ it implies
+\[
+ \frac uv\le\frac{D_1}{m-1},\qquad \frac vu\le\frac{D_2}{n-1},
+ \qquad
+ D_1=1-m+\frac{t(m+1)}{a-1},\quad D_2=2-\frac{n(a-1)}{a-t}.
+\]
+Indeed, the bound for $u/v$ first uses
+$-1+t(M+1)/((a-1)(M-1))$, which decreases with $M$;
+the bound for $v/u$ uses a positive numerator bounded above
+by $D_2$ and denominator at least $n-1$. In particular
+$D_1,D_2>0$ and $D_1D_2\ge(m-1)(n-1)$.
+
+For $a\le3/2$, compare the bound on $x_V$ with
+$x_V\le1+a-N$ to get $2t\le3a-4$. Here $m=n=4-a$; substituting
+the bound for $t$ gives $D_1\le(a-1)/2$, since the difference
+between the substituted bound and $(a-1)/2$ is
+$-(2a-3)(a-5)/(2(a-1))\le0$. As $D_2<2$, the product is
+less than $a-1\le1/2$, whereas $(m-1)(n-1)=(3-a)^2$.
+
+For $3/2\le a\le2$ set $C=(5-a)/(a-1)$. Multiplying
+$D_1D_2-(m-1)(n-1)$ by $a-t$ gives
+$-2Ct^2+C(a+1)t-4(3-a)$. Its discriminant is
+\[
+ \frac{5-a}{(a-1)^2}(-a^3+35a^2-119a+101)<0;
+\]
+the cubic in parentheses is convex on the interval and has
+endpoint values $-17/8,-5$. For $2\le a<12/5$ the product
+difference times $a-t$ is $-6t^2+(11a-13)t-4(3a-5)$.
+Its discriminant $121a^2-574a+649$ is convex and negative at
+both endpoints ($-15,-791/25$). Both quadratics are therefore
+negative, a contradiction. This excludes $j=-1$.
+
+\subsection{The middle gap and the second section}
+
+Now $P=(-a,t,1+a-t)$ with $0<t<1$. Put $A=a-1$, $B=b-1$,
+$H=(1-t)/A$, and again let $y_V=N=\max_K y$. We have $N>1$
+since $e_y$ is interior, so $x_V>-1$ by the middle gap.
+Using the upper slope of \eqref{eq:three-fan} and $z_V\ge-a$
+gives
+\[
+ (N-1)/H-1\le x_V\le1+a-N,\qquad
+ 4-b\le N\le1+\frac{(1+a)(1-t)}{a-t}.
+\]
+Comparison of the bounds on $N$, and $B\le A$, imply
+\begin{equation}\label{eq:three-mid}
+ B\ge\frac{A(1+t)}{a-t}>0,\qquad 2t\le A,\qquad
+ H(A+B)\ge 2-B.
+\end{equation}
+For the last inequality one can also use
+$N-1\le H(x_V+1)\le H(2+a-N)$ and $N\ge3-B$.
+
+Choose $Q=(s,-b,1+b-s)\in K$. Since $y_Q<0$, the middle
+gap forces $s>-1$; the lower slope in \eqref{eq:three-fan}
+and $z_Q\ge-a$ imply
+\[
+ t(s+1)\ge Ab,\qquad s\le1+a+b,\qquad
+ t\ge\frac{A(1+B)}{4+A+B}.
+\]
+Substituting the lower bound on $t$ in the first inequality of
+\eqref{eq:three-mid} (its right side increases with $t$) and
+clearing denominators gives $B^2+(3A+4)B-2A^2-4A\ge0$.
+The left side increases for $B>0$ and equals $-A(A+8)/4$ at
+$B=A/2$, so $B>A/2$.
+
+The section $y=-1$ has an interior $x$-gap $(k,k+1)$.
+Applying the segment argument for \eqref{eq:three-gap} to $Q$
+gives $s=kb+u$ with $0<u<1$. Since $s\ge2b-1>b$ and
+$s\le1+a+b<3b$, we have $k=1$ or $2$. The lower endpoint of the
+closed gap bounds the $x$-coordinate of the intersection of $PQ$
+with $y=-1$, giving
+\[
+ -aB+(1+t)s\ge k(b+t),\qquad
+ u\ge\frac{B(a-kt)}{1+t}.
+\]
+If $k=1$ this is at least $A\ge B$ by \eqref{eq:three-mid},
+so $B<1$. If $k=2$, it is at least
+$A-Bt/(1+t)\ge A(1-B/(2+A))\ge 2B/(2+B)$, using $A\ge B$
+and $2t\le A$. Thus $B<2$ in either case.
+
+\subsection{Using the third direction}
+
+Define
+\[
+ r=\frac b{s+1-b}=\frac{1+B}{1+(k-1)b+u},\qquad
+ \ell=\frac{r}{1+r}=\frac b{s+1},\qquad f=\frac{1+r}{2+r}.
+\]
+Then $0<r\le1$ and $t/A\ge\ell$. We show that $A\ge f$.
+If $A\ge1$ there is nothing to prove. Otherwise $Z=\max_K z$
+satisfies $Z\ge4-c\ge3-A>2$. Also $z_P=2+A-t>2$.
+The segment from $e_z$ to $P$ crosses $z=2$ in its interior
+at $y=t/(a-t)\in(0,1)$, since $2t\le A$. Hence the interior
+section on $z=2$ uses that gap. Joining $e_z$ to a point $R$
+with $z_R=Z$ shows that $y_R=t'>0$ and so $x_R=-a'<-1$.
+The segment $QR$ crosses $x=-1$ with $y\ge0$, giving
+$t'\ge\ell(a'-1)$. As $a'\le a$, this implies
+\[
+ 3-A\le Z=1+a'-t'\le 2+(1-\ell)A,
+\]
+or $A\ge1/(2-\ell)=f$. Now $H\le1/A-\ell\le2/(1+r)$.
+The function $X\mapsto(1/X-\ell)(X+B)$ is strictly decreasing
+for $X>0$. From \eqref{eq:three-mid} we conclude
+\begin{equation}\label{eq:three-g}
+ 2-B\le H(A+B)\le(1/A-\ell)(A+B)\le\frac{2(f+B)}{1+r},
+ \qquad B\ge g:=\frac{2(1+r)^2}{(2+r)(3+r)}.
+\end{equation}
+If $B=g$, all three inequalities bind, so $A=f$ and
+$H=2/(1+r)$.
+
+Use the upper endpoint $k+1$ of the gap on $y=-1$ at the
+intersection with $QV$. This gives
+$Bx_V+(N+1)s\le(k+1)(N+b)$ and hence
+\[
+ 0\ge (N+1)(u-1)+B\big[(N-1)/H+kN-2\big].
+\]
+After division by $N+1$, the bracket divided by $N+1$ is
+increasing in $N$. Substituting $N\ge3-B>1$ and
+$1/H\ge(1+r)/2$ and multiplying by $4-B$ yields
+\[
+ (4-B)(u-1)+B\big[(2-B)(1+r)/2+k(3-B)-2\big]\le0.
+\]
+Using the definition of $r$, this is $F(B)\le4(k-1)$ for
+\[
+ F(X)=X\big[1-X+(2-X)(1+r)/2\big]
+       +(4-X)\big[(1+X)/r-2\big].
+\]
+For fixed $r$, differentiation and substitution give
+\[
+ F'(X)=\frac{(1+r)(r+3-X(r+2))}{r},\qquad
+ F(g)=\frac{4(1-r)(5r+11)}{r(r+3)^2}.
+\]
+For $k=2$, we have $r=(1+B)/(2+B+u)>1/3$. If $B\ge8/15$,
+using $u\ge 2B/(2+B)$ gives
+\[
+ F(B)-4=\frac{B(2-B)(5+r)}2+(4-B)(u-1)
+ >(2-B)\left[\frac{8B}3-\frac{4-B}{2+B}\right]>0.
+\]
+The bracket is increasing and equals $46/855$ at $8/15$.
+If $B\le8/15$, the same bound on $u$ gives
+\[
+ r\le\frac{(1+B)(2+B)}{B^2+6B+4}\le\frac{437}{842}<\frac{13}{25}.
+\]
+The rational function in $B$ is increasing, with derivative
+$B(3B+4)/(B^2+6B+4)^2$. Since $g\le B<1$, $F(B)\ge F(g)$,
+and $F(g)$ as a function of $r$ decreases on $(0,1)$, as is
+seen by writing it as $4(1-r)(5+11/r)/(r+3)^2$.
+At $r=13/25$ it is $6375/1573>4$. This again contradicts
+$F(B)\le4$. Thus $k=1$.
+
+For $k=1$ we have $g\le B<1$, with $F$ strictly increasing
+on this interval, and $0\ge F(B)\ge F(g)\ge0$. This forces
+$r=1$ and $B=g=2/3$. By \eqref{eq:three-g}, $A=f=2/3$ and
+$H=1$. Hence $a=b=5/3$, $t=1/3$, and $u=2/3$.
+
+\subsection{Forcing the triangle and checking equality}
+
+In $(x,y,z)$ coordinates, the forced points $P,Q$ are
+$(-5,1,7)/3$ and $(7,-5,1)/3$. The bounds on $N$ coincide at
+$7/3$ and the bounds on $x_V$ at $1/3$, so $V=(1,7,-5)/3$.
+Their convex hull is $T$. Put
+$L_1=x+2y$, $L_2=y+2z$, $L_3=z+2x$. The image of $T$ is
+the triangle of cyclic permutations of $(-1,-1,5)$, so
+$T=\{L_1,L_2,L_3\ge-1\}$ on $x+y+z=1$. The relative
+interior of $PQ$ contains the forbidden lattice point
+$(-1,0,2)$; its cyclic permutations lie on the other two sides.
+If $K$ crossed any side of $T$, the corresponding forbidden
+point would be in $\operatorname{int}K$: any separating line
+through it must contain the two endpoints of the side, and
+the crossed side line cannot separate it from $K$. Thus $K=T$.
+
+For $T$, any interior lattice point has each $L_i$ a nonnegative
+integer, with sum $3$. The differences $L_1-L_2=1-3z$ and
+its cyclic versions show that their residues modulo $3$ are
+distinct and cyclically ordered. Thus the only possible triples
+are $(1,0,2),(2,1,0),(0,2,1)$, corresponding to $e_x,e_y,e_z$.
+For an integer direction $(p,q)$,
+the differences between vertex values give
+\[
+ w_{px+qy}(T)=2\max\{|2p-q|,|2q-p|,|p+q|\}.
+\]
+If each absolute value were at most $1$, adding the last
+expression inside the absolute value to either of the first two
+would give $|3p|,|3q|\le2$. Thus every nonzero direction has
+width at least $4$, and an axis attains $4$.
+For $4\Delta_2$ the interior lattice points are
+$(1,1),(1,2),(2,1)$ and the directional width is
+$4\range(0,p,q)$, with minimum $4$. The areas of $T$ and
+$4\Delta_2$ are $6$ and $8$, respectively, so they are not
+integer affine unimodularly equivalent. In particular the argument
+at width at least $4$ proves both the upper bound and the equality
+classification for $i(K)\le3$.
+
+\section{Four interior points: triangular hulls}\label{sec:triangles}
+
+By the preceding section and Lemma~\ref{lem:line}, we may assume
+that $K$ has four noncollinear interior lattice points. Their hull
+$P_0$ lies in the interior of $K$ and contains no other lattice points.
+Up to integer affine unimodular equivalence there are three
+configurations.
+\begin{enumerate}
+\item Three points are on one edge. They can be taken to be
+$(-1,0),(0,0),(1,0)$. Pick's formula gives area $1$ for $P_0$,
+so the other point has height $1$ up to reflection. A lattice shear
+then makes it $(0,1)$.
+\item One point is in the interior of a triangle. Translate that
+point to the origin. The three triangles from it to the edges are
+unimodular. Taking the first two outer vertices to $(1,0),(0,1)$,
+the other two determinants force the third to be $(-1,-1)$.
+\item All four points are vertices. A diagonal divides $P_0$ into
+two unimodular triangles. Take its endpoints to $(0,0),(1,0)$ and
+the other vertices to $(0,1),(h,-1)$. The other diagonal crosses
+at $(h/2,0)$ in the first diagonal's relative interior, so $h=1$.
+The quadrilateral is a unimodular parallelogram and can be taken
+to the unit square.
+\end{enumerate}
+
+\subsection{A triangle containing the fourth point}
+
+Write $v_1=(1,0)$, $v_2=(0,1)$ and $v_3=(-1,-1)$.
+Let $u_i$ be barycentric coordinates with respect to these
+three points and put $U_i=(3u_i+1)/2$, so $\sum_i U_i=3$.
+The points $-v_i$ are not interior; their $U$-coordinates are
+the cyclic permutations of $(0,3/2,3/2)$. A separating line
+through $-v_i$ has, after normalization, inequality
+\[
+ L_i=U_i-s_i(U_{i+1}-U_{i+2})\ge0
+\]
+with cyclic indices. The coefficient of $U_i$ before normalization
+is positive by evaluating at the interior point $0$, whose $U_i$
+are all $1$. Evaluating strictly at the $v_j$, with coordinates
+the permutations of $(2,1/2,1/2)$, gives $|s_i|<1/3$.
+
+Write $(a,b,c)=(s_1,s_2,s_3)$ and $D(b,c)=1-b+c+3bc$.
+This expression, affine in each variable, is positive in the open square
+$|b|,|c|<1/3$: its four corner values on the closed square
+are nonnegative and not all zero. At $L_2=L_3=0$ we find
+\[
+ A_1=\frac3{D(b,c)}(1+bc,b(c-1),c(1+b)),\qquad
+ L_1(A_1)=\frac{3(1+ab+bc+ca)}{D(b,c)}>0.
+\]
+The other intersections $A_2,A_3$ are obtained by cycling
+indices. The functions $L_i/L_i(A_i)$ take the barycentric
+values at $A_1,A_2,A_3$, which are noncollinear: $A_2,A_3$
+are distinct on $L_1=0$ and $L_1(A_1)>0$. Thus their triangle
+is the intersection of the three half-planes and contains $K$.
+
+The forms $u_1-u_2$ and its cyclic versions are the integer
+directions $x-y,y,-x$ in the coordinates of the $v_i$.
+On $L_2=0$ we have
+\[
+ U_1-U_2=\frac{(1+3b)U_1-3b}{1+b},
+ \qquad \frac{dL_1}{dU_1}=\frac{D(a,b)}{1+b}>0.
+\]
+Hence $U_1-U_2$ is larger at $A_1$ than at $A_3$.
+On $L_1=0$, likewise, $U_2-U_1$ increases with $U_2$
+and is larger at $A_2$ than at $A_3$: there it equals
+$((1-3a)U_2+3a)/(1-a)$, and $L_2$ has slope
+$D(a,b)/(1-a)>0$ in $U_2$. The width of the enclosing
+triangle in direction $u_1-u_2$ is therefore
+\[
+ W_{12}=2\left(\frac{1+b}{D(b,c)}+\frac{1-a}{D(c,a)}\right).
+\]
+Clearing denominators gives
+\begin{align*}
+ 4-W_{12}&=\frac{4F(a,b,c)}{D(b,c)D(c,a)},\\
+ F(a,b,c)&=9abc^2-2ab+3ac^2+3ac+a-3bc^2+3bc-b-c^2.
+\end{align*}
+
+For a contradiction suppose $w(K)>4$; in particular all
+three widths of the enclosing triangle are at least $4$.
+Put $p=F(a,b,c)$, $q=F(b,c,a)$, both nonpositive.
+Both are affine in $b$, and their coefficients satisfy
+\[
+ p q_b-q p_b=(6ac+a-c)D(c,a)^2,
+\]
+where the subscript denotes differentiation. If all three
+parameters have the same strict sign, interchange two
+coordinates if necessary so they are positive (an odd
+permutation reverses all signs as well as permuting indices).
+Then
+\[
+ p_b=(9c^2-2)a-3c^2+3c-1<0,\qquad
+ q_b=(9a^2-2)c+3a^2+3a+1>0.
+\]
+For the first sign use $9c^2<1$ and $3c<1$;
+for the second use $(9a^2-2)c>-2/3$. The coefficient identity
+and $p,q\le0$ give $6ac+a-c\le0$ and its two cyclic
+versions. Their sum is positive, a contradiction.
+
+If the parameters do not have the same strict sign and are not
+all zero, cycle to get $a\ge0\ge c$ with at least one nonzero.
+Evaluating as functions of $b$ gives
+\[
+ p(-1/3)=\frac{a(5+9c)+1-3c}{3}>0,\qquad
+ q(1/3)=\frac{(-c)(5-9a)+1+3a}{3}>0.
+\]
+Thus again $p_b<0<q_b$ and $6ac+a-c\le0$, whereas
+$a(1+3c)-c(1-3a)>0$. If the parameters are all zero the
+enclosing triangle has $W_{12}=4$. This too contradicts
+$w(K)>4$, proving the upper bound for this hull.
+
+\subsection{Three collinear points and a fourth point off the line}
+\label{sec:three-on-edge}
+
+The interior points now are $(\pm1,0),(0,0),(0,1)$.
+Assume $w(K)>4$. For any $(x,y)\in K$ with $y>1$, the
+segments to $(\pm1,0)$ cross height $1$ in the interior with
+abscissas in $(-1,1)$, since $(0,1)$ is the only interior
+lattice point there. This implies $|x|<1$. If $y>2$, the
+two interior abscissas at height $2$ are
+$2x/y\pm(1-2/y)$ and lie in one open unit gap. In particular
+they have the same strict sign, giving $2|x|>y-2$.
+
+Let $Q=(T_0,-b)$ be a lowest point. If $b\le1$, a highest point
+$(X',N')$ has $N'>4-b\ge3$. Taking sections at height $1$
+along segments to $(X',N')$, all points with $y\le1$ lie in
+the horizontal interval with endpoints
+\[
+ -1-\frac{(1+X')(1+b)}{N'-1},\qquad
+  1+\frac{(1-X')(1+b)}{N'-1}.
+\]
+This also contains the abscissas of points with $y>1$,
+and has length $2+2(1+b)/(N'-1)\le4$, impossible.
+Thus $b>1$. At height $-1$ the interior abscissas are in some
+gap $(j,j+1)$, with $j\ge0$ after reflection. For a point
+$(x,-d)\in K$ with $d>1$, segments to $(\pm1,0)$ give
+$jd+d-1<x<jd+1$. In particular, write
+\[
+ b=1+B,\qquad T_0=jb+t,\qquad 0<B<t<1.
+\]
+Set $N=3-B$, $A=2-B$ and choose an interior point $P=(X,N)$,
+possible by the strict vertical width and the minimum $-b$.
+Then $(1-B)/2<|X|<1$. Define
+\[
+ r=(1+X)/A,\quad s=(1-X)/A,\quad
+ u=j+t/B,\quad v=(1-t)/B-j.
+\]
+Here $r,s>0$ and $r+s=2/A$. Sections at height $1$ along
+segments to $P$ and at $-1$ along segments to $Q$ give,
+respectively,
+\begin{align*}
+ -1-r(1-y)&\le x\le 1+s(1-y) &&(y\le1),\\
+ j-u(y+1)&\le x\le j+1+v(y+1) &&(y\ge-1).
+\end{align*}
+These bounds apply also on the stated dividing lines. At $Q$
+we get $T_0\le 1+(2+B)s<(6+B)/(2-B)\le3+4B$, the last
+comparison following from $4B(1-B)\ge0$. If $j\ge3$, then
+$T_0\ge3+3B+t>3+4B$. Thus $j=0,1,2$.
+
+Put $L=(1+j+2r)/(u+r)$ and $l=1+(2-L)r$.
+Since $u>j+1$, $0<L<2$. The lower bounds intersect at
+$y=L-1$. The first increases with $y$ and the second
+decreases; after adding $y$ they still increase and decrease,
+respectively, since $u>1$. Hence on $-1\le y\le1$,
+\begin{equation}\label{eq:edge-lower}
+ x\ge-l,\qquad x+y\ge-l+L-1.
+\end{equation}
+Outside this band $x>-1$, by the bounds already found for
+$y>1$ and $y<-1$. In particular $-\min_K x\le l$.
+
+\paragraph{The case $j=0$.}
+On the band $-1\le y\le1$ the upper bounds intersect, and their
+minimum is at most their common value
+$h=1+2s-2s^2/(v+s)$. Outside the band $x<1\le h$.
+Write $R_0=1+X\in(0,2)$, $p=At+R_0B$ and
+$q=A(1-t)+(2-R_0)B$, both positive. Using $r=R_0/A$,
+$s=(2-R_0)/A$ in $l,h$ shows that $(4-l-h)pq/B$ is affine
+in $B$ for fixed $R_0,t$. Its values at $B=0,1$ are
+\begin{align*}
+ &2\big(R_0^2+(1-5t)R_0+2t^2+2t\big),\\
+ &-R_0^2+5(1-t)R_0+2t^2+2t.
+\end{align*}
+For the first, either $t\le1/5$ or the quadratic in parentheses
+has negative discriminant $(t-1)(17t-1)$. The second is concave
+in $R_0$, with positive values $2t(t+1),2(t-3)(t-1)$ at $0,2$.
+Both are positive, so the horizontal width cannot exceed $4$.
+
+\paragraph{The case $j=1$.}
+Regard $l$ as a function of $t$, increasing when $r,B,j$ are
+fixed. If $2s\le1$, the height-$1$ bound (and $|x|<1$ above)
+gives $x\le 1+(2+B)s$ globally and $t\le t_*=(2+B)s-B$.
+Direct substitution gives
+\[
+ 4-l(t_*)-1-(2+B)s
+ =\frac{4B(2Br+B-4r+2)}{(B-2)(Br+B-2r+2)}\ge0.
+\]
+Here $Ar=2-As\ge1+B/2$ and $Br+B-2r+2=B+1-X>0$.
+This contradicts the horizontal width.
+
+If $2s>1$, then at any $y=-d<-1$ the segment to $P$
+crosses $y=-1$ with $x\le2$, yielding
+$x\le z_*=2+B(2-X)/(4-B)$. Consequently $t\le z_*-b$ and
+$z_*>b+B$, or $Br+2B-2<0$. Substitution now gives
+\[
+ 4-l(z_*-b)-z_*
+ =\frac{2(Br+2B-2)(2Br+B-4r+2)}{(B-4)(Br+B+2)}>0,
+\]
+where $2Br+B-4r+2=B+2-2Ar>0$ by $2s>1$.
+Thus the required right extremum cannot lie below the band,
+nor above it, where $x<1$. If $v\le0$, then $x\le2$ on
+the band and this too is ruled out by $z_*>2$. For $v>0$
+write $Z=1-B-t>0$. Intersecting the two upper bounds on the
+band gives the bound $x\le h=1+2s-(2s-1)s/(v+s)$ (even if
+the intersection is outside the band). Clearing denominators gives
+\begin{align*}
+ (4-l-h)(u+r)(v+s)BA
+ &=(2-Ar)(1-(2-3B)r)+(5Ar-4)Z+2Z^2.
+\end{align*}
+The constant term is positive: $Ar<1+B/2<2$ and
+$(2-3B)(1+B/2)<A$ give $1-(2-3B)r>0$ (immediately if
+$2-3B\le0$). If $5Ar\ge4$ all remaining terms are nonnegative;
+otherwise, the discriminant in $Z$ is
+$r[(B^2-36B+68)r-16B-32]<0$. Indeed $r<4/(5A)$, the
+coefficient $B^2-36B+68$ is positive, and
+$4(B^2-36B+68)<5A(16B+32)$ reduces to
+$84B^2-144B-48<0$ for $0<B<1$. Thus the band also gives a
+strictly smaller upper bound than $4-l$, a contradiction.
+
+\paragraph{The case $j=2$.}
+Here $T_0>2+3B$, so $s>(1+3B)/(2+B)>(1+B)/(2A)$.
+The second comparison follows from $2+7B-7B^2>0$.
+This excludes $X>(1-B)/2$, so $X<(B-1)/2$. Set
+$D=-X/(1-B)>0$. The intersection of $QP$ with $y=-1$
+also gives $2+3B<T_0\le3+B(3-X)/(4-B)<3+4B/(4-B)$.
+In particular $3B^2-9B+4>0$, which on $(0,1)$ implies
+$B<4/7$ by monotonicity and evaluation at $4/7$.
+
+Consider the direction $x+y$. Below the band the gap gives
+$x>3d-1$ with $d=-y>1$, so $x+y>0$. Above the band
+$x+y>0$ because $x>-1$. Thus \eqref{eq:edge-lower} gives
+a global lower bound for $x+y$. With
+\[
+ M=Br+2B+t,\qquad C=B(3+r)-2rt,
+ \qquad L=\frac{(3+2r)B}{M},
+\]
+it reads $\min_K(x+y)\ge-2+C/M$, since $l+1-L=2-C/M$.
+
+At height $2$ the interior abscissas lie in $(-1,0)$, as seen
+on the segment from $(0,1)$ to $P$. A separating line through
+$(0,2)$ therefore has the form $x\le d_0(2-y)$; evaluation at
+$(1,0)$ and $P$ gives $0<d_0\le D$.
+
+First let $d_0\ge1$. Then $D\ge1$, $r\le B/A$ and $s\ge1$.
+For $y=-d\le-1$, intersection of the segment to $P$
+with $y=-1$ gives
+\[
+ x+y\le2+(d-1)\frac{3-X}{4-B}-(d-1)
+ \le2+\frac{B(B-Ar)}{4-B}.
+\]
+On the band the height-$1$ bound gives $x+y\le2+2(s-1)$,
+which also covers the preceding estimate since $s-1=(B-Ar)/A$.
+We have $C-2(s-1)M>0$: for fixed $B,t$ its derivative in
+$r$ is $B(10-7B+(8-4B)r)/A>0$, and its value at $r=0$ is
+$B(6-7B-2t)/A>0$ by $B<4/7$ and $t<1$.
+For $y\ge2$ the separating line gives $x+y\le2$. For
+$1\le y\le2$, the segment to $P$ at height $2$ gives
+$x\le D(2-y)$ and therefore $x+y\le2+(D-1)$.
+Also the segment to $Q$ at height $1$ gives
+$x\le1-(T_0-1)(y-1)/(2+B)$. If $t\ge1-B$ then
+$T_0\ge3+B$ and this yields $x+y\le2$. If $t<1-B$, then
+$B<1/2$, and $C-(D-1)M$ has positive derivative in $r$,
+$B(5-4B+t+(4-2B)r)/(1-B)$, and positive value at $0$,
+$B(3-5B-t)/(1-B)$. Here $D=(1-Ar)/(1-B)$ for this derivative.
+These bounds give $\max_K(x+y)<2+C/M$, hence width less than $4$.
+
+Now let $d_0<1$. Use the separating line at $(-1,1)$ to
+\emph{redefine} $r$ in this subcase by $x\ge-1+r(y-1)$
+on $K$. Its orientation follows from the interior section at
+height $1$, and $(-1,0)$ and $P$ give $0<r\le(1+X)/A<1$.
+With this $r$, the same lower-bound intersection gives the
+bounds $-\min_K x\le l$ and $-\min_K(x+y)\le l+1-L$,
+including the already controlled points outside the band.
+Increasing $t$ to $1$ in the expressions for $L,l$ decreases
+$L$ and only enlarges these upper bounds. In what follows put
+\[
+ M=Br+2B+1,\qquad L=B(3+2r)/M,\qquad l=1+(2-L)r.
+\]
+From horizontal width $>4$ and $x\le d_0(2-y)$ we obtain
+\[
+ 0<d_*:=\frac{4-l}{3+B}<d_0\le\frac{1-Ar}{1-B};
+\]
+indeed $l<3$, and the rightmost inequality follows from
+$d_0\le-X/(1-B)$ and the bound on $r$ from $P$.
+Multiplying the rightmost minus the leftmost bound on $d_0$
+by $(1-B)(3+B)M$ gives
+\begin{align*}
+ &(B^3+B^2-6B)r^2+(2B^3+6B^2-12B-4)r+8B^2+4B.
+\end{align*}
+This is decreasing for $r\ge0$ since $0<B<4/7$ and both
+nonconstant coefficients are negative. At $r=B$ it equals
+$B^2(B-1)(B+2)^2<0$. Its required positivity implies $r<B$.
+
+The two separating lines give $y-2\le(1-r)/(d_0+r)$, and thus
+\[
+ \max_K(x+y)\le2+\frac{(1-d_0)(1-r)}{d_0+r}
+ <2+\frac{(1-d_*)(1-r)}{d_*+r}.
+\]
+The strict inequality uses $d_*<d_0$ and $r<1$. With the
+lower bound above, it suffices to show
+$(1-l+L)(d_*+r)-(1-d_*)(1-r)>0$. Multiplication by
+$(B+3)M^2$ gives the polynomial
+\begin{align*}
+ &(2B^3+2B^2-4B)r^3+(8B^3+17B^2-14B)r^2\\
+ &\quad +(6B^3+33B^2-10B-8)r+2B(4-B)(2B+1).
+\end{align*}
+Since $B<4/7$ the cubic and quadratic coefficients are
+negative, so the polynomial is concave on $[0,B]$. Its
+endpoint values are the positive constant term and
+$B^2(B+1)(2B^3+8B^2+11B+4)>0$. This gives the required
+contradiction and finishes both triangular configurations.
+
+\section{Four interior points: the square hull}\label{sec:square}
+
+In this section the interior lattice points are precisely
+$\{0,1\}^2$. We call $y=-1$, $x=2$, $y=2$, and $x=-1$ the
+\emph{exterior lines}. A side of the unit square has depth equal
+to the maximum distance that $K$ extends past that side in the
+corresponding coordinate direction. When the depth exceeds $1$,
+call the side deep. For a deep bottom side the interior section
+on $y=-1$ has some $x$-gap $(j,j+1)$; we call $j$ its offset.
+The same convention applies to other sides by rotation. For any
+point $(x,-d)\in K$ with $d>1$, segments to the interior points
+at heights $0,1$ give, respectively,
+\begin{equation}\label{eq:square-gap}
+ jd<x<jd+1,\qquad j(d+1)/2<x<1+j(d+1)/2.
+\end{equation}
+For instance the two intersections from height $0$ have
+abscissas $x/d$ and $(x+d-1)/d$, and the two from height $1$
+have abscissas $2x/(d+1)$ and $(2x+d-1)/(d+1)$. All four
+lie strictly in the gap. We use closed gap bounds for sections
+through boundary points and open bounds for interior sections.
+
+\subsection{A point crosses two adjacent exterior lines}
+\label{sec:cross-two}
+
+Suppose some point strictly crosses two adjacent exterior lines,
+and assume for contradiction that $w(K)>4$. By square symmetries
+take a crossing at the bottom right. Write $e=x-1>1$ and
+$d=-y>1$ at the crossing point. Let $j$ be the bottom offset and
+let the right interior gap at $x=2$ be $(-k,1-k)$ in $y$.
+Then $j,k\ge1$ by \eqref{eq:square-gap} and its reflected
+version. If both are $1$, the bottom condition gives $x+y<1$
+and the right gives $x+y>1$. If both are at least $2$, they give
+$e+1>2d$ and $d+1>2e$, impossible. By interchanging the sides
+we can take $j=1$, and then $ke-1<d<1+e$ forces $k=2$.
+Any offset of magnitude at least two forces a crossing at its
+adjacent corner by \eqref{eq:square-gap}, so no larger offsets
+can occur on any side. In particular every point to the right of
+$x=2$ also lies strictly below $y=-1$ in the present coordinates.
+
+Take a rightmost point $R=(2+B,-1-V)$ and a lowest point
+$D=(1+u,-1-A)$. The offset constraints give
+\begin{equation}\label{eq:bottom-right-params}
+ 0<2B<V\le A<u\le1+B,\qquad B<1.
+\end{equation}
+By the strict axis widths choose interior points
+$L=(-2+B,Z)$ and $T_1=(1-W,3-A)$. Here $Z>-1$, since
+$L$ cannot be in the bottom gap or beyond it, and $1-W<2$,
+since $T_1$ has $y=3-A>1$ and the right gap and beyond
+lie below it. Intersect $DL$ and $RT_1$ with $y=-1$ and use,
+respectively, the lower endpoint $1$ and upper endpoint $2$ of
+the gap. With $u\le1+B$ and $V\le A$ this gives
+\begin{equation}\label{eq:cross-z-w}
+ Z>z=\frac{A(3-B)}{1+B}-1,
+ \qquad W>w_0=\frac{B(4-A)}{A}-1.
+\end{equation}
+Indeed the two inequalities before weakening are
+$u(1+Z)>A(3-B)$ and $V(1+W)>B(4-A)$.
+As $z>B-1$ by $A>2B$ and $B<1$, the left side cannot have
+a downward offset: even one unit downward gives $Z<B-1$
+by the left version of \eqref{eq:square-gap}.
+
+\paragraph{The left offset is zero.}
+Here $0<Z<1$ and $1-W>-1$, since otherwise $T_1$ conflicts
+with the left gap. At $x=-1$ the intersections of $DL$ and
+$LT_1$ give, using $2+u\le3+B$,
+\[
+ Z>z_0=\frac{(1-B)(1+A)}{3+B},\qquad
+ (1-Z)(2-W)>(1-B)(2-A).
+\]
+In particular $2-w_0>0$, and the affine function
+$f(q)=(1-q)(2-w_0)-(1-B)(2-A)$ must be positive at both
+$z,z_0$, since they are below $Z$ and $f(Z)>0$. But
+\[
+ f(z)=\frac{-4(A-2B)(2A-B-1)}{A(1+B)},\qquad
+ f(z_0)=\frac{8B(2A-B-1)}{A(3+B)},
+\]
+which cannot both be positive.
+
+\paragraph{The left side is offset upward.}
+We will bound the direction $p=x+y$. At $(2,-1),(1,-1)$ take
+separating lines with inequalities
+\begin{equation}\label{eq:cross-lines}
+ x\le2-h(y+1),\qquad x\ge1-k_0(y+1).
+\end{equation}
+The orientation and the nonzero $x$-coefficients follow from
+the interior section on $y=-1$. Evaluating the first at $R$
+and $(1,1)$, and the second at $(0,0)$ and $D$, gives
+\[
+ \frac{B}{1+B}<\frac B V\le h<\frac12,
+ \qquad 1<k_0\le\frac u A<\frac{1+B}{2B}.
+\]
+Thus $p\le1+(1-h)(y+1)$, and when $p=-t<0$ we have
+\begin{equation}\label{eq:cross-neg}
+ y+1\ge t/(k_0-1)>2Bt/(1-B).
+\end{equation}
+
+If the left side is offset upward by two units, a crossing at
+the top left is forced, with the top offset one unit to the left.
+A half-turn exchanges the two crossing corners, so we may
+suppose $B>1/2$: if $B'$ is the amount past $x=-1$ to the left,
+then $B+B'>1$ by horizontal width. After the half-turn the
+same notation and bounds apply. For $y>2$ the top offset gives
+$p<2$. Otherwise $p\le1+3/(1+B)$ by \eqref{eq:cross-lines}.
+For $x<-1$ the left offset gives $y>1+2(-x-1)$, so $p>0$.
+Hence if $p=-t<0$ then $x\ge-1$; combining $y+1\le2-t$
+with \eqref{eq:cross-neg} yields $t<2(1-B)/(1+B)$.
+These bounds make the width in $p$ less than $4$ because
+$3B>2(1-B)$.
+
+It remains to consider an upward offset of one unit on the
+left. Put $C=\max(0,\max_K y-2)$. At $(-1,1)$ take a
+separating line $y\ge1-l(x+1)$, oriented by the left gap.
+At $(0,0)$ and $L$ it gives
+\[
+ 1<l\le\frac{Z-1}{1-B}\le\frac{1+C}{1-B}.
+\]
+When $p=-t<0$ it forces $x+1\ge t/(l-1)$. Together with
+\eqref{eq:cross-neg} and $x+y+2=2-t$, this implies
+\begin{equation}\label{eq:cross-Q}
+ t<Q(C):=\frac{2(1-B)(B+C)}{1-B+2B^2+(1+B)C}.
+\end{equation}
+This calculation only uses $Z\le2+C$, so when $Z\le2$
+the bound $Q(0)$ is valid irrespective of $\max_K y$.
+
+If there is a crossing at the top left, the top offset is two
+units to the left. By exchanging $x,y$ in the bottom-right
+argument for the first line of \eqref{eq:cross-lines}, take
+$y\le2-g(x+1)$ with $C/(1+C)<g<1/2$.
+For $x,y\ge-1$ the two upper separating lines then give
+\[
+ x+Bp\le2+B,\qquad y+Cp\le2+C,
+ \qquad p\le4-\frac{3(B+C)}{1+B+C}.
+\]
+For example the first follows from
+$x\le2-B(y+1)/(1+B)$ when $y+1\ge0$. If $y<-1$ the
+bottom gap gives $p<1$, and if $x<-1$ the left gap does
+likewise. The bound on $p$ is therefore global. The positive
+quantity subtracted from $4$ is greater than $Q(C)$, since
+\begin{align*}
+ &3[1-B+2B^2+(1+B)C]-2(1-B)(1+B+C)\\
+ &\qquad=8B^2-3B+1+(1+5B)C>0.
+\end{align*}
+The last sign follows from the negative discriminant of
+$8B^2-3B+1$. This contradicts width greater than $4$ in $p$.
+
+If there is no crossing at the top left, the left gap and
+interiority of $L$ give $2-B<Z<2$ (an interior point on
+$y=2$ with $x<-1$ would allow a strict crossing). Use $Q(0)$.
+If the top side is deep and offset to the left, every $y>2$
+has $p<2$. Otherwise, if $y>2$ occurs, the gap at the top
+is $(i,i+1)$ in $x$ for $i=0,1$: a rightward offset of at
+least two would force a top-right crossing, incompatible with
+the right downward offset. For these offsets $x-i<1$ when
+$y>2$; for $i=0$ use the gap bound and for $i=1$ use
+$x<2$ (the closed right section also lies below height $2$).
+The segment to $L$ has interior intersection at $y=2$, so
+\[
+ (y-2)(i+2-B)<(2-Z)(x-i)<B.
+\]
+Except for points with $p<2$, we therefore have
+$y\le2+B/(2-B)$. The first line of \eqref{eq:cross-lines}
+now gives the global bound
+\[
+ p\le1+\frac{3+B/(2-B)}{1+B}
+   =4-\frac{3B-B/(2-B)}{1+B},
+\]
+whose right side exceeds $2$. The quantity subtracted from $4$
+exceeds $Q(0)$ by
+\[
+ \frac{B(1-6B+17B^2-8B^3)}{(2-B)(1+B)(1-B+2B^2)}>0,
+\]
+since the parenthesized polynomial is $(1-3B)^2+8B^2(1-B)$.
+Again the width in $p$ is at most $4$. This covers all cases
+with a strict crossing of two adjacent exterior lines.
+
+\subsection{No point crosses two adjacent exterior lines}
+\label{sec:no-cross}
+
+Assume there is no such crossing, but both axis widths exceed $4$.
+Let the bottom, right, top and left depths be $a,b,c,d$. Then
+$a+c>3$ and $b+d>3$. Whenever a point is beyond one exterior
+line, its other coordinate is in $[-1,2]$. Thus
+\eqref{eq:square-gap} implies that a deep side has offset
+$0$ or $\pm1$, and has depth less than $2$ if its offset is
+nonzero. In fact every depth is less than $2$. Otherwise
+rotate so $a\ge2$. The bottom then has offset zero and its
+lowest point is $(X,-a)$ with $0<X<1$. If the left and right
+sides are both deep, their furthest points have heights in
+$[-1,2]$, and neither can have height $-1$ since the closed
+bottom gap is $[0,1]$. Joining each to the lowest point and
+using that gap gives
+\[
+ X\ge d(a-1)/3,\qquad 1-X\ge b(a-1)/3,
+\]
+which sum to a contradiction. If one of the left and right
+sides is not deep, the opposite depth exceeds $2$ and has
+offset zero, so its furthest point has height in $(0,1)$.
+Then the corresponding estimate has denominator $2$ instead
+of $3$ and already exceeds $1$. This proves the assertion,
+and the depth sums then show that all four depths belong to
+$(1,2)$.
+
+Choose $0<A,B<1$ with $1+A<a$, $2-A<c$, $1+B<b$ and
+$2-B<d$, possible by the depth sums. Choose interior points
+$D,R,T_1,L$ respectively at
+\begin{equation}\label{eq:no-cross-levels}
+ y=-1-A,\qquad x=2+B,\qquad y=3-A,\qquad x=-2+B.
+\end{equation}
+Their distances past the exterior lines are $A,B,1-A,1-B$;
+opposite distances sum to one. They are interior, not extremal,
+so all their interpolated section values are strict.
+
+For a deep side, regard a nonzero offset as an arrow pointing
+to the neighbor on that side of the gap: in bottom coordinates,
+$1$ points right and $-1$ points left. A corner receives an
+arrow when at least one of its two sides points toward the other.
+Suppose, for instance, the bottom side points right. Write
+$D=(1+u,-1-A)$ and $R=(2+B,Y)$. The gap and the absence of
+crossing imply $A<u<1$ and $-1<Y<2$; the strict endpoints
+follow also from interiority. Let the right gap at $x=2$ be
+$(j,j+1)$ in $y$, with $j=-1,0,1$.
+If $j=-1$, then $Y=-v$ with $B<v<1$. The intersection of
+$DR$ with $x=2$ gives $(1-u)(1-v)>AB$, so $A+B<1$.
+If $j=0,1$, then $0<Y-j<1$ by the right gap bounds and
+$Y<2$. The same intersection gives
+\begin{equation}\label{eq:arrow}
+ (1-u)(Y-j)>B(1+A+j),\qquad 1-u>B(1+A).
+\end{equation}
+Here too $A+B<1$. By symmetry every corner receiving an arrow
+has the sum of its two distances in \eqref{eq:no-cross-levels}
+less than one. The opposite corner has sum greater than one
+and cannot receive an arrow. Thus the receiving corners are
+none, one, or two adjacent corners.
+
+\paragraph{No arrows.}
+Use actual furthest points now, not the selected interior points.
+Write the lowest and leftmost as $(X,-a),(-d,Z)$, with
+$0<X,Z<1$ by their zero offsets. The intersections of their
+segment with $y=-1$ and $x=-1$ give
+$X(1+Z)\ge d(a-1)$ and $Z(1+X)\ge a(d-1)$.
+With $u=X-a+1$, $v=Z-d+1$ these are $du+Xv\ge0$ and
+$av+Zu\ge0$. As $d>X$ and $a>Z$, they imply $u+v\ge0$:
+if one is negative the other is strictly larger in magnitude.
+Apply the same inequality at every corner. For each side the
+two transverse coordinates used in this sum add to one,
+and its depth minus one is subtracted twice. Thus
+$4-2(a+b+c+d-4)\ge0$, contrary to $a+c>3$ and $b+d>3$.
+
+\paragraph{Two arrows into the same corner and no other arrows.}
+This is the only two-arrow pattern in which just one corner
+receives an arrow. Patterns with two receiving corners are
+treated below, including those with three arrows.
+
+Take the bottom and right to point into the bottom-right corner.
+Use actual lowest and rightmost points $D=(1+u,-1-A)$,
+$R=(2+B,-v)$, with $0<A<u<1$ and $0<B<v<1$ from the
+gap conditions and absence of crossing. The upper limits
+are strict even at these extremal points: if $x=2$ then the
+closed right gap has $y\ge-1$, and if $y=-1$ then the closed
+bottom gap has $x\le2$. The axis widths permit interior points
+$L=(-2+B,Z)$, $T_1=(1-W,3-A)$ with $0<Z,W<1$
+by the zero offsets on the left and top. Intersecting $DR$
+with either exterior line gives $(1-u)(1-v)\ge AB$.
+Intersections of $DL$ and $LT_1$ give
+\begin{align*}
+ u(1+Z)&>A(3-B),& Z(2+u)&>(1-B)(1+A),\\
+ (1-Z)(2-W)&>(1-B)(2-A),&
+ (1-W)(2-Z)&>(1-A)(2-B).
+\end{align*}
+The reflection $(x,y)\mapsto(1-y,1-x)$ interchanges
+$(A,u,Z)$ and $(B,v,W)$, giving also the reflected first
+two bounds. From the last two we have $Z+W<A+B$:
+if $Z\ge B$, the first of them gives
+$A-W>(Z-B)(2-A)/(1-Z)\ge Z-B$; if $W\ge A$ use the
+second, and otherwise both terms are already below their bounds.
+
+Define the increasing functions on positive arguments
+\[
+ F_{AB}(Z)=1-\frac{A(3-B)}{1+Z},\qquad
+ G_{AB}(Z)=3-\frac{(1-B)(1+A)}{Z},
+ \qquad M=2-\frac{(2-A)(1-B)}{1-Z}.
+\]
+Both functions exceed $1-u>0$, $F_{BA}(W)>1-v>0$, and
+$W<M$ by the section of $LT_1$. Hence
+$G_{AB}(Z)F_{BA}(M)>AB$. Subtracting $AB$ and multiplying
+by $Z(1+M)(1-Z)$ gives
+$(B-1)(A+1-3Z)(A+1-B-3Z)>0$. Thus
+\[
+ g:=\frac{1+A-B}{3}<Z<h:=\frac{1+A}{3},
+\]
+and the reflected interval holds for $W$. Summing the lower
+limits for $Z,W$ gives $Z+W>2/3$, so $S:=A+B>2/3$.
+
+If $Z\le B$ and $W\le A$, monotonicity gives
+$F_{AB}(B)F_{BA}(A)>AB$. On the other hand, for the reverse
+difference we have
+\begin{align*}
+ &[AB-F_{AB}(B)F_{BA}(A)](1+A)(1+B)\\
+ &\qquad=(3S-17)AB+3S^2+2S-1
+ \ge (3S-2)(S^2-S+2)/4>0,
+\end{align*}
+using $AB\le S^2/4$ and $S<2$. After reflection we can
+therefore assume $Z>B$; in particular $B<h$.
+
+To finish, define the quadratic in $Z$
+\[
+ P(Z)=[F_{AB}(Z)F_{BA}(M)-AB](1+Z)(1+M)(1-Z).
+\]
+The inequalities above force $P(Z)>0$. Its quadratic
+coefficient is $2AB+3B-3$. If $A\ge1/3$, then $2A+B>1$.
+On $[g,h]$ the three coefficients in the quadratic Bernstein
+basis $(1-t)^2,2t(1-t),t^2$, $t=(Z-g)/(h-g)$, are
+$P(g),P(g)+(h-g)P'(g)/2,P(h)$. Substitution gives
+\begin{align*}
+ P(g)&=B(A-3)(2A+B-1)(4A-B+4)/9,\\
+ P(g)+(h-g)P'(g)/2&=BH/18,\\
+ P(h)&=4AB(A-2)(2A+3B-1)/9,\\
+ H&=16A^3+14A^2B-40A^2-3AB^2-25AB-8A-12B+12.
+\end{align*}
+The first and third coefficients are negative. The expression
+$H$ decreases with $B$ for $0<A<1$. If $A\ge1/2$,
+$H(A,0)=4(2A-1)(2A^2-4A-3)\le0$; if $1/3\le A<1/2$,
+then $H(A,2/3-A)=-(3A^3+5A^2+42A-12)/3<0$.
+Thus the middle coefficient is negative as well.
+
+If instead $A<1/3$, then $1/3<B<4/9$ by $S>2/3$ and
+$B<h$. The quadratic coefficient is negative, and
+\[
+ P'(B)=2A^2B+5AB^2-11AB+10A+6B^2-4B-2.
+\]
+It is increasing in $A$ for this range of $B$ (already
+$10-11B>0$), and at $A=1/3$ it is
+$(69B^2-67B+12)/9<0$ by convexity and evaluation at
+$B=1/3,4/9$. Also $M(B)=A$ and the earlier reverse
+difference gives $P(B)<0$. With $Z>B$ this yields $P(Z)<0$.
+Both ranges contradict $P(Z)>0$.
+
+\paragraph{The remaining arrow patterns.}
+If only one corner receives an arrow, the cases not yet considered
+have a single arrow. If two adjacent corners receive arrows, place
+them at the bottom right and top right. The left side has no
+arrow, and the right side can contribute to at most one corner.
+If both top and bottom contribute, they both point right, and
+reflection in a horizontal line lets us take the right side as
+unoffset or pointing up. Otherwise one of the top and bottom
+contributes and the right contributes to the other corner;
+reflect to make the bottom the contributing horizontal side.
+Thus the following two groups are exhaustive (the first also
+covers a single arrow):
+\begin{enumerate}
+\item bottom points right, right has no arrow or points up,
+and top and left have no arrows;
+\item bottom and top point right, left has no arrow, and
+right has no arrow or points up.
+\end{enumerate}
+In particular a pattern with two arrows into the same corner
+and a third into an adjacent corner belongs to the second
+group, after reflection if necessary. Return to the chosen
+interior points at \eqref{eq:no-cross-levels}, and use $D,R,u,Y$
+as in \eqref{eq:arrow}.
+
+In the first group write $L=(-2+B,Z)$, $T_1=(1-W,3-A)$,
+so $0<Z,W<1$ and $0<Y<2$. From $LT_1$ at $x=-1$ and
+$y=2$ we obtain, as above,
+\[
+ (1-Z)(2-W)>(1-B)(2-A),\quad
+ (1-W)(2-Z)>(1-A)(2-B),\quad Z+W<A+B.
+\]
+The segments $T_1R$ and $T_1L$ at $y=2$ yield
+\[
+ W>\frac{(1-A)(1+B)}{2-Y}>\frac{(1-A)(1+B)}{2},\quad
+ 1-W>\frac{(1-A)(2-B)}{2-Z}>\frac{(1-A)(2-B)}{2}.
+\]
+Adding gives $A>1/3$. But $DL$ at $y=-1$ gives
+$u(1+Z)>A(3-B)$. Using \eqref{eq:arrow} and the bounds on
+$Z,W$, this forces
+\begin{align*}
+ 0&<(1-B(1+A))\left(1+A+B-\frac{(1-A)(1+B)}{2}\right)-A(3-B)\\
+  &=\frac{1-3A-AB-3A^2B-(1+A)^2B^2}{2}<0.
+\end{align*}
+
+In the second group take $L=(-2+B,Z)$, $T_1=(1+v,3-A)$,
+where $0<Z<1$ and $1-A<v<1$. The intersections of $DL$
+and $T_1L$ with $y=-1$ and $y=2$ give
+\[
+ u(1+Z)>A(3-B),\qquad v(2-Z)>(1-A)(3-B).
+\]
+Adding forces $(1-u)(1+Z)+(1-v)(2-Z)<B$. But already the
+first term exceeds $B$ by \eqref{eq:arrow}. Both remaining
+groups are impossible. Together with Section~\ref{sec:cross-two}
+this proves the bound for the square configuration.
+
+\section{Sharpness at four and five points}\label{sec:sharp}
+
+The upper bounds now cover every body with $i(K)\le4$.
+For exactly four points let $K_4=2\conv\{(1,0),(0,1),(-1,-1)\}$,
+the example in \cite[proof of Theorem 3]{CC}. Its area is $6$
+and it has six boundary lattice points (two lattice steps along
+each edge), so Pick's formula gives $i(K_4)=4$. Its width in
+direction $(p,q)$ is $2\range(p,q,-p-q)$. The three integers
+sum to zero and are not all zero for a nonzero direction;
+therefore the range is at least two, and it is two for $(1,0)$.
+This proves the remaining sharpness assertion of
+Theorem~\ref{thm:main}. We have not classified equality bodies
+with four interior lattice points.
+
+For Corollary~\ref{cor:five}, the lower bound on $i(K)$ is
+already proved. An example at the upper end of the interval is
+\[
+ U=\conv\{(-2,0),(8/3,-7/3),(1/3,7/3)\}.
+\]
+In the coordinates of the three-point proof it is given by
+$L_1\ge-2$, $L_2,L_3\ge-1$. The map to the coordinates
+$(L_1+2,L_2+1,L_3+1)$ has the same invertible linear part on
+the plane as the map to $(L_i+1)_i$ used for $T$. Their images
+are nonnegative-coordinate triangles with coordinate sums
+$7$ and $6$, respectively. Thus $U$ is a real translate of
+$(7/6)T$ and has width $(7/6)4=14/3$. The translation need
+not preserve lattice points. To count them directly, the strict
+inequalities for $\operatorname{int}U$ are
+$x+2y>-2$, $2x+y<3$, and $x-y>-2$. For the only possible
+integer abscissas $x=-1,0,1,2$, the integer ordinates are,
+respectively, $\{0\},\{0,1\},\{-1,0\},\varnothing$.
+This gives exactly five. With width exactly $s$ one can shrink
+$U$ about an interior point by the factor $3s/14$. It is still
+contained in $U$ and so has at most five interior lattice points;
+the upper bound of Theorem~\ref{thm:main} ensures it has at least
+five because $s>4$.
+
+The shape $U$ itself occurs in the Springer--Bohnert data
+\cite{BSdata}, on line $1120$ (counting from one) of
+\texttt{maximal\_i5.txt}. The integer affine unimodular map
+$(x,y)\mapsto(x+y+2,x+2y+2)$ takes the three displayed vertices,
+in order, to $(0,0),(7/3,0),(14/3,7)$. The record description
+refers to doubled coordinates, but this entry agrees with tripling:
+\texttt{[[7, 0], [14, 21], [0, 0]]}, up to vertex order.
+The width computation yields $\Flt(2,5)\ge14/3$; no upper
+bound for $\Flt(2,5)$ is asserted here.
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted in deriving arguments, drafting the
+manuscript, and checking proofs. Carptopus is the author and
+is responsible for the mathematical claims, proofs and text.
+This version has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ACFH}
+G.~Averkov, G.~Codenotti, A.~Freyer and K.~Huang,
+\emph{Exact flatness constant for one-point convex bodies and the
+discrete isominwidth problem: the planar case}, 2026.
+\href{https://arxiv.org/pdf/2604.27260v2}{arXiv:2604.27260v2}.
+
+\bibitem{CHH}
+G.~Codenotti, T.~Hall and J.~Hofscheier,
+\emph{Generalised flatness constants: a framework applied in
+dimension $2$}, 2021.
+\href{https://arxiv.org/pdf/2110.02770v1}{arXiv:2110.02770v1}.
+
+\bibitem{CC}
+W.~Castryck and F.~Cools,
+\emph{Newton polygons and curve gonalities}.
+\href{https://arxiv.org/pdf/1106.3762v2}{arXiv:1106.3762v2}, 2012.
+
+\bibitem{Bohnert}
+M.~Bohnert,
+\emph{Area bounds for planar convex bodies containing a fixed number
+of interior integral points}.
+\href{https://arxiv.org/pdf/2305.11485v2}{arXiv:2305.11485v2}, 2025.
+
+\bibitem{BS}
+M.~Bohnert and J.~Springer,
+\emph{Classifying rational polygons with small denominator and few
+interior lattice points}, 2024.
+\href{https://arxiv.org/pdf/2410.17244v1}{arXiv:2410.17244v1}.
+
+\bibitem{BSdata}
+J.~Springer and M.~Bohnert,
+\emph{3-rational polygons with few interior lattice points}, version 1.0.0.
+\href{https://zenodo.org/records/13960791}{Zenodo record 13960791},
+\href{https://zenodo.org/api/records/13960791/files/maximal_i5.txt/content}
+{\texttt{maximal\_i5.txt}}.
+\end{thebibliography}
+
+\end{document}
