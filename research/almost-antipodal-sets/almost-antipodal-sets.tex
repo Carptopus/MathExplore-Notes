@@ -1,0 +1,1544 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title{A polynomial gap for approximately antipodal sets and a bound for slightly obtuse angles}
+\author{Carptopus}
+\date{Version 0.2-beta}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Put $J_d=8\lceil\log_2(2d)\rceil$ and
+$e_d=(10^{-6}/(J_d d^3))^2$. In every real $d$-dimensional
+normed space, a set with all nonzero distances in $[1-e_d,1]$
+has at most $2^d$ points. Equivalently, the same bound holds if
+each pair crosses at least a $1-e_d$ fraction of the width in some
+direction of positive width. In the class of $d$-dimensional
+subspaces of $\ell_\infty^{d+k}$, for each fixed $k\ge1$, the
+infimum error allowing $2^d+1$ points is of order $d^{-1/2}$:
+for $d>4$ the upper bound is witnessed by a codimension-one
+construction with at least $3\cdot2^{d-1}$ points. In Euclidean
+dimension $d\ge2$ we show that the exact maximum is $2^d$ when
+all angles are at most $\arccos(-\delta)$ and
+$0\le\delta\le(100d)^{-4d-2}$, with no minimum-distance or
+width hypothesis.
+\end{abstract}
+
+\section{Results and context}
+
+For a nonempty compact set $X$ in a finite-dimensional real vector space and a linear
+functional $f$, put
+\[
+ w_X(f)=\max_X f-\min_X f.
+\]
+For $0\le\eps<1$, say that $X$ is \emph{$\eps$-approximately antipodal}
+if for each pair of distinct points $x,y\in X$ there is a linear
+functional $f$ with
+\begin{equation}\label{eq:almost}
+ f(y-x)\ge (1-\eps)w_X(f)>0.
+\end{equation}
+The sign of $f$ can be changed if the pair is listed in the opposite
+order. The condition is invariant under affine isomorphisms and
+passes to nonempty compact subsets, since restriction cannot increase
+the width. At $\eps=0$ this is the usual antipodal condition:
+the pair lies on opposite supporting hyperplanes of $\conv X$.
+This pairwise approximation is different from the \emph{almost
+antipodal} condition of Bezdek and L\'angi
+\cite[Definition 4]{BL}, which requires some exactly antipodal pair
+in each triple.
+
+\begin{theorem}[Approximately antipodal sets]\label{thm:gap}
+For each integer $d\ge1$, put
+\[
+ J_d=8\lceil\log_2(2d)\rceil,\qquad
+ e_d=\left(\frac{10^{-6}}{J_d d^3}\right)^2 .
+\]
+Every $e_d$-approximately antipodal finite set in a real
+$d$-dimensional space has at most $2^d$ points. In particular,
+the same bound holds for sets with all distances between distinct
+points in $[1-e_d,1]$ in a real $d$-dimensional normed space.
+\end{theorem}
+
+For $d\ge2$ let $E_d$ be the infimum, over all real $d$-dimensional
+normed spaces and all sets $X$ of $2^d+1$ distinct points in them, of
+\[
+ 1-\frac{\min_{x\ne y\in X}\|x-y\|}{\max_{x\ne y\in X}\|x-y\|}.
+\]
+Let $E_{d,k}$ be the same infimum when the space must be linearly
+isometric to a subspace of $\ell_\infty^{d+k}$. Equivalently, the
+norm is the maximum of the absolute values of at most $d+k$
+linear functionals.
+
+\begin{theorem}[Bounds with few extra coordinates]\label{thm:fixed}
+Let $d>4$ and $k\ge1$ be integers, and set
+\[
+ \begin{gathered}
+ n=d+k,\qquad A=128\cdot2^k,\qquad \tau=(100k(k+1))^{-1},\\
+ M=\lceil kA^2/\tau^2\rceil,\qquad L_*=100M.
+ \end{gathered}
+\]
+Then
+\[
+ e_d\le E_d\le E_{d,k}\le \frac{4}{\sqrt d+2},
+ \qquad E_{d,k}\ge \frac{L_*^{-150}}{A\sqrt n}.
+\]
+The upper bound is witnessed by a set of at least $3\cdot2^{d-1}$
+points in a $d$-dimensional subspace of $\ell_\infty^{d+1}$.
+In particular, $E_{d,k}=\Theta_k(d^{-1/2})$ for fixed $k\ge1$;
+if $1\le k=o(\log d)$, then $E_{d,k}=d^{-1/2+o(1)}$.
+\end{theorem}
+
+For $d\ge2$ and $0\le\delta\le1$, let $N_d(\delta)$ be the
+supremum of the cardinalities of finite $S\subset\R^d$ such
+that every angle formed by three distinct points of $S$ is
+at most $\arccos(-\delta)$.
+
+\begin{theorem}[An explicit angle window]\label{thm:angle}
+For every integer $d\ge2$,
+\[
+ 0\le\delta\le(100d)^{-4d-2}
+ \quad\Longrightarrow\quad N_d(\delta)=2^d.
+\]
+\end{theorem}
+
+Any larger set has a finite subset of size $2^d+1$, so the
+cardinality bounds apply without a finiteness assumption on the
+original sets in the norm and angle formulations. The vertices
+of $\{0,1\}^d$ give equality in Theorem~\ref{thm:gap} in the
+maximum norm and in Theorem~\ref{thm:angle} in the Euclidean
+metric: at a vertex, two outgoing chords have nonnegative
+coordinatewise products. The angle theorem forces a strictly
+larger angle than its endpoint bound in each configuration of
+$2^d+1$ points; the corresponding infimum is bounded below
+non-strictly. Neither the universal tolerance nor the angle
+window is claimed to be optimal. The construction is in a
+particular normed space, not in every space; the order of $E_d$
+without the restriction on coordinates remains open here.
+
+\paragraph{Relation to earlier work.}
+The exact cases of antipodal and norm-equilateral sets are classical
+\cite[Theorems 1, 2 and 4]{Petty}, including the $2^d$ bound of
+Danzer and Gr\"unbaum. The relative distance associated with a
+convex body $K$ has unit ball $(K-K)/2$. The equivalence between
+minimum relative distance $t$ and packing $K$ by homothets of
+ratio $t/(2+t)$ is due to L\'angi and Lassak \cite[\S1]{LL}.
+For $K=\conv X$ our error parameter corresponds to
+$t=2(1-\eps)$ and ratio $(1-\eps)/(2-\eps)$. The volume bound
+of Nasz\'odi, Pach and Swanepoel \cite[Definition 4 and (1)]{NPS}
+for a ratio $\varrho$ of largest to smallest distance is
+$(1+\varrho)^d$. Rounding it down to $2^d$ requires
+$\varrho-1$ on the order of $2^{-d}/d$ or smaller as $d$ grows.
+Theorem~\ref{thm:gap} improves this scale, not necessarily the
+numerical tolerance in every dimension. In the equal-scale,
+centrally symmetric translate case of F\"oldv\'ari's arrangements
+\cite[Theorem 2 and Proposition 2]{Foldvari}, the center distances
+lie in $[1+\mu,2]$ in the norm of the common body;
+Theorem~\ref{thm:gap} applies for $\mu\ge1-2e_d$. It does not
+cover arbitrary homothets. Gerencs\'er and Harangi \cite[\S3]{GH}
+use near-tilings for \emph{exactly} antipodal sets whose cardinality
+is close to $2^d$ from below.
+
+Jo\'os and L\'angi \cite[Theorems 6 and 7.2]{JL} give
+$E_2=1-1/\phi$, where $\phi=(1+\sqrt5)/2$. Using Talata's
+product result, Nasz\'odi, Pach and Swanepoel \cite[\S2, p.~4]{NPS}
+construct sets of $3\cdot2^{d-1}$ points with distance ratio less
+than $2$; our construction attains that cardinality with ratio
+tending to $1$ as $d\to\infty$.
+Kobos \cite[\S4, Theorem 1.9]{Kobos} uses binary strings and
+a linear correction in constructing exact equilateral sets without
+exceeding $2^d$. In small codimension, Frankl
+\cite[Theorem 1.2(1)]{Frankl} gives a lower bound on the exact
+equilateral number of every subspace and uses maximum minors and
+binary strings \cite[preprint, pp.~2--4]{Frankl}. Here the
+lower bound on $E_{d,k}$ controls the error needed to
+\emph{exceed} $2^d$ points.
+
+Erd\H{o}s and F\"uredi \cite[p.~275]{EF} ask for the best angle
+forced by $2^d+1$ points. Their conjecture of a positive angle
+excess independent of $d$ \cite[p.~279]{EF} was refuted by
+Kupavskii and Zakharov \cite[Proposition 1]{KZ}. Kupavskii
+\cite[Lemma 2]{Kupavskii} shows that each fixed $d$ admits a
+positive window of exact cardinality $2^d$, using collapsing
+clusters and orthogonal dimension reduction. Frankl and Kupavskii
+\cite[\S2; preprint, Lemma 18]{FK} use long and short distances
+and near-orthogonality for nearly $k$-distance sets. We use clustering
+in a quantitative transfer from antipodal width to angles without a
+distance-band hypothesis. Lim and McCann \cite[Theorem 1.3]{LM}
+give cardinality bounds throughout the wider range
+$\theta<\arccos(-1/d)$; their planar result already gives a
+larger exact-cardinality window \cite[Example 1.5]{LM}.
+
+\paragraph{Proof outline.}
+For the universal bound, an intersection packing controls the
+average distance of a point from a supporting hyperplane, with
+directions sampled by cone measure. A weighted basis and nearly
+complete cube edges give a box filling estimate. Folding the
+packing into the cube first recovers a very dense matching to
+corners; the new edges reduce the volume deficit enough that
+a second folding count excludes all exceptions
+(Section~\ref{sec:proof-gap}). For angles, an ellipsoidal axis gap
+gives clusters whose projected representatives satisfy approximate
+antipodality; the points inside each cluster keep the original
+angle condition (Section~\ref{sec:transfer}). For few extra
+coordinates, separate the cases of a spread-out linear constraint
+and a small number of coordinates with large coefficients. The
+second case uses a matching lemma allowing a deficit below $2^d$
+(Section~\ref{sec:fixed} and Appendix~\ref{sec:almost-full}).
+
+\section{The universal bound}\label{sec:proof-gap}
+
+\subsection{Norms and the elementary volume bound}
+
+Suppose that a finite set of at least two points has distances
+in $[1-\eps,1]$ in a normed space. For a pair $x,y$, choose a
+norm-one functional attaining the norm of $y-x$. Its width on
+the set is at most $1$, so it satisfies \eqref{eq:almost}.
+Conversely, for an approximately antipodal set put $K=\conv X$.
+In the linear space parallel to $\operatorname{aff}X$,
+the centrally symmetric body $K-K$ is the unit ball of a norm.
+Every difference of points of $X$ is in this ball.
+For the functional in \eqref{eq:almost},
+$\max_{K-K} f=w_X(f)$, so the same difference has norm at
+least $1-\eps$. If needed, this norm can be extended to the
+ambient space by taking its maximum with a norm on a
+complement. Thus the normed and width formulations are equivalent.
+
+\begin{lemma}[Volume bound]\label{lem:volume}
+An $\eps$-approximately antipodal finite set in dimension $d$ has at most
+$\bigl(1+1/(1-\eps)\bigr)^d$ points.
+\end{lemma}
+
+\begin{proof}
+Work in the affine span of the set, identified with a linear
+space of dimension $j\le d$. If $j=0$ the assertion is immediate.
+Otherwise set $K=\conv X$ and $t=1-\eps$. For distinct $x,y\in X$,
+the functional in \eqref{eq:almost} gives
+\[
+ \max_{x+tK} f=f(x)+t\max_K f
+ \le f(y)+t\min_K f=\min_{y+tK} f.
+\]
+The translates have disjoint interiors and are contained in
+$(1+t)K$. Comparing $j$-dimensional volumes gives
+$|X|t^j\le(1+t)^j$ and hence the stated bound.
+\end{proof}
+
+\subsection{Two elementary cube estimates}
+
+We use two consequences of convexity in $Q=[-1,1]^d$.
+First, suppose a fraction at least $1-\gamma$ of its vertices
+are matched to points in a convex set $K\subset Q$ within
+maximum-norm distance $t$. For a uniform $z\in Q$, round its
+coordinates independently to signs with conditional means $z_i$.
+The resulting vertex is unconditionally uniform. Replace a
+matched vertex by its point in $K$, and any other vertex by
+a fixed point in $K$. The conditional mean of the replacement
+belongs to $K$, whence
+\[
+ \EE\dist_\infty(z,K)\le t+2\gamma.
+\]
+For any $u>0$, Markov's inequality and enlargement one
+coordinate at a time give
+\begin{equation}\label{eq:cube-volume}
+ 1-\frac{\vol(K)}{\vol(Q)}
+ \le \frac{t+2\gamma}{u}+(1+u)^d-1 .
+\end{equation}
+In fact each enlargement increases the lengths of the
+nonempty parallel fibers by $2u$, so its volume increment
+is at most that of the corresponding enlarged outer box.
+
+Second, for convex $C\subset Q$ and $T\ge0$, the subset
+$\{z:z+TQ\subset C\}$
+has relative volume at least $\vol(C)/\vol(Q)-dT$. To see this,
+require containment of a segment of radius $T$ in one
+coordinate direction at a time in the preceding set. Each
+operation preserves convexity and removes length at most
+$2T$ on each parallel fiber, hence decreases the volume
+by at most $T\vol(Q)$. The same argument holds in coordinate
+sections of $Q$, using their dimension in place of $d$.
+
+\subsection{Folding in the cube}
+
+Let $C\subset Q$ be a convex body and suppose the translates
+$x+C$, for $x$ in a finite set $X\subset Q$, have disjoint
+interiors. For uniform $z\in Q$, assign $x$ the code
+$c(x,z)_i=\operatorname{sign}(x_i-z_i)$.
+We disregard the null set of shifts with $z_i=x_i$ for
+some $x$ and $i$. Call $x$ valid if $z+c(x,z)-x\in C$.
+This map in $z$ preserves uniform measure on $Q$
+(coordinatewise translation modulo $2$), so the failure
+probability for each point is
+$\eta=1-\vol(C)/\vol(Q)$. For almost every $z$, valid codes
+are distinct, since $z+c(x,z)$ belongs to $x+C$ and we can
+discard the finitely many translated boundaries. Put
+\[
+ F(T)=\#\{x\in X:\max_i(1-|x_i|)>T\},
+ \qquad m=(2^d-|X|)_+ ,
+\]
+where $r_+=\max(r,0)$. In both slice lemmas, $T\ge0$ and
+$\kappa>0$. For almost every $z$ with $z+TQ\subset C$,
+points not counted by $F(T)$ are valid: $c(x,z)$ is their
+nearest vertex and $c(x,z)-x\in TQ$.
+
+\begin{lemma}[Disjoint slices]\label{lem:slices}
+If $C=-C$, $|X|\ge2^d$, $2T+2\kappa<1$, and
+\[
+ 2\eta/\kappa+2(d-1)T+(d-1)\kappa<1/2 ,
+\]
+then $F(T+2\kappa)\le(4\eta/\kappa)F(T)$.
+There is a positive-measure set of shifts at which all points
+not counted by $F(T)$ are valid simultaneously.
+\end{lemma}
+
+\begin{proof}
+For the $i$th coordinate set
+\[
+ A_i=\{T+\kappa\le1-|z_i|\le T+2\kappa\},\qquad
+ G_i=A_i\cap\bigcap_{\ell\ne i} A_\ell^c
+             \cap\{z+TQ\subset C\}.
+\]
+The $G_i$ are disjoint. Given $A_i$, each of $z\pm Te_i$
+has relative density at most $1/\kappa$ on $Q$, where $e_i$
+is the $i$th unit vector. In each of these two sections,
+requiring the remaining coordinate segments to stay in
+the appropriate eroded sets loses at most $(d-1)T$ of
+the section box. Convexity between the two sections then
+gives $z+TQ\subset C$. The conditional failure probability,
+including the other $A_\ell$, is at most
+$2\eta/\kappa+2(d-1)T+(d-1)\kappa$. Thus $\PP(G_i)\ge\kappa/2$.
+
+On $G_i$, symmetry gives $-z+TQ\subset C$ as well. For
+almost every such $z$, both shifts avoid the exceptional
+sets above. At either shift let $P$ count the points whose
+$i$th sign is positive and $B$ count failures. Injectivity
+of the valid codes gives
+\begin{equation}\label{eq:code-balance}
+ |X|-2^{d-1}-B\le P\le 2^{d-1}+B.
+\end{equation}
+Order the two shifts by their $i$th coordinates. The
+decrease in $P$ between the cuts counts the points between
+them; it is at least $\#\{x:|x_i|<1-T-2\kappa\}$ and is
+at most the two failure counts added together, by
+\eqref{eq:code-balance} and $|X|\ge2^d$.
+Integrate on $G_i$ and sum over $i$. Only points counted by
+$F(T)$ can fail on either shift. For each such point, disjointness
+of the $G_i$ bounds its total contribution by $2\eta$.
+The left-hand side is at least $(\kappa/2)F(T+2\kappa)$,
+proving the recurrence. Each $G_i$ gives the last assertion.
+\end{proof}
+
+\begin{lemma}[Slices with a deficit]\label{lem:deficit}
+Without requiring symmetry of $C$ or $|X|\ge2^d$, suppose that
+$2T+2\kappa<1$ and $4(2\eta/\kappa+(d-1)T)<1/2$.
+Then
+\[
+ F(T+2\kappa)\le dm+(8d\eta/\kappa)F(T).
+\]
+\end{lemma}
+
+\begin{proof}
+For each $i$ choose $s$ uniformly in $[\kappa,2\kappa]$,
+set $z_i^\pm=\pm(1-T-s)$ and take identical independent
+uniform coordinates in all other positions. The event that
+both $z^\pm+TQ\subset C$ has probability at least $1/2$:
+test the sections at the four $i$th-coordinate endpoints
+$z_i^\pm\pm T$, each with density at most $2/\kappa$, and
+shorten the remaining fibers as in Lemma~\ref{lem:slices}.
+The two shifts have densities, so almost surely on this event
+the points not counted by $F(T)$ all have valid codes, and
+\eqref{eq:code-balance} applies at both shifts.
+Each of the other points has conditional expected total
+failures at most $8\eta/\kappa$ by the density bounds on
+$z^\pm$. The difference of the positive-sign counts at
+the two cuts is at most $m$ plus their two failure counts
+by \eqref{eq:code-balance}. It counts at least every point
+with $|x_i|<1-T-2\kappa$. Conditioning and summing over $i$
+gives the assertion.
+\end{proof}
+
+\subsection{Intersection packing and a weighted basis}
+
+In proving Theorem~\ref{thm:gap}, we may assume $d\ge2$,
+$X$ has full affine dimension and $N=|X|=2^d+1$.
+Indeed, in dimension one three ordered points have an adjacent
+gap no more than half the full width. In higher dimensions,
+induct on the affine dimension, using that $e_d$ is decreasing
+in $d$, and select a subset of $2^d+1$ points containing an
+affine basis if necessary. Put
+\[
+ e=e_d,\quad a=6\sqrt{de},\quad K=\conv X,\quad
+ D=(K-K)/2,\quad \lambda=1-2e .
+\]
+For a convex body $B$, write $h_B(f)=\max_{x\in B} f(x)$.
+A normalized witness for a pair from $X$ satisfies $h_D(f)=1$
+and $f(y-x)\ge2(1-e)$. Thus the translates $x+\lambda D$
+are pairwise disjoint. We will first use an enlarged packing
+to obtain a box adapted to the points.
+
+Let $p$ have cone measure on $\partial D$ (the radial
+projection of a uniform point of $D$); almost surely it
+belongs to the relative interior of a facet. Denote its
+outward normal functional by $n$ with $n(p)=h_D(n)=1$.
+For any $f$ with $h_D(f)=1$ put
+\[
+ m_x(f)=\min\{h_K(f)-f(x),\, f(x)+h_K(-f)\}.
+\]
+This is the smaller of the two deficits to the supporting
+hyperplanes in the direction of the functional. We claim that
+\begin{equation}\label{eq:mean-deficit}
+ \EE_{p,x} m_x(n)\le a,
+\end{equation}
+where $x$ is uniform on $X$, independently of $p$.
+
+For $0<h\le 1/(10d)$, let $B_x=K-x$ and intersect the two
+Minkowski sums $C_x=(D+hB_x)\cap(D+h(-B_x))$. Each $x+\lambda C_x$
+is contained in $K+\lambda D$ because $x+\lambda h B_x
+\subset K$. For a witness $f$ to $y-x$, $h_{-B_x}(f)\le2e$
+and $h_{-B_y}(-f)\le2e$. Using the respective intersections
+in the two directions, the sum of the two support lengths
+towards the other center is at most $2\lambda(1+2he)<2(1-e)$.
+Hence the enlarged translates are disjoint. The Minkowski
+average of the outer body $K+\lambda D$ and its reflection
+is $(1+\lambda)D$. Brunn--Minkowski and $N\ge2^d$ give
+\begin{equation}\label{eq:intersection-upper}
+ \EE_x\frac{\vol(C_x)}{\vol(D)}
+ \le\left(\frac{1+\lambda}{2\lambda}\right)^d\le 1+3de ,
+\end{equation}
+where $de\le10^{-4}$.
+
+Write $r_\pm(p)$ for the radial length of $D\pm hB_x$ in
+units of $p$. These bodies contain $D$, and
+\[
+ 1\le r_\pm(p)\le 1+h h_{\pm B_x}(n)\le1+2h.
+\]
+By the radial volume formula the volume of $C_x$, divided by
+$\vol(D)$, is the sum of the two relative volumes minus
+$\EE_p\max(r_+^d,r_-^d)$. The sum of the relative volumes is
+at least $2+2dh$: the coefficients of the Minkowski volume
+polynomial are nonnegative, and the two first-order terms
+sum to the first-order term for $B_x+(-B_x)=2D$ by
+linearity of mixed volume \cite[Ch.~5]{Schneider}.
+As $h_{B_x}(n)+h_{-B_x}(n)=2$, the last expectation is at
+most $1+dh(2-\EE_p m_x(n))+3d^2h^2$, by expanding
+$(1+h(2-m_x(n)))^d$ and using $2dh\le1/5$.
+Substitution into \eqref{eq:intersection-upper} bounds
+$\EE_{p,x}m_x(n)$ by $3e/h+3dh$. Taking $h=\sqrt{e/d}$
+proves \eqref{eq:mean-deficit}.
+
+Put $w(n)=a+\EE_x m_x(n)$. Among normalized facet normals
+choose $n_1,\ldots,n_d$ maximizing
+$|\det(n_i/w(n_i))|$, and let $v_i$ be their dual basis.
+Set $c_i=\|v_i\|_D$, the gauge of $D$ at $v_i$. Thus
+$c_i\ge1$. Replacing one row bounds
+$|n(v_i)|\le w(n)/w(n_i)$ for every facet normal.
+The identity $d\EE_p[p\otimes n]=I$ follows by the
+divergence theorem applied to the coordinate functions:
+cone measure on a facet has density
+$1/(d\vol(D)|n|)$ with respect to area.
+Since $\|p\|_D=1$, the identity gives
+\[
+ c_i\le d\EE_p |n(v_i)|\le 2da/w(n_i).
+\]
+In particular $w(n_i)\le2da$. Use coordinates $y_i=n_i(x)$
+minus its range midpoint, so $X\subset Q$. Then
+\begin{equation}\label{eq:weighted}
+ \EE_x\sum_i c_i(1-|y_i|)\le 2d^2 a .
+\end{equation}
+Keep the points for which the sum in \eqref{eq:weighted}
+is at most $b=.01$. Their distance in $\ell_1$ to their
+sign vertex is at most $b$. They match distinct vertices:
+two with the same sign vertex would have $D$-norm
+distance at most $2b<2(1-e)$. The missing fraction
+$\gamma$ of vertices is at most $200d^2a$, by
+\eqref{eq:weighted} and $N\ge 2^d$. Throughout the first
+calibration we use the inequalities
+\[
+ e\le da,\qquad \gamma<.001,\qquad b+800d^2a<.02,
+\]
+which follow from $a=6\cdot10^{-6}/(J_d d^{5/2})$.
+
+\subsection{Calibrating the axes along complete edges}
+
+We will use a sign estimate in several coordinate systems.
+If $Y$ is a uniform sign sum with coefficient vector $B\ne0$,
+then $\EE Y^2=\|B\|_2^2$ and $\EE Y^4\le3\|B\|_2^4$.
+The Paley--Zygmund inequality for $Y^2$ and symmetry
+show that each of the tails $Y\ge\|B\|_2/2$ and
+$Y\le-\|B\|_2/2$ has probability at least $3/32$.
+If $B=0$, both weak inequalities hold everywhere.
+An edge will be called complete if both its sign vertices
+have matched points. Write its actual edge vector in the
+direction from the negative to the positive vertex in its
+varying coordinate.
+
+Fix a coordinate $i$ in the $y$ system. The fraction of
+complete edges in that direction is at least $1-2\gamma$.
+The sum of the $i$th-coordinate errors at the two ends,
+over complete edges, is at most $2daN$, by
+$\EE_x m_x(n_i)\le w(n_i)\le2da$. Since $N\le1.25\cdot2^d$,
+choose a reference edge $v^0$ with $(v^0)_i\ge2-6da$.
+We also have $\|(v^0)_{-i}\|_2\le2b$. Take a normalized
+witness $g=(u,B)$ for $v^0$, listing coordinate $i$ first.
+Applying the sign estimate to $g$ on the whole cube gives
+$(1-2b)\|g\|_2\le2$, because matched point errors have
+Euclidean norm at most $b$ and the width of $g$ is $2$.
+In particular $u>0$ by $g(v^0)\ge2-2e$.
+Using the positive tail of $B$ in the positive $i$th layer
+and the negative tail in the negative layer gives
+\[
+ (2-2b)u+(1-2b)\|B\|_2\le 2.
+\]
+In either layer, points whose $i$th error exceeds $100da$
+account for at most $.05$ of that layer's vertices,
+by the bound $2daN$ on the total error in coordinate $i$.
+Even after excluding these and missing vertices, both sign
+estimates remain available in their respective layers. Hence
+\[
+ (2-200da)u+(1-2b)\|B\|_2\le 2,\qquad
+ 2-2e\le2u+2b\|B\|_2.
+\]
+It follows that $u\le1.02$, $\|B\|_2\le220da$ and
+$|u-1|\le110da$: subtract the two inequalities after
+bounding $200da\,u$ by $204da$, then use the inequalities
+again to bound $u$ from either side. Thus the row $g$
+differs from the coordinate row by less than
+$400d^{3/2}a$ in $\ell_1$. Replacing every row in this
+way gives an invertible matrix (it is within
+$400d^{3/2}a<1$ of the identity in maximum row-sum norm).
+Subtract each new row's range midpoint, whose absolute
+value is at most its row perturbation. The points remain
+in $Q$ and each matched point is within
+$b+800d^2 a<.02$ of its original vertex in Euclidean norm.
+
+We next show that the calibration for each axis applies to
+\emph{every} complete edge in that direction. For the moment
+continue to work in the $y$ coordinates. Keep $i$, $v^0$
+and $g$ fixed, and set $\Delta=\max_v(2-g(v))$ over
+complete edges in direction $i$. The endpoints of any
+such edge have deficits in the respective $g$ directions
+at most $\Delta$. A witness $f_v$ for a complete edge $v$
+has $i$th coefficient between $.96$ and $1.02$: the same
+whole-cube estimate gives $\|f_v\|_2\le2/(1-2b)$, its
+increment on $v$ is at least $2-2e$, and
+$v_i\in[2-2b,2]$, $\|v_{-i}\|_2\le2b$. For the upper
+bound, use the two layer tails as above. Write
+$f_v=\alpha g+H\cdot y_{-i}$; the ratio of the $i$th
+coefficients gives $.9\le\alpha\le1.1$. Applying the
+two tails of $H$ to the complete edges (the missing
+fraction is at most $2\gamma$), and using $f_v(v)\ge2-2e$,
+gives
+\[
+ 2\ge \alpha(2-2\Delta)+(1-2b)\|H\|_2,\qquad
+ 2-2e\le2\alpha+2b\|H\|_2.
+\]
+Thus $\|H\|_2\le(2e+2.2\Delta)/.96$. Choose $v$ attaining
+$\Delta$. We have $f_v(v^0)-f_v(v)\le2e$ and
+$g(v^0)\ge2-2e$. Also $\|(v^0-v)_{-i}\|_2\le4b$.
+Consequently
+\[
+ \Delta\le 2e+\frac{2e+4b(2e+2.2\Delta)/.96}{.9},
+ \qquad \Delta\le5e .
+\]
+In the new coordinates, every original complete edge
+therefore has both endpoints within $5e$ of the
+respective extremes of its varying coordinate.
+All original matched points are still within $.02$ of
+their sign vertices in Euclidean norm.
+
+\subsection{Controlling the volume in the calibrated box}
+
+Use the new coordinates and continue to denote the hull
+and half difference body by $K$ and $D$. The cone measure
+and its normalized normal transform covariantly and
+contragrediently, respectively, so \eqref{eq:mean-deficit}
+still holds. For every $f$ with $h_D(f)=1$, put
+$m_f=\EE_x m_x(f)$. We prove
+\begin{equation}\label{eq:support-deficit}
+ h_Q(f)-1=\|f\|_1-1\le 250\sqrt d\,(m_f+e).
+\end{equation}
+The whole-cube sign estimate gives
+$\sigma=\|f\|_2\le 2/.96<2.1$. If $m_f\ge .01$, this
+already suffices. Otherwise let $L<U$ be the extremes
+of $f$ on $K$, so $U-L=2$.
+
+If some $|f_i|\ge1/2$, make it positive by changing the sign
+of $f$ if necessary. Along each complete edge of direction
+$i$, the increment $t$ of $f$ is at least $1-.04\sigma>.91$.
+The sum of the two smaller deficits to $L$ or $U$
+is at least $\min(t,2-t)\ge(2-t)/2$:
+if both points are closer to the same extreme it is
+at least $t$, and otherwise it is at least $2-t$.
+Since the complete edges are disjoint in their endpoints
+and number at least $(1-2\gamma)2^{d-1}$, the sum
+$Nm_f$ bounds the total of the deficits. Some edge
+thus has $2-t\le6m_f$. Writing $f=(u,B)$ with $u=f_i$,
+this edge gives the first inequality below, and the two
+tails of $B$ along complete edges give the second:
+\[
+ 2-6m_f\le2u+.04\|B\|_2,\qquad
+ 2\ge(2-10e)u+.96\|B\|_2 .
+\]
+It follows that $u\le1+6e$ and
+$\|B\|_2\le25(m_f+e)$; Cauchy--Schwarz gives
+\eqref{eq:support-deficit}.
+
+If all $|f_i|<1/2$, then for a uniform sign vertex $s$
+the characteristic function at $\pi$ gives
+\begin{align*}
+ \exp(-\pi^2\sigma^2/2)
+ &\ge\prod_i\cos(\pi f_i)
+   =|\EE\exp(i\pi f(s))|\\
+ &\ge1-2\gamma-\pi(.02\sigma+1.25m_f)>.82 .
+\end{align*}
+Indeed, $\exp(i\pi L)=\exp(i\pi U)$, and when comparing
+with this common value each matched vertex contributes
+error at most $\pi(.02\sigma+m_x(f))$ for its point $x$.
+We used $N/2^d\le1.25$ and
+$\cos t\le\exp(-t^2/2)$ for $|t|\le\pi/2$.
+It follows that $\sigma<.21$; change the sign of $f$
+if needed to make $U\ge1$. The whole-cube sign estimate
+ensures $L\le0$ (it supplies matched points with
+negative value). The fraction of vertices with
+$\sigma/2\le f(s)\le4\sigma$ and a match is at least
+$3/32-1/16-\gamma>.03$, using the second moment for
+the upper cutoff. At each corresponding point the
+distance to either extreme is at least $.48\sigma$:
+use $L\le0$, $U\ge1$ and $4.5\sigma<1$.
+Hence $m_f\ge .03\cdot .48\sigma/1.25$, which implies
+$\|f\|_1\le 250\sqrt d\,m_f$.
+
+Apply Brunn--Minkowski to $D+tQ$ and compare right
+derivatives at $t=0$. The first variation of volume
+for the polytope $D$ is the sum over facets of the
+facet areas times $h_Q(n)/|n|$
+\cite[Ch.~5]{Schneider}. As the cone measure of each
+facet is its area divided by $d\vol(D)|n|$, this gives
+\[
+ \left(\frac{\vol(Q)}{\vol(D)}\right)^{1/d}
+ \le \EE_p h_Q(n)\le1+250\sqrt d\,(a+e).
+\]
+In the coordinates used here $D\subset Q$. For the
+symmetric packing body $C=(1-2e)D$, we have
+\begin{equation}\label{eq:first-deficit}
+ \eta=1-\frac{\vol(C)}{\vol(Q)}
+ \le 2de+250d^{3/2}(a+e)<\frac{.00151}{J_d d}.
+\end{equation}
+The first inequality uses $(1+x)^{-d}\ge1-dx$ for $x\ge0$;
+the last uses $e=(10^{-6}/(J_d d^3))^2$ and the formula for $a$.
+
+\subsection{Folding, recalibrating, and counting exactly}
+
+For the first pass set $J=J_d$, $\kappa=1/(32Jd)$
+and use $T=2j\kappa$ for $0\le j\le J$.
+The slice condition of Lemma~\ref{lem:slices} holds:
+the left-hand side there is less than
+$.097+1/8+1/(32J)<1/2$ by \eqref{eq:first-deficit}.
+Its recurrence gives $F(T+2\kappa)\le F(T)/4$. At
+$T_*=2J\kappa=1/(16d)$, at most $4^{-J}N$ points are
+farther than $T_*$ from their sign vertex. All others
+match distinct vertices, since they can be made
+valid simultaneously by the lemma. The new missing
+fraction is at most $\rho=1.25(2d)^{-16}$.
+
+Fix a coordinate $i$ and set $g(x)=x_i$ in the calibrated
+coordinates. The points in both matchings represent more
+than half the vertices (we lost at most
+$4^{-J}N\le\rho\,2^d$ points). Their signs are unchanged,
+so in direction $i$ there is a reference edge $v^0$
+complete in both matchings. In particular $g(v^0)\ge2-10e$
+by the first calibration. For the new complete edges
+let $\Delta=\max_v(2-g(v))\le2T_*\le1/16$.
+Here point errors have Euclidean norm at most
+$q=\sqrt d\,T_*<.045$.
+
+For a normalized witness $f=\alpha g+H\cdot x_{-i}$ of a new
+complete edge $v$, the whole-cube tail estimate gives
+$\|f\|_2\le2/(1-2q)<2.2$. Its increment at least $2-2e$,
+with off-axis error at most $2q$ and $g(v)\le2$,
+then gives $\alpha>.89$. Applying the two tails of $H$
+on new complete edges, and using the increment on the
+witnessed edge, yields
+\[
+ 2\ge\alpha(2-2\Delta)+(1-2q)\|H\|_2,\qquad
+ 2-2e\le2\alpha+2q\|H\|_2 .
+\]
+Thus $\alpha<1.1$ and $\|H\|_2\le(2e+2.2\Delta)/.82$.
+Choose an edge realizing $\Delta$. Using
+$f(v^0)-f(v)\le2e$ and $\|(v^0-v)_{-i}\|_2\le4q$,
+we obtain
+\[
+ \Delta\le10e+\frac{2e+.18(2e+2.2\Delta)/.82}{.89},
+ \qquad \Delta\le30e .
+\]
+On each new complete edge, both endpoints are therefore
+within $30e$ of the extremes of its varying coordinate.
+Except for the missing vertices and their neighbors, a
+fraction at most $(d+1)\rho$, every vertex now has its
+matched point within $30e$ in maximum norm.
+
+Use \eqref{eq:cube-volume} with $u=1/(4096d^3)$.
+As $\vol(D)\ge\vol(K)$ by Brunn--Minkowski,
+\begin{align*}
+ d^2\eta
+ &\le 2d^3e+4096d^5\bigl(30e+2(d+1)\rho\bigr)+2/4096\\
+ &<1/1024 .
+\end{align*}
+Here $(1+u)^d-1\le2du$; the term involving $\rho$
+decreases for $d\ge2$ and is less than $.00023$ at $d=2$.
+The terms involving $e$ total less than $.000001$
+by the definition of $e$ and $J\ge16$.
+
+For the second pass use Lemma~\ref{lem:slices} with
+$\kappa=1/(64d^2)$, $T=2j\kappa$, $0\le j\le d+2$.
+Here $2\eta/\kappa<1/8$ and
+$2(d-1)T+(d-1)\kappa\le (d-1)(4d+9)/(64d^2)<1/8$,
+so the slice condition holds even at the last threshold.
+We have $4\eta/\kappa<1/4$. After $d+2$ iterations
+$F(T)=0$ by integrality, since $F(0)\le2^d+1$.
+The simultaneous validity guaranteed at that threshold
+requires $N$ distinct codes, contradicting $N=2^d+1$.
+This proves Theorem~\ref{thm:gap}.
+
+\section{From width bounds to angle bounds}\label{sec:transfer}
+
+Write $P(j,e)$ for the assertion that every finite
+$e$-approximately antipodal set in a real $j$-dimensional
+space has at most $2^j$ points.
+
+\begin{theorem}[Quantitative transfer]\label{thm:transfer}
+Let $d\ge2$ be an integer and $0<e\le 1/2$. Suppose
+$P(j,e)$ holds for $1\le j\le d$. If
+\[
+ M\ge\max\{200\sqrt d,\,8\sqrt{d/e}\},
+ \qquad 0\le\delta\le M^{-d-1},
+\]
+then $N_d(\delta)=2^d$.
+\end{theorem}
+
+\begin{proof}
+Let $S\subset\R^d$ be a finite set satisfying the angle
+condition. We write $w_S(v)$ for the width for the functional
+$\ip{v}{\,\cdot\,}$ and $P_H$ for orthogonal projection onto a
+subspace $H$. If $S$ has diameter $D>0$ and $y-x=su$ is a
+chord with $|u|=1$ and $s>0$, then
+\begin{equation}\label{eq:angle-width}
+ w_S(u)\le s+2\delta D.
+\end{equation}
+At $x$ the angle restriction gives
+$\ip{u}{z-x}\ge-\delta D$ for $z\in S$; at $y$ it gives
+$\ip{u}{z-y}\le\delta D$. When $z=x$ or $y$ both
+inequalities hold directly. Together they give
+\eqref{eq:angle-width}.
+
+Put $c=\sqrt d/M\le.005$, $a=3c$, and $b_h=M^h\delta$.
+We prove by descending induction on $h$ that $|S|\le2^{d-h}$
+if there is an $h$-dimensional subspace $H$ such that all
+chords of $S$ satisfy
+\begin{equation}\label{eq:angle-invariant}
+ |P_Hu|\le as/D+b_h
+\end{equation}
+whenever $D>0$. The root has $H=\{0\}$. We have
+$b_h\le1/M\le c$ throughout. Singletons need no proof, and
+for $h=d$ a chord would imply $1\le a+b_d\le4c$, an
+impossibility.
+
+Now let $h<d$, let $R=H^\perp$ and assume $D>0$.
+By \eqref{eq:angle-invariant}, the diameter of $P_HS$
+is at most $(a+b_h)D$. Subadditivity of width and
+\eqref{eq:angle-width} give
+\begin{align}
+ w_S(P_Ru)
+ &\le w_S(u)+(a+b_h)D|P_Hu|\notag\\
+ &\le(1+2a^2)s+3b_hD .\label{eq:angle-proj}
+\end{align}
+We used $\delta\le b_h$, $a+b_h\le2a$ and $2a\le1$.
+
+Use the symmetric form of John's ellipsoid theorem \cite{John}
+in the span of $K=\conv(P_RS)-\conv(P_RS)$ to obtain a centered
+ellipsoid $E\subset K\subset\sqrt d\,E$. A diameter chord
+of $S$ projects onto $R$ with length at least $D/2$, since
+$|P_Hu|\le4c$. Thus $K$ has positive rank $k$, and the
+longest semiaxis satisfies $\lambda_1\ge D/(2\sqrt d)$.
+List the positive semiaxes in decreasing order
+$\lambda_1,\ldots,\lambda_k$ and set $\lambda_{k+1}=0$.
+Take the first $r$ with $\lambda_{r+1}\le\lambda_r/M$.
+Let $V$ span the first $r$ axes, let $W=R\cap V^\perp$,
+and put $m=\lambda_r$ and $\beta=\diam(P_WS)$. Then
+\begin{equation}\label{eq:angle-axes}
+ \begin{gathered}
+ D/(2\sqrt d\,M^{r-1})\le m\le D,\qquad \beta\le cm,\\
+ b_hD/m\le 2\sqrt d/M^2\le2c^2,\qquad
+ m|P_Vu|\le w_S(P_Ru).
+ \end{gathered}
+\end{equation}
+The lower bound on $m$ uses the absence of an earlier gap;
+the upper bound follows from $E\subset K$ and $\max_{z\in K}|z|\le D$.
+The bound on $\beta$ uses the gap after $r$ and
+$K\subset\sqrt d\,E$ (directions outside the span of $K$
+do not contribute). The bound on $b_hD/m$ uses $h+r\le d$.
+Finally the support values of $E$ and $K$ for the functional
+$\ip{P_Ru}{\,\cdot\,}$ are at least $m|P_Vu|$ and exactly
+$w_S(P_Ru)$, respectively.
+
+If $s<.8m$, then \eqref{eq:angle-proj}
+and \eqref{eq:angle-axes} show that
+$|P_Vu|\le .8(1+2a^2)+6c^2<.81$. Since $|P_Hu|\le4c$,
+orthogonality gives $|P_Wu|>1/2$, so $s\le2\beta$.
+The relation of being at distance less than $.8m$ is
+an equivalence relation: transitivity follows since
+two consecutive such distances sum to at most
+$4\beta<.8m$. The clusters have diameter $D'\le2\beta$.
+Inside a nonsingleton cluster the points stay in the
+original Euclidean space, preserving the angle condition.
+Its chords satisfy
+\begin{align*}
+ |P_{H\oplus V}u|
+ &\le (1+2a^2+a)s/m+(1+3D/m)b_h\\
+ &\le as/D'+b_{h+r}.
+\end{align*}
+Here $D'/m\le2c$, $2c(1+2a^2+a)\le3c$,
+and $1+3D/m\le1+6\sqrt d\,M^{r-1}\le M^r$.
+By induction each cluster has at most $2^{d-h-r}$ points,
+also true for singleton clusters.
+
+Choose one representative per cluster. For a chord between
+representatives $s\ge.8m$, so $|P_Wu|\le\beta/s\le1.25c$.
+The width of the projected representatives in direction
+$P_Vu$ is at most $w_S(P_Vu)$. By \eqref{eq:angle-proj}
+and \eqref{eq:angle-axes},
+\begin{align*}
+ w_S(P_Vu)
+ &\le w_S(P_Ru)+\beta|P_Wu|\\
+ &\le(1+2a^2)s+3b_hD+\beta^2/s
+ \le (1+28c^2)s,\\
+ \ip{P_Vu}{y-x}
+ &=s(1-|P_Hu|^2-|P_Wu|^2)\ge(1-18c^2)s .
+\end{align*}
+In particular the projected pair is distinct and has
+positive width. Its increment-to-width ratio is at least
+$(1-18c^2)/(1+28c^2)\ge1-46c^2\ge1-e$,
+where $M\ge8\sqrt{d/e}$ was used. Thus $P(r,e)$ gives
+at most $2^r$ clusters. Multiplying the two cardinality
+bounds proves the induction. The cube gives equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:angle}]
+Put $A=100d$ and $M=A^{4-2/(d+1)}$, so
+$M^{-d-1}=A^{-4d-2}$.
+
+For $2\le d\le60$, take $e_{\mathrm{vol}}=2^{-d}/(10d)$.
+Lemma~\ref{lem:volume} gives, for $1\le j\le d$,
+\[
+ \bigl(1+1/(1-e_{\mathrm{vol}})\bigr)^j
+ \le (2+2e_{\mathrm{vol}})^j
+ \le 2^j(1+2j e_{\mathrm{vol}})<2^j+1 .
+\]
+The middle inequality uses $j e_{\mathrm{vol}}\le1$,
+and the last uses $2^j 2j e_{\mathrm{vol}}\le1/5$.
+Hence $P(j,e_{\mathrm{vol}})$ holds. It suffices to check
+$M\ge A/\sqrt{e_{\mathrm{vol}}}$, since this is at least
+both terms in the transfer threshold for $d\ge2$ and
+$e_{\mathrm{vol}}\le1/2$. Equivalently,
+$A^{6-4/(d+1)}\ge10d\,2^d$. For $2\le d\le10$,
+the left side is at least $200^4>100\cdot2^{10}$.
+For $11\le d\le60$,
+$A^{4/(d+1)}\le1100^{1/3}<11$, since
+$\log(100d)/(d+1)$ decreases there. The sequence
+$A^6/(110d\,2^d)$ decreases on this integer interval,
+with successive ratio $(1+1/d)^5/2<1$, and is greater
+than $1$ at $d=60$ by $6000^6>6600\cdot2^{60}$.
+This proves the required inequality.
+
+For $d\ge61$, take $e=e_d$ from Theorem~\ref{thm:gap}.
+It gives $P(j,e)$ for all $1\le j\le d$ by monotonicity
+of $e_j$. Now $8\sqrt{d/e}\ge200\sqrt d$, and
+\[
+ \frac{M}{8\sqrt{d/e}}
+ =\frac{100\sqrt d}{8J_d}\,(100d)^{-2/(d+1)}>1.
+\]
+For the strict inequality, $J_d\le8(\log_2 d+2)$;
+both $\sqrt d/(\log_2 d+2)$ and $(100d)^{-2/(d+1)}$
+increase for $d\ge61$, by differentiation.
+At $d=61$ the first ratio is greater than $7.8/8$
+and the second is greater than $.75$, since
+$6100<(4/3)^{31}$. Hence the displayed ratio is
+greater than $100(7.8/8)(.75)/64>1$.
+Theorem~\ref{thm:transfer} now gives the stated bound
+in all dimensions.
+\end{proof}
+
+\section{Few extra coordinates}\label{sec:fixed}
+
+Theorem~\ref{thm:gap} gives the lower bound on $E_d$ in
+Theorem~\ref{thm:fixed}, and $E_d\le E_{d,k}$ by restriction.
+We prove the remaining bounds in turn.
+
+\subsection{An excess construction in codimension one}
+
+Retain those binary strings $x\in\{0,1\}^d$ for which
+$|\bar x-1/2|\le1/\sqrt d$, where $\bar x$ is the mean of
+the bits. The mean of a uniform string has variance $1/(4d)$,
+so Chebyshev's inequality retains at least three quarters
+of the strings. Use the points
+\[
+ (x-\bar x\,\mathbf 1,b),\qquad b\in\{0,1\},
+\]
+in the $d$-dimensional subspace of $\ell_\infty^{d+1}$
+where the first $d$ coordinates sum to zero.
+Different strings give points at distance at least
+$1-2/\sqrt d>0$, by considering a differing bit.
+For the same string and different last bits the distance is $1$.
+The diameter is at most $1+2/\sqrt d$.
+There are at least $3\cdot 2^{d-1}$ points; take any
+$2^d+1$ of them and append zero coordinates if $k>1$.
+Their error is at most $4/(\sqrt d+2)$.
+
+\subsection{The lower bound: constraints and buckets}
+
+Use $n,A,\tau,M,L_*$ as in Theorem~\ref{thm:fixed}.
+Suppose we have $2^d+1$ points in an affine $d$-plane in
+$\ell_\infty^n$ at error at most
+$e=L_*^{-150}/(A\sqrt n)$. Divide by the diameter and
+translate each coordinate so that the points belong to
+$[0,1]^n$ and their distances are at least $1-e$.
+For each point force a bit to $0$ where its coordinate is
+$\le e$, and to $1$ where its coordinate is $\ge1-e$.
+Leave the other bits free. Any two points force opposite
+bits in at least one position, because some coordinate
+difference is at least $1-e$. In particular the resulting
+binary subcubes are disjoint.
+
+In a system of $k$ independent equations defining the plane,
+choose the $k$ pivot columns by maximizing the absolute
+$k$-minor. Writing $y=(x,z)$ with free coordinates $x$
+and pivot coordinates $z$, we have $z=Ux+b$ with
+$|U_{ij}|\le1$ by replacing a pivot column in the minor.
+Suppose an equation $a\cdot y=b'$ in this system has
+$\|a\|_2>A$; here $\|a\|_\infty=1$ as the pivot
+coefficient is $1$. For each point there is a binary
+string $Y$ in its subcube such that
+\[
+ |a\cdot Y-b'|\le H,\qquad H=e\|a\|_1+1/2.
+\]
+First round the forced bits, moving the weighted sum
+by at most $e\|a\|_1$. In the remaining coordinate box
+keep the original weighted sum fixed and take an extreme
+point of this section. At most one coordinate is still
+fractional, since otherwise the corresponding coordinate
+directions admit a nonzero perturbation preserving the
+sum. Rounding the last coordinate to the nearer bit costs
+at most $1/2$ in the sum.
+
+For a uniform binary string $Y$ the probability of falling
+in this interval is at most
+\begin{align*}
+ \PP(|a\cdot Y-b'|\le H)
+ &\le 2H\int_{-1/H}^{1/H}\prod_j|\cos(a_j u/2)|\,du\\
+ &\le \frac{11H}{\|a\|_2}<2^{-k}.
+\end{align*}
+For the first inequality use the function
+$\bigl(\sin(v/(2H))/(v/(2H))\bigr)^2$, with its
+continuous value at zero. It is at least $1/2$ for
+$|v|\le H$ and has the integral representation
+$H\int_{-1/H}^{1/H}(1-H|u|)\exp(iuv)\,du$.
+Independence yields the product bound. Next,
+$|a_j u/2|\le1$, so integrate the Gaussian obtained
+from $\cos t\le\exp(-t^2/2)$. The last inequality uses
+$H/\|a\|_2\le e\sqrt n+1/(2A)$ and $A=128\cdot2^k$.
+There are fewer than $2^d$ allowable strings, a contradiction
+to disjointness. We can therefore assume each row of the
+full equation system in $(x,z)$ has Euclidean norm at most $A$.
+
+Call a free coordinate heavy if it has a coefficient
+of magnitude greater than $\tau$ in at least one equation.
+The number $D$ of heavy coordinates is at most $M$, since
+each row has squared norm at most $A^2$. Denote the heavy
+coordinates now by $x$, the remaining free coordinates by
+$t$, and write $z=Vx+Wt+b$. A bucket is indexed by a
+binary string $T$ in the $d-D$ coordinates of $t$.
+
+A point all of whose tail coordinates $t$ are forced is
+ordinary; send it to its forced tail bucket. Every other
+point is special, and we send it to two distinct tail
+buckets. To choose them, take one unforced tail coordinate
+and set it to $0$ and to $1$ in the two assignments.
+After fixing this coordinate and all forced tail bits,
+keep the contribution of the other unforced tail coordinates
+to $Wt$ fixed and take an extreme point of their box
+section. There are at most $k$ fractional coordinates,
+by the same perturbation argument using at most $k$
+linear equations. Round these to the nearer bits. The
+tail choices in each assignment stay in the point's binary
+subcube. In the bucket indexed by $T$, replace the point
+by $(x,Vx+WT+b)$; this leaves the heavy coordinates
+unchanged. For the two types, indexed by $i=0,1$, the
+change in each pivot coordinate is at most, respectively,
+\[
+ \eta_0=eA\sqrt n,\qquad \eta_1=\eta_0+(k+1)\tau .
+\]
+Indeed the forced bits change the sum in each row by
+at most $e$ times its $\ell_1$ norm, while the selected
+unforced bit and the at most $k$ rounded bits have
+coefficients bounded by $\tau$.
+
+Within one bucket, two distinct points differ by at least
+$1-e$ in some coordinate. That coordinate forces opposite
+bits and must be heavy or pivot, since $T$ is compatible
+with both points at every tail coordinate. At any coordinate
+with opposite forced bits the difference is at least $1-2e$.
+It suffices to show that in every bucket the numbers
+$N_0,N_1$ of ordinary and special points satisfy
+$N_0+N_1/2\le2^D$: sum over the $2^{d-D}$ buckets to
+obtain the bound $2^d$ for the original set. If $D=0$,
+all corrected centers in a bucket would coincide, so no
+two points can force opposite pivot bits, since
+$1-2e-2\eta_1>0$. That bucket has at most one point.
+
+\subsection{Packing in a bucket}
+
+For $D\ge1$, work in the graph space $G=\{(u,Vu)\}$.
+Use intrinsic $D$-dimensional volume and let
+\[
+ \begin{split}
+ B&=G\cap[-1/2,1/2]^{D+k},\\
+ B_i&=\{(u,Vu):\|u\|_\infty\le1/2-e,\ \
+                         \|Vu\|_\infty\le1/2-e-\eta_i\}.
+ \end{split}
+\]
+Translate $B_i$ by the corrected center of a point
+of type $i$. At a heavy coordinate with opposite forced
+bits the center separation is at least $1-2e$; in a
+pivot coordinate it is at least $1-2e-\eta_i-\eta_j$.
+In both cases it is at least the sum of the corresponding
+box half widths. These coordinates are nonconstant on
+the graph if they distinguish two centers, so the relative
+interiors of the translates are disjoint. The translates
+all lie in the same affine graph and in $[-.5,1.5]^{D+k}$.
+The Minkowski average of this graph section and its
+reflection about the center of the ambient box lies in
+the central section parallel to the graph. By
+Brunn--Minkowski, the volume of the section is at most
+$2^D\vol(B)$.
+
+We claim that
+\begin{equation}\label{eq:bucket-ratios}
+ \begin{gathered}
+ N_0\vol(B_0)+N_1\vol(B_1)\le 2^D\vol(B),\\
+ \frac{\vol(B_i)}{\vol(B)}
+ \ge (1-2e)^D\left(1-\frac{2\eta_i}{1-2e}\right)^k .
+ \end{gathered}
+\end{equation}
+For the second inequality first scale $B$ by $1-2e$ and
+then restrict only the pivot box by a further factor
+$s=1-2\eta_i/(1-2e)$. The pushforward of uniform
+volume on $(1-2e)B$ under $(u,Vu)\mapsto Vu$ has
+density proportional to the volumes of its parallel
+fibers. On the image of rank $r\le k$ this density is
+even and nonincreasing along every ray from the origin,
+by Brunn--Minkowski on the fibers (in dimension zero
+for the fibers, use the indicator of the image).
+A change of variables in the restricted pivot box
+therefore retains at least an $s^r$ fraction, hence at
+least $s^k$. For rank zero there is no loss.
+
+Since $D,k\le M$, $e,\eta_0\le L_*^{-150}$ and
+$(k+1)\tau=1/(100k)$, the ratios in
+\eqref{eq:bucket-ratios} satisfy
+\[
+ \vol(B_0)/\vol(B)\ge1-L_*^{-140},
+ \qquad \vol(B_1)/\vol(B)>.95 .
+\]
+For example, the loss from $1$ in the displayed product
+of \eqref{eq:bucket-ratios} is at most
+$2eD+2k\eta_i/(1-2e)$, giving both inequalities.
+If $N_0+N_1/2>2^D$, it follows that
+\begin{equation}\label{eq:bucket-many}
+ N_1<4L_*^{-140}2^D,\qquad
+ N_0>(1-3L_*^{-140})2^D .
+\end{equation}
+In detail, writing $\xi=L_*^{-140}$, the volume sum in units
+of $\vol(B)$ is at least
+$(1-\xi)(N_0+N_1/2)+(.45+\xi/2)N_1$.
+For $D=1$ the case $N_0+N_1/2>2$ is impossible,
+since this half-integer would be at least $2.5$ and both
+volume ratios exceed $.95$.
+
+Assume $D\ge2$ and put $L=100D$. The ordinary corrected
+points have diameter at most $1+2\eta_0$ and pairwise
+distances at least $1-e-2\eta_0$. They are
+$L^{-120}$-approximately antipodal by the norm
+formulation, since $(e+4\eta_0)/(1+2\eta_0)\le L^{-120}$.
+For $D\ge1$, $J_D\le16D$ gives $e_D\ge(100D)^{-120}$.
+Theorem~\ref{thm:gap} thus gives $N_0\le2^D$.
+Furthermore the ordinary points span the affine graph,
+since otherwise the same theorem in their affine span gives
+$N_0\le2^{D-1}$, contradicting \eqref{eq:bucket-many}.
+Writing $m=2^D-N_0$, the putative excess in the bucket
+means that $N_1>2m$.
+
+\subsection{Recovering actual coordinates and counting with a deficit}
+
+By \eqref{eq:bucket-many} and $3L_*^{-140}\le L^{-130}$,
+Lemma~\ref{lem:near-full} applies to the ordinary corrected
+points. Use its affine coordinates $v$ and cube $Q=[-1,1]^D$.
+Thus at most a $2L^{-27}$ fraction of sign vertices is
+unmatched, matched point errors are at most $L^{-24}$
+in maximum norm, and the hull contains $Q/(2D)$.
+
+For each $j$ take a complete edge in direction $j$.
+The associated ordinary points have an environment coordinate
+whose values differ by at least $1-e-2\eta_0$.
+Write this coordinate (or its reflection $g_j\mapsto1-g_j$)
+as $g_j(v)=a\cdot v+b'$, with the difference positive
+from the negative endpoint to the positive endpoint.
+On the ordinary corrected set the environment coordinates
+belong to $[-\eta_0,1+\eta_0]$. Since its hull contains
+$Q/(2D)$, the coordinate width bounds
+$\|a\|_1\le D(1+2\eta_0)\le2D$. The edge gives
+$2a_j\ge1-e-2\eta_0-4DL^{-24}$.
+Fix a favorable sign in coordinate $j$ and in an
+off-axis coordinate of largest $|a_\ell|$. With probability
+at least $1/2$ the sum over the other coordinates is
+nonnegative. Therefore a fraction at least $1/8$ of
+vertices has value of $a\cdot v$ at least
+$a_j+\|a_{-j}\|_\infty$, and the same fraction lies
+at least as far on the opposite side. Each side has a
+match, so the width bound gives
+\[
+ 2(a_j+\|a_{-j}\|_\infty)\le1+2\eta_0+4DL^{-24}.
+\]
+These inequalities give $|2a_j-1|\le6DL^{-24}$ and
+$\|a_{-j}\|_\infty\le6DL^{-24}$. On the chosen edge,
+let $p,q$ be the two actual values of $g_j$. Since
+$p,q\in[-\eta_0,1+\eta_0]$ and $q-p\ge1-e-2\eta_0$,
+one has $|p+q-1|\le e+4\eta_0$. The two edge vertices
+have opposite $j$th signs and identical other signs.
+Using their matching errors and the off-axis bound in
+the expression for $p+q$, we obtain
+$|2b'-1|\le20D^2L^{-24}$. Consequently the normalized
+coordinate
+\[
+ v\longmapsto (2g_j(v)-1)/(1+2\eta_0)
+\]
+differs uniformly from $v_j$ on $Q$ by less than
+$L^{-19}$. The linear part of all these rows together
+is invertible by strict diagonal dominance, so these
+are necessarily distinct environment coordinates.
+
+Use the new coordinates and continue to write $Q$ for
+$[-1,1]^D$. The ordinary centers lie in $Q$ and retain
+their matching with vertex errors at most $2L^{-19}$.
+Write $K$ for their hull and $C_0,C_1$ for the linear
+images of $B_0,B_1$ in these coordinates; $C_i\subset Q$.
+Applying \eqref{eq:cube-volume} with $u=L^{-9}$ and
+missing fraction at most $2L^{-27}$ gives
+\[
+ 1-\frac{\vol(K)}{\vol(Q)}
+ \le 3L^{-10}+(1+L^{-9})^D-1\le L^{-7}.
+\]
+In graph coordinates, the half difference body of the
+ordinary hull has coordinate half widths at most
+$1/2+\eta_0$. Scaling it by
+$(1-2e-2\eta_0)/(1+2\eta_0)$ puts it in $B_0$.
+By Brunn--Minkowski the half difference body in the new
+coordinates has volume at least $\vol(K)$.
+Using also $\vol(B_1)/\vol(B_0)>.95$ gives
+\[
+ \rho=1-\vol(C_0)/\vol(Q)\le L^{-6},\qquad
+ \vol(C_1)/\vol(Q)>.9.
+\]
+For both types, $y+C_i\subset2Q$ for each corrected center
+$y$: the chosen environment coordinates of the original
+translated bodies lie in $[-.5,1.5]$ and their normalized
+values therefore lie in $[-2,2]$. Interiors remain
+disjoint under the invertible change of coordinates.
+
+For uniform $z\in Q$, call a center $y$ of type $i$
+valid when $z+\sigma\in y+C_i$ for some sign vertex
+$\sigma$. The boxes $Q+\sigma$ partition $2Q$ up to
+boundaries. For almost every $z$ each center has at most
+one code, since $C_i\subset Q$, and valid centers have
+distinct codes by the disjoint interiors. The probability
+of validity for a center of type $i$ is exactly
+$\vol(C_i)/\vol(Q)$, by the partition of $2Q$.
+For ordinary centers the code, when valid, is
+$\operatorname{sign}(y-z)$, since both $y$ and $z$
+belong to $Q$ and $z+\sigma-y\in Q$.
+
+To the ordinary centers and $C_0$ apply
+Lemma~\ref{lem:deficit}, with $d$ there equal to $D$,
+$\eta=\rho$, $\kappa=L^{-4}$ and $T=2j\kappa$ for
+$0\le j\le D+2$. Its conditions hold because
+$\rho\le L^{-6}$ and $L=100D$. Thus
+\[
+ F(T+2\kappa)\le Dm+(8D\rho/\kappa)F(T)
+ \le Dm+F(T)/4 .
+\]
+At $T=2(D+2)\kappa$ this implies $F(T)\le2Dm$:
+the geometric sum is at most $4Dm/3$ and the term
+$4^{-(D+2)}F(0)$ is less than $1$, so integrality suffices.
+The event $z+TQ\subset C_0$ has probability at least
+$1-\rho-DT>.99$ by the erosion estimate. There every
+nonexceptional ordinary center is valid. Each exceptional
+ordinary center has conditional failure probability at
+most $\rho/.99$, and each special center has conditional
+validity probability greater than $1-.1/.99>.89$.
+The conditional expected number of valid codes gives
+\[
+ 2^D\ge N_0-2D\rho m/.99+.89N_1 .
+\]
+This contradicts $N_0=2^D-m$ and $N_1>2m$, since
+$2D\rho/.99<.78$. Hence every bucket has
+$N_0+N_1/2\le2^D$, as required.
+
+The bounds in Theorem~\ref{thm:fixed} now follow.
+For fixed $k$, $A$ and $L_*$ are constants; for
+$1\le k=o(\log d)$, $\log(A L_*^{150})=O(k)$ and
+$n=d+k$, which give the stated exponent.
+
+\appendix
+\section{A matching lemma below full cardinality}\label{sec:almost-full}
+
+\begin{lemma}\label{lem:near-full}
+Let $d\ge2$, $L=100d$, and let $X$ be a finite set of full
+affine dimension $d$ with $|X|\ge(1-L^{-130})2^d$. If $X$ is
+$L^{-120}$-approximately antipodal, there are affine coordinates
+in which $X\subset Q=[-1,1]^d$ and a fraction at least
+$1-2L^{-27}$ of the vertices are matched to distinct points of
+$X$ within maximum-norm distance $L^{-24}$. In these coordinates
+$\conv X\supset Q/(2d)$.
+\end{lemma}
+
+\begin{proof}
+Use the parameters
+\[
+ L=100d,\qquad \eps=L^{-120},\qquad \lambda=1-2\eps,
+ \qquad h=L^{-40},\qquad r=h^2,\qquad K=\conv X.
+\]
+Write $N=|X|$. Choose Euclidean coordinates by sending a maximum-volume
+simplex in $K$ to the regular simplex whose inscribed ball
+is the Euclidean unit ball $B_2$ centered at $0$.
+Such a maximum exists by compactness. Replacing any one
+vertex of the maximizing simplex by a point of $K$ shows
+that the corresponding barycentric coordinate of that point
+has absolute value at most one, by the simplex determinant
+formula. Since the vertices of the normalized simplex have
+norm $d$, we have
+\begin{equation}\label{eq:normalization}
+ B_2\subset K\subset R B_2,\qquad R=d(d+1).
+\end{equation}
+The same separation argument as in Lemma~\ref{lem:volume}, now
+with $\lambda<1-\eps$, shows that the closed translates
+$x+\lambda K$ are pairwise disjoint. They are contained in
+$(1+\lambda)K$. Let $G$ denote the part of $(1+\lambda)K$ not
+covered by them. Its volume is
+\begin{equation}\label{eq:gap-volume}
+ \vol(G)=\bigl((1+\lambda)^d-N\lambda^d\bigr)\vol(K).
+\end{equation}
+
+Write $g$ for the gauge of $K$, so $g(v)=\inf\{s>0:v\in sK\}$,
+and write $h_K(f)=\max_K f$. The gauge is $1$-Lipschitz:
+subadditivity and $B_2\subset K$ give both
+$g(v)-g(w)\le |v-w|$ and $g(w)-g(v)\le |v-w|$.
+Because $K$ is a polytope containing $0$ in its interior,
+$g$ is the maximum of finitely many linear functionals
+coming from its facets. For a uniformly distributed $u\in K$,
+exclude the null set where $u=0$ or $g$ is not differentiable.
+Put $p=u/g(u)$ and $n=\nabla g(u)$, identifying the gradient
+with the corresponding functional. Then
+\[
+ n(p)=h_K(n)=1,\qquad 1/R\le |n|\le1.
+\]
+For the coordinate unit vectors $e_j$, put
+\[
+ D_j=g(u+he_j)+g(u-he_j)-2g(u)\ge0.
+\]
+Along a fiber of $K$ parallel to $e_j$, integrating $D_j$
+cancels all but differences of two pairs of length-$h$
+end integrals. The integrands in each pair are compared at
+points $h$ apart, so the integral is at most $2h^2$.
+The orthogonal projection of $K$ onto $e_j^\perp$ has
+$(d-1)$-volume at most $d\vol(K)$: adding $[0,t]e_j$
+increases each nonempty fiber length by $t$, and
+$K+[0,t]e_j\subset(1+t)K$ by \eqref{eq:normalization}.
+Divide the resulting volume increment inequality by $t$
+and let $t\downarrow0$. Integrating over the fibers gives
+$\EE\sum_j D_j\le2d^2h^2$.
+
+Call $u$ \emph{regular} if it is among the differentiability
+points considered above and $\sum_j D_j\le L^6h^2$.
+The probability of nonregularity is at most $L^{-4}$.
+If $h_K(f)=1$ and $f(p)\ge1-L^2r$, then $f\le g$
+on all of $\R^d$ and $0\le g(u)-f(u)\le L^2r$.
+Convexity gives
+$g(u\pm he_j)\ge g(u)\pm h n(e_j)$. The nonnegative errors
+in these two inequalities add up to $D_j$.
+Using $f(u\pm he_j)\le g(u\pm he_j)$ now bounds
+$\pm h(f(e_j)-n(e_j))$ by $D_j+L^2r$. In particular,
+for regular $u$,
+\begin{equation}\label{eq:normal-stability}
+ |f-n|\le\sqrt d\,(L^6h+L^2r/h)\le L^{-32}.
+\end{equation}
+
+\medskip\noindent\textit{Thin layers and near-extreme points.}\enspace
+Choose $x\in X$ and $u\in K$ uniformly and independently.
+Independently of both, choose $t\in[r,2r]$ with density
+proportional to $(1+t)^{d-1}$. Then $y=x+\lambda(1+t)p$,
+conditional on $x$, is uniform on the shell between
+$x+\lambda(1+r)K$ and $x+\lambda(1+2r)K$. To see this,
+for any measurable collection $C$ of radial directions
+on $\partial K$, the volume of
+$\{sp:p\in C,\ 0\le s\le b\}$ is $b^d$ times its
+volume at $b=1$. Subtracting the radial regions up to
+two scales shows that the uniform shell measure has the
+same direction law as $p=u/g(u)$ and the stated radial
+density independently of the direction.
+
+Suppose that $y$ also has the form
+$x'+\lambda(1+t')p'$ with $x'\ne x$, $p'\in K$ and
+$0\le t'\le2r$. Take a functional separating $x$ from
+$x'$ in \eqref{eq:almost}, scale it to $h_K(f)=1$, and put
+$m=-\min_K f$. By \eqref{eq:normalization}, $1/R\le m\le R$.
+The separation reads
+\[
+ (1-\eps)(1+m)\le
+ \lambda\bigl((1+t)f(p)-(1+t')f(p')\bigr).
+\]
+Thus the sum of the nonnegative deficits
+$(1+t)(1-f(p))$ and $(1+t')(m+f(p'))$ is at most
+$(2r+\eps)(1+m)$. Both $1-f(p)$ and $1+f(p')/m$
+are consequently at most $L^2r$, since $\eps\le r$ and
+$3(1+R)\le L^2$.
+
+If both representations are from regular radial points,
+\eqref{eq:normal-stability} applies to $f$ at $p$ and to
+$-f/m$ at $p'$. Hence the corresponding unit normals
+$n/|n|$ and $n'/|n'|$ have sum of length at most
+$4RL^{-32}<1/2$, using
+$\bigl|a/|a|-b/|b|\bigr|\le2|a-b|/|a|$ for nonzero $a,b$.
+Three unit vectors cannot have
+all pairwise sums of length less than $1/2$: the
+pairwise inner products would all be less than $-7/8$,
+contradicting nonnegativity of the squared length of their
+sum. It follows that each $y$ has regular representations
+from at most two distinct centers $x$. If a center allows
+more than one regular representative, it suffices to choose
+one for this argument. The restriction to regular $u$ pushes
+forward to a measure dominated by the uniform shell measure
+for each center. Using the multiplicity bound and
+\eqref{eq:gap-volume}, we obtain
+\begin{align}
+ \PP(u\text{ regular},\,y\in G)
+ &\le \frac{2\bigl((1+\lambda)^d-N\lambda^d\bigr)}
+ {N\lambda^d\bigl((1+2r)^d-(1+r)^d\bigr)}\\
+ &\le \frac{2(4d\eps+L^{-130})}{(1-L^{-130})d r}
+ \le L^{-39}.\label{eq:shell-gap}
+\end{align}
+For the second inequality,
+$((1+\lambda)/(2\lambda))^d-1\le4d\eps$ follows
+from $(1+\lambda)/(2\lambda)=1+\eps/\lambda\le1+2\eps$
+and $\exp(z)\le1+2z$ for $0\le z\le1$; also
+$(1+2r)^d-(1+r)^d\ge dr$.
+
+For regular $u$, there are two possibilities if $y\notin G$.
+If $y$ is outside $(1+\lambda)K$, take a separating $f$
+with $h_K(f)=1$ and $f(y)>1+\lambda$. This gives
+\[
+ 1-f(x)+\lambda(1-f(p))<\lambda t f(p)\le2\lambda r.
+\]
+Both deficits on the left are nonnegative, so
+\eqref{eq:normal-stability} applies and $f(x)\ge1-2r$.
+If $y\in x'+\lambda K$, then $x'\ne x$, since $t>0$
+and $p\in\partial K$. The preceding comparison applies
+with $t'=0$. For its functional, the separation and
+$f(x')\le1$ give $f(x)+m\le\eps(1+m)$, and
+\eqref{eq:normal-stability} again applies. Replacing $f$
+by $n$ changes any difference of two values on $K$ by at
+most $2RL^{-32}$. In either case,
+\begin{equation}\label{eq:poles}
+ \min\{1-n(x),\ n(x)-\min_K n\}\le L^{-30},
+\end{equation}
+since both $2r+2RL^{-32}$ and
+$\eps(1+R)+2RL^{-32}$ are at most $L^{-30}$.
+
+Discard the nonregular $u$ and those regular $u$ for which
+the conditional probability of $y\in G$ is greater than
+$L^{-28}$. By \eqref{eq:shell-gap} and Markov's inequality
+the remaining set $U$ has probability at least $1-2L^{-4}$.
+For each $u\in U$, at most an $L^{-28}$ fraction of $X$ fails
+\eqref{eq:poles}: a point that fails it has $y\in G$ for
+every $t$.
+
+\medskip\noindent\textit{A box with few missing vertices.}\enspace
+For any unit vector $v$, integrate by parts on lines parallel
+to $v$, using $1-g=0$ on the boundary of $K$. The
+one-dimensional integration-by-parts identity on each
+fiber, followed by integration over the fibers, gives
+\[
+ \int_K (u\cdot v)(n\cdot v)\,du
+ =\int_K (1-g(u))\,du=\frac{\vol(K)}{d+1}.
+\]
+The last equality follows from
+$\vol\{u\in K:g(u)\le s\}=s^d\vol(K)$ for $0\le s\le1$.
+Since $|u|\le R$ and $|n|\le1$, we have
+\[
+ \sup_{u\in U}|n\cdot v|\ge \frac{1}{R(d+1)}-2L^{-4}
+ \ge L^{-3}.
+\]
+In particular, the normals from $U$ span the space.
+Choose $d$ such normals $n_1,\ldots,n_d$ with absolute
+determinant at least half the supremum over all such tuples.
+Replacing one row at a time shows that the coefficients of
+each normal from $U$ in this basis have absolute value at
+most two. Applying the previous lower bound in the direction
+of a nonzero vector $v$ proves
+\begin{equation}\label{eq:basis}
+ |v|\le2dL^3\max_i|n_i(v)|.
+\end{equation}
+
+Rescale and translate each coordinate $n_i$ so that its
+range on $K$ becomes $[-1,1]$. Write $X',K'$ for the images
+of $X,K$ and $B=[-1,1]^d$. By \eqref{eq:poles}, all but an
+$L^{-27}$ fraction of the points of $X'$ are within
+maximum-norm distance $L^{-24}$ of a vertex of $B$.
+In fact, at most $dL^{-28}$ of the points fail the near-extreme
+test in any coordinate, and each original coordinate width
+is at least $1$. The matched vertices are distinct: if two
+points match the same vertex, their original coordinate
+differences are at most $(1+R)L^{-24}$ because each original
+width is at most $1+R$. By \eqref{eq:basis} their original
+Euclidean distance is then less than $1$. But in the
+normalization \eqref{eq:normalization}, \eqref{eq:almost}
+gives $|y-x|\ge2(1-\eps)$, since $w_K(f)\ge2|f|$
+for every functional. Since $N\ge(1-L^{-130})2^d$, the matched proportion is
+at least $(1-L^{-27})(1-L^{-130})\ge1-2L^{-27}$.
+
+$K'\supset (2d)^{-1}B$. To see this, take any
+functional of $\ell_1$ norm one. Its largest absolute
+coefficient is at least $1/d$. At a uniform vertex of $B$,
+the sign of that coordinate is favorable with probability
+$1/2$, and independently the other coordinates have
+nonnegative total contribution with probability at least $1/2$.
+Thus at least one quarter of the vertices have value at
+least $1/d$. Some such vertex is matched, so the
+functional attains at least $1/d-L^{-24}\ge1/(2d)$
+on $K'$. The claimed containment follows by separation.
+\end{proof}
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted in deriving arguments, drafting the
+manuscript, and checking proofs. Carptopus is the author and
+is responsible for the mathematical claims, proofs and text.
+This version has not undergone external peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+K.~Bezdek and Z.~L\'angi,
+\emph{On $k$-diametral point configurations in Minkowski spaces},
+Discrete Math. \textbf{345} (2022), no.~2, 112700.
+\href{https://arxiv.org/abs/2005.04542v2}{arXiv:2005.04542v2}.
+
+\bibitem{EF}
+P.~Erd\H{o}s and Z.~F\"uredi,
+\emph{The greatest angle among $n$ points in the $d$-dimensional
+Euclidean space},
+Ann. Discrete Math. \textbf{17} (1983), 275--283.
+\href{https://users.renyi.hu/~p_erdos/1983-30.pdf}{Author's copy}.
+
+\bibitem{Foldvari}
+V.~F\"oldv\'ari,
+\emph{Bounds on convex bodies in pairwise intersecting Minkowski
+arrangement of order $\mu$},
+\href{https://arxiv.org/abs/1806.11069v3}{arXiv:1806.11069v3}, 2020.
+
+\bibitem{FK}
+N.~Frankl and A.~Kupavskii, \emph{Nearly $k$-distance sets},
+Discrete Comput. Geom. \textbf{70} (2023), 455--494.
+\href{https://doi.org/10.1007/s00454-023-00489-x}{Journal version};
+\href{https://arxiv.org/abs/1906.02574v3}{arXiv:1906.02574v3}.
+
+\bibitem{GH}
+B.~Gerencs\'er and V.~Harangi,
+\emph{An improved upper bound for acute sets},
+\href{https://arxiv.org/abs/2612.04183v1}{arXiv:2612.04183v1}, 2026.
+
+\bibitem{Kupavskii}
+A.~Kupavskii,
+\emph{Number of double-normal pairs in space},
+\href{https://arxiv.org/abs/1412.4405v2}{arXiv:1412.4405v2}, 2016.
+
+\bibitem{KZ}
+A.~Kupavskii and D.~Zakharov,
+\emph{The right acute angles problem?},
+\href{https://arxiv.org/abs/1910.00798v3}{arXiv:1910.00798v3}, 2020.
+
+\bibitem{LM}
+T.~Lim and R.~J.~McCann,
+\emph{On the cardinality of sets in $\mathbb{R}^d$ obeying a
+slightly obtuse angle bound},
+SIAM J. Discrete Math. \textbf{36} (2022), 1093--1101.
+\href{https://www.math.toronto.edu/mccann/papers/LimMcCann20c.pdf}{Author's copy}.
+
+\bibitem{NPS}
+M.~Nasz\'odi, J.~Pach and K.~Swanepoel,
+\emph{Arrangements of homothets of a convex body},
+\href{https://arxiv.org/abs/1608.04639v3}{arXiv:1608.04639v3}, 2017.
+
+\bibitem{Petty}
+C.~M.~Petty,
+\emph{Equilateral sets in Minkowski spaces},
+Proc. Amer. Math. Soc. \textbf{29} (1971), 369--374.
+\href{https://doi.org/10.1090/S0002-9939-1971-0275294-8}{DOI}.
+
+
+\bibitem{Frankl}
+N.~Frankl, \emph{Large equilateral sets in subspaces of
+$\ell_\infty^n$ of small codimension},
+Discrete Comput. Geom. \textbf{67} (2022), 882--893.
+\href{https://doi.org/10.1007/s00454-020-00272-2}{Journal version};
+\href{https://arxiv.org/abs/2005.04256v1}{arXiv:2005.04256v1}.
+
+\bibitem{JL}
+A.~Jo\'os and Z.~L\'angi,
+\emph{On the relative distances of seven points in a plane convex body},
+\href{https://www.math.u-szeged.hu/~zlangi/publications/seven.pdf}{Author's manuscript}, 2006.
+
+\bibitem{John}
+F.~John, \emph{Extremum problems with inequalities as subsidiary conditions},
+in \emph{Studies and Essays Presented to R. Courant on his
+60th Birthday}, Interscience, 1948, pp.~187--204.
+
+\bibitem{Kobos}
+T.~Kobos, \emph{Equilateral dimension of some classes of normed spaces},
+\href{https://arxiv.org/abs/1305.6288v2}{arXiv:1305.6288v2}, 2014.
+
+\bibitem{LL}
+Z.~L\'angi and M.~Lassak,
+\emph{Relative distance and packing a body by homothetical copies},
+Geombinatorics \textbf{13} (2003), 29--40.
+\href{https://www.math.u-szeged.hu/~zlangi/publications/reldist.pdf}{Author's copy}.
+
+\bibitem{Schneider}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Cambridge University Press, 2014.
+
+\end{thebibliography}
+\end{document}

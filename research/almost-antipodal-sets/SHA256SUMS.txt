@@ -1,0 +1,2 @@
+38c1d22d5ee8cdc1f5a0229c1793358b724f72d02838980cc5d1c30780d0ed0d  almost-antipodal-sets.pdf
+d845f6bc2c59bf09830570eacac34a73a970026be89f8c0dcc36c31b409baaf4  almost-antipodal-sets.tex
