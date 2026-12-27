@@ -1,0 +1,727 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Prescribed prefixes of flip sequences}
+\author{Carptopus}
+\date{Version 0.1-beta}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a flip colouring the colour degrees are constant and strictly
+increasing, but the colour edge counts in every closed neighbourhood
+are strictly decreasing. Given \(k\ge4\) and a prescribed increasing
+prefix \(a_1,\ldots,a_q\) with \(1\le q<k\), we show that the last
+degree can be arbitrarily large exactly when \((k-3q)a_1\ge2\),
+apart from the three prefixes \((2)\) for \(k=4\), \((1)\) for
+\(k=5\), and \((1,2)\) for \(k=8\). In every feasible case all tail
+degrees can grow simultaneously, with neighbourhood counts constant
+across vertices. The upper bound uses triangle counts; at equality
+the constructions use small coloured Cayley graphs and an integer
+allocation of cross edges. In particular the maximum prefix length
+in BCC30 Problem 30.17 is \(\lfloor(k-1)/3\rfloor\).
+\end{abstract}
+
+\section{The prefix problem}
+
+All graphs are finite, nonempty and simple. An edge colouring by
+colours \(1,\ldots,k\) need not be proper. Write \(N[v]\) for \(v\)
+together with all its neighbours, and \(e_i[v]\) for the number of
+colour-\(i\) edges in the graph induced by \(N[v]\). An increasing
+sequence of positive integers \(a_1<\cdots<a_k\) is a
+\emph{flip sequence} if there is such a colouring in which every
+vertex has colour-\(i\) degree \(a_i\) and
+\[
+ e_1[v]>e_2[v]>\cdots>e_k[v]\qquad\text{at every vertex }v.
+\]
+Thus a colour with higher degree has fewer edges in each closed
+neighbourhood. The reversal is pointwise; no constancy of the
+\(e_i[v]\) is part of the definition.
+
+Caro, Lauri, Mifsud, Yuster and Zarb showed that for \(k\ge4\) one
+can hold \(a_1\) fixed while \(a_k\) grows
+\cite[Theorem 4.3]{Caro}. Their length question fixes only
+\(a_q\) \cite[\S7]{Caro}, whereas the formulation presented by
+Mifsud as Problem 30.17 in Cameron's BCC30 collection
+\cite[\S30.17]{Cameron} fixes the whole prefix \(a_1,\ldots,a_q\).
+For a fixed \(a_q\) there are only finitely many possible prefixes,
+so if \(a_k\) is unbounded, it is unbounded for at least one
+of those prefixes; the converse is immediate. We ask which
+specific prefixes work. Call a prescribed
+\(a_1<\cdots<a_q\) \emph{feasible} for \(k\) if for each \(N\)
+there is a flip sequence beginning with these \(q\) entries and
+ending in \(a_k>N\). The tail \(a_{q+1},\ldots,a_k\) may be
+chosen as a function of \(N\).
+
+\begin{theorem}\label{thm:classification}
+Let \(k\ge4\), \(1\le q<k\), and \(a_1<\cdots<a_q\) be positive
+integers. The prefix is feasible if and only if
+\[
+ (k-3q)a_1\ge2
+\]
+and it is not one of the following:
+\[
+\begin{array}{ccl}
+\hline
+k & q & \text{Excluded prefix}\\
+\hline
+4 & 1 & (2)\\
+5 & 1 & (1)\\
+8 & 2 & (1,2)\\
+\hline
+\end{array}
+\]
+In every feasible case, for each \(N\) there is a realization
+with \(a_{q+1}>N\) and with each \(e_i[v]\) independent of \(v\).
+\end{theorem}
+
+\begin{corollary}\label{cor:length}
+The maximum feasible prefix length for \(k\ge4\) is
+\[
+ q(k)=\left\lfloor\frac{k-1}{3}\right\rfloor .
+\]
+\end{corollary}
+
+\begin{proof}
+The theorem requires \(k>3q\). Conversely, when \(k>3q\), choosing
+\(a_1\) sufficiently large gives a feasible prefix of length \(q\).
+\end{proof}
+
+\begin{corollary}\label{cor:minimum}
+For \(q\ge1\) and \(k>3q\), put \(s=k-3q\). The minimum first entry among feasible
+prefixes of length \(q\) is
+\[
+\begin{cases}
+3 & q=1,\ s=1,\\
+2 & q=1,\ s=2,\\
+2 & q\ge2,\ s=1,\\
+1 & \text{otherwise}.
+\end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+The lower bounds and the first two rows follow directly from the
+threshold and exceptions. For \(q\ge2\) and \(s=1\), any increasing
+prefix starting with \(2\) meets the criterion. When \(s\ge2\),
+any increasing prefix starting with \(1\) meets it except in the
+listed cases; for \(k=8,\ q=2\), the prefix \((1,3)\) works.
+\end{proof}
+
+\paragraph{Relation to earlier results.}
+Mifsud gives an explicit upper bound \(q(k)<k/3\) for multiples
+of \(3\), and \(q(k)<\lceil k/2\rceil\) otherwise, together with
+existence for \(q=1\) or \(q<k/4\)
+\cite[Theorems 4.1 and 4.4]{Mifsud}. The latter explicit range
+is not the limit of the earlier construction. In the proof of
+\cite[Lemma 4.3]{Mifsud}, take the sufficient condition before
+the estimate \(a_i\le D_q\). In that paper's notation it is
+\[
+ (D_q-D_{q+1})(k-q)>1+\mu+2\sum_{i=1}^k D_i ,
+\]
+where the \(D_i\) are the base closed-neighbourhood counts and
+\(\mu\) is the base graph's total degree. Taking the first \(q\)
+factors in the proof of \cite[Theorem 5.2(i)]{Caro} gives
+\(D_i=b+\lfloor b^2/2-5b^{3/2}\rfloor-(i-1)\) for \(i\le q\).
+For fixed \(k,q\), the remaining \(D_i\) are bounded and
+\(\mu=O(b)\). Dividing by \(D_q\) and letting \(b\) grow gives
+limits \(k-q\) and \(2q\) on the two sides, so the earlier
+construction already yields existence of \emph{some} prefix
+for \(k>3q\). Mifsud's lemma also gives a sufficient extension
+condition for a prescribed prefix from a suitable flip-coloured
+base graph.
+
+The case \(q=1\) here is an earlier result or a direct extension
+of earlier arguments: Sheffield and Xi give the minima for
+\(k=4,5,6\) \cite[\S5.2.2, Theorem 10 in the PDF]{SheffieldXi}.
+In their construction, the comparison for a first-colour clique of
+order \(A+1\) is
+\((k-1)\binom{A+1}{2}>(A+1)^2\), that is, \((k-3)A>2\).
+The tail can be ordered by taking a Cartesian product with a tail
+flip graph, for example one from \cite[Theorem 5.2(i)]{Caro}.
+The surrounding triangle-regular framework in their paper asks for
+constant local counts, but the necessary counting relations also
+apply to averaged counts. The argument below includes \(q=1\)
+for completeness. More generally, it develops the triangle counting
+used for two and three colours in
+\cite[Lemma 3.2, Proposition 3.3 and Theorem 4.1]{Caro}
+and in \cite[Proposition 1]{SheffieldXi}.
+
+The distinction for \(q\ge2\) is the classification for each
+prescribed prefix, particularly at equality. In the fixed-base
+construction from \cite[Lemma 4.3]{Mifsud}, the coefficient of
+the growth parameter in the difference of the two counts at
+the prefix--tail boundary is
+\[
+ (k-q)(D_q-D_{q+1})-(1+\mu+2\textstyle\sum_i D_i)
+ \le sD_q-(1+\mu),
+ \qquad s=k-3q.
+\]
+At \(s a_1=2\) this upper bound is negative:
+\(D_q<D_1\le a_1(\mu+1)/2\). Here the last bound counts each
+colour-\(1\) edge in the two endpoint neighbourhoods and in at most
+\(\mu-1\) other neighbourhoods. Our construction does not require the
+base to be a flip graph. It varies the sets joined across clusters
+and assigns colours to individual differences within those sets.
+The product and group-colouring tools themselves have precedents
+\cite[\S2.3 and \S6.1]{Caro}, as do the use of cross-side edges
+and neighbourhood counts \cite[\S5]{SheffieldXi}.
+
+\section{Necessary conditions}\label{sec:necessary}
+
+Put \(r=k-q\) and \(s=r-2q=k-3q\). Call the first \(q\)
+colours prefix colours and the last \(r\) tail colours. Let
+\(D=\sum_{i\le q}a_i\), \(H=\sum_{i>q}a_i\), and let \(E_i\)
+be the average of \(e_i[v]\) over the \(n\) vertices.
+Write \(E_{\mathrm{pre}}\) and \(E_{\mathrm{tail}}\) for the
+sums over the two blocks. Let \(t_i\) count triangles with
+exactly \(i\) prefix edges, divided by \(n\).
+Each edge occurs in the closed neighbourhoods of its endpoints
+and of its common neighbours. Thus
+\begin{align}
+ E_{\mathrm{pre}}&=D+t_1+2t_2+3t_3, \label{eq:triangle-prefix}\\
+ E_{\mathrm{tail}}&=H+3t_0+2t_1+t_2. \label{eq:triangle-tail}
+\end{align}
+Counting unordered pairs of prefix edges incident with the same
+vertex gives \(t_2+3t_3\le\binom D2\). In particular
+\begin{equation}\label{eq:count-lower}
+ E_{\mathrm{tail}}-2E_{\mathrm{pre}}\ge H-2D-3\binom D2.
+\end{equation}
+The triangles with just one prefix edge cancel in this difference.
+If \(r\le2q\), the strict reversal at every vertex gives
+\(E_{\mathrm{tail}}<(r/q)E_{\mathrm{pre}}\le2E_{\mathrm{pre}}\).
+By \eqref{eq:count-lower}, \(H\) is then bounded in terms of the
+fixed \(D\).
+
+Suppose \(s>0\), and set
+\begin{equation}\label{eq:R}
+ R=s(q-1)+q(q-1)+\frac{r(r+1)}2 .
+\end{equation}
+The integer gaps in the pointwise reversal give
+\(E_{\mathrm{pre}}\ge qE_q+q(q-1)/2\) and
+\(E_{\mathrm{tail}}\le rE_q-r(r+1)/2\).
+Each colour-\(1\) edge has at most \(D+H-1\) common neighbours,
+so \(E_q\le E_1-(q-1)\le a_1(D+H+1)/2-(q-1)\). Consequently
+\begin{equation}\label{eq:threshold}
+ H-2D-3\binom D2
+ \le E_{\mathrm{tail}}-2E_{\mathrm{pre}}
+ \le \frac{s a_1}{2}(D+H+1)-R .
+\end{equation}
+For unbounded \(H\) we must have \(s a_1\ge2\). At equality we need
+\begin{equation}\label{eq:critical-necessary}
+ 3D+1+3\binom D2\ge R .
+\end{equation}
+For \(k=5,\ q=1,\ a_1=1\) this would give \(4\ge6\).
+For \(k=8,\ q=2,\ (a_1,a_2)=(1,2)\) it would give \(19\ge25\).
+
+For \(k=4,\ q=1,\ a_1=2\), write the three tail degrees as
+\(h_1<h_2<h_3\), with sum \(H\), and put \(w=H+3-E_1\ge0\).
+At a vertex, a pair of incident edges of different blocks
+is called open if their other endpoints are not adjacent.
+The number of such open pairs, divided by \(n\), is
+\[
+ U=2H-2t_1-2t_2\le2w.
+\]
+Indeed each triangle of type 1 or 2 closes two pairs, and
+\(2w-U=2(1-t_2-3t_3)\ge0\) by \eqref{eq:triangle-prefix}
+and the prefix-pair bound. Each edge in either of the last two
+colours can be continued at either endpoint by either of two
+prefix edges. Excluding open pairs loses at most \(nU\) of these
+continuations. Closed continuations give common neighbours of the
+tail edge, with duplication only in triangles of type 2, at most
+\(nt_2\) duplications. Including the endpoint neighbourhoods gives
+\[
+ E_3+E_4\ge 3(h_2+h_3)-U-t_2\ge2H+2-2w,
+\]
+since \(h_1\le H/3-1\) and \(t_2\le1\). But reversal implies
+\(E_3+E_4\le2E_1-5=2H+1-2w\), a contradiction.
+
+\section{Cross edges and the strict range}\label{sec:cross}
+
+In the constructions a base graph \(F\) is a coloured Cayley graph
+on a finite abelian group \(\Gamma\): for each colour, take a
+disjoint, inverse-closed set of nonzero differences and join
+two vertices in that colour if their difference belongs to the set.
+A Cartesian product of such graphs is a Cayley graph on the product
+group; the edge colours are inherited along the single coordinate
+in which two adjacent vertices differ. Both the colour degrees and
+the closed-neighbourhood counts add under a Cartesian product
+\cite[Lemma 2.1]{Caro}: neighbours along distinct coordinates are
+not adjacent to one another.
+
+Use two sides of clusters, each cluster a copy of \(F\). For any
+list of \(\ell\) operations, use \(\ell\) clusters per side and
+give each operation one of \(\ell\) pairwise edge-disjoint perfect
+matchings between the two sides of clusters. For example, label
+the clusters on each side modulo \(\ell\) and use a distinct
+right-minus-left shift for each operation. For an operation
+choose a nonempty set \(P\subseteq
+\Gamma\). Between each matched pair of clusters add the edges
+whose right-minus-left difference of vertex coordinates lies in
+\(P\), assigning a tail colour to each difference \(p\in P\).
+Each \(p\) contributes one unit of that tail degree per vertex.
+
+All the sets \(P\) used below have no tail edges in \(F[P]\).
+The opposite cluster in an operation contributes
+\(E_i(F[P])\) to the count of prefix colour \(i\), where
+\(E_i(F[P])\) denotes the number of its colour-\(i\) edges.
+Each difference \(p\in P\) contributes to its assigned tail
+count the weight
+\begin{equation}\label{eq:weight}
+ c(p)=1+\deg_{F[P]}(p).
+\end{equation}
+To see this, centre the neighbourhood at a left vertex with
+coordinate \(0\). Its neighbours on the right in that cluster
+have coordinates \(P\). For a right neighbour \(p'\in P\),
+the edge of difference \(p\) has left endpoint \(p'-p\).
+That endpoint belongs to the neighbourhood in the left cluster
+if \(p'=p\) or if \(p'-p\) is a generator of \(F\). This
+gives \eqref{eq:weight}; at a right vertex the same argument
+uses \(-P\), and inversion preserves \(F\) and its colours.
+Because the matchings are pairwise edge-disjoint, the opposite
+clusters for the different operations at a given vertex are
+distinct; there are no edges between those clusters. Thus all
+increments add, the prefix degrees stay as in \(F\), and the
+counts do not depend on the centre.
+
+We will sometimes specify operations by rational \emph{degree
+shares}: to give a type with difference set \(P\) a fraction
+\(\lambda\) of the total new degree \(h\), perform
+\(\lambda h/|P|\) copies. Choosing \(h\) along sufficiently divisible
+integers clears denominators, so every type of positive share has
+an unbounded number of copies.
+
+\subsection{\texorpdfstring{The case \(s a_1>2\)}{When s times the first entry exceeds 2}}
+
+Set \(A=a_1\). Choose rationals
+\(A>\beta_1>\cdots>\beta_q>0\) with
+\begin{equation}\label{eq:strict-gap}
+ r\beta_q/2>1+\sum_{i=1}^q\beta_i.
+\end{equation}
+This is possible near \(\beta_i=A\) for all \(i\), since
+\((r-2q)A>2\). Take \(F=\square_{i=1}^q K_{a_i+1}\),
+with the \(i\)-th complete graph in colour \(i\) on the cyclic
+group of order \(a_i+1\). Its colour counts are
+\(C_i=\binom{a_i+1}{2}\).
+Use as difference sets products with either the entire \(i\)-th
+coordinate or just its zero. For each tail colour separately,
+take the same operations with total degree \(t\), assigning the
+whole of each such operation to that colour. Use product shares
+with probability \(\beta_i/a_i\) of taking the full \(i\)-th
+coordinate. Then the average of the internal colour-\(i\) degree
+in these sets, weighted by the degree shares, is \(\beta_i\).
+By \eqref{eq:weight}, the prefix counts are \(C_i+rt\beta_i/2\)
+and the tail counts are all \(t(1+\sum_i\beta_i)\).
+
+To distinguish the tail colours, take a Cartesian product with
+monochromatic factors \(K_{c_j+1}\) and \(K_{p_j,p_j}\) in
+colour \(q+j\), where \(c_j=3+r-j\) and \(p_j=2(j-1)\);
+omit the bipartite factor when \(p_j=0\). The degree increments
+\(c_j+p_j\) increase by \(1\) at a time, while the count
+increments \(\binom{c_j+1}{2}+p_j\) decrease by
+\(c_j-2>0\) between \(j\) and \(j+1\). For sufficiently large
+\(t\), the tail degrees exceed \(a_q\), the prefix counts strictly
+decrease, and \eqref{eq:strict-gap} makes the last prefix count
+exceed the first tail count. All tail degrees grow with \(t\).
+
+\section{Allocation at the threshold}\label{sec:allocation}
+
+Assume now \(s a_1=2\) with \(q\ge2\).
+Let \(b_i\) be the base prefix counts of \(F\), and \(B_j\)
+the base count in tail colour \(q+j\), with \(B=\sum_j B_j\).
+Write \(L_i\) for the prefix counts after adding the operations.
+With total new degree \(h\) over all operations,
+\eqref{eq:weight} gives the sum of the tail counts as
+\begin{equation}\label{eq:tail-total}
+ B+h+2\sum_{i=1}^q(L_i-b_i).
+\end{equation}
+We will have \(L_i=L_1-i+1\). In each construction the
+first-colour components in \(F\) are \(K_{a_1+1}\)'s, so
+each \(F[P]\) has average first-colour degree at most
+\(a_1=2/s\). Define the nonnegative loss \(d=h-s(L_1-b_1)\).
+An operation whose first-colour degree is \(a_1\) throughout
+its difference set has zero loss.
+
+The proposed tail counts \(L_q-j\) for \(1\le j\le r\)
+have the largest possible sum compatible with strict reversal.
+Subtracting \eqref{eq:tail-total} from this sum gives the margin
+\begin{equation}\label{eq:margin}
+ M=2\sum_{i=1}^q b_i+s b_1-B-d-R.
+\end{equation}
+Here \(R\) is as in \eqref{eq:R}; the identity uses
+\(sL_1-h=s b_1-d\). When \(M\ge0\), we use those proposed
+counts except that we subtract \(M\) from the last one. Their
+sum is then correct, and they strictly decrease. In the families
+below \(M\) is bounded as \(h\) grows, so these targets differ
+by bounded amounts. The remaining issue is distributing the
+individual weights so as to attain the targets and put the tail
+degrees in the opposite order.
+
+\begin{lemma}[Allocation of differences]\label{lem:allocation}
+Consider a family of finite instances indexed by \(T\to\infty\).
+There are \(r\) fixed columns, each with a fixed base count and
+base degree. Every item has a positive integer weight, uniformly
+bounded in \(T\). Each item contributes its weight to a column's
+count and one unit to its degree. Items may be grouped into
+pairwise disjoint bundles of uniformly bounded size, to be assigned
+as units. A bundle contributes the sum of its constituent weights
+to the count and its number of items to the degree.
+
+Suppose the integer target counts have uniformly bounded pairwise
+differences and their sum is the sum of the base counts and the
+weights of all items, each counted once. Fix two weights \(u<v\)
+and put \(g=\gcd(u,v)\). Suppose that after preassigning a uniformly
+bounded number of items, counting the constituent items of any
+preassigned bundle, the following hold:
+\begin{enumerate}
+\item Each target, after subtraction of the base and preassigned
+counts, is divisible by \(g\), and each remaining unbundled item
+or bundle has weight divisible by \(g\).
+\item If \(n_u(T),n_v(T)\) count the remaining unbundled items of
+weights \(u,v\), respectively, then
+\[
+ \min\{n_u(T),n_v(T)\}\to\infty\qquad\text{as } T\to\infty.
+\]
+\end{enumerate}
+For all sufficiently large \(T\), the target counts can be attained
+with strictly increasing column degrees, each tending to infinity
+along the same family.
+\end{lemma}
+
+\begin{proof}
+Distribute the remaining units evenly by type, assigning any
+remainder arbitrarily. Treat the unbundled \(u\)- and \(v\)-items
+as separate types and group other units by their weight and degree
+contributions. The uniformly bounded weights and bundle sizes give
+a fixed finite set of types. Thus after including the bases and
+preassignments the column degrees are within a uniformly bounded
+distance of one another, as are the counts. The count errors
+relative to the individual targets are therefore uniformly bounded:
+they have bounded pairwise differences and sum to zero. Each error
+is a multiple of \(g\) by the divisibility of the remaining weights
+and the corresponding remaining target.
+
+For each of the first \(r-1\) columns, use a B\'ezout combination
+of \(u,v\) to correct its error by transferring a bounded number
+of unbundled items to or from the last column. This corrects the
+last count as well, and the degree differences are still bounded.
+To increase one column's degree without changing its count, give
+it \(v/g\) items of weight \(u\) and take \(u/g\) of weight \(v\),
+with the reverse exchange in another column. The degree changes
+by \((v-u)/g\) and its negative. Use a signed number
+\(C(2j-r-1)\) of such exchanges between column \(j\) and the
+last column for \(j<r\). Their sum together with the intended
+exchange number for the last column is zero. A sufficiently
+large fixed positive integer \(C\) makes the final degrees
+strictly increasing. The even distribution gives each column at
+least \(\lfloor n_u(T)/r\rfloor\) unbundled items of weight \(u\)
+and \(\lfloor n_v(T)/r\rfloor\) of weight \(v\). Both lower bounds
+tend to infinity along the same parameter. The transfers move only
+a uniformly bounded number of items. Hence they are possible for
+all sufficiently large \(T\), and every final degree tends to infinity.
+\end{proof}
+
+\paragraph{Residue adjustments used below.}
+We assign items from \eqref{eq:weight} to the \(r\) tail colours.
+If \(g=1\) there is nothing to adjust. For \(g=2\), when needed,
+pair items of the same odd weight into bundles, other than
+reserved weight-\(1\) items, and give the at most one leftover
+of each odd weight to the last column. With \(r-1\) reserved
+weight-\(1\) items, use at most one in each of the first
+\(r-1\) columns to meet its residue, and put all unused items
+in the last column. Its residue holds by the total-sum equality.
+For \(g=3\), \(2(r-1)\) reserved weight-\(1\) items suffice
+in the same way if there are only boundedly many other items
+not divisible by \(3\), all of which can be sent to the last
+column. Such a weight-\(1\) item comes from a singleton
+difference set. A \emph{one-edge operation} below uses as its
+two differences the endpoints of a single prefix-colour edge
+of \(F\); it adds one to that prefix count only and yields two
+weight-\(2\) items.
+
+\section{Constructions at the threshold}\label{sec:critical}
+
+The only possibilities are \(s=1,\ a_1=2\) and \(s=2,\ a_1=1\).
+In each subcase we specify \(F\) and the operations (all sets held
+at zero in product coordinates not specified), then apply
+Lemma~\ref{lem:allocation} to the counts from \eqref{eq:margin}.
+For a fixed prefix the base graph \(F\) is fixed, so every weight in
+\eqref{eq:weight} is at most \(|V(F)|\), and the only bundles used
+are pairs. The preassignments use boundedly many items.
+The tails have constant colour degrees and counts, and their
+degrees eventually also exceed \(a_q\).
+
+\subsection{\texorpdfstring{First entry \(2\): all \(q\ge2\)}{First entry 2: all q at least 2}}
+
+Here \(r=2q+1\) and \(R=3q(q+1)\).
+Take a six-vertex clique on \(\mathbb Z/2\mathbb Z\times
+\mathbb Z/3\mathbb Z\). Colour the edges inside each triple
+of fixed first coordinate by colour \(1\); colour the edges
+between triples by colour \(2\). Take its Cartesian product
+with a colour-\(2\) clique of degree \(a_2-3\) and, for each
+\(i\ge3\), a colour-\(i\) clique of degree \(a_i\).
+A degree-zero factor is a single vertex. Then
+\[
+ b_1=6,\qquad b_2\ge9,\qquad b_i=\binom{a_i+1}{2}\ (i\ge3),\qquad B=0.
+\]
+On the core use a full six-vertex set with degree share \(2/3\)
+and one triple with share \(1/3\). On each \(i\)-th extra
+coordinate, \(i\ge3\), independently use sets of sizes
+\(1,2,a_i+1\) with strictly positive rational shares for which
+the average of size minus one is \(2\). Such shares exist since
+\(0<2<a_i\); one can give the middle value a small positive
+share and then solve for the endpoint shares. Form difference
+sets as the products of these choices, keeping the extra
+colour-\(2\) coordinate fixed. The internal average degrees
+in colours \(1\) and \(2\) are respectively \(2\) and
+\((2/3)3=2\), and the other averages are \(2\) by choice.
+With total degree \(h_0\) the prefix increments are therefore
+all \(h_0\), and the loss is zero. The pure core sets supply
+items of weights \(3,6\), and, if \(q\ge3\), a triple times a
+two-point set on an extra axis supplies items of weight \(4\).
+These types have positive shares, so the stated inventories grow
+simultaneously with \(h_0\); the bounded adjustments below do not
+affect this.
+
+Add \(p\in\{0,1,2\}\) one-edge operations inside a colour-\(1\)
+triple so that \(5+p\equiv b_2\pmod 3\). Add
+\(z\in\{0,1,2\}\) pure triple operations so that
+\(5+p+3z\equiv b_2\pmod 9\). Now
+\(L_1=h_0+6+p+3z\). Replacing two pure triples by one pure
+six-vertex set increases \(L_2\) by \(9\) without changing
+the other prefix counts or the loss; the reverse replacement
+decreases it by \(9\). Use these replacements to set
+\(L_2=L_1-1\).
+
+For each \(i\ge3\), add up to two one-edge operations of
+colour \(i\) to meet \(L_1-i+1\) modulo \(3\), at a loss of
+two per operation. Replacing two pure triples by a triple
+times two points on axis \(i\) adds \(3\) to \(L_i\) and
+does not change any other prefix count or the loss. Use this
+replacement or its reverse to reach \(L_i=L_1-i+1\).
+All adjustments are bounded independently of \(h_0\), so the
+required operation counts are available. Finally add \(2(r-1)\)
+singleton operations for residue adjustments. The total loss is
+at most \(2+4(q-2)+2(r-1)=8q-6\). Meanwhile
+\[
+ 2\sum_i b_i+b_1-R
+ \ \ge\ 36+\sum_{j=4}^{q+1}j(j+1)-3q(q+1)\ \ge\ 8q-6 .
+\]
+For the second inequality the middle expression is \(18,20,26\)
+at \(q=2,3,4\); increasing \(q\) by one changes it by \(q(q-1)\).
+Hence \(M\ge0\). For \(q\ge3\) use weights \(3,4\) in the
+allocation lemma. For \(q=2\) use \(3,6\) and the modulus-\(3\)
+adjustment; the only other nonsingleton weights are the bounded
+number of weight-\(2\) items from the first-colour edges added above.
+
+\subsection{\texorpdfstring{First entry \(1\): \(q=2\)}{First entry 1: q equals 2}}
+
+Here \(r=6,\ R=25\). Let \(a_2\ge3\).
+On \(\mathbb F_2^3\) colour the eight-vertex clique by differences.
+For a one-dimensional subspace \(U\) give its nonzero vector
+colour \(1\); give a whole nonzero coset of \(U\) and one vector
+of another nonzero coset colour \(2\); give the three remaining
+vectors the last tail colour. Take the product with a colour-\(2\)
+clique of degree \(a_2-3\). Since each core difference has
+four edges in the clique,
+\[
+ b_1=4,\qquad b_2=12+\binom{a_2-2}{2},\qquad B_6=B=12.
+\]
+Use \(x\) operations with difference set \(U\) together with the
+whole colour-\(2\) coset, and \(y\) operations with \(U\) alone.
+They have weights \(4\) and \(2\), respectively; the four-point
+set uses only colours \(1,2\). Add three singleton operations.
+Then \(L_1=4+2x+y\) and \(L_2=b_2+4x\), so take
+\(y=b_2+2x-3\) as \(x\) tends to infinity, so both weight
+inventories grow simultaneously. The two prefix
+counts differ by one. Only the singletons incur a loss,
+so \(d=3\) and \(M=2b_2-24\ge0\) is even. The six
+consecutive proposed tail counts have exactly three odd entries,
+and subtracting the even \(M\) does not change their parity.
+The base tail counts are even; give a singleton to each odd target
+and use Lemma~\ref{lem:allocation} with weights \(2,4\).
+
+\subsection{\texorpdfstring{First entry \(1\): \(q=3\)}{First entry 1: q equals 3}}
+
+Now \(r=8,\ R=46\). Write the prefix as \((1,b,c)\), where
+\(2\le b<c\). Use the following core on \(\mathbb F_2^4\),
+with vectors written as binary integers \(0,\ldots,15\) and
+addition given by bitwise exclusive-or.
+\[
+\begin{array}{clc}
+\hline
+\text{Colour} & \text{Differences} & \text{Base count}\\
+\hline
+1 & 1 & 5\\
+2 & 2,3 & 8\\
+3 & 4,5,8 & 13\\
+k & 6,7,12,13 & 14\\
+\hline
+\end{array}
+\]
+All other differences are absent. To check the base counts, let
+\(S\) be the union of the listed differences and \(0\); a
+difference \(x\) contributes \(|S\cap(S+x)|/2\) edges in the
+closed neighbourhood of \(0\). In the displayed order these
+contributions are \(5;\ 4,4;\ 5,5,3;\ 4,4,3,3\).
+Take the Cartesian product with cliques in colours 2 and 3 of
+degrees \(b-2,c-3\), respectively. Their additional base counts
+are \(f=\binom{b-1}{2}\) and \(g_0=\binom{c-2}{2}\).
+
+First consider the following operation counts for the core
+without the extra factors. The sets are subspaces with no
+internal tail edge. Each induced colour degree is the number
+of the corresponding listed generators in \(P\); thus the
+prefix increment is that degree times \(|P|/2\).
+\[
+\begin{array}{lccc}
+\hline
+ P & \text{Prefix increment} & \text{Weight per difference} & \text{Copies}\\
+\hline
+ \{0,1,2,3,8,9,10,11\} & (4,8,4) & 5 & t\\
+ \{0,1,4,5\}          & (2,0,4) & 4 & t-2\\
+ \{0,1,8,9\}          & (2,0,2) & 3 & 1\\
+ \{0,1\}              & (1,0,0) & 2 & 2t+6\\
+\hline
+\end{array}
+\]
+This gives \(L=(8t+9,8t+8,8t+7)\), zero loss and
+\(M=2(5+8+13)+2\cdot5-14-46=2\).
+To incorporate the extra base counts \(f,g_0\), add
+\(p\in\{0,1\}\) one-edge operations in colour \(3\), choosing
+\(p\) so that \(f-g_0-p\) is even. Let \(m,n_0\) be the changes
+to the copies of the second and third rows. We require
+\(4m+2n_0=f-g_0-p\): choose \(n_0\in\{0,1\}\) with
+\[
+ n_0\equiv(f-g_0-p)/2\pmod 2
+\]
+and take \(m=(f-g_0-p-2n_0)/4\). Increase the last row's
+copy count by \(f-2m-2n_0\) (a signed change).
+Each of the three \(L_i\) has now increased by \(f\):
+the first by \(2m+2n_0+(f-2m-2n_0)\), the second by its
+new base contribution, and the third by \(g_0+p+4m+2n_0\).
+All copy counts are nonnegative for large \(t\). The loss is
+\(2p\), from the one-edge operations only, so the new margin is
+\(2+2f+2g_0-2p\ge0\). The inventories of weights \(4,5\)
+grow simultaneously with \(t\) by the first two rows, which
+have \(t\) and \(t-2+m\) copies. These weights are coprime,
+giving the required tail by
+Lemma~\ref{lem:allocation}. In particular the prefix
+\((1,2,3)\) itself needs no correction to the displayed rows.
+
+\subsection{\texorpdfstring{First entry \(1\): \(q\ge4\)}{First entry 1: q at least 4}}
+
+Take the complete graph on \(\mathbb F_2^4\) and fix a
+one-dimensional subspace \(U\). In \(\mathbb F_2^4/U\) choose
+independent \(x,y\) and two more distinct nonzero elements
+outside \(\langle x,y\rangle\). Give all differences in the
+cosets of \(x,y,x+y\) colours \(2,3,4\), respectively. Give
+the whole coset of one of the two further elements colour \(4\)
+and one difference of the other colour \(3\).
+Give the nonzero element of \(U\) colour \(1\) and the remaining
+five differences colour \(k\). The core degrees in the first
+four colours are \(1,2,3,4\). Supplement colours \(2,3,4\)
+by clique factors of degrees \(a_i-i\) and, for \(i\ge5\),
+take clique factors of degrees \(a_i\). These degrees are
+nonnegative since the prescribed prefix is strictly increasing.
+Every core difference has eight edges in the closed neighbourhood
+of a core vertex. Thus \(b_i\ge8i\) for \(i\le4\),
+\(b_i=\binom{a_i+1}{2}\) for \(i\ge5\), and \(B=40\).
+
+Use the following core sets. A full preimage under
+\(\mathbb F_2^4\to\mathbb F_2^4/U\) is taken in each row.
+\[
+\begin{array}{lcc}
+\hline
+\text{Set in the quotient} & \text{Core size} & \text{Degree share}\\
+\hline
+ \{0\} & 2 & 1/4\\
+ \{0,z\}\ (z=x,y,x+y) & 4 & 1/8\ \text{each}\\
+ \langle x,y\rangle & 8 & 3/8\\
+\hline
+\end{array}
+\]
+There are no internal tail edges: all core differences in the
+sets lie in the full preimage of \(\langle x,y\rangle\).
+The average internal degree in colour \(1\) is \(1\);
+in each of colours \(2,3,4\) it is \(2(1/8+3/8)=1\).
+Independently on each axis \(i\ge5\), take sets of sizes
+\(1,2,a_i+1\) with positive rational shares so that the
+average of size minus one is \(1\). This is possible because
+\(0<1<a_i\). Keep all supplementary axes for colours \(2,3,4\)
+at zero. Use the products of these choices for the difference
+sets. The increments are \(h_0/2\) in each prefix count for
+total degree \(h_0\), with zero loss. Pure core sets of sizes
+two and four have positive shares, so they supply inventories of
+weights \(2,4\) that grow simultaneously with \(h_0\).
+
+For \(i=2,3,4\), add at most three one-edge operations of
+colour \(i\) so that \(L_i\) reaches \(L_1-i+1\) modulo
+\(4\). Replacing two copies of \(U\) by the pure four-point
+set for colour \(i\), or vice versa, then adjusts \(L_i\)
+by steps of \(4\). For \(i\ge5\) use at most one one-edge
+operation to meet the target modulo \(2\); replacing two
+copies of \(U\) by \(U\) times two points of axis \(i\),
+or vice versa, adjusts by steps of \(2\).
+These replacements change no other prefix count, have zero
+loss, and require only boundedly many operations.
+Add \(r-1\) singleton operations for the modulus-\(2\)
+adjustments. The loss is at most \(18+2(q-4)+r-1=4q+11\).
+Since \(r=2q+2\), we have \(R=3q^2+6q+1\) and
+\[
+ 2\sum_i b_i+2b_1-B-R
+ \ \ge\ 136+\sum_{i=5}^q i(i+1)-(3q^2+6q+1)
+ \ \ge\ 4q+11 .
+\]
+The middle expression is \(63,60,63\) at \(q=4,5,6\);
+from \(q\) to \(q+1\) it increases by \(q^2-3q-7\),
+at least \(11\) for \(q\ge6\). Hence \(M\ge0\).
+Apply the modulus-\(2\) adjustment and then
+Lemma~\ref{lem:allocation} with \(2,4\), leaving the
+unbundled inventories of weights \(2,4\) available.
+
+\medskip
+The strict construction of Section~\ref{sec:cross} and the
+threshold constructions exhaust the prefixes not ruled out
+in Section~\ref{sec:necessary}. This completes the proof of
+Theorem~\ref{thm:classification}. The theorem does not prescribe
+the entire degree sequence or address the minimum order of a graph
+realizing one.
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted in deriving arguments, drafting the manuscript
+and checking proofs. Carptopus is the author and is responsible for
+the mathematical claims, the proofs and the text.
+This version has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Cameron}
+P.~J. Cameron (ed.), \emph{Problems from BCC30}, 2024.
+\href{https://arxiv.org/html/2409.07216v1#S17}{arXiv:2409.07216v1, \S30.17}.
+
+\bibitem{Caro}
+Y.~Caro, J.~Lauri, X.~Mifsud, R.~Yuster and C.~Zarb,
+\emph{Flip colouring of graphs}, Graphs Combin.\ \textbf{40} (2024),
+article 106. \href{https://doi.org/10.1007/s00373-024-02838-w}{DOI}.
+Numbering as in \href{https://arxiv.org/pdf/2312.08777v1}{arXiv:2312.08777v1}.
+
+\bibitem{Mifsud}
+X.~Mifsud, \emph{Flip colouring of graphs II}, 2025.
+\href{https://arxiv.org/html/2401.02315v3#S4}{arXiv:2401.02315v3, \S4}.
+
+\bibitem{SheffieldXi}
+N.~S. Sheffield and Z.~Xi,
+\emph{Graphs with the same edge count in each neighborhood}, 2025.
+\href{https://arxiv.org/pdf/2507.14473v1#page=13}
+{arXiv:2507.14473v1, PDF \S5.2.2, Theorem 10}.
+\end{thebibliography}
+
+\end{document}
