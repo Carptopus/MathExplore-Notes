@@ -6,7 +6,9 @@ English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
 Public preprint v0.1.1-beta, 27 December 2026:
-[concept DOI](https://doi.org/10.5281/zenodo.25674149).
+[version DOI](https://doi.org/10.5281/zenodo.25674398) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25674149) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/7e7852b4e8455eb0948e9c915030c4ea80a42e1e/research/flip-graph-prefixes).
 
 [PDF](flip-graph-prefixes.pdf) · [LaTeX source](flip-graph-prefixes.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
