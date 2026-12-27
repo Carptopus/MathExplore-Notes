@@ -5,6 +5,11 @@ Carptopus · v0.1-beta · 27 December 2026
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
+Public preprint v0.1-beta, 27 December 2026:
+[version DOI](https://doi.org/10.5281/zenodo.25680558) ·
+[concept DOI](https://doi.org/10.5281/zenodo.25680557) ·
+[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/60f3f2f5784a8e91d5da06dae9f8378d7ea33853/research/planar-width-three-and-four).
+
 [PDF](planar-width-three-and-four.pdf) · [LaTeX source](planar-width-three-and-four.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
