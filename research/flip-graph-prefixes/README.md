@@ -1,17 +1,26 @@
 # Prescribed prefixes of flip sequences
 
-Carptopus · v0.1-beta · 27 December 2026
+Carptopus · v0.1.1-beta · 27 December 2026
 
 English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
-Public preprint v0.1-beta, 27 December 2026:
-[version DOI](https://doi.org/10.5281/zenodo.25674150) ·
-[concept DOI](https://doi.org/10.5281/zenodo.25674149) ·
-[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/ffe835319bb52d8f22ba951830c390a94265424b/research/flip-graph-prefixes).
+Public preprint v0.1.1-beta, 27 December 2026:
+[concept DOI](https://doi.org/10.5281/zenodo.25674149).
 
 [PDF](flip-graph-prefixes.pdf) · [LaTeX source](flip-graph-prefixes.tex) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt) · [License](LICENSE.md)
+
+## Version history
+
+- **v0.1.1-beta (current).** Erratum release correcting the numerical
+  comparison in the \(k=5\), \(q=1\), \(a_1=1\) example from \(4\ge6\) to
+  \(4\ge10\), together with the manuscript version label. The contradiction
+  remains valid and the theorem, bounds, constructions and conclusions are
+  unchanged.
+- **v0.1-beta (superseded).** Initial public release,
+  [version DOI](https://doi.org/10.5281/zenodo.25674150). Its original
+  manuscript files remain preserved in the Zenodo version history.
 
 ## The prefix problem
 
