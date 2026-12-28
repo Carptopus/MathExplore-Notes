@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 28 December 2026:
+[Version DOI](https://doi.org/10.5281/zenodo.25719641) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25719640) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/cbcb57d4682f648a82243801a0aff5d55bb8a6e6/research/diagonal-joins-pyramids).
+
 [PDF](diagonal-joins-pyramids.pdf) · [LaTeX source](diagonal-joins-pyramids.tex) · [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt)
 
 ## Can two measurements determine every order?
