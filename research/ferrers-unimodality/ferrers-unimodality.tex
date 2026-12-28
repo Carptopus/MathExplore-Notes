@@ -1,0 +1,1766 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\pos}[1]{(#1)_+}
+\DeclareMathOperator{\vol}{vol}
+\title{Eventual unimodality of ordinary and strict partitions in Ferrers shapes}
+\author{Carptopus}
+\date{Version 0.1-beta}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each fixed number $b\ge5$ of rows, the rank sequence of the
+ordinary or strict subpartitions of a Ferrers shape is unimodal if the
+third row is sufficiently long, with no condition on its ratio to
+the first row. We characterize eventual unimodality for a fixed $b$
+and either type by the absence of a two-rank obstruction on the tail
+starting at row three. The cutoff in the two-rank test accounts for
+the upper bound on the second row.
+Only finitely many tail bounds can be obstructed for
+each fixed $b$, but one obstructed tail would produce infinitely many
+nonunimodal shapes. We rule out the obstruction for all three-row
+tails, proving eventual unimodality for all five-row shapes. We also
+give three explicit sufficient conditions for five-row shapes and
+exhibit counterexamples to the two first-row-at-least-half
+corollaries in version~4 of Zbarsky's preprint.
+\end{abstract}
+
+\section{Results and context}
+
+An ordinary shape is an integer partition
+$\lambda_1\ge\cdots\ge\lambda_b>0$; a strict shape has
+$\lambda_1>\cdots>\lambda_b>0$. A subpartition $\mu\subseteq\lambda$
+satisfies $\mu_i\le\lambda_i$ in every row and has the same type as its
+bound: positive parts are weakly decreasing in the ordinary case and
+strictly decreasing in the strict case. We pad by zeros, and include
+the empty partition. The rank of $\mu$ is $|\mu|=\sum_i\mu_i$.
+Write $a_n(\lambda)$ for the rank counts, whose generating polynomial
+is denoted by $G_\lambda$ in the ordinary case and $F_\lambda$ in the
+strict case. Set $e=0$ and $e=1$, respectively, for these two types.
+Unimodality means weak increase followed by weak decrease. With
+$D_n=a_n-a_{n-1}$, it is equivalent to the absence of a negative
+$D_p$ followed by a positive $D_q$ for $p<q$. Zeros are permitted
+between unequal signs.
+
+\begin{theorem}[A long third row]\label{thm:long}
+For each fixed $b\ge5$ there exists an integer $M_b$ such that every
+ordinary or strict shape with exactly $b$ rows and
+$\lambda_3\ge M_b$ has a unimodal rank sequence.
+\end{theorem}
+
+For a tail $\theta=(\lambda_3,\ldots,\lambda_b)$ put $S=|\theta|$
+and $L=\theta_1$. For each subpartition $\nu\subseteq\theta$ write
+$w=|\nu|$ and $a=\nu_1+e\ind{\nu_1>0}$. Define
+\begin{equation}\label{eq:KT}
+ K(j)=\#\{\nu:w+a\le j\},\qquad
+ T(t)=\#\{\nu:w\ge t,\ w\equiv t\pmod2\}.
+\end{equation}
+Call $\theta$ obstructed if some integers
+$1\le j\le S+L$ and $-1\le t\le S-1$ satisfy
+\begin{equation}\label{eq:obstruction}\tag{$*$}
+ T(t)<K(j-1)\le K(j)<T(t+1).
+\end{equation}
+All counts here depend on the chosen type.
+
+\begin{theorem}[The fixed-tail criterion]\label{thm:criterion}
+For a fixed $b\ge5$ and fixed type, the following are equivalent:
+\begin{enumerate}
+\item For all sufficiently large $N$, every $b$-row shape with first
+row $N$ has a unimodal rank sequence.
+\item No legal $(b-2)$-row tail is obstructed.
+\end{enumerate}
+For each fixed $b$ and type only finitely many tails can be
+obstructed. Any single obstructed tail gives counterexamples with
+infinitely many distinct first rows.
+\end{theorem}
+
+\begin{theorem}[Five rows]\label{thm:five}
+There exists $N_5$ such that every ordinary or strict five-row shape
+with first row $N\ge N_5$ has a unimodal rank sequence. More
+explicitly, a shape $(N,X,A,B,C)$ of either type is unimodal if
+$N\ge4(A+B+C)+6$.
+\end{theorem}
+
+\begin{theorem}[Explicit five-row regions]\label{thm:regions}
+Suppose $(N,X,A,B,C)$ is of either type, $N\ge5$ and $C>0$. Put
+$d_+=\max(0,X+A+B+C-N-1+e)$. Each of the following is sufficient for
+unimodality:
+\begin{align}
+ N&\ge3A+B+C+3e-1; \label{eq:region1}\\
+ A&\ge5B+2C+4e+1,\qquad X\ge7B+3C+7e+2; \label{eq:region2}\\
+ B&\ge2(A-B)+7d_++6e. \label{eq:region3}
+\end{align}
+\end{theorem}
+
+Neither $M_b$ nor $N_5$ is evaluated here. The shape-dependent
+condition in Theorem~\ref{thm:five} is not a value of $N_5$.
+We do not settle all five-row shapes at small first row, the
+fixed-row question for $b\ge6$ with bounded third row, or the
+full Conjecture~13 of \cite[Section~7]{Zbarsky}.
+
+\paragraph{Prior work.}
+Stanton proved ordinary three-row unimodality and exhibited
+four-row failures \cite[Theorem~7 and the discussion before
+Theorem~8]{Stanton}; Stanley and Zanello proved strict three-row
+unimodality \cite[Theorem~3.6]{SZ}. Zbarsky's version~4
+\cite[Theorems~10 and 12]{Zbarsky} gives ordinary five-row
+results under restrictions and ordinary fixed-row near-rectangular
+results. The fixed-row large-size theorem here includes the
+corresponding ordinary regimes when their third row tends to
+infinity, and uses the difference expansions already present
+in \cite[Equations~(2)--(5)]{Zbarsky}. There are also special
+staircase results \cite[Theorem~3.1]{Alpoge}; the ordinary
+staircase family in \cite{Jandhyala} has growing row count.
+Wagner's dissertation abstract \cite[Chapter~3]{Wagner}
+reports some infinite families of ordinary five- and six-row
+shapes; we have checked the official abstract, not the chapter's
+full statements, so the precise overlap is undetermined.
+The archived metadata abstract of He \cite{He} claims the
+strict fixed-row near-rectangular case (Zbarsky's Conjecture~15);
+the associated version record was removed and we have not checked
+the full proof. We make no priority claim for that case or a
+universal priority claim for the results here.
+
+\section{First differences and end ranges}\label{sec:first}
+
+Write $N=\lambda_1$ and $X=\lambda_2$. Among rank $n-1$
+subpartitions, increment the first row unless that row is full
+(increment the empty partition to $(1)$). At rank $n\ge2$ the
+partitions not in the image have first row $\mu_2+e$; an empty
+lower part in the strict case would only contribute at rank $1$.
+Thus, with $h_m$ counting lower subpartitions of weight
+$2\mu_2+\mu_3+\cdots+\mu_b=m$ and $k_i$ counting the same lower
+subpartitions by ordinary size $i$, we have
+\begin{equation}\label{eq:first}
+ D_n=h_{n-e}-k_{n-1-N}.
+\end{equation}
+The second term includes the empty lower partition at rank $N+1$.
+This is the endpoint form of the known first-row pairing in
+\cite[Equations~(2)--(3)]{Zbarsky}. There is no loss for $n\le N$.
+If $n>|\lambda|-\lambda_j+\lambda_{j+1}+1$ for some $j\ge2$
+($\lambda_{b+1}=0$), every rank $n$ partition has
+$\mu_j>\lambda_{j+1}+1$. Decreasing its $j$th row is a legal
+injection into rank $n-1$, so $D_n\le0$.
+
+Here is a useful end-range argument for sequences with $N\to\infty$.
+Suppose $\lambda_i/N\to p_i$, with $p_1=1$, $p_k>0$,
+$p_i=0$ for $i>k$, and $2p_2+p_3+\cdots+p_k\le1$.
+The maximal positive-endpoint weight satisfies
+$R=2\lambda_2+\lambda_3+\cdots+\lambda_b\le N+o(N)$.
+Beyond $n=R+e$ the differences are nonpositive. At a within-range
+comparison $N+2\le n\le R+e$ the new $h$ index is $m=n-e>N$.
+A subpartition of weight $m$ has
+$\mu_k\ge\lambda_k+m-R>\lambda_{k+1}+1$ for all sufficiently
+large $N$. Decrease this row to get $h_m\le h_{m-1}$
+(we use this for $k\ge3$). In the same range $k_i$ is nondecreasing:
+the ranks involved are $o(N)$ and $\lambda_2$ is of order $N$,
+so increment the leading row of the lower partition. Consequently
+the middle differences cannot return from negative to positive.
+This argument also covers an empty or single-index middle range.
+
+\paragraph{The first-row-at-least-half condition.}
+Corollaries~3 and~4 of \cite[p.~4, version~4]{Zbarsky}
+assert unimodality under $2\lambda_1\ge|\lambda|$.
+This does not make the positive term in \eqref{eq:first} vanish
+after rank $N$: its weight counts the second row twice. For
+example, both of the following shapes satisfy equality:
+\[
+\begin{array}{c|c|c|c}
+\text{type}&\lambda&\text{ranks}&\text{counts}\\ \hline
+\text{ordinary}&(38,30,4,4)&44,45,46&256,255,256\\
+\text{strict}&(99,76,12,11)&120,121,122&3307,3306,3307
+\end{array}
+\]
+These entries can be checked by summing
+$\ind{u+e\ind{u>0}\le n-u-y-z\le N}$ over all legal lower
+partitions $(u,y,z)$; this counts precisely the first-row choices
+at the displayed ranks. The ordinary example belongs to the
+family before Stanton's Theorem~8 \cite[p.~7]{Stanton}. We
+claim neither priority for counterexamples nor any conclusion
+about versions other than the one cited. Both examples have four
+rows and so do not refute Conjecture~13.
+
+\section{Proportional rows: the continuous profile}\label{sec:continuous}
+
+Consider ordinary $k$-row bounds $\nu_i/N\to p_i>0$ and put
+\[
+ P=\{0\le x_k\le\cdots\le x_1,\ x_i\le p_i\},\qquad
+ H(t)=\frac{1}{\sqrt{k}}\vol_{k-1}
+          \{x\in P:\textstyle\sum_i x_i=t\}.
+\]
+For an integer sequence $a$, $\nabla a_n=a_n-a_{n-1}$.
+Here and below $s_+=\max(s,0)$. Successive geometric sums in
+$x_1,\ldots,x_k$ give a signed sum of terms
+$q^\sigma/\prod_j(1-q^{w_j})$: start at weight $1$; choosing the
+lower endpoint passes the current weight to the next row, whose
+new weight is $w_j+1$; choosing the upper endpoint gives the
+factor $-q^{w_j(\nu_j+1)}$ and resets the next weight to $1$.
+The final lower endpoint is $x_{k+1}=0$. The weights are
+concatenations of blocks $1,2,\ldots,\ell$. For strict bounds,
+split by actual positive length $c$, subtract $(c,\ldots,1)$
+in that summand, and shift the rank by $c(c+1)/2$. The empty sum
+of parts contributes one partition at rank zero.
+
+Multiplication by $(1-q)^r$ takes $r$ differences. The leading
+pole at~1 in a full-length term contributes, with its sign,
+\[
+ \frac{(n-\sigma)_+^{k-1-r}}{(k-1-r)!\,\prod_j w_j}
+       +O(N^{k-2-r}),
+\]
+where ranks divided by $N$ stay in a bounded set. Indeed a pole
+of order $a$ gives a shifted coefficient $\binom{n-\sigma+a-1}{a-1}$
+at nonnegative residual indices, and the lower poles at~1 have
+order at most $k-r-1$. A primitive $d$th root, $d>1$, has pole
+order at most $\lfloor k/d\rfloor$. For $k\ge5$ and $0\le r\le2$,
+$\lfloor k/2\rfloor-1\le k-4$; all such contributions and all
+shorter-length terms are within the error. Polynomial parts from
+small denominators contribute only bounded shifted coefficients.
+The leading sum with $r=0$, after division by $N^{k-1}$, is $H$:
+on every interval of rank ratios its integral agrees with the
+ordinary lattice Riemann sum for the volume of the corresponding
+slab, and both densities are continuous. The formulas for $r=1,2$
+differentiate this finite truncated-power sum. Thus for both types,
+uniformly on bounded rank ratios,
+\begin{equation}\label{eq:asymptotic}
+ \nabla^r a_n=N^{k-1-r}\{H^{(r)}(n/N)+o(1)\}
+ \qquad (k\ge5,\ 0\le r\le2).
+\end{equation}
+Here $H^{(0)}=H$, and for $k=4$ the formulas for $r=0,1$
+also hold. These estimates are uniform over any family of bounds
+converging to the same $p$ and any rank shifts of size $o(N)$;
+in the power sums the normalized shifts converge uniformly and
+the number of terms and weights depend only on $k$.
+
+If the remaining rows of a $b$-row shape have size $o(N)$,
+fix a subpartition $\tau$ of that short tail with first row $s$,
+and let $\ell$ be the number of possible tails. For the ordinary
+shape subtract $s$ from the first $k$ rows. In the strict shape,
+when $\tau$ is nonempty, subtract $s$ and then $(k,\ldots,1)$
+from them; when $\tau$ is empty, use the strict polynomial on
+the first $k$ rows, including all lengths. The bounds change by
+$o(N)$ and the rank shifts are $o(N)$. Thus \eqref{eq:asymptotic}
+holds for the overall differences after dividing by $\ell$.
+
+\subsection{Strict peak curvature}
+
+Write $S=\sum_i p_i$, normalize $p_1=1$, and assume $k\ge4$.
+$H>0$ on $(0,S)$, and $H^{1/(k-1)}$ is concave by
+Brunn--Minkowski. We claim $H'(t)=0$ at $1<t<S$ implies
+$H''(t)<0$.
+Suppose also $H''(t)=0$. The sections at $t-h$ and $t+h$ both
+have volume equal to the central volume up to $o(h^2)$, and
+their Minkowski mean lies in the central section. Translate their
+affine planes isometrically to a common plane. The quantitative
+Brunn--Minkowski inequality
+\cite[Theorem~1]{FMP} bounds the square of the asymmetry of two
+convex sets of comparable volume by their Brunn--Minkowski
+deficit. Apply it to the relative interiors of these full
+$(k-1)$-dimensional sections: their volume ratio tends to $1$
+and the deficit is $o(h^2)$. Returning to the original planes,
+one section after dilation by $\rho=1+o(h^2)$ and translation
+by $u$ has symmetric difference $o(h)$ with the other. The
+planes give $\sum_i u_i=2h+o(h^2)$.
+
+If an original facet $v\cdot x=c$ meets the section plane in its
+relative interior, the corresponding facets of the two nearby
+sections each contain a relative disk of radius bounded below.
+Both sections also contain interior balls of radius bounded
+below. The convex hull of the disk and the ball contains a strip
+of volume at least a fixed positive multiple of its thickness
+for small thickness (use the cross-sections of the cone from
+the disk to the ball center). Thus a distance between their
+parallel supporting planes would cut out such a strip from
+one of the two sets. The symmetric difference estimate forces
+$(\rho-1)c+v\cdot u=o(h)$.
+
+In particular, $x_1=1$ is such a facet, the possible sums on
+it having range $[1,S]$. Hence $u_1=o(h)$. Put
+$d_i=p_i-p_{i+1}$ and $\Delta=S-t$. If $d_i<\Delta$, the
+facet $x_i=x_{i+1}$ has sum range $[0,S-d_i]$, so
+$u_i-u_{i+1}=o(h)$. If $d_i\ge\Delta$, the facet
+$x_{i+1}=p_{i+1}$ has range $[(i+1)p_{i+1},S]$, and
+\[
+ S-(i+1)p_{i+1}\ \ge\ i d_i+\sum_{j>i+1}p_j\ >\ \Delta.
+\]
+For $i=1$ the strict inequality uses a further positive row;
+for $i>1$ it follows from $\Delta>0$. The facet in this case
+is genuine since $p_i>p_{i+1}$. In each case $t$ lies strictly
+between the extremal sums on the indicated facet, hence the
+plane meets its relative interior. Induction gives
+$\sum_i u_i=o(h)$, a contradiction. Concavity then gives the
+claimed strict sign at a stationary point.
+
+\subsection{Localization of a negative--positive pair}
+
+Put $T_0=2p_2+p_3+\cdots+p_k$. If $T_0\le1$, the argument
+in Section~\ref{sec:first} applies. If $T_0>1$, use the ordinary
+shape with bounds $\lfloor Np_i\rfloor$ and only $k$ rows.
+At rank $N$, $D_N=h_N$; the weighted slice of the lower
+polytope at normalized weight $1$ lies strictly between its
+extrema $0,T_0$ and meets its interior. Eliminating the last
+row (weight one), a small box of the other $k-2$ coordinates
+gives $h_N\gg N^{k-2}$. The first-difference formula therefore
+gives $H'(1)>0$. Concavity, the zero value at $S$, and strict
+peak curvature imply a unique peak $t_0>1$, with $H'>0$
+before it and $H'<0$ after it in $(1,S)$.
+
+If a sequence of counterexamples has a negative difference
+followed by a positive one, the discrete ends in
+Section~\ref{sec:first} confine their limiting rank ratios to
+$[1,S-p_k]$. The first-difference asymptotics force both
+ratios to tend to $t_0$, and the same holds for every
+intervening rank. For $k\ge5$ the second differences are
+strictly negative throughout this range for large $N$, by
+\eqref{eq:asymptotic}, a contradiction.
+
+\section{The four-row parity term}\label{sec:four}
+
+\begin{lemma}[Parities of ideals]\label{lem:parity}
+For a nonempty finite poset, if $E,O$ count the even and odd
+ideals, then $-1/3<(E-O)/(E+O)\le1/3$. For a nonempty Ferrers
+bound, equality on the right is possible precisely for ordinary
+$(2),(1,1),(2,2)$ and strict $(2)$.
+\end{lemma}
+\begin{proof}
+For a chain the ideals have one of each size between zero and
+the chain length; the only equality is the two-element chain.
+Otherwise choose an element $v$ with an incomparable element.
+Ideals not containing $v$ are ideals of the complement of
+$\uparrow v$. Ideals containing $v$ are obtained by adjoining
+$\downarrow v$ to ideals of its complement. Both residual
+posets are nonempty. Induction bounds their two contributions
+and shows equality requires both residual biases to be $1/3$
+and $|\downarrow v|$ to be even; in particular equality cannot
+be negative. A Ferrers diagram, ordinary or shifted (row $i$
+starting in column $i$ in the shifted case), ordered by both
+coordinates, has its subpartitions as its ideals. In an
+ordinary nonchain use $v=(1,2)$ and then $v=(2,1)$. The two
+complements of the respective up-sets are chains, the first
+column and first row. Both must have two elements. Of the
+resulting two nonchains $(2,1),(2,2)$, the former has five
+ideals and the latter six with alternating sum two. In a
+shifted nonchain, $(1,3)$ and $(2,2)$ are incomparable and
+$|\downarrow(1,3)|=3$, ruling out equality.
+\end{proof}
+The general poset bound also follows from the prism
+Hamilton-cycle result of Pruesse and Ruskey \cite{PR}, in the
+form using the vertical edge at the empty ideal
+\cite[Theorem~4.4 and its proof]{CR}. Indeed, the number $M$
+of horizontal cycle edges satisfies $2E\le M\le4O$ and
+$2O\le M\le4E-2$, since every horizontal edge joins opposite
+parities and the two copies of the empty ideal each use just one
+horizontal edge. We include the induction for the equality
+classification and to use the same ideal decomposition below.
+
+Now suppose exactly four row ratios have positive limits,
+$p=(1,x,y,z)$ with $1\ge x\ge y\ge z>0$. There is a short
+tail starting at row five. Put
+$\beta=\ell^{-1}\sum_\tau(-1)^{|\tau|}$ for its parity bias.
+The four-row second difference has the expansion
+\begin{equation}\label{eq:four-exp}
+ \frac{\nabla^2 a_n}{\ell N}
+ =H''(n/N)+(-1)^n\beta J(n/N)+o(1),
+\end{equation}
+where
+\begin{align}
+ J(t)={}&\tfrac18\{t_+-(t-4z)_+\}\nonumber\\
+        &-\tfrac14\{(t-2x)_+-(t-2x-2z)_+\}.
+ \label{eq:J}
+\end{align}
+To see this, use the geometric expansion from
+Section~\ref{sec:continuous}. The only nontrivial root giving
+order $N$ in a second difference is $-1$, with pole order
+two. Its weight blocks must be $(4)$ or $(2,2)$. For the
+translated four-row upper bounds $\nu_1,\ldots,\nu_4$, the
+corresponding terms, before the outer rank shift, are
+\[
+ \frac{(1-q)^2(1-q^{4(\nu_4+1)})}
+ {(1-q)(1-q^2)(1-q^3)(1-q^4)}
+ -
+ \frac{(1-q)^2 q^{2(\nu_2+1)}(1-q^{2(\nu_4+1)})}
+ {(1-q)^2(1-q^2)^2}.
+\]
+Expand the two endpoint differences before taking
+coefficients. At $-1$ the double-pole coefficients before
+these monomial shifts are $1/8,-1/4$, respectively; all
+four displayed monomial shifts are even. For a tail $\tau$
+with first row $s$, the outer shift is $|\tau|+4s+10e$ in
+the full-length term, including the strict empty-tail case.
+Thus its parity is $|\tau|$. The pole at $1$ gives $NH''$,
+and the remaining nontrivial poles, lower poles and terms
+of length at most three give $O(1)$ apart from the $o(N)$
+error in replacing the normalized bounds and shifts by their
+limits. This proves \eqref{eq:four-exp} uniformly, also at
+the endpoints of the truncated powers.
+
+If $\lambda_5\to\infty$, then $\beta=o(1)$. To see this,
+set $Q=\lambda_5$ and first fix a lower tail $\sigma$ from
+row six onward. Its possible fifth rows are a consecutive
+integer interval, so its alternating sum in absolute value
+is at most one. At least a fixed fraction of distinct
+$\sigma$ have first row $\le Q/2+b$: for ordinary $\sigma$
+halve the positive entries with ceilings; for strict
+$\sigma$, subtract the staircase of its length, halve
+with floors, and restore the staircase. Each map decreases
+entries, keeps lengths, and has at most $2^b$ preimages.
+Each of the resulting $\sigma$ has $\gg Q$ possible fifth
+rows as $Q\to\infty$. This proves $|\beta|=O_b(1/Q)$.
+
+\subsection{A sharp curvature comparison}
+
+\begin{lemma}\label{lem:sharp}
+Suppose $T_0=2x+y+z>1$ and $t$ is the peak of the four-row
+profile. Then $J(t)\ge0$ and $-H''(t)\ge J(t)/3$. Equality in
+the latter holds only when
+\[
+ x=1,\qquad y\ge2/3,\qquad z\ge1/2,\qquad t=2.
+\]
+\end{lemma}
+\begin{proof}
+In $D=\{0\le c\le b\le y,\ c\le z\}$ let $L,M,R$
+denote the sublevel areas for the linear forms $b+c,2b+c,3b+c$
+respectively. A subscript $\infty$ removes $b\le y$.
+For a rank ratio $t\ge1$ put
+$u=t-1$, $v=(t-2x)_+$, $w=(u-x)_+$. Given the last two
+coordinates $(b,c)$, the second row runs from $b$ to $x$
+and the first runs from the second row to $1$. Integrating
+the sublevel condition on the sum and differentiating twice
+in $t$ yields the endpoint formula
+\begin{equation}\label{eq:fourprofile}
+ H'(t)=\tfrac12\{R(t)-L(v)\}-M(u)+L(w).
+\end{equation}
+Indeed the density is the integral in $(b,c)$ of the
+difference of two clipped interval lengths in $x_2$:
+one with $2x_2+b+c\le t$, the other with $x_2+b+c\le u$,
+both restricted to $b\le x_2\le x$. Differentiating
+these lengths introduces factors $1/2$ and $1$.
+
+First evaluate \eqref{eq:fourprofile} at
+$t_*=\min(2,1+3x/2,1+2y)$. Here $w\le v/2$,
+$w\le u/3$, and $u\le2y$. If $v<y$, convexity of $L$
+on $[0,y]$ gives $L(v)\ge2L(w)$; its integrand there is
+$(v-2c)_+$. The branch $u=3x/2$ would give $v\ge x$.
+For $u=2y$, we have $2M(2y)\ge|D|$: the difference is
+the integral on $[0,z]$ of $2(y-3c/2)_+-(y-c)$, whose
+sign first is nonnegative and then nonpositive. Its integral
+at $z=y$ is $y^2/6$. For $t=2$, use $2M(1)\ge
+R_\infty(2)$: the respective integrands
+$(1-3c)_+$ and $(2-4c)_+/3$ have a difference first
+nonnegative then nonpositive, with total integral zero for
+$z\ge1/2$; the first integrand is not capped by $b\le y$
+when $u=1\le2y$. Each gives $H'(t_*)\le0$.
+
+If $v\ge y$, put $Y=2u/3$. We have $y\le Y$: this is
+immediate in the $u=3x/2,2y$ branches, and when $t=2$
+we have $x\ge2/3$ and $y\le v\le2/3$. The difference
+$\{R(t)-L(v)\}/2$ is at most half the area in $D$ with
+$b+c\ge y$. Its width at $c$ is $\min(c,y-c)_+$, so we
+may replace $y$ by $Y$. The resulting bound is $z^2/4$
+for $z\le Y/2$ and $Y^2/8$ otherwise. Since $u\le2y$,
+$M(u)=M_\infty(u)$, and $w\le Y/2$ implies
+\begin{align*}
+ M(u)-L(w)&\ge M_\infty(3Y/2)-L_\infty(Y/2)\\
+ &=\begin{cases}
+ Yz/4+z^2/4,&z\le Y/4,\\
+ 3Yz/4-3z^2/4-Y^2/16,&Y/4\le z\le Y/2,\\
+ Y^2/8,&z\ge Y/2.
+ \end{cases}
+\end{align*}
+These expressions, obtained by integrating the two widths
+$(3Y/4-3c/2)_+$ and $(Y/2-2c)_+$, are at least the
+required bound. Thus the peak satisfies $t\le t_*$.
+
+Now take $t$ to be that peak. If $v\ge2z$, then $t\ge4z$,
+$J=0$ and the strict curvature already proved suffices.
+Otherwise put
+$r=\min(t,4z)$, $a=\min((t-3y)_+,z)$, $m=\min(u,3z)$,
+$d=(v-y)_+$. Equation \eqref{eq:J} gives $J=(r-2v)/8>0$:
+if $v>0$, $v<2z\le2x$ implies $t>2v$.
+The derivatives of the four area terms in
+\eqref{eq:fourprofile} are
+\[
+ R'=(r/4-a)/3,\quad L'(v)=v/2-d,\quad
+ M'=m/6,\quad L'(w)=w/2.
+\]
+These follow by integrating in $c$, using $u\le2y$,
+$v<2z$ and $w\le v/2<z$. A positive-part input that
+equals zero has derivative contribution zero. The desired
+bound is equivalent to
+\begin{equation}\label{eq:curvineq}
+ 2m\ge r-2a-4v+6w+6d.
+\end{equation}
+If $d>0$, then $t-3y\ge v-y=d$ and $d<z$, so $a\ge d$.
+The right side is at most $4z-4y+6w\le6w\le2m$.
+Equality requires $z=y$, $a=d<z$ and $u=3w$ (as $w<z$);
+$a=d$ then gives $x=y$, whence $x=y=z=2w$.
+But $v>x$ implies
+$\{R(t)-L(v)\}/2<x^2/8=M(u)-L(w)$, since at $v=x$
+the region $b+c>x$ has area $x^2/4$ and $L$ strictly
+increases up to $2x$. This contradicts stationarity.
+If $d=0$ and $w>0$, the right side is at most $r-v\le
+2x<2u$, and at most $4z<6z$. Thus this case is strict.
+
+With $w=d=0$, it suffices to consider $u<3z$ and
+$r-2a>4v$ (otherwise strictness follows from $u>0$).
+By stationarity and the same area integrals,
+\[
+ 4u^2=Q-6v^2,\qquad
+ Q=2rt-r^2-4\{2a(t-3y)-a^2\}.
+\]
+When $t\le3y+z$, one has $r\ge4a$, so
+$Q\ge r^2-4a^2\ge(r-2a)^2$.
+When $t>3y+z$, the area $R$ is all of $D$, and
+$Q=24zy-12z^2>(r-2a)^2$ (then $r=4z$, $a=z$).
+Finally $(r-2a)^2-6v^2\ge(r-2a-4v)^2$ since
+$r-2a>4v$. Equality throughout forces $v=a=0$,
+$r=t$, and $2u=t$. These give the stated parameters; they
+also satisfy \eqref{eq:fourprofile} with equality.
+\end{proof}
+
+\subsection{The critical integer phase}
+
+\begin{proposition}\label{prop:four}
+Fix $b\ge5$ and $\eta>0$. For both types, every $b$-row
+shape with sufficiently large $N$ and $\lambda_4\ge\eta N$
+is unimodal.
+\end{proposition}
+\begin{proof}
+Otherwise pass to a counterexample sequence with $N\to\infty$,
+fixed type and converging row ratios. Section~\ref{sec:continuous}
+excludes at least five positive limits. Thus there are exactly
+four. The end-range argument excludes $T_0\le1$. A negative
+difference followed by a positive one must be localized at
+the peak $t$ as in Section~\ref{sec:continuous}. If
+$\lambda_5\to\infty$ on a subsequence, the bias tends to
+zero and \eqref{eq:four-exp} precludes this pair.
+Otherwise pass to a fixed nonempty short bound. By
+Lemma~\ref{lem:parity} and Lemma~\ref{lem:sharp}, only
+the joint equality case can permit a nonnegative second
+difference near the peak. There are four possible tails,
+$\beta=1/3$, and $x=1$, $y\ge2/3$, $z\ge1/2$, $t=2$.
+Near that peak the second difference at odd $n$ is
+strictly negative of order $N$, and at even $n$ it is
+$o(N)$. Each parity subsequence of $D_n$ is therefore
+strictly decreasing there (sum two consecutive second
+differences). Any return from negative to positive requires
+an adjacent $D_{n-1}<0<D_n$ at an even $n$: if a negative
+and a subsequent positive have opposite parities, the
+first term of the positive parity after the negative one
+is also positive. Equal parities are impossible, and an
+upward step at odd $n$ is impossible.
+
+Write $\lambda=(N,N-d,B,C,\ldots)$ and $n=2N+h$, where
+$h,d=o(N)$ and $d\ge0$. Let $P_{ijk}(m)$ count solutions of
+$ia+jb+kc=m$ in nonnegative integers, and give it value zero
+for negative $m$. For each short tail $\tau$ put
+\[
+ b_\tau=4s+|\tau|+10e,\quad
+ (U,V,Y,Z)=(N,N-d,B,C)-s(1,1,1,1)-e(4,3,2,1).
+\]
+At rank $n$ use $m=n-b_\tau$, and similarly at $n-1$.
+In the four-row geometric expansion, after taking one
+difference, exactly the following terms can contribute:
+\begin{align}
+ &P_{234}(m)-P_{123}(m-U-1)-P_{122}(m-2V-2)\nonumber\\
+ &\quad-P_{123}(m-3Y-3)-P_{234}(m-4Z-4)
+        +P_{112}(m-U-V-2).
+ \label{eq:local}
+\end{align}
+These are respectively the all-lower term, the four
+single upper choices, and the double choice in rows one
+and two. Every other choice has normalized shift strictly
+greater than two: for consecutive initial upper choices
+the next upper shift is at least its row bound; for
+nonconsecutive choices it is multiplied by the length
+of the fresh weight block. In particular the only pair
+with both block lengths one is $(1,2)$; pairs starting
+or ending later have shift at least
+$\min(1+2y,1+3z,2+y,3y+z,2x+2z)>2$ at these parameters.
+In the strict empty-tail case, add lengths at most three.
+Length three has first difference
+$n/6-(n-N)/2+o(N)=-N/6+o(N)$: its all-lower and first-row
+upper terms give these leading terms, while the other
+possible shifts reach $2N$ or more. Its second difference
+is $O(1)$, as are the first differences of shorter lengths.
+
+For the next calculation set
+$Q=(n-4C)_+$, $S'=(n-3B)_+$, $R=(h+2d)_+$ and
+$W=(h+d)_+$. The coefficient formulas at $j\ge0$ are
+\begin{align*}
+ P_{234}(j)&=j^2/48+3j/16+(-1)^j j/16+O(1),\\
+ P_{123}(j)&=j^2/12+j/2+O(1),\\
+ P_{122}(j)&=\binom{\lfloor j/2\rfloor+2}{2},
+ &\nabla P_{112}(j)&=\lfloor j/2\rfloor+1 .
+\end{align*}
+The first two follow from the poles at $1$ and $-1$
+(all other poles are simple); the last two count sums
+of a pair of free variables after the coefficient of
+weight two is fixed, or after differencing.
+At even $n$, the slope of $\nabla P_{234}(j)$ is
+$1/24+(-1)^j/8$, averaged over these tails to $1/12$.
+For $\nabla P_{122}(j)$ it is $1/2$ at even $j$ and
+zero at odd $j$, averaging to $1/3$ at the shifted
+indices. Applying these and the other two slopes to
+\eqref{eq:local} (negative indices contribute zero) gives
+\begin{equation}\label{eq:criticalD}
+ (D_n-D_{n-1})/\ell
+   =-h/12-Q/12-S'/6-R/3+W/2+O(1).
+\end{equation}
+The $O(1)$ absorbs bounded tail shifts; parity in the
+$P_{234}$ and $P_{122}$ terms is exactly the tail
+parity. Since $W\le R/2+h_+/2$, a positive second
+difference gives $Q+S'+R+W=O(1+|h|)$.
+If $|h|\to\infty$, the four truncations contribute only
+$O(1+h^2)$ to either neighboring first difference.
+The two untruncated terms in \eqref{eq:local} give
+$D_j/\ell=-Nh/12+O(N+h^2)$ for $j=n-1,n$.
+As $h=o(N)$, their signs then agree, a contradiction.
+Pass to a fixed even $h$ on a subsequence.
+
+All four truncated terms are now bounded. Expanding the
+two large terms and adding the strict empty-tail correction
+gives
+\[
+ \frac{D_n}{\ell N}
+ =\frac{1+\ell^{-1}\sum_\tau (b_\tau-2s-8e)
+                  -2e/\ell-h}{12}+o(1).
+\]
+By \eqref{eq:criticalD}, $D_{n-1}/(\ell N)$ has the same
+limit; the adjacent change of sign requires this limit
+to be zero. The required $h$ for ordinary $(2),(1,1),(2,2)$
+and strict $(2)$, respectively, is $4,10/3,17/3,16/3$.
+For example $b_\tau-2s-8e=2s+|\tau|+2e$, so these follow
+by summing over the ideals of the indicated small tails.
+Only ordinary $(2)$ with $h=4$ survives.
+
+Drop the two nonpositive terms from rows three and four
+in \eqref{eq:local}. As $d$ increases by one, the
+$P_{122}$ argument $j=2-3s+2d$ increases by two and its
+loss is $(\lfloor j/2\rfloor+2)_+$. The $P_{112}$
+argument $j-d$ increases by one and its gain is
+$(\lfloor(j-d+1)/2\rfloor+1)_+$, no larger than the loss.
+It suffices to bound the result for $d=0$, where $s=0,1,2$:
+\begin{align*}
+ D_n\le \sum_{s=0}^2\{&
+ P_{234}(2N+4-5s)-P_{123}(N+3-4s)\\
+ &-P_{122}(2-3s)+P_{112}(2-3s)\}.
+\end{align*}
+In the $P_{234}$ terms split the weight-three variable
+by parity; the three values become $P_{123}(N+2)$,
+$P_{123}(N-2)$ and $P_{123}(N-3)$. The short terms sum
+to $1$, and $\nabla P_{123}=P_{23}$, where $P_{23}$
+counts solutions with weights $2,3$. The right side is
+\[
+ 1-P_{23}(N+3)-P_{23}(N-1)+P_{23}(N-3)+P_{23}(N-4)
+ =-\ind{N\text{ odd}}.
+\]
+Here $P_{23}(m)-P_{23}(m-3)=\ind{2\mid m}$ for $m\ge0$,
+so the first six-step difference is one. This contradicts
+$D_n>0$ and proves the proposition.
+\end{proof}
+
+\section{Three rows of proportional length}\label{sec:three}
+
+\begin{lemma}[Three-position coverage]\label{lem:coverage}
+Let $c:\mathbb Z\to\{0,1\}$ hit every three consecutive
+integers. For every nonempty finite poset and integer $h$,
+\[
+ \sum_{I\text{ ideal}}c(h+|I|)
+ \ \ge\ \left|\sum_{I\text{ ideal}}(-1)^{|I|}\right|.
+\]
+\end{lemma}
+\begin{proof}
+For a nonempty chain the rank set is an interval, with
+alternating sum zero or one in absolute value; in the latter
+case the interval has at least three positions. In a nonchain
+use the two nonempty residual posets in the proof of
+Lemma~\ref{lem:parity}, shifting $h$ in the second summand by
+$|\downarrow v|$. Induction and the triangle inequality give
+the conclusion.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+For fixed $b\ge5$ and $\eta>0$, both types are unimodal for
+all sufficiently large $N$ with $\lambda_3\ge\eta N$.
+\end{proposition}
+\begin{proof}
+In a counterexample sequence we can suppose the type is fixed,
+$N\to\infty$, $X/N\to x$, $Y/N\to y$, where
+$Y=\lambda_3$ and $1\ge x\ge y>0$. By
+Proposition~\ref{prop:four}, $\lambda_4=o(N)$. The end-range
+argument in Section~\ref{sec:first} handles $2x+y\le1$.
+We may assume $2x+y>1$, so $x>1/3$ and $x>(1-y)/2$.
+By the same section's end bounds (take $j=3$), the ratios
+of the ranks in any negative--positive pair and between
+them have limits in $[1,1+x]$ after passing to a subsequence.
+
+For a fixed tail $\tau$ starting at row four put
+$s=\mu_4$, $r=|\tau|$, and $a=s+e\ind{s>0}$. In
+\eqref{eq:first}, write the second and third rows as $u,v$.
+In the positive term eliminate $v=n-e-r-2u$; in the
+loss term eliminate $u=j-v$ with $j=n-1-N-r$. The two
+integer intervals (in $u$ and $v$, respectively) are
+\begin{align}
+ \left[\max\!\left(\left\lceil\frac{n-r}{3}\right\rceil,
+             \left\lceil\frac{n-e-r-Y}{2}\right\rceil\right),
+       \min\!\left(X,\left\lfloor\frac{n-e-r-a}{2}\right\rfloor\right)
+ \right], \label{eq:threeplus}\\
+ \left[\max(a,j-X),\min\!\left(Y,\left\lfloor\frac{j-e}{2}\right\rfloor\right)
+ \right].\label{eq:threeminus}
+\end{align}
+For ranks with ratio in $[1,1+x]$ the positive term
+has $u>0$ for large $N$. The loss interval may omit only
+the strict all-zero choice at $j=0$, when the tail is
+empty. Interval counts are truncated at zero.
+Since $a,r=o(N)$ uniformly over the $\ell$ possible tails,
+at $n/N\to t$ we obtain
+\[
+ \frac{D_n}{\ell N}\ \longrightarrow\
+ f(t)=\big(\min(x,t/2)-\max(t/3,(t-y)/2)\big)_+
+       -\min(y,(t-1)/2)
+ \qquad (1\le t\le1+x).
+\]
+In this range the limit of $(j-X)/N$ is nonpositive.
+The two inequalities on $x$ give $f(1)>0$. The positive
+part in $f$ increases at rate at most $1/6$, whereas
+the loss grows at rate $1/2$ up to $1+y$. The positive
+part is at most $y/2$, whence $f(1+y)\le0$ and
+$f<0$ thereafter. If $x=y$, equality at $1+y$ would
+require both $1+x\le2x$ and $1+x\ge3x$, impossible
+for $0<x\le1$. Thus the unique zero $t_0$ satisfies
+$1<t_0\le1+y$ and $t_0<1+x$. Any negative--positive pair
+and the intervening ranks must tend to $t_0$ after
+normalization, by the signs of $f$.
+
+At such ranks both intervals have linear positive length,
+and $0<t_0-1<\min(x,2y)$. Hence the loss interval has
+lower endpoint $a$ and upper endpoint $\lfloor(j-e)/2\rfloor$
+at both $n$ and $n-1$. Truncating the positive upper
+endpoint at $X$ only decreases its increment. Define
+\begin{align*}
+ A_\tau&=\ind{n-e-r-a\ \mathrm{even}},&
+ B_\tau&=\ind{n-1-N-r-e\ \mathrm{even}},\\
+ d&=n-r-3(Y+e),&
+ C_\tau&=
+ \begin{cases}
+ \ind{d\equiv1\pmod3},&d\le0,\\
+ \ind{d\ \mathrm{odd}},&d>0.
+ \end{cases}
+\end{align*}
+Here $C_\tau$ is the increment of the positive lower
+endpoint: that endpoint is
+$Y+e+\max(\lceil d/3\rceil,\lceil d/2\rceil)$.
+Its indicator hits at least once in every three consecutive
+values of $r$, including across the switch at zero.
+Consequently
+\begin{equation}\label{eq:threeinc}
+ D_n-D_{n-1}\le\sum_\tau(A_\tau-B_\tau-C_\tau).
+\end{equation}
+
+For each fixed $s$, $A_\tau-B_\tau$ is either zero
+or a signed alternating function of $r$. If $s\ge1$
+in the ordinary case or $s\ge2$ in the strict case,
+the part of $\tau$ from row five onward consists of all
+subpartitions of a nonempty legal bound: cap row five at
+$\min(\lambda_5,s-e)$, then successive rows at each
+original bound and at the previous cap minus $e$ until
+the bound reaches zero. Ranks are $r-s$, so
+Lemma~\ref{lem:coverage} bounds the sum of
+$A_\tau-B_\tau$ by the sum of $C_\tau$ for this group.
+For strict $s=0,1$ only two tails occur; their $a$ values
+are $0,2$ and their $r$ values $0,1$, so their
+$A_\tau-B_\tau$ values sum to zero. For ordinary $s=0$
+there is nothing to prove unless $A_\tau-B_\tau=1$.
+That requires both $n$ and $N$ even, in which case the
+entire $s=1$ group has $A_\tau=B_\tau$. Together the
+$s=0,1$ groups contain ranks $r=0,1,2$, supplying at
+least one unit of $C_\tau$. Thus \eqref{eq:threeinc} is
+nonpositive. An increase between the localized negative
+and positive differences would have an intermediate upward
+step, contradicting this inequality.
+\end{proof}
+
+\section{The tail obstruction and its bounded range}\label{sec:tail}
+
+\subsection{Exact reduction}
+
+Keep the notation of \eqref{eq:KT}; put $g_w=\#\{\nu:|\nu|=w\}$
+(zero outside the rank range), $C_j=K(j)-K(j-1)$ and
+$U(t)=T(t+1)-T(t)$. We have
+\begin{equation}\label{eq:U}
+ T(t+2)\le T(t),\qquad U(t+2)-U(t)=g_t-g_{t+1}.
+\end{equation}
+In particular \eqref{eq:obstruction} requires
+$C_j\le U(t)-2$. At $t=-1,0$, the two tails $T(t),T(t+1)$
+are the full even and odd classes, in one order or the other.
+Write their cardinalities as $E,O$ and put $\delta=|E-O|$.
+
+\begin{lemma}\label{lem:exacttail}
+For a shape with $N\ge4S+6$, nonunimodality implies that
+its tail is obstructed. Conversely a fixed obstruction
+can be realized by shapes of the same type with arbitrarily
+large $N$.
+\end{lemma}
+\begin{proof}
+By Section~\ref{sec:first} with $j=2$, only the differences
+at $n=N+1+i$, $0\le i\le S+L$, matter. Set
+$q=N+1-e-2X$. The positive endpoint has second row
+$u=(n-e-w)/2$, and $u\ge a$ is automatic since
+$w+2a\le S+2L+2e<N+1-e$. The upper bound $u\le X$
+requires $w\ge q+i$ with the same parity.
+If $q+i\le S$, then
+$2X\ge N+1-e+i-S\ge2i$, so the loss term $u=i-w$
+is already at most $X$. It is legal precisely when $u\ge a$,
+including the strict empty lower partition. Thus
+\begin{equation}\label{eq:cutformula}
+ D_{N+1+i}=T(q+i)-K(i)\qquad(q+i\le S).
+\end{equation}
+If $q+i>S$ there is no positive endpoint, at this and all
+later ranks. Before that cutoff, \eqref{eq:U} and monotonicity
+of $K$ give nonincrease on each parity subsequence. If a
+negative difference is followed by a positive one, the two
+must have opposite parities, and the first term of the
+positive parity following the negative one must already be
+positive. This makes the negative and positive indices
+adjacent; with indices $i=j-1,j$, they give
+\eqref{eq:obstruction}, taking $t=q+j-1$. If $t<-1$ the
+same pair of full parity classes is obtained by replacing
+$t$ by $-1$ or $0$ of the same parity.
+
+Conversely fix a witness $(j,t)$ and choose arbitrarily
+large $N$ with $N-e+j-t$ even. Set $X=(N-e+j-t)/2$.
+For all sufficiently large such $N$ the two leading
+rows are legal and $q+j-1=t$, so \eqref{eq:cutformula}
+gives adjacent negative and positive differences.
+\end{proof}
+
+For the equivalence in Theorem~\ref{thm:criterion},
+one direction follows by realizing an obstruction. If
+there are counterexamples with $N\to\infty$, then
+Proposition~\ref{prop:three} gives $L=o(N)$, hence
+$S\le(b-2)L=o(N)$. Lemma~\ref{lem:exacttail} then gives
+an obstructed tail. This proves the equivalence independently
+of the boundedness assertion.
+
+\subsection{No obstructions with unbounded third row}
+
+Suppose there is an obstructed sequence with $L\to\infty$,
+fixed length $b-2$ and type. Write $M=\theta_2$, $H=\theta_3$,
+and pass to a subsequence with $M/L\to m\in[0,1]$. For a
+fixed subpartition $\tau$ after the first row of $\nu$, let
+$s=\tau_1$, $r=|\tau|$, $p=s+e\ind{s>0}$, and denote the
+number of these $\tau$ by $\ell$. The first row $v$ of
+$\nu$ runs from $p$ to $L$. Its ordinary size is $v+r$,
+and the weight used in $K$ is $2v+r+e$, except for the
+empty partition where it is zero. Alternation over these
+intervals gives
+\begin{equation}\label{eq:UV}
+ E-O=\tfrac12\left(\sum_\tau(-1)^{r+p}
+                   +(-1)^L\sum_\tau(-1)^r\right).
+\end{equation}
+In particular $\delta\le\ell$. For arbitrary $t$, the
+contribution of one interval to $U(t)$ is
+\begin{equation}\label{eq:fiberalternation}
+ \begin{cases}
+ \ind{p\equiv L\pmod2}(-1)^{p+r-t-1},&t<p+r,\\
+ -\ind{L+r\equiv t\pmod2},&p+r\le t\le L+r,\\
+ 0,&t>L+r.
+ \end{cases}
+\end{equation}
+Thus $|U(t)|\le\ell$, and $T(t)$ differs from half the
+number of tails satisfying $v+r\ge t$ by at most $\ell/2$.
+We treat $t=-1,0$ as the full parity cases and pass to a
+subsequence with either those cases or $t>0$ throughout.
+
+\paragraph{Case $m=0$.}
+All $p,r=o(L)$ uniformly, so the empirical distribution of
+the weight divided by $L$ tends to uniform measure on
+$[0,2]$ by counting intervals of $v$. Also
+$E+O\sim L\ell$. In the full parity cases,
+\eqref{eq:obstruction} implies $K(j)/(E+O)\to1/2$.
+For $t>0$, $U(t)>0$ forces $t<\max_\tau(p+r)=o(L)$
+by \eqref{eq:fiberalternation}, so the suffix proportion
+tends to one and again $K(j)/(E+O)\to1/2$. Consequently
+$j/L\to1$. For such $j$, solving $2v=j-r-e$ makes every
+interval eligible subject just to parity. Thus $C_j$ is
+one parity class of $\tau$ and is at least $\ell/3$ by
+Lemma~\ref{lem:parity}.
+
+In \eqref{eq:UV} only groups with $p\equiv L\pmod2$
+contribute. For ordinary $s\ge1$ and strict $s\ge2$,
+the remaining tail, with its next row capped at $s-e$,
+is a nonempty Ferrers bound. Its alternating sum is at
+most a third of the number of ideals. The ordinary group
+$s=0$ can add at most $2/3$ beyond this bound; the strict
+groups $s=0,1$ have even $p=0,2$ and opposite signs, so
+cancel when eligible. Hence $\delta\le(\ell+2)/3$.
+For positive $t=o(L)$ use \eqref{eq:U}: $g_i\le g_{i+1}$
+for $0\le i<L$ by incrementing the first row of $\nu$.
+It follows along each parity starting at $-1$ or $0$
+(also $g_{-1}=0\le g_0$) that $U(t)\le\delta$.
+The same bound is immediate in the full parity cases.
+This contradicts $C_j\le U(t)-2$.
+
+\paragraph{Preliminaries when $m>0$.}
+Take limits $\theta_i/L$ for all $i$, and for $t>0$ a
+limit $\alpha$ of $t/L$. Necessarily
+$\alpha<\lim S/L$. Otherwise, for the last row $i$
+whose ratio has a positive limit, every $\nu$ of size
+at least $t$ satisfies
+$\nu_i-\nu_{i+1}\ge\theta_i-(S-t)-\theta_{i+1}\gg L$.
+Decrease row $i$ to obtain $g_w\ge g_{w+1}$ for all
+$w\ge t$. Then pairing neighboring ranks in the suffix
+gives $U(t)\le0$, impossible.
+
+\paragraph{Case $m>0$ and $H$ unbounded.}
+After another subsequence take the first $d\ge3$ bounds
+to diverge and the rest to be fixed, with $h$ legal
+subpartitions after row $d$ (put $h=1$ if there are
+no such rows). Take limits
+$\rho_i=\lim\theta_{i+1}/\theta_i$ for $i<d$.
+Scale each of the first $d$ coordinates separately by
+its own bound. The limiting full-dimensional domain is
+\[
+ P=\{0\le u_i\le1:\ u_i\ge\rho_i u_{i+1},\ 1\le i<d\}.
+\]
+All boundaries are null sets; fixing the final short
+partition and imposing strictness changes only points
+approaching the boundary. Lattice Riemann sums therefore
+give $E+O\asymp h\prod_{i=1}^d\theta_i$ and
+$\ell\asymp h\prod_{i=2}^d\theta_i$; for the second
+estimate use the projected constraints on rows $2,\ldots,d$.
+For the second sum in \eqref{eq:UV}, alternate in the
+second row holding the others fixed, giving $O(\ell/M)$.
+For the first, alternate in the third row with all other
+rows fixed, giving $O(\ell/H)$. The permitted coordinates
+always form consecutive intervals (including zero when
+legal). Thus $\delta=o(\ell)$. In the positive-$t$ case,
+ignore the nonpositive branch of \eqref{eq:fiberalternation}.
+In its first branch the condition $t<p+r$ restricts the
+third row to an interval suffix. With the second row
+fixed the sign alternates as that third row varies.
+Hence the first branch in total is $O(\ell/H)$, so
+$U(t)\le o(\ell)$.
+
+Let $\gamma_i=\lim\theta_i/L$ and take uniform volume
+measure on $P$. In the full parity cases the limiting
+proportion $K(j)/(E+O)$ is $1/2$. In the positive-$t$
+case it is
+\[
+ \tfrac12\Pr\left\{\sum_{i=1}^d\gamma_i u_i\ge\alpha\right\}
+       \in(0,1/2],
+\]
+by \eqref{eq:fiberalternation}, $\ell/(E+O)\to0$,
+and the strict bound on $\alpha$. The limiting weight
+is $2u_1+\sum_{i=2}^d\gamma_i u_i$. Its distribution is
+continuous and strictly increasing between its extremal
+values: each internal level cuts the interior of $P$.
+By Riemann sums, $j/L$ tends to the corresponding interior
+quantile. Choose an interior point of that level and a
+small box around its last $d-1$ coordinates. Once these
+coordinates are fixed on their respective grids, solve
+$2v=j-r-e$: the box ensures strict slack in all row
+inequalities and upper bounds, uniformly over the fixed
+final short partitions. The only remaining condition is
+parity, which holds for a positive fraction of the choices
+since row two varies in a consecutive interval of length
+of order $M$. Thus $C_j\gg\ell$, contradicting
+$C_j\le U(t)-2$.
+
+\paragraph{Case $m>0$ and $H$ bounded.}
+Pass to fixed bounds from row three of $\theta$ onward.
+Their subpartitions have count $h$ and bias $\beta$ with
+$|\beta|\le1/3$. For each such subpartition $\sigma$,
+$s$ runs from a bounded minimum to $M$, so
+$\ell=hM+O(h)$, $\sum(-1)^r=O(h)$ and
+$\sum(-1)^{r+p}=(-1)^e\beta hM+O(h)$.
+Hence $\delta/\ell\le1/6+o(1)$.
+The scaled first two coordinates $(u,z)=(v/L,s/L)$
+have uniform limiting volume on
+$0\le z\le m,\ z\le u\le1$ of area $V=m-m^2/2$.
+The weight is $2u+z$. Its sublevel area at $m$ is
+$m^2/12$, below $V/2$. At $2$ the area is
+$m-3m^2/4$ if $m\le2/3$, and $1/3$ otherwise,
+both above $V/2$ (integrate in $z$). In the full
+parity cases, $j/L$ tends to the median, hence is
+asymptotically strictly between $m$ and $2$.
+
+For $t>0$, the first branch of \eqref{eq:fiberalternation}
+requires $\alpha\le2m$ if $U(t)>0$. At each fixed
+$\sigma$, the first-branch interval for $s/L$ tends to
+$[\alpha/2,m]$, restricted to one parity by
+$p\equiv L\pmod2$; the sign is $(-1)^{|\sigma|+e-t-1}$
+except possibly at $s=0$. The second-branch interval
+tends to $[(\alpha-1)_+,\alpha/2]$, with every second
+index of sign $-1$. Summing these lengths with
+$|\beta|\le1/3$ gives
+\[
+ \limsup\frac{2m\,U(t)}{\ell}\le
+    (m-\alpha/2)/3-\{\alpha/2-(\alpha-1)_+\}.
+\]
+If $\alpha>1$, this is $(m+\alpha)/3-1<0$, since
+$\alpha<1+m$ and $m\le1$. Otherwise nonnegativity
+requires $\alpha\le m/2$, and the bound also gives
+$\limsup U(t)/\ell\le1/6$. The area removed by
+$u+z<\alpha$ is then $\alpha^2/4$. Consequently
+$K(j)/(hL^2)\to(V-\alpha^2/4)/2$, which lies strictly
+above $m^2/12$ and at or below $V/2$ (use $0<m\le1$,
+$\alpha\le m/2$). Thus $j/L$ again tends to a
+quantile $w_0$ strictly between $m$ and $2$.
+
+In either parity case, eliminating $v$ at rank weight
+$j$ leaves $s/L$ in the limiting interval
+\[
+ [0,\min(m,w_0/3)],
+\]
+with one parity. Here $w_0<2$
+makes the first-row upper bound immaterial.
+This gives $C_j/\ell\to\min(m,w_0/3)/(2m)>1/6$,
+again a contradiction.
+
+We have ruled out every sequence of obstructed tails
+with $L\to\infty$. Since the number of rows is fixed,
+only finitely many tail bounds can be obstructed.
+This completes Theorem~\ref{thm:criterion}, without an
+explicit bound on the tails. To prove Theorem~\ref{thm:long},
+if there were counterexamples with $\lambda_3\to\infty$,
+then $N\to\infty$ and Proposition~\ref{prop:three} forces
+$L=o(N)$. Lemma~\ref{lem:exacttail} would produce an
+unbounded sequence of obstructed tails, just excluded.
+Both types can use the larger of their two thresholds.
+
+\section{Excluding three-row tail obstructions}\label{sec:fivetail}
+
+For an ordinary tail $(A,B,C)$, write $\nu=(x,y,z)$,
+so the weight in $K$ is $2x+y+z$. At fixed $y$ the
+two other coordinates vary independently over $[y,A]$
+and $[0,\min(y,C)]$. Summing each interval with parity
+sign yields
+\begin{equation}\label{eq:ordinarydelta}
+ 0\le E-O=\delta
+   =\#\{0\le y\le B:y\equiv A\pmod2,\ \min(y,C)\ {\rm even}\}
+   \le\lfloor B/2\rfloor+1 .
+\end{equation}
+If $C=1$, this gives $\delta\le1$.
+
+\subsection{Endpoint and increment estimates}
+
+\begin{lemma}\label{lem:ordinarybounds}
+For ordinary three-row bounds,
+$K(B)\le\min(E,O)$ and $K(2A+C)\ge\max(E,O)$.
+If $C\ge2$, then for $B+2\le j\le2A+C-1$,
+$C_j\ge\lfloor B/2\rfloor$.
+\end{lemma}
+\begin{proof}
+Fix $z$ and put $(u,v)=(x-z,y-z)$, $D=B-z$. A point
+of weight $\le B$ lies in the strict lower half
+$u+v<D$ of the integer triangle $0\le v\le u\le D$.
+Indeed $2u+v\le B-4z$ implies $u+v\le2(B-4z)/3$
+when the set is nonempty; this is less than $B-z$.
+The reflection $(u,v)\mapsto(D-v,D-u)$ exchanges the
+two strict halves. The middle has $\lfloor D/2\rfloor+1$
+points, equal to the triangle's absolute parity difference
+by summing over $u$ at fixed $v$. Thus the strict lower
+half has size equal to the smaller parity class of the
+triangle. The triangle at each $z$ is contained in the
+actual fiber, so summing yields the lower bound on the
+smaller full class.
+
+For the upper endpoint use coordinates $d=A-x$, $h=y-z$
+at fixed $z$. Their domain is
+$D_z=\{h,d\ge0:h+d\le A-z,\ h\le B-z\}$.
+Call weight $>2A+C$ high; equivalently $h-2d>C-2z$.
+Pair $z\le z'=C-z$ and put $\gamma=z'-z$. Then
+$D_{z'}\subseteq D_z$. A high point in the common
+domain is sent to the other layer with $h,d$ exchanged;
+one in the lower-layer difference domain exchanges $h,d$
+but stays in its own layer. For a coincident layer just
+exchange. For an original low layer, $h-2d>\gamma$
+implies $d<h$ and verifies the new bound on the first
+coordinate $h$ in the chosen target domain. From the
+high layer, $h-2d>-\gamma$ gives $2d<h+\gamma\le B-z$,
+also legal after exchanging. The sum $h+d$ is unchanged,
+and $d-2h=-(h-2d)-(h+d)$ makes the image nonhigh.
+The two possible sources for an image in the lower layer
+are distinguished by whether the inverse exchanged
+coordinates belong to the common domain. This is an
+injection of high points into nonhigh points.
+
+A point with $h-2d\le C-2z$ and
+$d-2h\le-|C-2z|$ cannot be an image. For $C\ge2$
+take $z=\lfloor C/2\rfloor$, $R=B-z$ and
+$(h,d)=(\lceil r/2\rceil,\lfloor r/2\rfloor)$.
+For odd $C$ take $1\le r\le R$, giving
+$R\ge\lfloor B/2\rfloor+1$ such points. For even $C$
+take $0\le r\le R$, excluding $1$, and take one
+more point $(h,d)=(1,0)$ in layer $z-1$. This gives
+$R+1\ge\lfloor B/2\rfloor+1$. For $C=1$, the same
+exchange works and the low-layer point $z=0$,
+$(h,d)=(1,0)$ is nonhigh and not hit; it suffices since
+$\delta\le1$. Thus the number of nonhigh points exceeds
+the number of high points by at least $\delta$, which
+establishes the upper endpoint.
+
+For the increment put $l=\max(0,\lfloor(j-2A)/2\rfloor)$,
+$J=j-4l$, $A'=A-l$, $B'=B-l$. The rank restriction
+ensures $l+2\le C$ and $J\le2A'+1$. Restrict to
+$z=l,l+1,l+2$ and subtract $l$ from all three rows.
+The first bound $A'$ is automatic at weight $J$. If
+$J\le3B'$, the second bound also is automatic. The
+differences of the new rows have weights $2,3,4$ and the
+last row runs from $0$ to $2$, giving
+\[
+ [q^J]\frac{1+q^4+q^8}{(1-q^2)(1-q^3)}
+ =[q^J]\frac{1+q^3+q^6+q^9}{(1-q^2)(1-q^4)}.
+\]
+The value is $J/2$ at even $J\ge2$ and $(J-3)/2$ at
+odd $J\ge5$, by summing the coefficients in the last
+expression. If $l=0$, use $J\ge B+2$; otherwise
+$J=2A-(j-2A)+2\ind{j\ {\rm odd}}\ge
+B+1+2\ind{j\ {\rm odd}}$. In both cases the count
+is at least $\lfloor B/2\rfloor$. If $J\ge3B'+1$,
+then for each $y'=1,\ldots,B'$ choose $z'\in\{0,1\}$
+such that $J-y'-z'$ is even. Now
+$3y'+z'\le J$ guarantees a legal $x'$, giving
+at least $B'\ge\lfloor B/2\rfloor$ choices.
+\end{proof}
+
+For a strict tail $A>B>C>0$, its subpartitions of
+length at least two correspond to ordinary subpartitions
+of $(a,b',c)=(A-2,B-1,C)$ by subtracting $(2,1,0)$.
+This adds three to size and six to weight when going
+back to the strict tail. The remaining chain of empty
+and one-row partitions has sizes $0,\ldots,A$ and
+weights $0,2x+1$ for $1\le x\le A$. With $\delta'$
+the ordinary bias in \eqref{eq:ordinarydelta}, the
+strict signed difference is $\ind{A\ {\rm even}}-\delta'$.
+In particular if its absolute value $\delta$ is at
+least two then $\delta\le\delta'$, $c\ge2$ and $b'\ge3$:
+if $b'=c=2$, the only way to get $\delta'=2$ is $a$
+even and the chain cancels one. At the strict upper
+endpoint $2a+c+6=2A+C+2$ the whole chain is included
+for every $C>0$, and the ordinary endpoint estimate
+therefore implies $K(2A+C+2)\ge\max(E,O)$ without a
+restriction on the size of $\delta$.
+
+When $\delta\ge2$, the lower endpoint in the strict
+case is $b'+6$. The contribution of the chain is at
+most $1+\lfloor(b'+5)/2\rfloor$, at most two more than
+its smaller parity class $\lfloor(A+1)/2\rfloor$,
+since $A\ge b'+2$. The ordinary lower endpoint proof
+in Lemma~\ref{lem:ordinarybounds} can reserve two points:
+$(b'-1,0,0)$ and $(b'-1,1,1)$ in the two respective
+strict lower halves at $z'=0$ and $1$, neither counted
+by the ordinary $K(b')$. Thus $K(b'+6)\le\min(E,O)$.
+For every increment strictly between the strict endpoints
+with the preceding index strictly above the lower endpoint,
+the ordinary increment bound gives $C_j\ge\lfloor b'/2\rfloor
+\ge\delta'-1\ge\delta-1$.
+
+These endpoint and increment bounds exclude
+\eqref{eq:obstruction} at $t=-1,0$ for both types:
+if $\delta\le1$, two strictly intermediate integer counts
+are impossible; otherwise the inequalities force $j$ into
+the increment range, where $C_j\ge\delta-1$ contradicts
+$C_j\le\delta-2$.
+
+\subsection{Positive suffix thresholds}
+
+We need more than full parity counts. The following direct
+estimate replaces any need to infer suffix differences
+from the known three-row unimodality theorems.
+In the ordinary case the contribution to $U(i)$ at $i\ge0$
+from a fixed $y,z$ (sum over $y\le x\le A$) is
+\[
+ \begin{cases}
+ -\ind{A+y+z\ge i,\ A+y+z\equiv i\pmod2}, & 2y+z\le i,\\
+ \ind{y\equiv A\pmod2}(-1)^{z-i-1}, & 2y+z>i .
+ \end{cases}
+\]
+If $2y\le i$, the second branch alternates on a
+consecutive interval of $z$. When its sum is positive,
+$y\equiv A\pmod2$ and the preceding point $z_*=i-2y$
+is in the domain and contributes $-1$ in the first
+branch. The net contribution at this $y$ is thus
+nonpositive. When $2y>i$, the second branch starts
+at $z=0$; it is nonpositive for even $i$, and at most
+$\ind{y\equiv A\pmod2}$ for odd $i$. If $i\ge A$ is
+odd, each $y$ with positive net contribution is matched
+to $y'=i-y$, with $0\le y'<i/2$ and $y'<y\le B$.
+At $y',z=0$ there is a $-1$ since $A\ge y$,
+$A\equiv y\pmod2$. This term is distinct from the
+point $z_*=i-2y'>0$ already used if necessary for
+that group. Hence $U(i)\le0$ at even $i$ and at all
+$i\ge A$.
+
+For odd $1\le i\le A+1$ there is also a useful
+prefix formula. Truncating the $x$-interval removes
+an initial segment of sizes from $2y+z$ through $i-1$,
+with even final size; it loses one from the alternating
+sum precisely when $z$ is even. Its possible end stays
+within the original interval since $i-1\le A$.
+Thus
+\begin{equation}\label{eq:prefix}
+ U(i)=\delta-\#\{0\le y\le B,\ 0\le z\le\min(y,C):
+                          2y+z<i,\ z\ {\rm even}\}.
+\end{equation}
+If $i\ge2\lfloor B/2\rfloor-1$ then counting only $z=0$
+already gives $U(i)\le1$ by \eqref{eq:ordinarydelta}.
+It follows that a positive $t$ with $U(t)\ge2$ is odd and
+\[
+ t\le2\lfloor B/2\rfloor-3,\qquad U(t)\le\delta,\qquad C\ge2.
+\]
+The negative-index values needed below are
+$U(-1)=\delta$ and $U(-2)=-\delta$ in the ordinary case.
+
+For any odd $u\le B-1$ we have $T(u)\ge K(B)$ in an
+ordinary tail. Indeed send an input of weight $2x+y+z\le B$
+to
+\begin{equation}\label{eq:ordinaryinj}
+ (B-x+y,\ B-x-y-\epsilon,\ z),\qquad
+ \epsilon\in\{0,1\},\quad 2B-2x+z-\epsilon\equiv u\pmod2 .
+\end{equation}
+The new first row is at most $B$. The inequality
+$B-x-y-z\ge x$ gives the new second row at least $z$,
+even after subtracting $\epsilon$ when $x>0$. For
+$x=0$ we have $y=z=0$ and $B\ge1$. The two rows
+are in order and the new size is at least $B-1$.
+The parity rule determines $\epsilon$ from $z$,
+and the two new rows recover $x,y$, so the map is
+injective. Taking $u=t$ in an ordinary obstruction,
+the lower bound $T(t)\ge K(B)$ and the upper bound
+$T(t+1)\le\max(E,O)\le K(2A+C)$ yield
+$B+2\le j\le2A+C-1$. The increment bound
+$C_j\ge\lfloor B/2\rfloor\ge\delta-1$ is incompatible
+with \eqref{eq:obstruction}.
+
+For the strict tail use the same ordinary core
+$(a,b',c)$ as above. At all $t>0$,
+\[
+ U(t)=U_{\rm ord}(t-3)-\ind{t\le A,\ t\equiv A\pmod2},
+\]
+since the sizes in the core gain three, and the chain
+is a consecutive suffix ending at $A$. For $U(t)\ge2$,
+the ordinary sign bound and the values at $-2,-1$
+show that $t$ is even, $\delta'\ge2$ and $c\ge2$.
+If $b'=2$, then $a$ is even and $\delta'=2$; the
+ordinary bound allows only $t=2$ and the chain would
+cancel one. Thus $b'\ge3$. Also
+$t\le2\lfloor b'/2\rfloor\le A$ (including the
+possibility $t=2$), and $U(t)\le
+\delta'-\ind{A\ {\rm even}}=\delta$.
+
+In the ordinary core use \eqref{eq:ordinaryinj} with
+$u=t-3\le b'-1$, which also works when $u=-1$.
+Among the additional points in $T_{\rm ord}(u)$
+outside the image are
+\[
+ (x',y',z')=(q,q,1),\qquad
+      \max(1,t/2-2)\le q\le b'.
+\]
+They meet the size and parity cutoff, and an image with
+$z'=1$ has $\epsilon=0$ and its first two rows differ
+by at least two. There are at least $t/2+2$ such
+points: for $t=2,4$ use $b'\ge\max(3,t)$, and for
+$t\ge6$ use $b'\ge t$. The strict chain contributes
+at most $1+\lfloor(b'+5)/2\rfloor$ to $K(b'+6)$
+and exactly $\lfloor A/2\rfloor-t/2+1$ to $T(t)$.
+The difference is at most $t/2+2$. Therefore
+$T(t)\ge K(b'+6)$. This bound and
+$T(t+1)\le\max(E,O)\le K(2a+c+6)$ put $j$ in the
+same increment range as for the full parity cases.
+The bound $C_j\ge\delta-1$ gives the contradiction.
+
+We have excluded \eqref{eq:obstruction} for all
+three-row tails. Theorem~\ref{thm:criterion} proves
+eventual unimodality for five rows (taking the larger
+threshold for the two types), and Lemma~\ref{lem:exacttail}
+gives the explicit $N\ge4(A+B+C)+6$ condition. This proves
+Theorem~\ref{thm:five}.
+
+\section{Explicit five-row regions}\label{sec:regions}
+
+Here $\lambda=(N,X,A,B,C)$, $S=A+B+C$ and
+\[
+ P=S+2A+2e,\quad R=2B+C+e,\quad M=3B+C+3e,\quad
+ s=N+1-e\ge X+1.
+\]
+For $n=N+1+i$ with $i\ge0$ put $m=s+i$, $t=m-2X$,
+$k=i-X$, and denote $D_n$ by $D(i)$. Write the
+tail as $(x,y,z)$ and put $w=x+y+z$, $a=x+e\ind{x>0}$.
+For an unrestricted relation between $N$ and the tail
+size, \eqref{eq:first} gives the exact formula
+\begin{equation}\label{eq:explicit}
+ D(i)=\#\{\nu:w\ge t,\ w\equiv m\pmod2,\ w+2a\le m\}
+      -\#\{\nu:w\ge k,\ w+a\le i\}.
+\end{equation}
+The two legal choices of the second row are $(m-w)/2$ and
+$i-w$, respectively, in $[a,X]$. The second set includes
+the empty tail when this is legal, in particular at $i=0$.
+Since $t\ge k+1$, when $i\ge S+A+e$ the second set
+contains the first and $D(i)\le0$. For $i\le X$ and
+$m\ge P$, the two counts are exactly $T(t)$ and $K(i)$.
+On any such range they cannot give a negative difference
+followed by a positive one, by \eqref{eq:U}, the adjacent-pair
+argument of Lemma~\ref{lem:exacttail}, and the exclusion of
+\eqref{eq:obstruction} in Section~\ref{sec:fivetail}.
+Indeed a last positive index must be $i<S+A+e$, hence
+the candidate witness index lies at most at $S+A$.
+Below $n=N+1$ all differences are nonnegative.
+
+\subsection{First row relatively long}
+
+Condition \eqref{eq:region1} is $s\ge P$, so the preceding
+argument applies throughout $0\le i\le X$. We prove
+$D(i)\le0$ for $i>X$. We can assume $d=S+A+e-i\ge1$
+and there is a positive endpoint. Put $r=i-2A-2e$.
+Then
+\[
+ S\ge w\ge t=s-i+2k\ge S-r+2k=A+d+e+2k,\qquad r\ge2k .
+\]
+If $2k>A$, we have $z\ge d+e+2k-B\ge d+e+1$.
+Subtract $\lceil d/4\rceil$ from all three rows to
+obtain a legal still-positive tail. Its weight is
+$w'+a'\le S+A+e-d=i$, and its size is at least
+$A+d+e+2k-3\lceil d/4\rceil\ge k$, since
+$d-3\lceil d/4\rceil\ge-2$, $A,k\ge1$.
+This is an injection into the loss set.
+
+If $2k\le A$ and $r\ge C$, then $K(i)\ge\max(E,O)$
+by the ordinary or strict upper endpoint
+in Section~\ref{sec:fivetail}. For each tail with
+size $w<k$ increase just the first row to obtain
+size $2w+\ind{t\ {\rm odd}}\le2k-1\le A$.
+This is legal even for the strict empty tail (the
+result may still be empty). The new size is less
+than $t$, since $t\ge S-r+2k\ge2k$ by $r<S$.
+The parity is that of $t$, and the new size and
+other rows recover the original tail. Therefore
+$\#\{w<k\}+T(t)\le\max(E,O)\le K(i)$.
+The loss set has size at least $K(i)-\#\{w<k\}$,
+so it dominates the positive set.
+
+In the remaining case $r<C$, put $h=t-A-B$,
+$u=A-x$, $v=B-y$, and $l=(w-t)/2$. Thus
+$h\ge C-r+2k\ge2k+1$ and $z=h+u+v+2l$.
+Use the map
+\[
+ (x,y,z)\ \longmapsto\ (u+v+l+k+2e,\ v+l+e,\ l).
+\]
+The adjacent differences and the last row recover
+$u,v,l$, hence the original tail. The image is in
+order, with first row at most $C-h+k+2e\le A$,
+second row at most $C-h+e\le B$, and last at most $C$.
+Its size is at least $k$ and its weight is
+\[
+ 2u+3v+4l+2k+6e
+ =2z-2h+v+2k+6e
+ \le B+C-2h+2k+6e\le i .
+\]
+The first inequality uses $v\le B-z$; the second
+uses $h\ge2k+1$ and $i=2A+2e+r$, $r\ge2k$.
+This is again an injection into the loss set, proving
+\eqref{eq:region1}.
+
+\subsection{Third row relatively long}
+
+Now suppose \eqref{eq:region2} holds, namely
+$A\ge R+M+1$, $X\ge7B+3C+7e+2$. Fix $y,z$
+and write $\rho=y+z$, $p=y+e\ind{y>0}$, $j=i-\rho$.
+Then $p+\rho\le R$ and $2p+\rho+e\le M$. In this
+group the positive contribution in \eqref{eq:explicit}
+counts $x$ of parity $m-\rho$ in
+\begin{equation}\label{eq:xplus}
+ \big[\max(p,t-\rho),\ \min(A,\lfloor(m-\rho-2e)/3\rfloor)\big].
+\end{equation}
+The loss counts all integers in
+\begin{equation}\label{eq:xminus}
+ \big[\max(p,k-\rho),\ \min(A,\lfloor(j-e)/2\rfloor)\big].
+\end{equation}
+In the strict case at $x=0$ we have $\rho=0$.
+The positive upper endpoint still works since $m\ge2$,
+whereas for the loss an empty tail at $i=0$ must be
+counted separately.
+
+\paragraph{Initial range.}
+If $0\le i\le M$ and $t\le R$, any group with a
+loss has $j\ge2p$, with at most $\lfloor j/2\rfloor-p+1$
+losses, including the empty-tail exception. Set
+$l=\max(p,t-\rho)$. The positive interval covers all
+values of its parity from $l$ through $l+j-2p+1$,
+which suffices. This right endpoint is at most
+$R+M+1\le A$. In the case $l=p$, the inequality
+$3(l+j-2p+1)+2e\le m-\rho=s+j$ follows from
+$s\ge2M+3+2e$. When $l=t-\rho$, the same bound
+with $m-\rho=2X+l$ follows from
+$2X\ge2R+3M+3+2e$. Both numerical inequalities
+follow from the stated lower bound on $X$.
+Thus $D(i)\ge0$ in this initial range.
+
+\paragraph{Middle comparisons.}
+For $1\le i\le\min(X,2A)$, the loss set is
+nondecreasing as $i$ increases. If $t>R$, any positive
+point has $x\ge t-\rho>p$ and decreasing $x$ gives
+an injection into the previous positive set (the
+cutoff and parity each change by one). Hence
+$D(i)\le D(i-1)$.
+
+If instead $t\le R$ and $i>M$, the loss interval has
+lower endpoint $p$ and upper endpoint $\lfloor(j-e)/2\rfloor$
+at both ranks (replace $j$ by $j-1$ for the previous rank).
+It is nonempty since $i-1\ge M\ge 2p+\rho+e$; there
+is no truncation at $A$ since $i\le2A$.
+Now count the positive term using the second row:
+\[
+ \left[\max\!\left(\left\lceil\frac{n-\rho}{3}\right\rceil,
+             \left\lceil\frac{m-\rho-A}{2}\right\rceil\right),
+       \min\!\left(X,\left\lfloor\frac{m-\rho-p}{2}\right\rfloor\right)
+ \right].
+\]
+At each of the two ranks the lower endpoint is at most
+$X$, since $m\le2X+R$, $R+e\le X$, and $R\le A$.
+The other upper bound is at least the lower endpoint
+minus one: for the first entry of the maximum use
+$m-\rho\ge3p+2e$ (also at the previous rank), and
+for the second use $A\ge p$. Consequently interval
+size is always upper minus lower plus one, even if
+zero. The block of three-position coverage leading to
+\eqref{eq:threeinc} applies to these exact intervals
+with $Y=A$, $r=\rho$, $a=p$, and $\tau=(y,z)$.
+The only upper truncation is at $X$ and reduces the
+increment. By the same parity grouping and
+Lemma~\ref{lem:coverage} the sum gives $D(i)\le D(i-1)$.
+The initial nonnegative range is a prefix; after it
+these comparisons hold throughout the middle range.
+
+\paragraph{Final range.}
+If $2A<i\le X$, then \eqref{eq:xminus} has lower
+endpoint $p$ and upper endpoint at least
+$p+\lfloor(A-p)/2\rfloor$: use $i\ge2A+1$ and
+$A\ge p+\rho+e$. This covers at least as many
+integers as either parity in $[p,A]$, which bounds
+the positive term.
+
+If $i>X$ and $k\ge\rho+p$, write each positive
+point as $(u,x)$, holding $y,z$ fixed. Send it to
+$(u,u+x-s)$. The new third row is $j-u\ge k-\rho\ge p$
+and is strictly less than $x$ since $u\le X<s$.
+All order and upper bounds remain legal, the
+loss size is $u+(u+x-s)+\rho=i$, and the map is
+injective. If instead $i>X$ and $k<\rho+p$,
+the lower endpoint of \eqref{eq:xminus} is $p$.
+The positive term counted by $u$ is in
+\[
+ \left[\frac{m-\rho+e}{3},
+       \ \min\!\left(X,\frac{m-\rho-p}{2}\right)\right].
+\]
+As a function of $m-\rho$, this width is maximized
+where its upper bounds coincide, and equals at most
+$(X-p-e)/3$. Hence there are at most
+$1+\lfloor(X-p-e)/3\rfloor$ positive choices.
+Now $\lfloor(j-e)/2\rfloor\ge p+\lfloor(X-p-e)/3\rfloor$:
+use $i\ge X+1$ and $X\ge3\rho+4p+e-3$,
+the latter a consequence of \eqref{eq:region2}.
+Truncating by $A$ cannot spoil the comparison, since
+positive choices already have distinct $x$ in $[p,A]$.
+All these final differences are nonpositive, proving
+\eqref{eq:region2}.
+
+\subsection{Comparable third and fourth rows}
+
+We first record two rank comparisons for a three-row bound
+$(a,b',c)$, allowing terminal zero bounds. Put $L=a+b'+c$
+and write $g(w)$ for the rank counts of this shape.
+The low-to-middle rank comparison is an existing theorem;
+the proof below of the explicit region uses it to allocate
+different size classes to distinct values of the second row.
+
+\begin{lemma}\label{lem:rank}
+For either type,
+\begin{align}
+ g(w)&\le g(W) &&(0\le w\le W\le L-w),\label{eq:Bruhat}\\
+ g(w)&\le g(w-1) &&(w>a+c+e).\label{eq:rankdescending}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:Bruhat}, apply the rank inequalities of
+Bj\"orner--Ekedahl \cite[Theorem~A]{BE} to the lower
+interval of the Grassmannian parabolic quotient indexed
+by the chosen diagram. Ordinary diagrams lie in a
+type-$A$ rectangle; strict diagrams are shifted diagrams
+in the type-$C$ staircase. Bruhat order is inclusion
+and length is size; see Ikeda--Naruse
+\cite[Sections~3.3 and~6.2, Proposition~6]{IN}.
+Thus the inequalities concern the lower interval of the
+actual bound, not just the full rectangle or staircase.
+The empty bound is immediate.
+
+For \eqref{eq:rankdescending} in the ordinary case,
+increment the first row. The new endpoints contributing to
+$g(w)-g(w-1)$ have $w=2y+z$, while the disappearing
+endpoints have $w-1=a+y+z$, in each case
+$z\le y\le b'$, $0\le z\le c$. Put $q=w-1-a\ge c$.
+The disappearing endpoints have
+$l\le z\le\min(c,\lfloor q/2\rfloor)$ with
+$l=\max(0,q-b')$. The appearing endpoints have
+$z\in[l,c]$ with parity $w$, since
+$w-2b'\ge q-b'$. If $l>c$ there are no appearing
+endpoints. Otherwise $q\ge c+l$ because $b'\ge c$
+when $l>0$, and by $q\ge c$ when $l=0$. Thus there
+are at least $\lceil(c-l+1)/2\rceil$ disappearing
+endpoints, enough. For strict bounds with at least
+two positive rows, use the ordinary part
+$(a-2,b'-1,c)$ with rank shift three and the chain
+of shorter partitions from Section~\ref{sec:fivetail}.
+The condition $w>a+c+1$ places the ordinary part
+in the required range, and the chain is nonincreasing
+there. When only one row is present, the result follows
+from the consecutive ranks of the chain.
+\end{proof}
+
+For \eqref{eq:region3}, put $b_0=A-B$,
+$v=X-A-e\ge0$, $d=X+S-s$ and $d_+=\max(0,d)$.
+We assume $B\ge2b_0+7d_++6e$.
+We show that $D(i)\ge0$ when $0\le i\le X$,
+$m<P$ and $t\le A+C+e$.
+Put $I=\max(0,i-e)$ and $L_0=\max(0,\lceil(I-t)/2\rceil)$.
+If $I>0$, the two conditions $t\le A+C+e$ and $m<P$
+give respectively
+\[
+ I\le b_0+v+d_++e,\qquad I\le A-v+d_+-1 .
+\]
+Indeed $t=B+C-e-v-d+i$ and
+$m=X+S-d+i$. Adding the bounds gives $I\le B-e$
+by \eqref{eq:region3}; it also holds at $I=0$.
+
+Each loss tail $(x,y,z)$ has $2x+y+z\le I$
+(for positive $x$ use $w+a\le i$; for $x=0$ the
+tail is empty). Encode it as
+\[
+ (2x+\epsilon,y,z),\qquad
+ \epsilon=\ind{I-y-z\ {\rm odd}},\qquad
+ r=2x+\epsilon+y+z .
+\]
+Then $0\le r\le I$ with parity $I$; rounding the
+first row down after halving recovers the loss tail.
+The encoded first row is at most $I\le A$,
+and the ordering and strictness are preserved.
+In particular the empty strict tail may encode to
+the empty partition or a partition of size one.
+
+To each such $r$ assign
+\[
+ j=L_0+(I-r)/2,\qquad u=X-j,\qquad W=t+2j .
+\]
+Distinct $r$ use distinct second rows, and $W\ge I\ge r$.
+For a given second row $u$, legal tails are bounded by
+$(A,B,C)$ capped at first row $u-e$ and then
+successively at the prior cap minus $e$ (truncate
+at zero). Denote the total size of this clipped
+bound by $S_j$. We will verify
+\begin{equation}\label{eq:groupconditions}
+ u-e\ge r,\qquad S_j\ge W+r=t+I+2L_0 .
+\end{equation}
+In particular the second row is admissible, and is
+positive when $e=1$. The first inequality ensures every
+encoded rank-$r$ tail still fits; the second allows
+\eqref{eq:Bruhat} to compare rank $W$ with $r$ in the
+clipped bound. A tail of rank $W$ in this bound gives
+a positive endpoint, since $2u+W=m$ and the first
+row $u+e$ fits under $N$. This matches counts separately
+for each $r$ without requiring an injection between
+individual ranks, and adding proves $D(i)\ge0$.
+
+If $L_0>0$, then $t<I\le i$ gives
+$v\ge B+C-e-d_++1$ and
+$2L_0\le v+d_++e+1-B-C$. Using $I\le B-e$ and the
+region assumption, we obtain
+$2j\le 2L_0+I\le v+d_++1-C\le2v$.
+Thus $u-e\ge A$ and there is no clipping. Also
+$t+I+2L_0\le2I+1\le S$. This proves
+\eqref{eq:groupconditions} here.
+
+If $L_0=0$, then
+$u-e\ge A-(I-r)/2\ge r$.
+Set $q=(\lfloor I/2\rfloor-v)_+$. The first row
+loses at most $q$ boxes; the next two have spare
+room of at least $b_0-e$ before losing any.
+More explicitly, the successive caps are at least
+$(A-q)_+$, $\min(B,(A-q-e)_+)$ and
+$\min(C,(B-e)_+,(A-q-2e)_+)$; since $C\le B-e$,
+each of the latter two bounds loses at most
+$(q-b_0+e)_+$. Hence $S-S_j\le q+2(q-b_0+e)_+$.
+Since $S-t\ge B-e$, it suffices that
+$I+q+2(q-b_0+e)_+\le B-e$.
+For $q=0$ this follows from $b_0\ge e$ and $I\le B-e$.
+Otherwise $2v<I$ implies $v<b_0+d_++e$, and
+\begin{align*}
+ I+q&\le\tfrac32 I-v\le2(b_0+d_++e),\\
+ I+3q-2b_0+2e&\le\tfrac52 I-3v-2b_0+2e
+                         \le (b_0+5d_++9e)/2 .
+\end{align*}
+Use $I\le b_0+v+d_++e$ in both bounds (the second
+also uses $v\ge0$). Both are at most $B-e$ by
+\eqref{eq:region3}, proving the early-range claim.
+
+There are two remaining suffixes of $0\le i\le X$.
+When $t>A+C+e$, group positive endpoints by their
+second row $u$. In the clipped bound the tail size is
+$m-2u\ge t$, so each group is nonincreasing by
+\eqref{eq:rankdescending}. In this range the strict
+$u=0$ group is empty. The loss set is nondecreasing
+since $i\le X$. When $m\ge P$, use $D(i)=T(t)-K(i)$
+and the absence of the obstruction as above.
+The first of these two suffixes to begin covers the
+entire rest of $[0,X]$, and neither allows a negative
+difference followed by a positive one.
+
+Finally if $i>X$, then $k=i-X\ge1$ and $t=S-d+k$.
+Any positive endpoint has deficits
+$(\alpha,\beta,\gamma)=(A-x,B-y,C-z)$ with
+$\alpha+\beta+\gamma\le d-k$, so $d\ge1$.
+Send it to
+\[
+ (2d+2e+\alpha,\ d+e+\beta,\ \gamma).
+\]
+The last row is capped by $C$, the first two stay
+under their bounds since $B\ge7d+6e$, and successive
+differences are at least $k+e$. The image size is at
+least $k$ and its weight is at most $7d+6e\le X<i$.
+The image recovers the deficits, and is in the loss
+set. This proves $D(i)\le0$ and completes
+Theorem~\ref{thm:regions}.
+
+\begin{remark}
+If the first row is at least half the shape, then $d_+=0$.
+Condition \eqref{eq:region3} then reads $2A\le3B$ for
+ordinary shapes and $2A+6\le3B$ for strict shapes. This
+does not recover the unrestricted half-size condition.
+For $r\ge6$, $(41r-1+e,15r,14r,12r,r)$ has $d_+=r$,
+so \eqref{eq:region3} holds, but the first row is less
+than half and neither \eqref{eq:region1} nor
+\eqref{eq:region2} holds.
+
+If \eqref{eq:region1} and \eqref{eq:region2} both fail,
+then $A\le10B+7e+1$ and
+$B\le N\le32B+24e+1$. Indeed failure of the first
+gives $N\le3A+B+C+3e-2$. Failure of the second
+means either $A\le5B+2C+4e$ or
+$A\le X\le7B+3C+7e+1$; use $C\le B$ in each case.
+These are relative bounds, not a finite enumeration
+cutoff. For example, the ordinary equal-row shapes
+with $N\ge5$ are not covered by the three regions
+(this is not a claim about unimodality of rectangles).
+\end{remark}
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted with research, writing, and checking
+this work. The author takes responsibility for all statements
+and proofs. This version has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Alpoge}
+L.~Alpoge, \emph{Proof of a conjecture of Stanley--Zanello},
+\href{https://people.math.harvard.edu/~alpoge/papers/jcta\%20paper.pdf#page=2}
+{author's manuscript, Theorem~3.1},
+\href{https://arxiv.org/abs/1308.2358}{arXiv:1308.2358}.
+
+\bibitem{BE}
+A.~Bj\"orner and T.~Ekedahl, \emph{On the shape of Bruhat
+intervals}, Ann. of Math. (2) \textbf{170} (2009), 799--817.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v170-n2-p09-p.pdf#page=4}
+{Journal PDF, Theorem~A}.
+
+\bibitem{CR}
+S.~Chow and F.~Ruskey, \emph{Gray codes for column-convex
+polyominoes and a new class of distributive lattices},
+Discrete Math. (2009),
+\href{https://doi.org/10.1016/j.disc.2007.11.038}
+{doi:10.1016/j.disc.2007.11.038}.
+\href{https://webhome.cs.uvic.ca/~ruskey/Publications/PolyLattice/UncorrectedProof.pdf#page=9}
+{Author-hosted proof, Theorem~4.4}.
+
+\bibitem{FMP}
+A.~Figalli, F.~Maggi, and A.~Pratelli, \emph{A refined
+Brunn--Minkowski inequality for convex sets}, Ann. Inst.
+H.~Poincar\'e Anal. Non Lin\'eaire \textbf{26} (2009), 2511--2519.
+\href{https://people.math.ethz.ch/~afigalli/papers-pdf/A-refined-Brunn-Minkowski-inequality-for-convex-sets.pdf}
+{Author's manuscript, Theorem~1};
+\href{https://doi.org/10.1016/j.anihpc.2009.07.004}
+{doi:10.1016/j.anihpc.2009.07.004}.
+
+\bibitem{He}
+Z.~He, \emph{Uniform eventual unimodality under near-rectangular
+strict partition caps} (2026).
+\href{https://api.datacite.org/dois/10.5281/zenodo.24794422}
+{DataCite abstract, concept DOI 10.5281/zenodo.24794422};
+\href{https://zenodo.org/api/records/24794423}
+{associated version record (removed)}.
+
+\bibitem{IN}
+T.~Ikeda and H.~Naruse, \emph{Excited Young diagrams and
+equivariant Schubert calculus}, Trans. Amer. Math. Soc.
+\textbf{361} (2009), 5193--5221.
+\href{https://www.ccn.yamanashi.ac.jp/~hnaruse/ken/EYDTrans.pdf#page=7}
+{Author's manuscript, Section~3.3};
+\href{https://www.ccn.yamanashi.ac.jp/~hnaruse/ken/EYDTrans.pdf#page=15}
+{Section~6.2, Proposition~6}.
+
+\bibitem{Jandhyala}
+V.~Jandhyala, \emph{The Carlitz--Riordan $q$-Catalan coefficients
+are eventually unimodal},
+\href{https://hexagonmath.org/pdf/2612.02572v1#page=1}
+{author's version~1 (2026), abstract and introduction}.
+
+\bibitem{PR}
+G.~Pruesse and F.~Ruskey, \emph{Gray codes from antimatroids},
+Order \textbf{10} (1993), 239--252.
+\href{https://webhome.cs.uvic.ca/~ruskey/Publications/Antimatroid/Antimatroid.html}
+{Author's abstract and links to the article}.
+
+\bibitem{SZ}
+R.~P.~Stanley and F.~Zanello, \emph{Unimodality of partitions
+with distinct parts inside Ferrers shapes}, European J. Combin.
+\textbf{49} (2015), 194--202.
+\href{https://arxiv.org/pdf/1305.6083v3#page=9}
+{arXiv:1305.6083v3, Theorem~3.6}.
+
+\bibitem{Stanton}
+D.~Stanton, \emph{Unimodality and Young's lattice},
+J. Combin. Theory Ser. A \textbf{54} (1990), 41--53.
+\href{https://www-users.cse.umn.edu/~stant001/PAPERS/unim.pdf#page=7}
+{Author's PDF, Theorem~7 and the discussion before Theorem~8}.
+
+\bibitem{Wagner}
+T.~Wagner, \emph{Integer Partitions Under Certain Finiteness
+Conditions}, Ph.D. dissertation, Michigan Technological
+University (2021).
+\href{https://digitalcommons.mtu.edu/etdr/1175/}
+{Official abstract, Chapter~3; doi:10.37099/mtu.dc.etdr/1175}.
+
+\bibitem{Zbarsky}
+S.~Zbarsky, \emph{Unimodality of partitions in near-rectangular
+Ferrers diagrams}, \href{https://arxiv.org/abs/1408.3895v4}
+{arXiv:1408.3895v4} (2017).
+\href{https://arxiv.org/pdf/1408.3895v4#page=4}
+{PDF, p.~4 (Corollaries~3--4)};
+\href{https://arxiv.org/pdf/1408.3895v4#page=13}
+{Section~7 (Conjectures~13 and~15)}.
+
+\end{thebibliography}
+
+\end{document}
