@@ -6,7 +6,9 @@ English preprint. Internally audited; external mathematical review and formal
 peer review pending.
 
 Public preprint v0.1-beta, 28 December 2026:
-[GitHub package](https://github.com/Carptopus/MathExplore-Notes/tree/master/research/diagonal-reflection-3d).
+[Version DOI](https://doi.org/10.5281/zenodo.25716918) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25716917) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/5bc0b675891df59d442ae7c9dec7721aec1a39b4/research/diagonal-reflection-3d).
 
 [PDF](diagonal-reflection-3d.pdf) · [LaTeX source](diagonal-reflection-3d.tex) ·
 [BibTeX](CITATION.bib) · [Verification files](verification/README.md) ·
