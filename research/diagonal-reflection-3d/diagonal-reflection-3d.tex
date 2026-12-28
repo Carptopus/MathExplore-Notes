@@ -1,0 +1,1878 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{d_{\mathrm{BM}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\one}{\mathbf 1}
+
+\title{Sharp volume bounds and stability for reflected diagonal joins in dimension three}
+\author{Carptopus}
+\date{Version 0.1-beta}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(K\) be a convex body in \(\R^3\) with centroid zero and let
+\(\Delta_p K=\{(x,\ldots,x):x\in K\}\).
+For every integer \(p\ge1\) and real \(r\ge3\), the convex hull of
+\(K^p\) and \(-r\Delta_p K\) has volume at most \(r^3|K|^p\).
+This is the range \(3/4\le t<1\) of the three-dimensional
+Fry\v{s}--Kotrbat\'y join conjecture, with the same centroid for all
+weights and orders in that range. For finite \(r\ge3\), equality
+holds only for tetrahedra at each finite \(p\ge2\) and in the limit
+\(p\to\infty\). At finite order the normalized deficit controls the
+Banach--Mazur distance to a tetrahedron minus one, with a coefficient
+of order \(1/p\), optimal uniformly over \(r\ge3\).
+The proof reduces the volume comparison to order two and the infinite-order limit.
+The former uses planar projection areas; the latter uses circumscribed
+tetrahedra and a finite exact rational certificate.
+\end{abstract}
+
+\section{Statement and context}
+
+Write \(B\vee C=\conv(B\cup C)\). All bodies below are compact and
+convex, and a convex body in \(\R^3\) is assumed to have positive volume.
+We translate \(K\) to its centroid before forming
+\[
+ T_p(r)=\frac{|K^p\vee(-r\Delta_p K)|}{|K|^p}.
+\]
+For a fixed tetrahedron \(Q\), let \(\dist(K,Q)\) be the infimum of
+\(\lambda\ge1\) for which \(Q'\subset K\subset x+\lambda Q'\)
+for some affine image \(Q'\) of \(Q\) and some \(x\in\R^3\).
+This is the multiplicative Banach--Mazur distance with translations allowed.
+In particular it does not depend on the choice of \(Q\).
+Both \(T_p(r)\) (formed after centering) and \(\dist(K,Q)\) are affine invariant.
+
+\begin{theorem}\label{thm:main}
+Let \(K\subset\R^3\) be a convex body with centroid zero. For every
+integer \(p\ge1\) and every real \(r\ge3\),
+\[
+ T_p(r)\le r^3 .
+\]
+The limit \(T_\infty(r)=\lim_{p\to\infty}T_p(r)\) exists and satisfies the
+same bound. At \(p=1\) there is always equality. For each integer
+\(p\ge2\), and for \(p=\infty\), equality holds if and only if \(K\) is
+a tetrahedron.
+
+There are absolute constants \(c,C>0\) such that for every finite
+\(p\ge2\),
+\begin{equation}\label{eq:stable}
+ 27\bigl(1-T_p(r)/r^3\bigr)
+ \ \ge\ \frac{c}{p}\bigl(\dist(K,Q)-1\bigr)
+ \qquad (r\ge3).
+\end{equation}
+For each such \(p\) the infimum of the deficit divided by
+\(\dist(K,Q)-1\), over non-tetrahedra and \(r\ge3\), is at most \(C/p\).
+This upper bound already holds at \(r=3\) with bodies arbitrarily close
+to a tetrahedron.
+\end{theorem}
+
+The conjecture of Fry\v{s} and Kotrbat\'y
+\cite[Conjecture~1.11]{FK} asks, for each weight \(t\in[0,1]\), for a
+center giving the simplex bound for the join of \((1-t)K^p\) and
+\(-t\Delta_p K\) after translation to that center. For \(t<1\), set
+\(r=t/(1-t)\) and factor out \((1-t)^{3p}\).
+The centered simplex value in the resulting normalization is \(r^3\)
+for \(r\ge3\): the reduction to \(p=1\) is
+\cite[Lemma~8.1]{FK}, and the one-block value follows from
+\cite[Lemma~2.1 and Remark~2.2]{AAEFO}, or from centroid containment.
+Theorem~\ref{thm:main} thus gives the three-dimensional slice
+\(3/4\le t<1\). At \(t=1\) the original comparison is trivial:
+for \(p\ge2\) the diagonal body has zero ambient volume for every
+\(K\), and for \(p=1\) the normalized volume is one for every \(K\).
+The tetrahedron equality classification is for finite \(r\ge3\)
+and does not extend to this endpoint.
+The theorem does not address the equal weight \(t=1/2\)
+or the full conjecture. The general join bound in
+\cite[Theorem~1.9]{FK} gives \((1+r)^3\) in this normalization.
+See also Fry\v{s}'s thesis \cite[Conjecture~4.40]{thesis}.
+
+The higher-order mixed-volume theorem
+\cite[Theorem~1.5]{FKMW} (see also \cite[Theorem~5]{FPS}) is not itself
+a bound for this convex hull. In particular the characterization of
+equality in the mixed quantity \(A\) used below is already known:
+in the notation of \cite[Lemma~3.1 and Proposition~3.2]{FK},
+\(A=(10/3)W_{2,K}(1,1,1)/|K|^2\), and
+\cite[Theorem~1.5, (7)]{FKMW} classifies \(A=1\).
+What is needed for the join is control of positive support-function
+differences in addition to the mixed-volume coefficients. Classical
+difference-body stability and the use of truncated simplices as tests
+go back, in particular, to \cite[Theorem~1 and Example~19]{Boroczky};
+we use the asymmetry-to-distance estimate of
+\cite[Theorem~1.1]{BGG}. The coefficient order in
+\eqref{eq:stable} is a statement about the full range \(r\ge3\);
+it is not asserted separately at every \(r>3\), and the best constant
+in \eqref{eq:stable} is not determined.
+
+\section{Reduction to two orders}\label{sec:reduction}
+
+Write \(V=|K|\), \(N=3p\), \(P=K^p\), \(D_p=-\Delta_p K\),
+and let \(a=h_P\), \(b=h_{D_p}\) be support functions.
+We use the usual normalization
+\(V_n(B[n])=|B|\) for mixed volume, with brackets denoting repetitions.
+For \(0\le j\le3\) write
+\[
+ A_j(p)=V_N(P[N-j],D_p[j])/V^p,\qquad
+ E_j[f]=\frac{1}{NV^p}\int f\,dS_{P[N-j],D_p[j-1]}\quad(j\ge1).
+\]
+The mixed area measure has the convention \(E_j[b]=A_j(p)\),
+\(E_j[a]=A_{j-1}(p)\). Differences of support functions are interpreted
+by linearity. We use standard mixed-volume facts as in \cite{Sch-book}.
+
+For later use, the centroid bound follows directly by slicing.
+Measured from a support plane, let the height run from \(0\) to \(H\).
+The slice area at \(u<H\), divided by \((H-u)^2\), is nondecreasing,
+by taking homothetic copies of slices toward a point of height \(H\).
+With weight \((H-u)^2\), nonnegative covariance of this ratio with
+\(u\) gives mean height at least \(H/4\). Reversing height gives the
+same bound from the other support plane. In particular
+\(K\subset-3K\), and any nonconstant affine function of mean \(1\)
+which has minimum zero on \(K\) has maximum between \(4/3\) and \(4\).
+
+For \(H=P\vee rD_p\), the mixed-volume identity of
+\cite[Equation~(1)]{Sch-formula} is
+\(V_N(H-P,H-rD_p,\ldots)=0\).
+Telescoping \(|H|-|P|\) and then replacing \(H\) by \(rD_p\) in
+the other slots of each term with \(H-P\) gives
+\[
+ T_p(r)=1+\sum_{j=1}^3 r^{j-1}E_j[\pos{rb-a}].
+\]
+Indeed terms with \(j-1>3\) vanish by dimension. For \(j=4\) the
+three diagonal arguments fill their subspace and the projections
+of \(H\) and \(P\) to its quotient coincide, since \(0\in P\).
+We use here and below the subspace product rule: extracting the
+highest power of a body dilated in its own subspace gives its volume
+times the quotient projection volume in orthogonal coordinates.
+This follows by integrating over quotient fibers; on a nonempty
+bounded fiber the leading coefficient is the subspace volume.
+Polarization gives the rule for different arguments, and the
+binomial factors come from the mixed-volume expansion.
+In the product coordinates the first area measure lives on single
+blocks, where \(a\le3b\). Thus for \(r\ge3\), telescoping again,
+\begin{equation}\label{eq:mon}
+ \frac{T_p(r)}{r^3}=A_3(p)+\frac{1}{r}E_3[\pos{a-rb}]
+                    +\frac{1}{r^2}E_2[\pos{a-rb}],
+\end{equation}
+a nonincreasing function of \(r\).
+
+For fixed \(r\), \((3p-1)(3p-2)T_p(r)\) is a polynomial of degree at
+most two in \(p\). To see this, in the \(j\)-th term expand the \(N-j\)
+copies of \(P\) as a Minkowski sum of \(p\) embedded copies of \(K\).
+A block cannot occur more than three times; let \(d_i\) be its
+shortfall from three. The total shortfall is \(j\).
+A full block can be removed by the subspace rule; the other
+arguments project to the same type of join and factors in the
+remaining \(k\) blocks. The resulting sum is
+\[
+ T_p(r)=1+\sum_{j=1}^3\sum_{k=1}^j
+   \frac{\binom pk}{(3p)_{\underline j}}
+   \sum_{\substack{d_1+\cdots+d_k=j\\d_i>0}}
+   \frac{(3k)!\,W_r(d)}{V^k\prod_i(3-d_i)!},
+\]
+where \((x)_{\underline j}=x(x-1)\cdots(x-j+1)\) and \(W_r(d)\)
+is the mixed volume in the \(k\) blocks with the arguments
+\(K^k\vee rD_k-K^k\) (a support-function difference),
+\(j-1\) copies of \(rD_k\), and \(3-d_i\) copies of \(K\) in block \(i\).
+In fact the multinomial expansion supplies \((N-j)!\) divided by the
+factorials of all multiplicities, and removing the \(p-k\) full blocks
+supplies \((3!)^{p-k}(3k)!V^{p-k}/N!\).
+The displayed formula follows by selecting the \(k\) active blocks in
+their original order. The same argument applies to \(A_j(p)\) and to
+\(E_j[\pos{a-rb}]\): the other arguments depend only on the active
+blocks after projection, with total shortfall \(j\).
+In particular their limits exist and are continuous in \(K\), and in
+these limits only \(j\) distinct blocks, each with shortfall one,
+survive. Canceling the factor \(p\) proves the polynomial assertion
+and the existence of \(T_\infty(r)\).
+
+As \(T_1(3)=27\), subtracting \(T_p(3)\) from \(27\) and comparing the
+value at \(2\) and the leading coefficient gives
+\begin{equation}\label{eq:interp}
+\begin{split}
+ (3p-1)(3p-2)(27-T_p(3))
+  = (p-1)\bigl[20(27-T_2(3))
+           +9(p-2)(27-T_\infty(3))\bigr].
+\end{split}
+\end{equation}
+Thus the two nonnegativity proofs at \(r=3\) suffice. For finite
+\(p\ge2\), the coefficient of \(27-T_2(3)\) in the deficit is at least
+\(1/p\), since \(20p(p-1)\ge(3p-1)(3p-2)\).
+
+\section{Planar projections}\label{sec:proj}
+
+We first take \(K\) to be a simple polytope in general position: every
+three distinct facet normals are independent and no four supporting
+planes of its facets meet. Such polytopes approximate every convex
+body, by outer polyhedral approximation, small perturbations of
+the defining halfspaces, and recentering. Write \(n_i,h_i,F_i,g_i\)
+for the outer unit normal, support height, area, and centroid of facet
+\(i\). Set
+\[
+ t_i=n_i/h_i,\quad Z_i(z)=1-t_i\cdot z,\quad
+ L_i=\max_K Z_i=Z_i(z_i),\quad \mu_i=F_i h_i/(3V).
+\]
+The maximizing vertex \(z_i\) is unique: a positive-dimensional
+exposed face would require \(-n_i\) in the span of at most two
+other facet normals. Facet indices in expectations \(\E\) are
+independently sampled with the probability \(\mu\). In particular,
+\[
+ \sum_i\mu_i=1,\quad \sum_i\mu_i t_i=\sum_i\mu_i g_i=0,\quad
+ \sum_i\mu_i t_i g_i^{\mathsf T}=\tfrac13\mathrm{Id}.
+\]
+These are the volume and centroid formulas for the pyramids from
+the origin to the facets, the balance of the area vectors, and the
+divergence theorem. As a result,
+\begin{equation}\label{eq:centroid}
+ \E_i Z_i(z)=1,\qquad
+ \sum_j\mu_j Z_i(g_j)Z_j(z)=(4-Z_i(z))/3 .
+\end{equation}
+We have \(4/3\le L_i\le4\). Define
+\[
+ m=\E L_i-1=\frac{V_3(K[2],-K)}{V}
+   =\frac{|K-K|/V-2}{6},\qquad \delta_m=3-m .
+\]
+The identities follow by the area integral and the expansion of the
+difference body; \(1\le m\le3\) by Brunn--Minkowski and containment.
+
+For an ordered pair \(k,l\), let \(X=Z_k\), \(Y=Z_l\) and
+\(R=(X,Y)(K)\). Define, for \(\rho=4/3\),
+\[
+ D=|R\vee\{(\rho,\rho)\}|-|R|,\qquad
+ D_0=|R\vee\{(0,0)\}|-|R|,\qquad d=\E D,\quad d_0=\E D_0 .
+\]
+On the chain of edges of \(R\) with both outer normal components
+strictly positive, use the orientation with \(Y\) increasing and
+\(X\) decreasing. The length times the unit outer normal of an edge
+is \((P_e,Q_e)=(dY,-dX)\); let \(H_e\) be its support value in this
+vector. Write \(S_{kl}=\sum_e\pos{H_e-4P_e}\).
+For a repeated facet \(k=l\), we use the empty chain; \(D=D_0=0\).
+The points \(-g_k/3,-g_l/3\) lie in \(K\) and their images are
+\[
+ (\rho,\rho-Z_l(g_k)/3),\qquad
+ (\rho-Z_k(g_l)/3,\rho).
+\]
+For a normal with any nonpositive component, the corresponding point
+of these two has support value at least that of \((\rho,\rho)\).
+Thus only positive-chain edges can be strictly visible from
+\((\rho,\rho)\). The triangles on the visible edges have disjoint
+interiors and give
+\begin{equation}\label{eq:D}
+ D=\tfrac16\sum_e\pos{4P_e+4Q_e-3H_e}
+ \ \le\ L_k Z_l(g_k)/6 .
+\end{equation}
+For the bound, use the first point above and \(\sum_e Q_e\le L_k\).
+
+Here are the mixed-area calculations used in the proof.
+For a direction in the normal cone of a face of \(P\) of codimension
+\(c\), the exposed face of \(P+tD_p\) is the sum of the exposed faces.
+Its area has lowest possible power \(t^{c-1}\). The coefficient of
+that power is the area of the face of \(P\) times the
+\((c-1)\)-volume of the exposed face of \(D_p\) projected orthogonally
+off the parallel space of the face of \(P\). Indeed on projecting
+and integrating the fibers, the projection scales by \(t^{c-1}\),
+and every nonempty fiber is a translate of the face of \(P\) plus
+a set of diameter \(O(t)\). If the projection has dimension below
+\(c-1\) the facet area is zero. These statements apply to the fixed
+finite set of facet directions of \(P+tD_p\) for \(t>0\) (the normal fan
+is the common refinement of the two normal fans). We integrate the
+coefficient against a support-function difference by linearity.
+
+In the first area coefficient, a two-block direction uses two
+facets, one in each block. In their unit normal coordinates the
+projection of \(D_p\) is \(\operatorname{diag}(h_k,h_l)(R-(1,1))\),
+and its edge area vector is \((h_lP_e,h_kQ_e)\).
+On this vector \(a,b\) have values \(h_kh_l\) times, respectively,
+\(P_e+Q_e,H_e-P_e-Q_e\). A repeated facet projects to a
+segment with no perpendicular in the open positive quadrant.
+Extracting \([ts]|P+tD_p+sB|\) normalizes the area integral by
+\(N(N-1)V^p\) for \(E_2[h_B]\).
+The face areas contribute \(V^{p-2}F_kF_l\), and there are
+\(\binom p2\) choices of the blocks, with an ordered facet pair
+in each choice. Define
+\[
+ B_2=\tfrac12\E\sum_e(H_e-P_e-Q_e),\qquad
+ U_j(p)=E_j[\pos{a-3b}].
+\]
+The one-block contribution to \(A_2(p)\) is its value at \(p=1\)
+times \(3p/\binom{3p}{2}\); the value is \(m\) by reflection.
+The one-block contribution to \(U_2(p)\) vanishes. We obtain
+\begin{equation}\label{eq:twoblock}
+ \binom{3p}{2}A_2(p)=3pm+9\binom p2 B_2,\qquad
+ \binom{3p}{2}U_2(p)=27\binom p2 d .
+\end{equation}
+It is useful to express \(B_2\) by the area
+\(U=|(R-\R_+^2)\cap\R_+^2|\).
+If \(u=Y(z_k)\), \(v=X(z_l)\), the boundary of this lower-closed
+region consists of the positive chain, two coordinate-parallel
+segments at the extremes, and the axes. The planar volume formula
+and the spans of the chain give
+\[
+ \sum_e H_e=2U-L_ku-L_lv,\quad
+ \sum_e P_e=L_l-u,\quad \sum_e Q_e=L_k-v.
+\]
+They hold also for a repeated facet, when \(U=L_k^2\).
+Using \(\E_l Y(z_k)=1\) and its counterpart gives
+\begin{equation}\label{eq:B-U}
+ B_2=\E U-2m-1.
+\end{equation}
+
+For the third mixed-volume term the shear
+\((x_i)_{i=1}^p\mapsto ((x_i-x_p)_{i<p},x_p)\) has determinant
+of absolute value one. Its last block contains the diagonal
+arguments, and the projected product is
+\(K^{p-1}-\Delta_{p-1}K\), where the difference means a Minkowski
+sum with the negative. Thus
+\[
+ \binom{3p}{3}A_3(p)=|K^{p-1}-\Delta_{p-1}K|/V^{p-1}
+ \quad(p\ge2).
+\]
+The leading fiber coefficient gives this identity for either sign
+of all three diagonal arguments. Expanding the right side and using
+\eqref{eq:twoblock}, or taking successive differences in \(p\), gives
+\begin{equation}\label{eq:A}
+ \binom{3p}{3}A_3(p)=p+6m\binom p2+9B_2\binom p3,\qquad
+ A:=A_3(\infty)=B_2/3.
+\end{equation}
+In particular \(A_3(2)=(1+3m)/10\), and \(U_2(\infty)=3d\).
+
+\subsection{The negative and positive diagonal at order two}
+
+We next compute \(U_3(2)\). The area coefficient of \(t^2\) against
+\(\pos{a-3b}\) for \(P+tD_2\) is \(60V^2 U_3(2)\).
+Single-block directions contribute zero. For codimension two with
+two distinct blocks, a positive combination of the two normals
+cannot expose a facet of \(-K\) in the projected plane (that would
+require an opposing facet normal in their span, or in the repeated
+direction case an opposite parallel facet). Thus its exposed face
+has dimension at most one and cannot give a quadratic term. For
+codimension above three the lowest power is too high. The
+remaining faces use an edge \(ij\) in one block and a facet \(l\)
+in the other.
+
+Let \(e\) be the edge length and \(s_{ij}=|n_i\times n_j|\).
+The normal projection is now the image of \(-K\) under the matrix
+whose rows are an orthonormal basis of the plane perpendicular to
+the edge, followed by \(n_l\). If \(l=i\) or \(j\), perpendicular
+vectors of the degenerate image have opposite coefficients on
+the repeated normal in the two blocks, hence are not in the open
+normal cone. Otherwise the area vector of the image of facet
+\(k\) is \(-F_k|\det T|T^{-\mathsf T}n_k\) for this matrix \(T\).
+It belongs to the open product cone precisely when the four
+normals balance with strictly positive coefficients.
+Write \(\tau_i,\tau_j,\tau_k,\tau_l\) for the absolute determinants
+of the triples of unit normals obtained by omission, and set
+\(J=\sum_{a\in\{i,j,k,l\}}\tau_a h_a\). Since \(|\det T|=\tau_k/s_{ij}\),
+the area vector, expressed as a vector in the two blocks, is
+\((F_k/s_{ij})(\tau_i n_i+\tau_j n_j,\tau_l n_l)\).
+On this vector the support values \(a,b\) are
+\((F_k/s_{ij})(J-\tau_k h_k)\) and \((F_k/s_{ij})\tau_k h_k\).
+
+The positive-chain edges of \((Z_k,Z_l)(K)\) arise from exactly
+such edges \(ij\): a supporting positive combination of \(-n_k,-n_l\)
+must expose an edge, by independence of triples, and the positive
+balance is precisely the normal-cone condition. The coordinate
+increments along the edge and the balance identity give
+\[
+ (P_e,Q_e,H_e)=
+ \frac{e}{s_{ij}h_k h_l}(\tau_k h_k,\tau_l h_l,J).
+\]
+For example the increments are projections of the edge tangent
+\((n_i\times n_j)/s_{ij}\) up to sign, and \(P_e Z_k+Q_e Z_l\)
+on the edge then equals \(eJ/(s_{ij}h_kh_l)\).
+After multiplying by the edge and facet areas, the contribution to
+\(60V^2 U_3(2)\) is \(9V^2\mu_k\mu_l\pos{H_e-4P_e}\).
+The edge can be placed in either block. Substituting the resulting
+\(U_3(2)=3\E S_{kl}/10\) in \eqref{eq:mon} yields
+\begin{equation}\label{eq:second-exact}
+ T_2(3)-27=\tfrac{27}{10}(\E S_{kl}+2d-3\delta_m).
+\end{equation}
+
+We also use the unreflected diagonal \(\Delta_p K\); add a superscript
+\(+\) to its mixed quantities and write \(b^+\) for its support.
+Here \(a-b^+\ge0\) and it vanishes on single-block directions.
+In the two-block calculation its projection is the scaled image
+of \((1,1)-R\). The integral of \(a-b^+\) against the projected
+edge measure in the open positive quadrant is, in the rescaled
+coordinates, twice the area added to \(R\) by the origin.
+Indeed the relevant support differences are the deficits below the
+two supporting axes through that origin, and the sum of the
+corresponding base-times-height products is twice the area of the
+triangles to the visible edges. The projection contacts both axes
+so no other quadrant contributes. Therefore
+\begin{equation}\label{eq:apos}
+ A_1^+=1,\qquad 1-A_2^+(p)=\frac{9p(p-1)}{3p(3p-1)}\,d_0,\qquad
+ A_3^+(p)=A_3(p).
+\end{equation}
+
+Let \(C_y=K\cap\{Y\ge y\}\) and \(N_j(y)=\min_{C_y}Z_j\),
+where \(0\le y\le L_l\). Define \(M_{jl}=\int_0^{L_l}N_j(y)\,dy\).
+We claim the identity
+\begin{equation}\label{eq:mint}
+ \E M_{kl}=m-1+d_0.
+\end{equation}
+To prove it compute \(E_3^+[a-b^+]=A_2^+(2)-A_3(2)\),
+again using \(60V^2\) for the normalization. With two distinct
+blocks, a codimension-two direction cannot contribute a quadratic
+area term: for distinct facets a strictly positive combination
+of their normals does not expose a facet, and for a repeated
+facet \(a-b^+=0\). An edge \(ij\) and a facet \(l\) with a repeated
+normal again give no area in the open cone. Otherwise the facets
+\(k\) that contribute satisfy
+\[
+ t_k=\alpha t_i+\beta t_j+\gamma t_l,\qquad\alpha,\beta,\gamma>0 .
+\]
+On \(K\) this says \(Z_k\ge c_0+\gamma Y\),
+\(c_0=1-\alpha-\beta-\gamma\), with equality on \(ij\).
+These are exactly the positive-slope intervals of \(N_k\) when
+\(k\ne l\): the reverse implication follows by exposing the edge
+in direction \(t_k-\gamma t_l\). A facet direction here would
+contradict independence of triples. Any flat initial segment has
+value zero. A repeated facet gives \(N_l(y)=y\).
+For the corresponding edge the increase of \(Y\) is
+\(\Delta Y=e|\det(n_i,n_j,n_l)|/(s_{ij}h_l)\).
+The area-vector formula for \(TK\) gives \(b^+\) on that vector
+equal to \(F_k h_k|\det(n_i,n_j,n_l)|/s_{ij}\). The ratio of the
+support difference to this value is \(-c_0=yN_k'-N_k\).
+Multiplying by \(eF_l\), summing and placing the edge in either
+block gives
+\[
+ A_2^+(2)-A_3(2)
+ =\tfrac3{10}\E\int_0^{L_l}(yN_k'-N_k)\,dy
+ =\tfrac3{10}\bigl(1+m-2\E M_{kl}\bigr).
+\]
+The last equality follows by parts, since \(N_k(L_l)=Z_k(z_l)\)
+and \(\E_k Z_k(z_l)=1\). Comparison with \eqref{eq:apos} and
+\eqref{eq:A} proves \eqref{eq:mint}.
+
+\section{The order-two deficit}\label{sec:second}
+
+Set \(L=L_l\), \(q(y)=\max_{C_y}X\), and define
+\[
+ G(y)=(4-q(y))/3,\qquad B(y)=\sum_j\mu_j X(g_j)N_j(y).
+\]
+Here \(G,B\) are nonnegative, nondecreasing and convex, by the
+convexity of \(K\) and the nesting of its caps. Equation
+\eqref{eq:centroid} gives \(B\le G\), \(B(0)=0\), and
+\(B(L)=G(L)\), as the last cap is a point. In the chain parameter
+\(y\), \(S_{kl}/3=\int_0^L\pos{yG'-G}\); on the initial platform
+of \(q\) the integrand is zero. The expression \(yG'-G\) is
+nondecreasing. Let \(s\) be the end of its nonpositive prefix
+(with \(s=0,L\) allowed). Integration by parts gives
+\begin{align}
+ \mathcal R_{kl}
+ &:=LG(L)-2\int_0^L B-S_{kl}/3 \notag\\
+ &=s(G-B)(s)+2\int_s^L(G-B)+\int_0^s(yB'-B)\ge0 .
+ \label{eq:rem}
+\end{align}
+The last integrand is nonnegative because \(B\) is convex
+and \(B(0)=0\). Using \eqref{eq:centroid} and \eqref{eq:mint}
+to average this relation gives
+\begin{equation}\label{eq:averaged-rem}
+ \E S_{kl}=3\delta_m-6d_0-3\E\mathcal R_{kl}.
+\end{equation}
+
+Here are two estimates for the remainder. Let \(M=\E_K XY\), where
+\(\E_K\) denotes the uniform mean. The divergence identity for
+\((z-w)X(z)Y(z)\), \(w\in K\), is
+\begin{equation}\label{eq:mw}
+ 5M-X(w)-Y(w)=3\sum_j\mu_j Z_j(w)\E_{F_j}(XY)\ge0 ,
+\end{equation}
+where \(\E_{F_j}\) is uniform on the facet. Moreover
+\begin{equation}\label{eq:mlow}
+ 5M\ge10/3.
+\end{equation}
+We give the moment argument for \eqref{eq:mlow}. For nonnegative
+affine functions \(U_1,U_2\) with equal mean on a three-dimensional
+convex body, the inequality is
+\(\E_K U_1U_2\ge(2/3)(\E_K U_1)^2\).
+If it fails, choose a bisecting normal in a specified coordinate
+plane so that the volume-bisected halves also bisect the integral
+of \(U_1-U_2\). Such a normal exists by continuity and the sign
+change between opposite normals. The failure persists, with the
+same or larger deficit, in one of the closed halves by convexity
+of the square of the mean. Iterate, cycling through the three
+coordinate planes.
+The nested intersection has dimension at most one. Otherwise its
+projection to some coordinate plane has interior. From the
+cuts in that plane take a subsequence of normals and levels
+converging (orienting the retained sides consistently). The
+distance from each cut to either end of the body in its normal
+direction is at least \(1-2^{-1/3}\) times the width: the opposite
+cap contains a homothetic copy from its extreme point. The
+nested bodies converge to their intersection, so in the chosen
+plane these widths have positive lower bound. The limiting cut
+therefore intersects the interior of the limiting height
+interval, contradicting containment in the retained halfspace.
+
+At a point intersection the limiting difference of the left side
+minus the right side is nonnegative.
+At a segment intersection project the bodies to its line, and
+replace \(U_1,U_2\) by their affine restrictions, made nonnegative
+on the projected intervals by adding constants tending to zero
+if necessary. The replacement errors tend uniformly to zero.
+Brunn--Minkowski makes the square root of the slice density
+concave, so the projected density is log-concave. On an interval,
+for a log-concave probability measure,
+\(\E U_1U_2\ge(2/3)\E U_1\,\E U_2\) even without equal means.
+Indeed on \([-1,1]\) every nonnegative affine function is a
+nonnegative combination of \(1+T,1-T\). The like-sign pair has
+nonnegative covariance, and the opposite pair requires
+\(\operatorname{Var}T\le(1-(\E T)^2)/3\).
+The density proportional to \(\exp(aT)\) with the given mean has
+at least as large a second moment: the difference of the original
+and exponential densities is nonnegative on an interval and
+nonpositive on its complement. Multiply by the monic quadratic
+with the two transition points as roots and use equality of mass
+and mean. Transition points at endpoints are allowed in this
+argument. The exponential means \(\coth a-1/a\) increase
+continuously from \(-1\) to \(1\) (the derivative is the variance).
+Their variances \(1/a^2-\operatorname{csch}^2a\) satisfy the desired
+bound, which for \(a\ne0\) is equivalent to
+\[
+ a^2+(a/2)\sinh(2a)-\cosh(2a)+1\ge0 .
+\]
+The constant and quadratic terms cancel and the coefficient of
+\(a^{2n}\) for \(n\ge2\) is \(2^{2n}(n/2-1)/(2n)!\); the uniform
+case follows by continuity. This contradicts the persistent
+deficit on the nested bodies and proves the moment inequality;
+apply it to \(X,Y\), each of mean one.
+
+The prefix ends at or above the initial platform endpoint \(Y(z_k)\).
+There is a point \(w_s\) with projected coordinates \((q(s),s)\);
+if the chain is empty use the common extreme point at \(s=L\).
+For \(b_j=\max_{F_j}Y\), the convex function \(N_j\) vanishes on
+\([0,b_j]\), so
+\(2\int_0^s N_j\le (s-b_j)_+Z_j(w_s)\).
+In \eqref{eq:rem} retain the nonnegative contribution
+\(sG(s)-2\int_0^sB\). Since
+\(\min(s,b_j)\ge sb_j/L\) and
+\(b_j X(g_j)\ge\E_{F_j}XY\), \eqref{eq:mw} implies
+\begin{equation}\label{eq:rems}
+ 3\mathcal R_{kl}\ge (s/L)(5M-q(s)-s).
+\end{equation}
+For a point of the chain with parameter \(\sigma\) after which
+\(yG'-G\ge0\), the same integration starting at \(\sigma\) gives
+\begin{equation}\label{eq:remalt}
+ 3\mathcal R_{kl}\ge(\sigma/L)(5M-q(\sigma)-\sigma)
+                  -3\int_0^\sigma\pos{yG'-G}\,dy .
+\end{equation}
+
+\subsection{Area and visible spans}\label{sec:spans}
+
+First we need the bound
+\begin{equation}\label{eq:small-face}
+ \E_l D_0(k,l)\ge2-L_k .
+\end{equation}
+For fixed \(k\) let \(L_*=L_k\) and \(K_z=K\cap\{X\le zL_*\}\),
+\(0\le z\le1\). The two axes contact \(R\), so adjoining the origin
+adds exactly the area below the lower-left chain:
+\[
+ D_0(k,l)=\int_0^{L_*}\min_{K\cap\{X\le x\}}Y\,dx.
+\]
+This holds for coincident facets too. With
+\(R_1=V_3(K,K,K_z)/V\), \(R_2=V_3(K,K_z,K_z)/V\) and \(F=|K_z|/V\),
+the mixed-area integral gives \(\E_lD_0=L_*\int_0^1(1-R_1)\).
+For \(h>0\), \(K_{z+h}\) contains
+\((1-\lambda)K_z+\lambda K\) with \(\lambda=h/(1-z)\).
+Expanding by multilinearity and using monotonicity gives
+\[
+ (1-z)R_2'\ge2(R_1-R_2),\qquad (1-z)F'\ge3(R_2-F).
+\]
+The functions are continuous and piecewise polynomial: between
+changes of the cut's incidences the vertices are affine in \(z\)
+with fixed normal fan, including for the mixed-volume expansion
+with \(K\). Integration by parts gives
+\(3\int R_2\ge2\int R_1+R_2(0)\) and
+\(4\int F\ge3\int R_2+F(0)\). All integrals here are over \([0,1]\).
+Since \(\int F=1-1/L_*\) by the mean of \(X\), these inequalities give
+\eqref{eq:small-face}.
+
+On each strictly visible edge write \(t=Q_e/P_e\), \(h=H_e/P_e\)
+and \(\xi=\rho(1+t)-h>0\). The visible edges are consecutive in
+the chain (they form the part exposed to the point outside the
+polygon). Their total vertical and horizontal spans are
+\(W=\int_{\rm vis}dy\), \(W'=\int_{\rm vis}t\,dy\).
+Set these spans to zero if \(D=0\).
+The centroid bound in the direction of \(X+tY\) gives
+\(\min_K(X+tY)\ge4(1+t)-3h=3\xi\).
+Since \(R\) touches both axes, the triangle with intercepts
+\(3\xi,3\xi/t\) is in \(R\vee\{0\}\) and lies outside \(R\) up
+to its boundary. Hence \(D_0\ge9\xi^2/(2t)\).
+Integrating visible triangles, using Cauchy--Schwarz and completing
+the square in \(\sqrt{D_0}\) now gives
+\begin{equation}\label{eq:area-spans}
+ 2D\le\frac{\sqrt{2D_0WW'}}{3},\qquad
+ 2D-4D_0\le WW'/72.
+\end{equation}
+
+\subsection{Paying for the visible spans}
+
+Suppose \(D>0\) and \(L_k,L_l>19/10\).
+We prove
+\begin{equation}\label{eq:span-pay}
+ WW'/72\le\tfrac32(\mathcal R_{kl}+\mathcal R_{lk}).
+\end{equation}
+Because \(h\ge\max(L_k,tL_l)\) and \(h<\rho(1+t)\), each visible
+slope satisfies \(17/40<t<40/17\).
+Let \(s'\) and \(q_{\rm rev}\) denote the exchanged versions of
+\(s\) and \(q\).
+
+If all visible slopes are in \([1/2,2]\), then \(H_e<4P_e,4Q_e\)
+on those edges. The split points are at or beyond the visible part
+of the chain in their respective increasing coordinates, so
+\(s\ge W\), \(s'\ge W'\).
+If some visible slope lies in \([4/5,5/4]\),
+\(\max_K(X+Y)\le h\max(1,1/t)<3\). Now \eqref{eq:mlow} gives
+\(5M-q(s)-s\ge1/3\), and \(W'\le3\); \eqref{eq:rems} gives
+\(\tfrac32\mathcal R_{kl}\ge W/24\ge WW'/72\).
+
+Otherwise the slopes are in a lower part \(t<4/5\) and an upper
+part \(t>5/4\). Write \(W_a,W'_a\) and \(W_b,W'_b\) for the
+respective spans. On the lower part \(X+Y\) grows by at least
+\(W_a/5\), and further toward \(s'\) (in the reversed orientation)
+the sum can only decrease. Thus \eqref{eq:mw} gives
+\(5M-s'-q_{\rm rev}(s')\ge W_a/5\). On the upper part the
+exchanged argument gives \(5M-s-q(s)\ge W'_b/5\).
+Using \eqref{eq:rems} in each direction gives a bound
+\((W'W_a+W W'_b)/40\) for the right side of \eqref{eq:span-pay}.
+This is at least \(WW'/40\), since the fraction of horizontal
+span in the upper part is at least its fraction of vertical span.
+The argument includes an empty lower or upper part.
+
+If the smallest visible slope \(t\) is less than \(1/2\),
+write \((x,y)\) for the bottom endpoint of that edge.
+Then \(x\ge\rho\), \(y\le\rho\): if there is an earlier chain edge,
+compare its nonpositive visibility excess to the strictly positive
+one at the same endpoint, using the smaller previous slope.
+If there is no earlier edge, use \(x=L_k\) and the visibility
+inequality. Put
+\[
+ B_*=4-y,\qquad c_*=x-tB_*,\qquad A_*=5M-x-y .
+\]
+From \(x+ty<\rho(1+t)\), \(17/40<t<1/2\) and \eqref{eq:mlow},
+\[
+ L_k\le2,\quad x/L_k\ge2/3,\quad x\le B_*/2,\quad c_*\le1/5,
+ \qquad A_*\ge2/3+(\rho-y)/2\ge B_*/4 .
+\]
+For example \(c_*<\rho-(4-\rho)t\le1/5\).
+If \(c_*<0\), the reverse split \(s'\) lies at or beyond \(x\),
+where \(X+Y\) cannot increase as \(X\) increases, so
+\(3\mathcal R_{lk}\ge (x/L_k)A_*\).
+If \(c_*\ge0\), the reverse untruncated integrand is nonnegative
+after \(X=x\), by the prefix monotonicity. Apply
+\eqref{eq:remalt} at \(x\) in that order. With \(f(u)=q(y+u)\),
+the reverse prefix cost (including the factor 3) is
+\[
+ I_*=\int_0^{L_l-y}\pos{f(u)+(B_*-u)f'(u)}\,du .
+\]
+Indeed \(dX=-t\,dY\) on a chain edge; the integrand in these
+coordinates is its \(\pos{H_e-4Q_e}\) per unit \(dY\).
+For \(u\ge0\), the support line and \eqref{eq:mw} give
+\(f(u)\le\min(x-tu,x+A_*-u)\). We can replace \(f\) by this
+upper function in the integral: by concavity the expression
+inside the positive part is nonincreasing, so the integral is
+the maximum of untruncated prefix integrals. Upon integration by
+parts the final coefficient \(B_*-u\) and the integral coefficient
+2 are nonnegative and the starting value is unchanged.
+The two linear pieces give bracket values \(c_*\) and
+\(x+A_*-B_*\). If the second is nonpositive, the positive
+interval has length at most \(A_* /(1-t)\le2A_*\).
+Otherwise \(A_*>B_*-x\ge B_*/2\), and the entire interval has
+length at most \(2A_*\), with bracket at most \(c_*\).
+Hence \(I_*\le2A_*/5\). In either sign case
+\[
+ 3\mathcal R_{lk}\ge(2/3-2/5)A_*
+       \ge B_*/15\ge B_*x/36\ge WW'/36 .
+\]
+Here \(W\le4-y\) and \(W'\le x\). This proves \eqref{eq:span-pay}.
+If the largest visible slope exceeds \(2\), exchange the axes to
+obtain the preceding case. The three cases exhaust the possibilities.
+
+For pairs with \(k\) or \(l\) in \(\mathcal I=\{i:L_i\le19/10\}\),
+use \(W'\le L_k\) and
+\(\E_l W\le\E_l(L_l-Y(z_k))=m\). Then the union bound and
+\eqref{eq:small-face} give
+\[
+ \E[\one_{\{k\in\mathcal I\text{ or }l\in\mathcal I\}}WW'/72]
+ \le2\E[\one_{\{k\in\mathcal I\}}L_k m/72]\le(19/12)d_0.
+\]
+The last inequality uses \(m\le3\) and
+\(L_k/12\le(19/12)(2-L_k)\) on \(\mathcal I\).
+On the other pairs use \eqref{eq:span-pay}, only when \(D>0\);
+the set where that bound is used is exchange invariant.
+Combining \eqref{eq:area-spans}, \eqref{eq:averaged-rem} and
+\eqref{eq:second-exact} shows
+\begin{equation}\label{eq:second-strict}
+ \frac{10}{27}(27-T_2(3))\ge\tfrac5{12}d_0+
+                  3\E[\one_{\{D=0\}}\mathcal R_{kl}] .
+\end{equation}
+In particular \(27-T_2(3)\ge9d_0/8\). This last inequality extends
+by approximation; \(d_0\) is continuous by \eqref{eq:apos}.
+
+\section{The infinite-order deficit}\label{sec:infty}
+
+We prove
+\begin{equation}\label{eq:lim-goal}
+ 27-T_\infty(3)\ge (1-A)^{4/3}/10 .
+\end{equation}
+The proof is first for the same general-position polytopes.
+
+\subsection{Circumscribed tetrahedra and weights}
+
+Use the area vectors \(v_i=F_i n_i\), write
+\(d_i=h_K(v_i)=F_i h_i\), and set \(D_*=\sum_i d_i=3V\).
+For a four-element set \(C\) of facets whose normals satisfy a
+strictly positive balance, define
+\[
+ \tau_i=|\det(v_j:j\in C\setminus\{i\})|,\quad
+ J_C=\sum_{i\in C}\tau_i d_i,\quad w_C=\frac{2J_C}{27V^3}.
+\]
+The four halfspaces enclose a tetrahedron \(Q_C\) with barycentric
+coordinates \(\lambda_i(z)=\tau_i(d_i-v_i\cdot z)/J_C\):
+they sum to one by \(\sum_{i\in C}\tau_i v_i=0\), and the determinant
+condition makes the barycentric map invertible onto its affine
+hyperplane. Write
+\[
+ a_i=\lambda_i(0)=\E_K\lambda_i,\qquad D_C=\sum_{i\in C}\pos{1-4a_i}.
+\]
+The third mixed terms in the limit are
+\begin{equation}\label{eq:groups}
+ A=\sum_C w_C,\qquad U_3(\infty)=\sum_C w_C D_C.
+\end{equation}
+Only allocations of the three missing arguments to three
+distinct blocks survive in the limit. On these, each contributing
+face of \(P\) uses three facets. Apply the quadratic area coefficient
+calculation of Section~\ref{sec:proj} with the normal projection
+having rows the three unit facet normals. A fourth facet \(i\) of
+\(-K\) contributes only when its area vector projects to the open
+positive orthant, which by the cofactor formula is precisely the
+strict positive balance. With the three selected facet areas
+included, the area-vector components in those blocks are
+\(\tau_j v_j\), \(j\ne i\). Thus \(b\) gives \(\tau_i d_i\) and
+\(a\) gives \(J_C-\tau_i d_i\).
+If any normals repeat, the image dimension is at most two and a
+normal with three strictly positive coordinates cannot be
+perpendicular to that image. For each \(C,i\) the assignments to
+blocks number \(6\binom p3\); the unused blocks contribute
+\(V^{p-3}\), and the area coefficient normalization is
+\((3p)_{\underline3}V^p/2\). The ratio
+\(2\cdot6\binom p3/(3p)_{\underline3}\to2/27\) proves
+\eqref{eq:groups}, both for \(b\) and for \(\pos{a-3b}\).
+
+There is a useful probability identity for these same weights.
+For \(z\in\R^3\) let \(\Phi(z)=\sum_j\pos{v_j\cdot z-d_j}\). Then
+\begin{equation}\label{eq:omega}
+ 1=\sum_C w_C(1+\omega_C),\qquad
+ \omega_C=\frac1V\int_{Q_C\setminus K}(1+\Phi(z)/D_*)^{-4}\,dz .
+\end{equation}
+For a proof let \(s_j\) be independent exponential random variables
+of mean one and maximize \(s\) subject to
+\(v_j\cdot x+s d_j\le s_j\).
+A positive \(s\) is feasible; summation bounds \(s\) above and,
+since the normals positively span, \(x\) stays bounded for
+\(s\ge0\). At a maximizer its active normals must enclose the
+origin: otherwise one can improve \(s\) by a displacement
+decreasing the active linear forms. In detail, a nonnegative
+dependence of active normals is necessary by separation, and a
+minimal such dependence has exactly four members by general
+position. Almost surely no more than four equalities in the four
+variables \((x,s)\) are possible, by continuity of the independent
+right sides. Conversely four such active equations together with
+feasibility imply optimality by positive balance and give a
+unique point. For a fixed \(C\), the absolute Jacobian from
+\((x,s)\) to the four active \(s_i\) is \(J_C\).
+Put \(x=-sz\), contributing a factor \(s^3\); the positivity of
+the active \(s_i\) is then \(z\in Q_C\) up to its boundary.
+The product of their densities and the other tail probabilities
+is \(\exp[-s(D_*+\Phi(z))]\), since \(\sum v_j=0\).
+Integration over \(s>0\) gives \(6/(D_*+\Phi(z))^4\).
+On \(K\) the function \(\Phi\) is zero, so summing all the resulting
+probabilities gives \eqref{eq:omega}.
+
+Let \(q_C=V/|Q_C|\) and \(e_C=1-q_C\). We will use
+\(\omega_C\ge e_C\). To see this, fix \(C\) and abbreviate
+\[
+ a_*=\frac{V_3(K,K,Q_C)}V-1,\quad b_*=\frac{|Q_C|}V-1,\qquad
+ L_*=\max_{Q_C}\Phi/D_*,\quad M_*=1+L_* .
+\]
+The support integral identifies
+\(\Phi(z)/D_*=V_3(K,K,K\vee\{z\})/V-1\), so
+\(0\le L_*\le a_*\le b_*\).
+Also \(V_3(K,Q_C,Q_C)=|Q_C|\), since its supporting facets
+touch \(K\). For \(0\le u\le1\), the sublevel set
+\(\{\Phi/D_*\le uL_*\}\cap Q_C\) contains
+\((1-u)K+uQ_C\) by convexity. With \(L_*>0\), comparison of
+their distribution functions for the decreasing weight in
+\eqref{eq:omega} (integration by parts) yields
+\begin{align*}
+ \omega_C
+ &\ge\int_0^1
+  \frac{3a_*(1-u)^2+6(b_*-a_*)u(1-u)}{(1+L_*u)^4}\,du\\
+ &=a_*/M_*+(b_*-a_*)/M_*^2
+ \ \ge\ (a_*^2+b_*)/(1+a_*)^2\ \ge\ b_* /(1+b_*).
+\end{align*}
+The numerator is the derivative of the normalized mixed-volume
+polynomial of \((1-u)K+uQ_C\). The integral uses
+\(z=M_*u/(1+L_*u)\); the last difference is
+\((b_*-a_*)^2/((1+a_*)^2(1+b_*))\).
+If \(L_*=0\), then \(Q_C=K\) and the assertion is immediate.
+
+We next bound \(D_C\) by quantities depending on the missing fraction
+\(e=e_C\). Fix \(C\), put \(q=1-e\), \(b_i=4a_i\), and let
+\(I=\{i:b_i<1\}\), \(k=|I|\). If \(I\) is empty then all \(b_i=1\)
+and we may use any singleton as \(I\).
+On \(Q_C\), \(\sum_{i\in I}\lambda_i\) has the beta distribution
+with parameters \(k,4-k\), by slicing with the two sums of
+coordinates fixed. Its mean on any subset of volume fraction \(q\)
+is at least its mean on the lowest \(q\)-quantile, by comparing the
+two sets above and below the quantile cutoff. Since
+\(D_C=k-4\E_K\sum_{i\in I}\lambda_i\), integrating the densities
+\(3(1-t)^2,\ 6t(1-t),\ 3t^2\), respectively, gives for \(e>0\)
+\begin{equation}\label{eq:beta}
+ \frac{D_C}{e}\le
+ \begin{cases}
+  3/(1+x+x^2),& k=1,\quad x=e^{1/3},\\
+  6/((3-2z)(1+2z)),& k=2,\quad q=z^2(3-2z),\\
+  3/(1+y+y^2),& k=3,\quad y=q^{1/3}.
+ \end{cases}
+\end{equation}
+Here \(z\in[0,1]\). In the first case the discarded upper
+\(e\)-quantile has mean \(1-3x/4\), giving a deficit bound
+\(3e(1-x)/q\). In the second case the retained first moment before
+normalizing by \(q\) is \(2z^3-3z^4/2\), giving
+\(6(1-z)^2/(3-2z)\). In the third case the retained mean is \(3y/4\)
+and the bound is \(3(1-y)\). Dividing by \(e\) gives the
+displayed forms. If \(e=0\) then \(D_C=0\).
+
+Set \(\mathcal S=\sum_C w_C(3\omega_C-D_C)\). Equations
+\eqref{eq:mon}, \eqref{eq:twoblock}, \eqref{eq:groups} and
+\eqref{eq:omega} give the exact relation
+\begin{equation}\label{eq:Sinfty}
+ (27-T_\infty(3))/9=\mathcal S-d .
+\end{equation}
+In particular \(0<A=\sum w_C\le1\). The following bounds will
+be useful (all terminating decimals in the proof denote exact
+rationals):
+\begin{equation}\label{eq:Sbounds}
+ \mathcal S\ge .92(1-A)-.004A,\qquad
+ \mathcal S\ge (12/13)(1-A)^{4/3}.
+\end{equation}
+For \(k=2\) the ratio in \eqref{eq:beta} is at most 2.
+For \(k=3\) it is at most \(27/13\) if \(y\ge1/3\); otherwise
+use \(D_C=4a_j-1\le2\) for the remaining coordinate \(j\), by the
+centroid bound \(a_j\le(3/4)\max_K\lambda_j\le3/4\).
+The first ratio is at most \(27/13\) if \(x\ge1/3\).
+For \(x<1/3\), \(1/(1+x+x^2)\le1-x+x^3\) gives
+\[
+ D_C-2.08e\le(.92-8x/3)x^3
+   \le .23(.92\cdot9/32)^3<.004 .
+\]
+This proves the first bound using \(\sum_Cw_C\omega_C=1-A\).
+For the second, if \(k=1\) then \(3e-D_C\ge2e^{4/3}\) since
+\(3(1+x)\ge2(1+x+x^2)\). In the other cases
+\(3e-D_C\ge(12/13)e\). Extend \(u^{4/3}\) linearly beyond one by
+its tangent there, obtaining a convex function \(f\) of slope
+at most \(4/3\). Since \(\omega_C\ge e\) and \(e\le1\), the
+group bound \(3\omega_C-D_C\ge(12/13)f(\omega_C)\) follows.
+Jensen and \(Af((1-A)/A)\ge(1-A)^{4/3}\) give the result:
+for \((1-A)/A\le1\) use the power, and otherwise \(f(u)\ge u\).
+
+\subsection{The range \texorpdfstring{\(A\le .83\)}{A at most 0.83}}
+
+Alexandrov--Fenchel applied to the positive diagonal gives
+\(A_3^+(p)\le (A_2^+(p))^2\), since \(A_1^+(p)=1\).
+By \eqref{eq:apos}, \(A\le(1-d_0)^2\) with \(1-d_0\ge0\).
+If there is a visible edge, its supporting inequality gives
+\(1/L_k+1/L_l\ge(1+t)/h>3/4\), by \(L_k\le h\),
+\(L_l\le h/t\) and \(h<\rho(1+t)\). Then since \(W'\le L_k\),
+\(W\le L_l\),
+\[
+ WW'\le(4-L_k)W+(4-L_l)W',\qquad
+ \E WW'\le2m(3-m)\le9/2 .
+\]
+For the expectation use \(\E_l W\le m\), as before; nonvisible
+pairs have zero spans. Equation \eqref{eq:area-spans} implies
+\[
+ d\le\sqrt{d_0\,\E WW'/18}
+ \le \tfrac12\sqrt{1-\sqrt A}\le .88(1-A).
+\]
+For the last step, \((1-A)(1+\sqrt A)\ge .17\cdot1.91\) on the
+given range: as a function of \(\sqrt A\) it first increases and
+then decreases. Now \eqref{eq:Sbounds} gives
+\(\mathcal S\ge .90(1-A)\), and \eqref{eq:Sinfty} proves
+\eqref{eq:lim-goal} in this range.
+
+\subsection{Direction-by-direction payment}
+
+For all \(A\) we have
+\begin{equation}\label{eq:g}
+ d\le\E g(L_i),\qquad g(L)=\min\{L/3,\pos{8/3-L}\}.
+\end{equation}
+For facets assigned to the first branch, charge all pairs involving
+them using the one-facet bound \eqref{eq:D}, averaging in the other
+index by \eqref{eq:centroid}. The two orders cost at most \(L_i/3\)
+per such facet, with double counting harmless. In the remaining
+pairs both \(L_k,L_l\ge2\).
+Write \(u=Y(z_k)\), \(v=X(z_l)\). We claim
+\[
+ 2D\le\pos{\pos{\rho-u}\pos{\rho-v}-(L_k-\rho)(L_l-\rho)}.
+\]
+For \(D>0\), \(u,v<\rho\) by the supporting inequalities
+at the extreme points. Relative to the added point, write
+the ends of the visible chain as \((-a,b),(c,-f_*)\) in decreasing
+\(Y\) order. The visible slopes form an open interval: these
+are slopes \(t>0\) with \(h_R(1,t)<\rho(1+t)\), where \(h_R\)
+is convex in \(t\). Its endpoint supporting lines through the
+added point meet the two ends of the visible chain. Their slopes
+in normal coordinates are \(a/b\) and \(c/f_*\).
+The lines leave the extreme points inside, which shows
+\[
+ b/a\ge (L_l-\rho)/(\rho-v),\qquad
+ c/f_*\ge (L_k-\rho)/(\rho-u).
+\]
+The denominators are positive; the same supporting inequalities
+give \(b,c\ge0\) and \(a,f_*>0\) when \(D>0\). The span of the
+positive chain gives \(a\le\rho-v,\ f_*\le\rho-u\).
+The chain lies on the outward side of its own chord, so twice
+the area added is at most \(af_*-bc\), proving the claim.
+Using \(\pos{xy-pq}\le x(1-p)+y(1-q)\) for
+\(x,y,p,q\in[0,1]\) gives
+\[
+ 2D\le \pos{\rho-u}\pos{2\rho-L_k}
+          +\pos{\rho-v}\pos{2\rho-L_l}.
+\]
+Here take \(x=\pos{1-u/\rho}\), \(y=\pos{1-v/\rho}\) and truncate
+\(L_k/\rho-1,L_l/\rho-1\) at one for \(p,q\). The elementary
+inequality follows by checking the endpoints in each variable for
+the untruncated difference, with a nonnegative right side.
+Since \(0\le u\le4\), \(\E_l\pos{\rho-u}\le
+\E_l[\rho(1-u/4)]=1\). Nonnegativity permits extending the other
+facet sums to all directions, proving \eqref{eq:g}.
+
+The tetrahedron weights satisfy the marginal identity
+\begin{equation}\label{eq:marginal}
+ \sum_{C\ni i}w_Ca_i=A\mu_i .
+\end{equation}
+Indeed the left side divided by \(\mu_i\) is \(2/(9V^2)\) times the
+sum of absolute determinants of triples whose positive cone
+contains \(-t_i\). This cone sum is constant at all directions
+off its walls. To verify this, cross a wall on the cone of a pair
+\(v_j,v_l\), away from other walls. The change, up to a sign, is
+\(\sum_b\det(v_j,v_l,v_b)=0\); the triples on opposite sides
+are exchanged. This positive-cone determinant principle also
+appears in \cite[Equations~(27)--(32)]{Sch-cones}.
+General position ensures that \(-t_i\) is on no positive wall,
+including those containing \(v_i\). Summation in \(i\), using
+\(\sum_{i\in C}a_i=1\), identifies the constant as \(A\).
+
+To finish for \(A\ge .83\), write \(c_1=41/50\). It suffices to show
+for each circumscribed tetrahedron, with \(u_i=\max_K\lambda_i=a_iL_i\),
+\begin{equation}\label{eq:single}
+ G_C:=\sum_{i\in C}a_i g(L_i)
+   =\sum_i\max(0,\min(u_i/3,2b_i/3-u_i))
+ \le c_1(3e-D_C).
+\end{equation}
+In fact \eqref{eq:g} and \eqref{eq:marginal} would give
+\(d\le (c_1/A)\mathcal S\le(82/83)\mathcal S\).
+Then \eqref{eq:Sbounds} and \eqref{eq:Sinfty} prove
+\eqref{eq:lim-goal}, since \(9\cdot12/(83\cdot13)>1/10\).
+
+\subsection{A single circumscribed tetrahedron}\label{sec:certificate}
+
+For \(e\ge.56\), \(G_C\le2/3\) because \(g\le2/3\). In this
+range \(3e-D_C\ge .82\), as follows from \eqref{eq:beta}.
+For \(k=1\) the ratio \(D_C/e\) is at most \(1.5\).
+For \(k=2\), on \([.56,.7]\) one has \(z\in[.35,.5]\),
+so the ratio is at most \(6/3.91\); on \([.7,.82]\),
+\(z\in[.25,.5]\) gives at most \(1.6\). Thereafter the
+bound \(2\) suffices. For \(k=3\), if \(q\le1/27\) use \(D_C\le2\).
+Otherwise \(3e-D_C\ge3(q^{1/3}-q)\), a concave function whose
+values at \(q=1/27,.44\) are at least \(8/9\).
+Thus \(c_1(3e-D_C)\ge .82^2>2/3\), proving \eqref{eq:single}.
+
+We give the analytic reduction of \(0\le e\le.56\) to the
+finite certificate. Fix \(I\) as in \eqref{eq:beta} and let \(J\)
+be the indices of the strictly positive terms in \(G_C\).
+If \(J\) is empty, \eqref{eq:beta} suffices. For each \(i\in J\)
+take \(w_i\in[1/4,1]\), and put \(w_i=0\) otherwise.
+These are auxiliary parameters distinct from the weights \(w_C\).
+For a further parameter \(T\in\R\), define
+\[
+ \alpha_i=-\one_{\{i\in I\}}+2w_i/(3c_1),\quad
+ s_\alpha=\sum_i\alpha_i,\qquad C_i=q(4w_i-1)/(3c_1)
+ \quad (i\in J).
+\]
+In each minimum use the convex combination with weight \(w_i\)
+on \(2b_i/3-u_i\), and use \(b_i=4\E_K\lambda_i\).
+Writing \(\E_Q\) for the mean on \(Q_C\), we obtain
+\begin{align*}
+ q(D_C+G_C/c_1-3e)
+ &\le q(k+4T-3e)+\E_Q[\one_K(4\alpha\cdot\lambda-4T)]
+                   -\sum_{i\in J} C_i u_i .
+\end{align*}
+Replace the integrated expression by its positive part and then
+subtract contributions from the mutually disjoint caps
+\(\lambda_i>1-z_i\) for \(i\in J\), where
+\(z_i=\min(1-u_i,1/2)\). These caps lie outside \(K\).
+Each has probability \(z_i^3\) and, if \(z_i>0\), conditional
+barycentric mean \((1-z_i)\mathbf e_i+(z_i/4)(1,1,1,1)\).
+For a zero cap its contribution is zero. Jensen on each cap
+bounds its deduction from below. Moreover
+\((1-u_i)^3\le e\) because the full cap beyond \(u_i\) is
+outside \(K\). Thus on a block \([a,B]\subset[0,.56]\), for
+any fixed lower bound \(m_0\le1-B^{1/3}\), an upper bound for the
+last display is
+\begin{equation}\label{eq:dual}
+\begin{split}
+ &(1-e)(k+4T-3e)+H\\
+ &\quad-\sum_{i\in J}\min_{m_0\le u\le1}
+ \left[C_i u+z^3\pos{4(\alpha_i-T)+(s_\alpha-4\alpha_i)z}\right],
+ \qquad z=\min(1-u,1/2),
+\end{split}
+\end{equation}
+where \(H=\E_Q\pos{4\alpha\cdot\lambda-4T}\).
+
+The exact integral \(H\) is the third divided difference of
+\(x\mapsto\pos{x-T}^4\) at the four knots \(\alpha_i\).
+For distinct knots this follows by integrating the third derivative
+on the standard simplex (Lebesgue coordinate volume \(1/6\)).
+Indeed, integrate first over the allocation of the remaining
+mass between the first and last coordinate while fixing the
+intermediate coordinates. The fundamental theorem of calculus
+gives the difference of the lower-order simplex integrals divided
+by the difference of the endpoint knots, proving the formula by
+induction. Here the third derivative is \(24\pos{x-T}\), giving
+the stated probability-mean normalization. Repeated knots follow
+by continuity, or by using derivatives divided by the factorial
+at a repeated knot.
+
+\paragraph{What the calculation checks.}
+The accompanying \texttt{verification/check\_s33.py} contains the
+complete table \texttt{rows}. Its SHA-256 is, with the two lines
+concatenated,
+\begin{center}
+\texttt{48D991CBC1D4C1E6DD281A54594DE0933}\\
+\texttt{071EB35FF3E64F009DBB10AE785675D}.
+\end{center}
+For a row labelled \((k,j,l)\), \(j=|I\cap J|\), \(l=|J\setminus I|\);
+permutation of coordinates leaves \eqref{eq:dual} invariant.
+The four groups have sizes \(j,k-j,l,4-k-l\), in this order.
+Each block entry is \((100B,100w,100w',100T)\), with weights
+\(w,w'\) on the first and third groups, respectively, and zero
+on the other two. In each class the first left endpoint is zero,
+each subsequent left endpoint is the previous right endpoint,
+and the last right endpoint is \(14/25\). The permissible classes
+are \(1\le k\le3,\ 0\le j\le k,\ 0\le l\le4-k,\ j+l>0\).
+The script verifies coverage and the weight constraints; \(m_0\)
+is the largest multiple of \(1/1000\), at most \(1/2\), with
+\((1-m_0)^3\ge B\).
+
+For fixed block parameters, \emph{before} replacing the minima by
+computable lower bounds, \eqref{eq:dual} is convex in \(e\).
+The first term is a quadratic with leading coefficient 3, \(H\)
+is constant, and the negative minimum is a supremum of affine
+functions of \(e\), as \(C_i\) is affine in \(e\). Thus it is
+enough to prove strict negativity at the two block endpoints.
+Convexity is not inferred for the subsequent lower-bound
+calculation, and no assertion about the interior is based only
+on sampling.
+
+For each endpoint and each \(i\in J\), the function minimized in
+\eqref{eq:dual} has \(z=1/2\) on \(u\le1/2\), and this part
+attains its minimum at \(m_0\) because \(C_i\ge0\).
+On \(u\ge1/2\), set \(z=1-u\) and divide \([0,1/2]\) into 16
+equal closed intervals. On each, the function is the maximum of
+the line \(C_i(1-z)\) and the quartic
+\[
+ C_i(1-z)+z^3\bigl(4(\alpha_i-T)+(s_\alpha-4\alpha_i)z\bigr).
+\]
+The smallest of the five degree-four Bernstein coefficients
+bounds the quartic below, since the Bernstein basis is
+nonnegative and sums to one. The interval bound takes the
+larger of this and the minimum of the line. In the code,
+\texttt{product} multiplies by \(z\) on \([x,y]\): if \(b_i\)
+are the degree-\((n-1)\) coefficients, the new coefficient at
+index \(i\) is \(((n-i)x b_i+i y b_{i-1})/n\), omitting
+out-of-range terms. This follows from the ratios of the
+binomial coefficients in the Bernstein basis. Starting from
+the two endpoint values of the linear factor, three such
+multiplications and addition of the line give the quartic
+coefficients. Taking the minimum over the subinterval bounds
+and the \(u\le1/2\) bound gives a lower bound for the whole
+deduction. The code subtracts these lower bounds, with \(H\)
+computed by the confluent divided-difference recursion.
+
+Run \verb|python -B verification/check_s33.py| from the directory
+containing the manuscript and the \texttt{verification} directory.
+The script uses only Python's standard library, with integers and
+exact \texttt{Fraction} arithmetic. It verifies 22 classes,
+53 blocks and 106 endpoints; the largest computed upper bound
+is \(-14051/2686976\) in class \((2,2,0)\) at \(e=1/4\), for the
+block \([1/5,1/4]\) with \((w,w',T)=(.62,.25,-.75)\).
+It also checks the integral on a constant and on a simplex cap,
+and checks rejection of a missing class, an illegal weight and
+a parameter choice failing the sign test. This is finite exact
+computation used to prove \eqref{eq:single} on a continuum via
+the preceding convexity argument. With \eqref{eq:Sinfty} it
+completes \eqref{eq:lim-goal} for polytopes. Continuity of \(A\) and
+\(T_\infty(3)\), by the finite mixed-volume expansion, extends it
+to every convex body.
+
+\section{Linear stability near a tetrahedron}\label{sec:local}
+
+We prove an order-two bound in a Hausdorff neighborhood, so that
+\eqref{eq:interp} can lift it to all finite orders.
+
+\begin{proposition}\label{prop:local}
+For all \(K\) sufficiently close to a fixed tetrahedron \(Q\),
+where the join is formed after translation to the centroid,
+\[
+ 27-T_2(3)\ge\delta_m/12 .
+\]
+\end{proposition}
+
+It suffices to prove
+\(\liminf_{K\to Q}(27-T_2(3))/\delta_m\ge1/10\) along non-tetrahedral
+general-position polytopes: any violating sequence for the
+proposition can be approximated within this class, preserving
+each strict violation. We use \(\delta_m>0\) for non-tetrahedra,
+by the Rogers--Shephard equality theorem \cite{RS}.
+In what follows \(O(\cdot)\) is uniform along the sequence,
+and \(o(\cdot)\) is for convergence to \(Q\). No fixed number of
+facets is assumed. Affine functions here need not be expressed in
+centroid-centered physical coordinates; the geometric notation
+\(Z_k\) still uses normalization by the value at the centroid.
+
+\subsection{Facet clusters and coordinates}
+
+Write \(\delta=d_H(K,Q)\), and initially use the barycentric
+coordinates of \(Q\). An inward facet inequality can be written
+\(b\cdot x-t\ge0\), with \(\min b_i=0\), \(\max b_i=1\), and
+\(t=\min_K b\cdot x=O(\delta)\).
+Let \(s=\sum_i b_i-1\). It is in \([0,2]\).
+If the affine function is \(f\), write \(h=f(g_K)\) and
+\(\ell=\max_K f\), with \(g_K\) the centroid. Then \(h\) is
+uniformly bounded below and \(4h-\ell=s+O(\delta)\).
+In fact \(K\) is between dilates \((1\pm O(\delta))Q\) about a
+fixed interior point. This also gives \(g_K-g_Q=O(\delta)\) by
+volume and first moments, and \(\delta_m=O(\delta)\) by comparing
+the volumes of the bodies and their difference bodies.
+From \(\delta_m=\sum\mu_k(4-\ell_k/h_k)\), with nonnegative
+summands, we obtain
+\(\sum_{s_k\ge\sqrt\delta}\mu_k s_k=O(\delta_m)\).
+There is a threshold \(\eta\in[\sqrt\delta,\delta^{1/4}]\)
+with \(\eta\,\mu\{s_k>\eta\}=o(\delta_m)\):
+integrate this product against \(d\eta/\eta\) and divide by the
+interval's diverging logarithmic length. Call these facets with
+\(s_k>\eta\) exterior. All other facets have a unique maximal
+coordinate index \(i\), and form four clusters indexed by \(i\).
+Their normals approach those of \(Q\), with total exterior mass
+tending to zero. The mass of each cluster tends to \(1/4\)
+by weak convergence of surface area measures and of the associated
+centroid-based probabilities.
+
+Let \(P_*\) be the polytope given by retaining the cluster
+inequalities only. Then \(P_*\supset K\) and \(d_H(P_*,Q)=O(\delta)\).
+Indeed at \(O(\delta)\) from the center of each face of \(Q\) there
+is a boundary point of \(K\) along its face normal, by the
+dilation sandwich. Take a facet inequality active there. The
+sum of its \(b\) coordinates at the three vertices of that face
+is \(O(\delta)\), since their average is \(O(\delta)\) and all
+are nonnegative. Hence it belongs to the corresponding cluster.
+The intersection of these four selected halfspaces is a
+tetrahedron \(O(\delta)\)-close to \(Q\), and contains \(P_*\).
+
+For each \(i\) take the vertex \(e_i\) of \(P_*\) maximizing the
+original barycentric coordinate of \(Q\) at index \(i\).
+The possible nonuniqueness of this maximization does not occur for
+small \(\delta\): at a maximizing vertex the active normals cannot
+come from cluster \(i\), since the point is \(O(\delta)\) from the
+old \(i\)-th vertex. Their cone must contain the maximizing
+direction, and all three other clusters must be present.
+Indeed the three other limiting facet normals are independent,
+the maximizing direction uses all three with strictly positive
+coefficients, and coefficients of any nonnegative combination
+of near normals representing this direction are bounded (use a
+linear functional positive on those three normals). Missing a
+cluster would contradict the limiting representation.
+As \(P_*\) is simple, there is exactly one active facet from each
+of the other clusters, and their cone contains a fixed neighborhood
+of the maximizing direction. It follows that \(e_i\) also
+maximizes each inward affine function of cluster \(i\) on \(P_*\).
+
+Use the new reference tetrahedron \(T_*=\conv\{e_i:1\le i\le4\}\)
+and its barycentric coordinates \(x_i\) from now on. For \(k\) in
+cluster \(i\) normalize \(f_k(e_i)=1\). Then
+\[
+ f_k=x_i+\sum_{j\ne i}\beta_{kj}x_j,\qquad
+ 0\le\beta_{kj}=O(\eta),\qquad b_k^*=\sum_{j\ne i}\beta_{kj}.
+\]
+Nonnegativity uses \(T_*\subset P_*\). Exterior functions are
+renormalized as \(b\cdot x-t\), with \(t=O(\delta)\) and the same
+extreme coefficient normalization. Their \(s=\sum b_j-1\)
+changes by at most \(O(\delta)\).
+Let \(F_k\) again be area, and use
+\[
+ M_k=\frac{F_k}{3|T_*||\nabla f_k|},\qquad v=|K|/|T_*|,\qquad
+ h_k=f_k(g_K),\quad \ell_k=\max_K f_k .
+\]
+Thus \(\mu_k=M_k h_k/v\), \(Z_k=f_k/h_k\);
+\(\sum M_k f_k\equiv v\) by area vector balance and the volume
+formula. In particular
+\begin{equation}\label{eq:local-id}
+ v\delta_m=\sum_k M_k(4h_k-\ell_k).
+\end{equation}
+Each cluster has \(\sum M_k=1+o(1)\) since \(h_k=1/4+o(1)\)
+there. Write
+\[
+ M_o=\sum_{\rm ext}M_k,\quad B_*=\sum_{\rm ext}M_ks_k,\quad
+ D_l^*=1-\ell_l\quad(l\ {\rm clustered}),\quad
+ F_*=\sum_{\rm cl}M_lD_l^* .
+\]
+Then \(B_*=O(\delta_m)\), \(\eta M_o=o(\delta_m)\),
+\(\eta M_o=O(B_*)\), and \(0\le D_l^*=O(\delta)\).
+The bounds follow from the threshold choice, from \(s_k\ge\eta/2\)
+on the exterior, and from \(\ell_l(P_*)=1\) and the closeness
+of \(K\) to \(T_*\). We also use
+\begin{equation}\label{eq:b-small}
+ \sum_{\rm cl} M_k(b_k^*+\delta)=O(\delta)=o(\eta).
+\end{equation}
+Indeed in the original coordinates \(\sum M_k s_k=O(\delta_m+\delta)\)
+by \eqref{eq:local-id} or the equivalent formula with \(\mu_k\).
+Changing tetrahedra and rescaling changes clustered coefficients
+by \(O(\delta)\) on each row, and the total cluster mass is bounded.
+
+\subsection{Concave profiles on the faces}
+
+For the \(i\)-th standard barycentric face triangle put
+\[
+ \psi_i(q)=\min_{k\text{ in cluster }i}\sum_{j\ne i}\beta_{kj}q_j,
+ \qquad I_i=\E_\triangle\psi_i,\quad I_*=\sum_i I_i .
+\]
+Here and below the triangle and its edges carry uniform probability
+measures. Each profile is concave, nonnegative, zero at its
+vertices (by the active constraints at the \(e_j\)), with slopes
+\(O(\eta)\). Its maximum is at most \(3I_i\): take the linear
+lower estimates along rays from a point of maximum to the boundary
+and integrate the resulting pyramid. In a fixed triangle omit
+the label \(i\); write \(\beta_j(q)\) for the value at vertex \(j\)
+of the active plane at \(q\) (defined almost everywhere), and put
+\[
+ G_j=\E_\triangle\beta_j,\qquad
+ d_j=3\E_\triangle[(4q_j-1)\psi],\qquad
+ a_*=\E_\triangle\psi,\qquad C_*=\sum_jG_j .
+\]
+On restoring the label write \(G_{ij},d_{ij}\), and set
+\(G_*=\sum_{i,j\ne i}G_{ij}\).
+For any point on an edge or in the triangle, denote the tangent
+line or plane value at vertex \(j\) by \(T_j\psi\), respectively.
+We need the inequalities
+\begin{align}
+ &\sum_j d_j=3a_*,\qquad 0\le d_j\le G_j,\qquad
+       3a_*\le C_*\le9a_* , \label{eq:tri1}\\
+ &\sum_j\E_\triangle\pos{\beta_j-d_j}
+ +\sum_{\{j,k\}}\int_{[j,k]}
+   \bigl(\pos{T_j\psi-d_j}+\pos{T_k\psi-d_k}\bigr)
+ \le 3C_*-a_*/3 . \label{eq:tri2}
+\end{align}
+To prove \eqref{eq:tri1}, let \(E_j\) be the mean of \(\psi\) on
+the edge opposite \(j\). The divergence theorem on the triangle
+with vector field \(e_j-q\) gives \(G_j=3a_*-2E_j\).
+Indeed its divergence is \(-2\), its boundary flux vanishes
+except on the opposite edge, and the normalized flux there is
+\(-2\). Applying it to \(q_j(e_j-q)\) gives
+\(d_j=3\E_\triangle(q_j\beta_j)\), since the boundary flux now
+vanishes everywhere. Along each ray from \(j\) to the opposite
+edge the tangent evaluation at \(j\) is nondecreasing with
+distance by concavity, whereas \(q_j\) decreases. The ray
+parameter has density \(2r\) for fractional distance \(r\) from
+\(j\), independently of its endpoint; the mean of \(q_j\) is
+\(1/3\) on each ray. The opposite covariance gives \(d_j\le G_j\).
+The other assertions follow by summing and \(E_j\ge0\).
+
+For the interior part of \eqref{eq:tri2}, \(q_j\beta_j\le\psi\le3a_*\)
+and \(d_j\le3a_*\). If \(a_*>0\), these give
+\(\min(\beta_j,d_j)\ge(d_j/(3a_*))q_j\beta_j\).
+Its expectation is at least \(d_j^2/(9a_*)\).
+Summing and using \(\sum d_j=3a_*\) gives a deduction of at least
+\(a_*/3\) from \(C_*\). If \(a_*=0\), the profile vanishes and
+the same conclusion is immediate. For the edge part define the
+nonnegative convex function \(h=\sum_jG_jq_j-\psi\) (the affine
+term is the mean of the tangent planes above \(\psi\)).
+Let \(H_*=C_*-3a_*\). The identity \(G_j=3a_*-2E_j\) implies
+that on every edge \(\int h=H_*/2\).
+On edge \([j,k]\) one has
+\[
+ \int \bigl(\pos{-T_jh}+\pos{-T_kh}\bigr)
+       \le h(j)+h(k)-2\int h .
+\]
+To see this, subtract the minimum of \(h\), increasing the left
+but leaving the right unchanged. In the parameter \(t\in[0,1]\)
+from \(j\) to \(k\), the interval left of a minimizer has
+\(h'\le0\), \(T_j h=h-th'\ge0\), and \(T_k h=h+(1-t)h'\le0\)
+by convexity and the zero minimum; the reverse holds to its
+right. Integrating by parts gives the claimed estimate.
+Since \(T_j\psi=G_j-T_jh\) along the edge, and \(G_j-d_j\ge0\),
+the two positive-part integrals for that edge are bounded by
+\(G_j-d_j+G_k-d_k+h(j)+h(k)-H_*\). On summing the edges this
+is at most \(2C_*\), using \(h(j)=G_j\) and \(\sum d_j=3a_*\).
+Adding the interior contribution proves \eqref{eq:tri2}.
+
+\subsection{Comparing the profiles with actual facets}
+
+The coordinates of any point of \(P_*\) are bounded below by
+\(-O(I_*)\). Indeed, for the \(i\)-th coordinate choose a
+cluster \(i\) linear form minimizing the weighted sum on the
+nonnegative parts of the other coordinates. Their sum is bounded,
+and after normalizing by their sum the minimum is at most
+\(\max\psi_i\le3I_i\); the negative coordinates only decrease
+the off-diagonal part of the form. Then \(f_k\ge0\) gives the
+lower bound on \(x_i\).
+
+Extend \(\psi_i\) to the affine plane by the same minimum of
+affine functions. Project facets in cluster \(i\) from \(e_i\) to the affine plane
+of its opposite face by \(q_j=x_j/(1-x_i)\) for \(j\ne i\).
+For a point on a cluster facet this denominator is positive:
+\(f_k=0\) gives \(x_i=O(\eta)\).
+On this projection the boundary of the cluster inequalities is
+\[
+ x_i=-\psi_i(q)/(1-\psi_i(q)),\qquad
+ x_j=q_j/(1-\psi_i(q)) .
+\]
+For \(q\) inside the triangle and at distance \(>C I_*\) from
+its edges, it is indeed in \(P_*\), since the main coordinate
+for each other cluster is then positive of size at least a
+constant times \(I_*\), with off-diagonal negative error \(O(\eta I_*)\).
+The facet projection may differ from the triangle near its edges
+by a band of width \(O(I_*)\): the lower bounds \(x_j\ge-O(I_*)\)
+give this exterior width. On the actual projected cluster facets
+\(x_i\le O(\eta I_*)\), using \(f_k=0\) and those same lower bounds.
+
+If \(M_k(P_*)\) is measured using the facet area in \(P_*\), the
+contribution of the projected facet is the integral of
+\((1-\beta_k\cdot q)^{-3}\) against affine-plane area divided by
+the area of the standard triangle, including any exterior
+portion. In fact \(M_k(P_*)\) is the volume of the pyramid with
+apex \(e_i\) divided by \(|T_*|\), and the ratio of its ray
+length to that of the standard pyramid is
+\((1-\beta_k\cdot q)^{-1}\). On the interior of the triangle the
+projection Jacobian for pyramid volume thus changes by \(O(I_*)\);
+the band has area \(O(I_*)\). It follows that weighting
+\(\beta_{kj}\) or \(\pos{\beta_{kj}-d_{ij}}\) by \(M_k(P_*)\)
+and summing gives the corresponding triangle mean up to
+\(O(\eta I_*)\), since their values are \(O(\eta)\).
+
+To replace \(M_k(P_*)\) by \(M_k\), only loss of area is possible.
+In the radial parametrization from \(g_K\), \(P_*\) extends \(K\)
+only on rays ending at exterior facets of \(K\) (up to a set of
+zero solid angle). Both bodies are \(O(\delta)\)-close to \(Q\)
+and contain a uniform inner ball from \(g_K\), so the extension
+changes the radial length by relative size \(O(\delta)\).
+The cone volumes over the exterior facets are \(O(M_o)|T_*|\).
+Consequently \(|P_*\setminus K|/|T_*|=O(\delta M_o)\), also
+bounding the first moment difference in these bounded coordinates.
+Decomposing both bodies into pyramids from \(g_K\) shows that the
+total loss of clustered \(M\) is \(O(M_o)\) (the heights \(h_k\)
+are bounded below). Thus the error in the weighted means increases
+by at most \(O(\eta M_o)=o(\delta_m)\).
+
+The volume of \(P_*\) beyond triangle \(i\)'s plane, normalized
+by \(|T_*|\), is \(3I_i+O(I_*^2)\). Over the standard triangle
+use the pyramid factor \((1-\psi_i)^{-3}-1=3\psi_i+O(I_*^2)\).
+Any discrepancy is confined to the band of width \(O(I_*)\)
+and has radial thickness \(O(I_*)\). If two coordinates are
+negative, the contribution is also confined to this band, with
+the same error. For first moments the mass \(3\psi_i(q)\,dq\)
+can be placed on the face itself with error \(O(I_*^2)\).
+It follows, including \(|P_*\setminus K|\), that each centroid
+coordinate differs from \(1/4\) by
+\[
+ \tfrac14\left(-3I_i+\sum_{a\ne i}d_{ai}\right)
+                       +O(I_*^2)+o(\delta_m).
+\]
+The added mass contributes
+\[
+ \begin{aligned}
+ &3I_i(0-1/4) &&\text{from face }i,\\
+ &3\E_\triangle\psi_a(q)(q_i-1/4) &&\text{from face }a\ne i.
+ \end{aligned}
+\]
+As \(I_*=O(\eta)\), for a clustered facet \(k\) in \(i\) this yields
+\begin{equation}\label{eq:hcluster}
+ 4h_k-1=b_k^*-3I_i+\sum_{a\ne i}d_{ai}
+                       +O(\eta I_*)+o(\delta_m).
+\end{equation}
+In \eqref{eq:local-id}, the exterior sum is \(B_*+O(\delta M_o)\).
+For the clustered sum, apply the profile comparison to the
+\(b_k^*\) term and note that the centroid terms cancel when
+summed over all four clusters, up to \(o(I_*)\), by \(\sum_{j\ne i}
+d_{ij}=3I_i\) and their masses tending to one. Thus
+\begin{equation}\label{eq:delta-budget}
+ v\delta_m= G_*+B_*+F_*+o(I_*+\delta_m)
+           = G_*+B_*+F_*+o(\delta_m).
+\end{equation}
+For the second equality use \(3I_*\le G_*\le9I_*\) from
+\eqref{eq:tri1}, so \(I_*=O(\delta_m)\). All three budget
+terms are nonnegative.
+
+\subsection{The local area estimates}
+
+For this subsection use the raw projection coordinates \(x=f_k\),
+\(y=f_l\). For positive-chain length normals \((P_e,Q_e)\)
+and support values \(H_e\) in these coordinates set
+\[
+ S^*_{kl}=\sum_e\pos{H_e-4h_kP_e},\qquad
+ d^*_{kl}=\tfrac16\sum_e\pos{4h_kP_e+4h_lQ_e-3H_e}.
+\]
+Upon dividing coordinates by \(h_k,h_l\), the two quantities are
+divided by \(h_kh_l\). Therefore
+\begin{equation}\label{eq:localscale}
+ v^2\E S_{kl}=\sum_{k,l}M_k M_l S^*_{kl},\qquad
+ v^2d=\sum_{k,l}M_k M_l d^*_{kl}.
+\end{equation}
+We will estimate the sums by classifying the two facets.
+
+\paragraph{Two clustered facets.}
+For \(l\) in cluster \(j\), the maximum point \(z_l\) of \(f_l\)
+satisfies, in the \(T_*\) coordinates,
+\[
+ z_l=e_j+O(I_*+D_l^*),\qquad
+ 1-x_j(z_l)=D_l^*+O(\eta(I_*+D_l^*)).
+\]
+In fact \(1-f_l=\sum_{a\ne j}(1-\beta_{la})x_a\);
+the coefficients are close to one and all \(x_a\ge-O(I_*)\).
+In the same cluster,
+\[
+ \ell_k-f_k(z_l)\le(f_k-f_l)(z_k)-(f_k-f_l)(z_l)
+     =O(\eta(I_*+D_k^*+D_l^*)).
+\]
+As \(H_e\le P_e\ell_k+Q_e\ell_l\), \(\ell_k\le4h_k\)
+and \(\ell_l\le1\), this bounds the chain cost \(S^*_{kl}\)
+by the displayed error: the sum of \(Q_e\)'s is the difference
+of the extreme horizontal coordinates. Its weighted sum is
+\(o(\delta_m)\) by \eqref{eq:delta-budget}.
+
+Now take \(k\) in \(i\), \(l\) in \(j\), \(i\ne j\). Use the
+chain as a graph \(y=y(x)\) over
+\([x_0,\ell_k]\) with \(x_0=f_k(z_l)\), \(y(x_0)=y_0=1-D_l^*\).
+The raw integrand is \(\pos{y+(4h_k-x)y'}\,dx\).
+The bracket is nonincreasing because \(y\) is concave and
+\(4h_k\ge x\). Thus
+\begin{equation}\label{eq:prefix-local}
+ S^*_{kl}=\max_{x_0\le a\le\ell_k}
+ \left((4h_k-a)y(a)-(4h_k-x_0)y_0+2\int_{x_0}^a y(x)\,dx\right).
+\end{equation}
+This formula permits using an upper bound on the graph, except at
+its starting value. For brevity let
+\(R_*=I_*+D_k^*+D_l^*+b_k^*+b_l^*\);
+each \(R_*=O(\eta)\), and the weighted sum over pairs is
+\(O(\delta_m)\), by the profile comparison and \eqref{eq:delta-budget}.
+We have \(y(x)\le Y(x)+O(\eta R_*)\), where
+\[
+ Y(x)=1-x+u(x),\qquad
+ u(x)=(1-x)\beta_{kj}+x\beta_{li}
+        +\sum_{a\ne i,j}\psi_a(xe_i+(1-x)e_j).
+\]
+To check the inequality, the line between the extreme points
+gives \(x+y\ge1-O(R_*)\) all along the chain. The preimage of
+a chain point has \(i,j\) coordinates \(x,y\) up to \(O(R_*)\)
+(each affine correction is bounded by its \(b^*\)).
+Its other coordinates, already bounded below by \(-O(I_*)\),
+must also be bounded above by \(O(R_*)\) since their sum is
+\(O(R_*)\) from above. Thus the \(i,j\) coordinates differ from
+\(x,1-x\) by \(O(R_*)\). The inequalities in any other cluster
+\(a\) give the sharper bound
+\(x_a\ge-\psi_a(xe_i+(1-x)e_j)-O(\eta R_*)\).
+Now substitute in \(x_i+x_j=1-\sum_{a\ne i,j}x_a\) and add the
+off-diagonal corrections of \(f_k,f_l\). This proves the graph bound.
+
+Inserting \(Y\) in \eqref{eq:prefix-local} and integrating by
+parts back to the integrand gives the starting difference
+\[
+ (4h_k-x_0)(Y(x_0)-y_0)=D_l^*-x_i(z_l)+O(\eta R_*)+o(\delta_m).
+\]
+Here \(x_0=x_i(z_l)+\beta_{kj}+O(\eta R_*)\) is \(O(R_*)\);
+the profiles in \(u\) vanish at \(e_j\), and their slopes are
+\(O(\eta)\). The derivative bracket is
+\[
+ Y+(4h_k-x)Y'=T_i u-(4h_k-1)+O(\eta R_*)+o(\delta_m),
+ \qquad T_i u=u+(1-x)u' .
+\]
+Indeed \(u'=O(\eta)\) and \(4h_k-1=O(R_*)+o(\delta_m)\) by
+\eqref{eq:hcluster}. Since \(b_k^*\ge3I_i\) by taking the mean of
+the affine majorant from \(k\), \eqref{eq:hcluster} allocates
+the \(d_{ai}\)'s against the corresponding tangent values.
+Extending the positive-part integral over the whole unit edge
+then gives
+\begin{align*}
+ S^*_{kl}
+ &\le D_l^*-x_i(z_l)+\pos{\beta_{li}-d_{ji}}\\
+ &\quad+\sum_{a\ne i,j}\int_{[i,j]}\pos{T_i\psi_a-d_{ai}}
+                     +O(\eta R_*)+o(\delta_m).
+\end{align*}
+Sum over ordered pairs with their \(M_k M_l\) weights.
+The starting differences sum to \(2F_*+o(\delta_m)\):
+the cluster weights are \(1+o(1)\), the three terms at fixed \(l\)
+have \(\sum_{i\ne j}x_i(z_l)=D_l^*+O(\eta(I_*+D_l^*))\),
+and the absolute values are \(O(I_*+D_l^*)\).
+The two types of positive parts are exactly the interior and
+edge terms of \eqref{eq:tri2} after the profile-to-facet comparison,
+up to \(o(\delta_m)\) (their nonnegative sums are \(O(G_*)\)).
+Consequently
+\begin{equation}\label{eq:mainlocal}
+ \sum_{\rm cl,cl}M_k M_l S^*_{kl}
+       \le 2F_*+3G_*-I_*/3+o(\delta_m).
+\end{equation}
+Both clustered heights satisfy \(\ell_k/h_k,\ell_l/h_l>8/3\)
+for sufficiently small \(\delta\). Thus \(d^*_{kl}=0\) for
+two clustered facets, by \(H_e\ge\max(\ell_k P_e,\ell_lQ_e)\).
+
+\paragraph{One exterior facet.}
+Let \(l\) be exterior, with \(f_l=b\cdot x-t\), \(s=s_l\).
+It has \(\ell_l=1+O(\delta)\) and \(4h_l=1+s+O(\delta)\).
+Let \(k\) belong to cluster \(i\) and set \(\gamma_k=b_k^*+\delta\).
+In the projection \(x=f_k,y=f_l\) one has
+\[
+ y+(1-b_i)x\le 1+O(\gamma_k).
+\]
+This follows from the coefficients in \(T_*\) coordinates:
+for the pure \(i\)-th coordinate, the left form's linear part
+has coefficient 1; elsewhere the coefficients are at most
+\(1+O(\gamma_k)\), with only \(O(\delta)\) coordinate undershoots.
+At the \(x\)-maximum the same expression is \(1+O(\gamma_k)\)
+since \(z_k=e_i+O(\delta)\) (also \(I_*=O(\delta_m)=O(\delta)\)).
+At the \(y\)-maximum it is \(1+O(\gamma_k)\) since \(\ell_l=1+O(\delta)\)
+and \(x\ge0\). Along the graph it is concave, so its total variation
+is \(O(\gamma_k)\). In the length normals this says
+\(\sum_e|P_e-(1-b_i)Q_e|=O(\gamma_k)\), which also gives
+\[
+ H_e\le (1+O(\gamma_k))Q_e
+                    +O(|P_e-(1-b_i)Q_e|).
+\]
+Since \(4h_k=1+O(\gamma_k)\), \(4h_l\ge\ell_l\), and the horizontal
+span is \(1-x_i(z_l)+O(\gamma_k)\), these estimates yield
+\[
+ S^*_{kl}\le b_i(1-x_i(z_l))+O(\gamma_k),\qquad
+ S^*_{lk}\le O(\gamma_k).
+\]
+Summing over the four clusters, use
+\(\sum_i b_i x_i(z_l)=1+O(\delta)\).
+Each summand \(b_i(1-x_i(z_l))\) is at least \(-O(\delta)\),
+so the cluster-mass errors contribute \(o(1)s+O(\delta)\)
+and not an unweighted \(o(1)\) error. The two-order chain
+cost for one exterior facet is thus at most \(s+o(1)s+O(\eta)\).
+Summing with weights \(M_l\) over exterior facets costs
+\(B_*+o(\delta_m)\).
+
+For the area cost retain the finer errors \(\gamma_k\).
+Use \(H_e\ge(1-O(\delta))Q_e\), the slope-variation bound and
+\(\sum Q_e\le1\) to get
+\[
+ 6d^*_{kl}\le\pos{s-1-b_i}+O(\gamma_k).
+\]
+Only a zero entry of \(b\) can produce a positive term:
+in any other position the remaining three coordinates include
+a zero and have sum at most 2. If several entries are zero
+even those terms vanish. Thus the sum over \(i\) is at most
+\(\pos{s-1}\le s/2\) since \(0\le s\le2\).
+The weighted area cost for both orders is at most \(B_*/6+o(B_*)\).
+Here the error uses \eqref{eq:b-small} and
+\(\eta M_o=O(B_*)\); if there are no exterior facets it is zero.
+
+\paragraph{Two exterior facets.}
+The coordinates \(f_k,f_l\) have maxima \(1+O(\delta)\).
+Hence the chain spans are at most \(1+O(\delta)\), and
+\(H_e\ge(1-O(\delta))\max(P_e,Q_e)\) shows
+\(d^*_{kl}=O(s_k+s_l+\delta)\).
+To bound \(S^*_{kl}\), select a maximizing coefficient index in
+each exterior row \(b\). If they differ, \(x+y\le
+1+s_k+s_l+O(\delta)\) on \(K\) by the coefficient bounds,
+while its values at the two extreme points are at least
+\(1-O(\delta)\). Total variation along the concave chain gives
+\(\sum|P_e-Q_e|=O(s_k+s_l+\delta)\).
+At a contact point of an edge,
+\(H_e=P_e(x+y)+(Q_e-P_e)y\), so
+\[
+ H_e\le P_e(1+s_k+s_l+O(\delta))+
+                 |Q_e-P_e|(1+O(\delta)).
+\]
+Since \(4h_k\ge\ell_k=1+O(\delta)\), subtracting \(4h_kP_e\)
+and summing the positive parts gives the same bound for \(S^*_{kl}\).
+If the maximizing indices agree and \(s_l<1/2\), all other
+coefficients of \(l\) are \(<1/2\), so \(z_l\) is
+\(O(\delta)\)-close to that common vertex. Indeed the maximum
+is \(1+O(\delta)\), and all coordinates are at least \(-O(\delta)\);
+using \(1-b_a>1/2\) off this vertex bounds every other coordinate
+by \(O(\delta)\). Thus \(\sum Q_e=O(\delta)\) and
+\(S^*_{kl}\le\ell_l\sum Q_e\). If \(s_l\ge1/2\), a uniform
+constant bound suffices for \(O(s_k+s_l+\delta)\).
+The weighted double-exterior total is \(o(B_*)\), because \(M_o=o(1)\)
+and \(\delta M_o=o(B_*)\) when it is nonzero.
+
+Putting the parts together with \eqref{eq:localscale} gives
+\[
+ v^2 d\le B_*/6+o(B_*),\qquad
+ v^2(\E S_{kl}+2d)\le
+       2F_*+3G_*-I_*/3+4B_*/3+o(\delta_m).
+\]
+In \eqref{eq:delta-budget} use \(v\to1\) and \(G_*\le9I_*\).
+Then
+\begin{align*}
+ v^2(3\delta_m-\E S_{kl}-2d)
+ &\ge F_*+I_*/3+5B_*/3+o(\delta_m)\\
+ &\ge \delta_m/27+o(\delta_m).
+\end{align*}
+Equation \eqref{eq:second-exact} proves the claimed lower limit
+\(1/10\), hence Proposition~\ref{prop:local}.
+
+\section{Equality, globalization and sharpness}\label{sec:finish}
+
+\paragraph{Strictness at order two.}
+For a general-position polytope fix a facet \(k\), \(X=Z_k\).
+Equation \eqref{eq:mw} with \(Y=X\) and \(w=z_k\) gives
+\[
+ 5\E_K X^2-2L_k=3\sum_j\mu_j Z_j(z_k)\E_{F_j} X^2
+       \ge (4-L_k)^2/3 .
+\]
+For the inequality the weights sum to one and their first
+moment is \((4-L_k)/3\) by \eqref{eq:centroid}; apply
+Cauchy--Schwarz. If \(L_k\le4-\epsilon\) and
+\(\|X-Y\|_{K,\infty}\le\eta_*\), with \(0<\epsilon\le1\) and
+\(0<\eta_*\le\epsilon^2/300\), then
+\[
+ 5\E_KXY-L_k-L_l\ge\epsilon^2/3-21\eta_*\ge\epsilon^2/4 .
+\]
+Indeed \(X\le4\), and \(|L_k-L_l|\le\eta_*\).
+Also \(s\ge Y(z_k)\ge L_k-\eta_*\) so \(s/L_l\ge1/2\).
+With an empty chain use the common maximum and \(s=L_l\)
+as in \eqref{eq:rems}. Therefore \(3\mathcal R_{kl}\ge\epsilon^2/8\).
+If \(L_k>\rho+2\eta_*\) then the point \((X,Y)(z_k)\)
+has both coordinates greater than \(\rho\), so \(D=0\), by the
+positive-chain visibility property. Low \(L_k\) can instead
+be treated by \eqref{eq:small-face}.
+
+Suppose a general body has \(T_2(3)=27\), and approximate by the
+general-position centered polytopes used above. If a direction
+in the support of \(\mu=h_K\,dS_K/(3V)\) had \(L<4\), choose
+\(\epsilon>0\) and a sufficiently small \(\eta_*>0\) as above.
+There is a fixed open neighborhood of positive \(\mu\)-mass
+on which \(L_k\le4-\epsilon\) and any two normalized heights are
+within \(\eta_*\) on all sufficiently close approximants.
+This follows from uniform support-function continuity and
+positive support heights. Shrink the neighborhood and parameters
+so that throughout it either \(L_k<19/10\) or \(L_k>\rho+2\eta_*\),
+with uniform room in the chosen inequality. The neighborhood
+has mass with positive lower limit in the approximations by
+weak convergence. In the first case \eqref{eq:small-face}
+keeps \(d_0\) bounded below by a positive constant; in the second,
+two independent directions there give \(D=0\) and a positive
+lower bound for \(\mathcal R_{kl}\). Either contradicts
+\eqref{eq:second-strict}. Hence \(L=4\) \(\mu\)-almost everywhere.
+The mixed-volume integral then gives \(m=3\); equality in the
+Rogers--Shephard difference-body inequality \cite{RS} requires a
+tetrahedron.
+
+\paragraph{The infinite limit and all orders.}
+Equality at \(r=3\) in the limit requires \(A=1\) by
+\eqref{eq:lim-goal}. This forces a tetrahedron by the known mixed
+equality classification cited in the introduction. It also
+follows directly from \eqref{eq:omega}: in an approximant
+with mixed parameter \(A_j\to1\) some circumscribed tetrahedron
+has \(e_C\le(1-A_j)/A_j\), since \(e_C\le\omega_C\).
+Affinely normalize that tetrahedron to \(Q\); the contained
+convex bodies then converge to \(Q\), because otherwise Blaschke
+selection would give a proper closed convex subset with the
+same volume. By continuity and affine invariance their
+difference-body ratios converge to 20, and the original body
+has ratio 20. Invoke \cite{RS} again.
+
+For tetrahedra the known simplex values cited above give equality
+at every \(p,r\), hence also at \(p=\infty\). Centroid containment
+gives equality at \(p=1\) for all bodies. Nonnegativity and
+strictness for non-tetrahedra at all finite \(p\ge2\) follow
+from \eqref{eq:interp}, which has a strictly positive order-two
+weight. Apply the monotonicity \eqref{eq:mon}, before or after the
+limit in \(p\), to preserve the inequality and strictness for
+every \(r\ge3\).
+
+\paragraph{Global stability.}
+The Minkowski asymmetry \(s(K)\) is the least reflection
+containment factor after an optimal translation. By
+mixed-volume monotonicity and translation invariance
+\(m\le s(K)\le3\). Thus when \(0<\delta_m\le1/2\),
+\cite[Theorem~1.1]{BGG} gives
+\[
+ \dist(K,Q)-1\le\delta_m+\frac{\delta_m^2}{2(1-\delta_m)}
+               \le 2\delta_m .
+\]
+The opposite convention in which the affine image of \(K\) is
+placed inside an intermediate tetrahedron is equivalent: if
+\(K\subset Q''\subset x+\lambda K\), take
+\(Q'=(Q''-x)/\lambda\) to get \(Q'\subset K\subset x+\lambda Q'\).
+The zero-deficit case here is a tetrahedron by \cite{RS}.
+Together with Proposition~\ref{prop:local} this gives the
+order-two lower bound \((\dist(K,Q)-1)/24\) in a possibly
+smaller neighborhood of \(Q\).
+
+For a global bound normalize a maximum-volume inscribed
+tetrahedron of \(K\) to \(Q\). At every point of \(K\) the
+four barycentric coordinates relative to \(Q\) have absolute
+value at most one: otherwise replacing a vertex increases its
+volume, by the determinant formula. In particular the coordinates
+are all at least \(-1\), so \(Q\subset K\subset5Q\) with the
+dilation about \(Q\)'s centroid. The normalized class is compact
+in Hausdorff distance, by Blaschke selection and continuity of
+maximum inscribed-tetrahedron volume (choose convergent vertices
+in one direction, and approximate maximizing vertices in the other).
+Its only tetrahedron is \(Q\).
+On its closed complement of the local neighborhood,
+\(27-T_2(3)\) has a strictly positive minimum \(\xi\), by
+continuity and strictness. If this complement is empty only
+the local estimate is needed. Otherwise \(\dist(K,Q)-1\le4\)
+throughout and \(c=\min(1/24,\xi/4)\) gives the required uniform
+order-two estimate. Finally \eqref{eq:interp} and \eqref{eq:mon}
+give \eqref{eq:stable}.
+
+\paragraph{Sharp order in \(p\).}
+Let \(B\subset\R^2\) be a triangle of centroid zero and truncate
+its cone at the tip:
+\[
+ K_z=\{(x,t):z\le t\le1,\ x\in tB\},\qquad 0<z<1 .
+\]
+For this calculation center \(K_z\) at its centroid. Its volume
+is \((1-z^3)|B|/3\), and the centroid height is
+\(3(1-z^4)/(4(1-z^3))\), by integrating the slices.
+Set \(H_0=1+z+z^2\). The values of \(\mu_iL_i\) on the top and
+bottom are \(h=1/H_0,\ j=z^2/H_0\); the combined value on the three
+sides is \(s=3(1+z)/H_0\). For the horizontal facets use face
+area times the height \(1-z\) divided by \(3|K_z|\).
+For each side use the affine function \(t\lambda_i^B(x/t)\),
+where \(\lambda_i^B\) is the corresponding barycentric
+coordinate of \(B\). This function has maximum 1 and the
+untruncated side area times the height from the opposite vertex
+is three times the full cone volume. Truncation multiplies the
+side area by \(1-z^2\), giving the stated side weights.
+
+For \eqref{eq:B-U}, divide the projection coordinates by their
+maxima. These lower-closed areas are fractions of the unit square:
+for a repeated facet the fraction is 1; for two different side
+facets it is \(1/2\), as the top triangle already gives the whole
+unit coordinate triangle. For top--bottom it is \(1/2\) (the
+two coordinates sum to one); for top--side it is \((1+z)/2\)
+(the upper side coordinate decreases linearly from 1 to \(z\)
+as the top coordinate grows from 0 to 1); and for bottom--side
+it is 1 (both maxima occur together). The formula \eqref{eq:B-U}
+extends to these polytopes by approximation, since the lower-closed
+projection is the union of the rectangles from its points to
+the origin, which depends continuously in Hausdorff distance on
+the body and the directions. Its area is continuous, as are the
+mixed volumes and the facet probability measures in the weak sense.
+Summing the area fractions with the product weights gives
+\(\E U=(h+j+s)^2-hj-hs(1-z)-s^2/3\).
+Since \(m=h+j+s-1\), equations \eqref{eq:B-U} and \eqref{eq:A}
+now give
+\[
+ m=\frac{3+2z}{H_0},\qquad A=\frac{(1+z)^2}{H_0^2},\qquad
+ \delta_m=z+O(z^2),\quad 1-A=2z^2+O(z^3).
+\]
+The nonnegative terms in \eqref{eq:mon} show
+\[
+ 27-T_2(3)\le27(1-A_3(2))=81\delta_m/10,\qquad
+ 27-T_\infty(3)\le27(1-A).
+\]
+By \eqref{eq:interp}, \(27-T_p(3)=O(z/p+z^2)\) uniformly in
+\(p\ge2\). On the other hand, for any
+\(Q'\subset K\subset w+\lambda Q'\),
+\(|K-K|/|K|\ge20/\lambda^3\), by inclusion of the difference
+bodies, the upper volume estimate, and the simplex volume ratio.
+It follows that
+\(\delta_m\le(10/3)(1-\dist(K,Q)^{-3})\le10(\dist(K,Q)-1)\).
+For each \(p\), let \(z\downarrow0\) in the deficit-to-distance
+ratio to get an upper limit \(O(1/p)\) with an absolute implied
+constant. This proves the sharpness assertion in
+Theorem~\ref{thm:main}.
+
+\paragraph{AI-assisted research and writing.}
+OpenAI Codex assisted in discovery, proof development, checks and
+drafting. Responsibility for the results and the manuscript rests
+with the author. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{10}
+
+\bibitem{AAEFO}
+S.~Artstein-Avidan, K.~Einhorn, D.~I.~Florentin, and Y.~Ostrover,
+\emph{On Godbersen's conjecture}, Geom. Dedicata \textbf{178} (2015),
+337--350. \href{https://doi.org/10.1007/s10711-015-0060-1}{doi:10.1007/s10711-015-0060-1}.
+
+\bibitem{Boroczky}
+K.~B\"or\"oczky, Jr.,
+\emph{The stability of the Rogers--Shephard inequality and of some
+related inequalities}, Adv. Math. \textbf{190} (2005), 47--76.
+\href{https://doi.org/10.1016/j.aim.2003.11.015}{doi:10.1016/j.aim.2003.11.015}.
+
+\bibitem{BGG}
+R.~Brandenberg, B.~Gonz\'alez Merino, and F.~Grundbacher,
+\emph{Tight stability estimates near the simplex and applications for
+the Banach--Mazur distance and Rogers--Shephard-type inequalities},
+\href{https://arxiv.org/abs/2607.27041v2}{arXiv:2607.27041v2} (2026).
+
+\bibitem{FPS}
+O.~Friedland, E.~Putterman, and M.~Szusterman,
+\emph{The equality case in Godbersen's inequality and its
+generalizations},
+\href{https://arxiv.org/abs/2610.04527v2}{arXiv:2610.04527v2} (2026).
+
+\bibitem{thesis}
+F.~Fry\v{s}, \emph{Godbersen's Conjecture and Its Generalization},
+Master's thesis, Charles University, 2026.
+\href{https://dspace.cuni.cz/handle/20.500.11956/208993}{CU Digital Repository}.
+
+\bibitem{FK}
+F.~Fry\v{s} and J.~Kotrbat\'y,
+\emph{Around higher-order Godbersen conjectures},
+\href{https://arxiv.org/abs/2609.08612v2}{arXiv:2609.08612v2} (2026).
+
+\bibitem{FKMW}
+F.~Fry\v{s}, J.~Kotrbat\'y, M.~A.~Mouamine, and S.~Wang,
+\emph{Higher-order Godbersen inequality and a characterization
+of simplices via the face lattice},
+\href{https://arxiv.org/abs/2610.06806v2}{arXiv:2610.06806v2} (2026).
+
+\bibitem{RS}
+C.~A.~Rogers and G.~C.~Shephard,
+\emph{The difference body of a convex body},
+Arch. Math. \textbf{8} (1957), 220--233.
+\href{https://doi.org/10.1007/BF01899997}{doi:10.1007/BF01899997}.
+
+\bibitem{Sch-cones}
+R.~Schneider,
+\emph{Mixed functionals of convex bodies},
+Discrete Comput. Geom. \textbf{24} (2000), 527--538.
+\href{https://doi.org/10.1007/s004540010054}{doi:10.1007/s004540010054}.
+
+\bibitem{Sch-formula}
+R.~Schneider, \emph{A formula for mixed volumes}, in
+\emph{Convexity and Discrete Geometry Including Graph Theory},
+Lecture Notes in Math. \textbf{2116}, Springer, 2014, 423--426.
+\href{https://doi.org/10.1007/978-3-319-09477-9_28}{doi:10.1007/978-3-319-09477-9\_28}.
+
+\bibitem{Sch-book}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia Math. Appl. \textbf{151},
+Cambridge University Press, 2014.
+
+\end{thebibliography}
+
+\end{document}
+

@@ -1,0 +1,6 @@
+diagonal-reflection-3d.pdf binary
+diagonal-reflection-3d.tex -text
+verification.zip binary
+verification/README.md -text
+verification/check_s33.py -text
+verification/LICENSE-CODE-MIT.txt -text
