@@ -1,0 +1,1177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\one}{\mathbf 1}
+
+\title{Order reduction for diagonal joins:\\ iterated pyramids and three-dimensional frusta}
+\author{Carptopus}
+\date{Version 0.1-beta}
+\hypersetup{pdftitle={Order reduction for diagonal joins: iterated pyramids and three-dimensional frusta},pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For planar convex bodies \(K,L\), the normalized volume of the join of
+\(K^p\) and the diagonal copy of \(L\) is at most its order-one value.
+This fails in every higher dimension, even for nested bodies, and
+can fail in dimension three for a dilated reflection about the
+centroid. For iterated pyramids over any planar base, however, the
+centroidal reflected join satisfies order reduction at every weight,
+and its entire order sequence is determined by the first two
+values. We identify exactly when that sequence is constant.
+The same planar section calculation gives the sharp equal-weight
+bound for three-dimensional frusta at each order, both at the
+centroid and when the center is chosen optimally. The optimal
+centers at orders one and two need not have the same height.
+\end{abstract}
+
+\section{Setting and scope}
+
+Write \(K\vee L=\conv(K\cup L)\) and
+\(\Delta_p x=(x,\ldots,x)\). Bodies in \(\R^n\) have nonempty
+interior; volume is in the ambient dimension unless otherwise
+indicated. The order \(p\) is always a positive integer.
+For a convex body \(K\subset\R^n\), a nonempty compact convex
+set \(L\subset\R^n\), and \(r\ge0\), define
+\[
+ T_p(K,L)=\frac{|K^p\vee\Delta_p L|}{|K|^p},\qquad
+ R_p(K,r)=T_p(K,(1+r)g-rK),\qquad
+ M_n(r)=\max_{0\le j\le n}\binom{n}{j}r^j,
+\]
+where \(g\) is the centroid of \(K\). At \(r=0\) the second
+argument of \(T_p\) is the singleton \(\{g\}\). In particular
+\(R_p(K,r)=|(K-g)^p\vee(-r\Delta_p(K-g))|/|K|^p\).
+These ratios are invariant under a common nonsingular affine
+change of coordinates of the bodies (and the center, if specified).
+
+Fry\v{s}--Kotrbat\'y \cite[Conjecture~1.11]{FK} ask whether,
+for each order \(p\) and weight \(t\in[0,1]\), a center
+\(x\in K\) can be chosen so that the join of \((1-t)(K-x)^p\)
+and \(-t\Delta_p(K-x)\) has volume at most that of the
+corresponding join for a centered simplex of the same volume
+as \(K\). The center may depend on \(p,t\). For related
+background, see Fry\v{s}'s thesis \cite{thesis}.
+For \(t<1\), put \(r=t/(1-t)\) and divide the volume
+by \((1-t)^{np}|K|^p\). The simplex value in this normalization is
+\(M_n(r)\), independent of \(p\):
+\cite[Lemma~8.1]{FK} gives the order reduction and
+\cite[Lemma~2.1 and Remark~2.2]{AAEFO} gives the order-one
+value. More precisely a maximizing index \(j\) satisfies
+\((n+1)t-1\le j\le(n+1)t\), \(0\le j\le n\), as is also seen by
+comparing consecutive terms. The order-one equal-weight
+simplex result also goes back to \cite[Satz~6 and \S6]{FR}.
+The endpoints \(t=0,1\) of the
+unscaled comparison follow by continuity. At \(t=1\) the join
+has zero ambient volume for \(p>1\), and for \(p=1\) its volume
+equals \(|K|\).
+
+The earlier paper \cite[Theorem~1]{first} proves
+\(R_p(K,r)\le r^3\) in dimension three for every \(r\ge3\), with
+equality and stability results. That range is included in our
+simplex comparison for the three-dimensional members of the
+families below. The earlier theorem is stronger there in its
+coverage of shapes and its stability conclusions; the present
+results concern comparisons between orders, and the frustum
+estimates below address equal weight. The order-polynomial method
+already appears for the three-dimensional reflected join in
+\cite[\S2]{first}; Section~\ref{sec:recovery} states its
+arbitrary-pair, arbitrary-dimension form. The related higher-order
+mixed-volume theorem \cite[Theorem~1.5]{FKMW} does not itself
+state the join comparison. In particular,
+\cite[Proposition~8.3]{FK} establishes an implication from joins
+to mixed volumes at the relevant nodes, not the converse.
+
+\section{Sweeping planar sections}\label{sec:sweep}
+
+We give the section calculation once. It supplies the order
+comparison, the correction to it, and a static estimate used
+when a section enters with positive volume.
+
+\paragraph{Sweep rule.}
+Let \(F_\lambda\subset\R^d\) be slices of a convex polytope in
+\((\lambda,x)\)-space over a closed parameter interval. On
+each open parameter piece, assume that the slices are
+full-dimensional in \(\R^d\), have a fixed normal fan, and
+that \(h_{F_\lambda}(u)\) is affine in \(\lambda\) for each
+fixed \(u\); subdivide as needed. A facet of \(F_\lambda\)
+with outward normal \(u\ne0\) contributes
+\[
+ \frac{\pos{\frac{d}{d\lambda}h_{F_\lambda}(u)}}{\|u\|}
+     |F(F_\lambda,u)|_{d-1}\,d\lambda
+\]
+to the newly covered volume in the union. Here \(h\) denotes
+the support function and \(F(\,\cdot\,,u)\) the exposed face.
+To see this, project the lifted polytope onto the \(x\)-space,
+assigning each \(x\) to its least feasible \(\lambda\). The
+initial slice contributes its own volume. An inclined side
+\(\langle u,x\rangle=h_{F_\lambda}(u)\) with positive derivative
+imposes a lower bound on \(\lambda\); the one with negative
+derivative imposes an upper bound, and a stationary side projects
+to a null set. Integrating parallel to the facet normal gives
+the displayed Jacobian. Apart from intersections of projected
+lower faces along projected ridges, which are null, the lower
+sides do not overlap: the least feasible parameter is unique.
+Parameter breakpoints inside the interval do not add horizontal
+facets of the lifted polytope. The same rule applies after an
+initial interval of nested increasing slices has been replaced
+by its final slice; restrict the lifted polytope to the
+remaining parameter interval.
+
+\paragraph{The planar facet calculation.}
+Let \(B,C\) be polygons, with \(0\in\operatorname{int}B\) and no
+edges of \(B,C\) parallel. Put \(A=|B|\), let \(S_B,S_C\) be
+their edge-length measures on the unit circle, and set
+\[
+ F(v,l)=\prod_{i=1}^{p}(v_iB)+l\Delta_p C,\qquad
+ P(v)=\prod_i v_i^2,\qquad D=\sum_i\partial_i,\qquad
+ D_\times=\sum_{i\ne j}\partial_i\partial_j.
+\]
+On a piece with all scales positive, \(v_i'=-\alpha\) for every
+\(i\), \(l'=\beta\), and \(\alpha\ge0\), define
+\[
+ \delta(w)=\pos{\beta h_C(w)-\alpha h_B(w)},\qquad
+ (U,W)=\frac1A\int\delta\,d(S_B,S_C),\qquad
+ \eta=\frac{V_2(B,-B)}{2A}.
+\]
+Mixed volumes are normalized by \(V_d(B[d])=|B|\), with brackets
+denoting repeated arguments. Whenever the sweep rule applies,
+the exact rate, divided by \(A^p\), is
+\begin{equation}\label{eq:rate}
+ \frac{U DP+lW D^2P-l(W-W_*)D_\times P}{2},
+ \qquad 0\le W_*\le\eta W\le W.
+\end{equation}
+The number \(W_*\) depends just on \(B,C,\alpha,\beta\), not
+on the order or the scales.
+
+Here are the face and measure details. In normal \(u=(u_i)\),
+the summands expose the product of \(B\)-faces at the \(u_i\)
+and the diagonal \(C\)-face at \(w=\sum_i u_i\). This
+description is independent of the positive scales, and the
+support function is \(\sum_i v_i h_B(u_i)+l h_C(w)\).
+Thus on each positive-scale piece the support values are
+affine and the normal fan is fixed; the product term gives
+full dimension.
+If \(w=0\),
+the support velocity is \(-\alpha\sum_i h_B(u_i)\le0\).
+Otherwise the diagonal face is a point or a segment. A point
+requires a product face of codimension one to give a facet.
+Only one row then carries a \(B\)-edge, and its scaled length
+times the full areas in all other rows gives the term \(U DP/2\).
+For a segment the product face must have codimension two:
+lower-dimensional faces cannot be raised enough, and a
+codimension-one product face forces \(w\) to be parallel to
+the \(B\)-edge normal in its one nonzero row, contradicting
+the general position of the \(C\)-edge. If just one row is
+nonzero, the product face has a vertex there; the diagonal
+segment projects to its full length in that row, giving
+\(lW\sum_i\partial_i^2P/2\).
+
+For two distinct rows, normalize the \(C\)-edge normal \(w\)
+to unit length. The two nonzero normal blocks must be
+\(a u_1,b u_2\), where \(u_1,u_2\) are \(B\)-edge unit normals,
+\(a,b>0\) and \(w=a u_1+b u_2\). General position excludes
+parallel \(u_1,u_2\). The diagonal lift \(\Delta_p(w^\perp)\)
+of the planar unit tangent projects to
+length \(|\det(u_1,u_2)|\sqrt{a^2+b^2}\) in the two-dimensional
+normal space of the product face. Indeed its components there
+are \(u_1\cdot w^\perp,u_2\cdot w^\perp\), of absolute values
+\(b|\det(u_1,u_2)|,a|\det(u_1,u_2)|\). This cancels the normal
+length in the sweep Jacobian. The remaining velocity is
+\[
+ \pos{\beta h_C(w)-\alpha(a h_B(u_1)+b h_B(u_2))}
+ \le\delta(w)
+\]
+by subadditivity and \(\alpha\ge0\). If \(\ell_B(u)\) denotes
+the \(B\)-edge length at \(u\), the actual coefficient of
+\(l v_i v_j\prod_{k\ne i,j}v_k^2\) for \(i<j\) is
+\[
+ \frac{2}{A^2}\sum_w \ell_C(w)
+  \sum_{\{u_1,u_2\}}
+  \ell_B(u_1)\ell_B(u_2)|\det(u_1,u_2)|
+  \pos{\beta h_C(w)-\alpha(a h_B(u_1)+b h_B(u_2))}.
+\]
+The inner sum is over unordered pairs whose open positive cone
+contains \(w\); the factor two assigns the pair to the rows in
+both orders. The other rows only supply their areas. Since
+\(D_\times P/2\) has coefficient \(4\) for each such monomial,
+this is \(4W_*\).
+
+For clarity, the direction-independent inner sum with velocity
+omitted is \(E=V_2(B,-B)\). This identity is also a specialization
+of \cite[Theorem~2 and (32)]{Sch-cones}. For a direct verification,
+as \(w\) turns counterclockwise past \(u_0\), the signed change
+is \(\ell_B(u_0)\sum_u\ell_B(u)\det(u_0,u)=0\) by the balance
+of the edge normals. Thus the sum is constant off the edge
+directions. To identify it, sweep \(B^2+l\Delta_2 C_0\) with
+\(C_0\) an auxiliary polygon containing \(0\) in its interior
+and in general position. The sections are nested. The one-row
+contribution to the coefficient of \(l^2\) in the volume
+divided by \(A^2\) is \(2|C_0|/A\); the two-row contribution
+is \(2E|C_0|/A^2\), by the preceding face calculation with
+\(\alpha=0,\beta=1\) and
+\(\int h_{C_0}\,dS_{C_0}=2|C_0|\).
+Alternatively, in difference coordinates \(x_1-x_2,x_2\)
+(unit absolute Jacobian), the fibers are planar intersections
+of translates of \(B\), plus \(lC_0\). The coefficient of
+\(l^2\) is \(|C_0||B-B|/A^2\), by the planar area polynomial
+and Fubini. Comparing and expanding \(|B-B|\) proves the
+identity. In particular \(|B-B|\le6A\), with equality only
+for triangles \cite{RS}, gives \(E\le2A\). This proves
+\eqref{eq:rate}.
+
+When \(C\) also contains zero and \(|C|=A\), fixing \(v\) and
+sweeping from \(0\) to \(l\) gives the static formula
+\begin{equation}\label{eq:static}
+ \frac{|F(v,l)|}{A^p}
+ =P+\frac{lU_0}{2} DP+
+ \frac{l^2}{2}\bigl(D^2P-(1-\eta)D_\times P\bigr),
+ \qquad U_0=\frac1A\int h_C\,dS_B .
+\end{equation}
+Here \(\alpha=0,\beta=1\), so \(W=2\) and \(W_*=\eta W\).
+This formula extends to zero scales by continuity, and to all
+convex \(B,C\) satisfying the stated assumptions by polygonal
+approximation: support functions converge uniformly and planar
+area measures weakly. When \(C=-B\) it gives \(U_0=4\eta\).
+We will sometimes drop the nonnegative subtraction in
+\eqref{eq:static} or \eqref{eq:rate}. At \(p=1\) there is no
+two-row term. For a triangle \(B\), if \(w=a u_1+b u_2\)
+as above, the two edges meet, and their common vertex gives
+\(h_B(w)=a h_B(u_1)+b h_B(u_2)\). Thus \(W_*=W\) for a
+triangle, even with a small rotation of the other polygon.
+
+\section{The planar theorem and two obstructions}
+
+\begin{theorem}\label{thm:plane}
+For planar convex bodies \(K,L\) and \(p\ge1\),
+\(T_p(K,L)\le T_1(K,L)\).
+\end{theorem}
+
+\begin{proof}
+Approximate by polygons and perturb to general position after
+translating \(0\) into \(K\). Sweep
+\((1-\lambda)K^p+\lambda\Delta_p L\), the slices of the
+lifted convex hull of \(\{0\}\times K^p\) and
+\(\{1\}\times\Delta_p L\). In \eqref{eq:rate} take
+\(B=K,C=L,v_i=1-\lambda,l=\lambda,\alpha=\beta=1\).
+When all \(v_i=s\), \(DP=2p s^{2p-1}\) and
+\(D^2P=2p(2p-1)s^{2p-2}\). Their integrals in the rate
+give \(U/2\) and \(W/2\): use
+\(\int_0^1\lambda(1-\lambda)^{2p-2}d\lambda
+=1/[2p(2p-1)]\). Including the initial slice gives at most
+\(1+(U+W)/2\), exactly the order-one result. Volume continuity
+gives the assertion. No containment of zero in \(L\) was
+needed for the sweep.
+\end{proof}
+
+\begin{proposition}\label{prop:nested}
+In every dimension \(n\ge3\) and for every \(p\ge2\), order
+reduction fails even for \(K\subset L\) with an arbitrarily
+small enlargement of \(K\).
+\end{proposition}
+
+\begin{proof}
+Let \(S=\{(x,y)\ge0:x+y\le1\}\), \(m=n-2\),
+\(K=S\times[0,1]^m\), and
+\(L=K\vee((1+c)S\times\{0\}^m)\), \(c>0\).
+Only the added base is needed in the diagonal, since
+\(\Delta_p K\subset K^p\). In the planar coordinates write
+\(x_i=z+w_i\), \(w_p=0\), a change with unit absolute
+Jacobian. Set \(b_j=-\min_i w_{ij}\) for \(j=1,2\) and
+\(g_0=b_1+b_2+\max_i(w_{i1}+w_{i2})\). In \(sK^p\) the
+section at \(w\) and at the \(mp\) height coordinates \(u\)
+is \(b+(s-g_0)S\) for \(g_0\le s,\ u\in[0,s]^{mp}\).
+In the join one can use exactly the values
+\(M\le s\le1\), \(M=\max(g_0,\|u\|_\infty)\), for
+nonnegative \(u\). The added scale \((1-s)(1+c)\) makes
+the sections nested decreasing in \(s\), so the union is
+\(b+(1-g_0+c(1-M))S\).
+
+The homogeneous nonnegative function \(g_0\) vanishes only at
+the origin in the difference coordinates (each \(w_i+b\)
+has nonnegative entries and sum at most \(g_0\)). Thus, when
+\(w,u\) are uniform on \(\{g_0\le1\}\) and the unit height
+cube independently, \(g_0,M\) have distribution functions
+\(t^a,t^d\) on \(0<t\le1\), with \(a=2p-2,d=np-2\).
+For \(p=1\), \(g_0=0\). Integrating the tails twice gives
+\(\E(1-g_0)^2=2/[(a+1)(a+2)]\) and
+\(\E(1-M)^2=2/[(d+1)(d+2)]\).
+Also \(\E[(1-g_0)(1-M)]=\int_0^1t^d(1-at/(a+1))\,dt\):
+on \(M\le t\), \(\E[g_0\mid M\le t]=at/(a+1)\).
+Divide the mean squared join scale by its value at \(c=0\).
+Substitution gives
+\[
+ T_p(K,L)
+ =1+\frac{2(np+2p-2)c}{n(np-1)}
+   +\frac{2(2p-1)c^2}{n(np-1)}.
+\]
+Its excess over \(T_1(K,L)\) is
+\(2(p-1)(n-2)(c+c^2)/[n(np-1)(n-1)]>0\).
+\end{proof}
+
+\begin{proposition}\label{prop:mirror}
+There is a three-dimensional convex body \(K\) for which
+\(R_p(K,2/3)\) is strictly increasing with \(p\).
+\end{proposition}
+
+\begin{proof}
+Take \(K\) to be the hull of \((\pm1,\pm1,0)\),
+\((0,\pm b,1)\) and \((\pm1/4,0,-3)\), with \(b=1/10\).
+Its horizontal sections are rectangles: the half-widths
+are \(1+z/4,1+z/3\) on \([-3,0]\), and \(1-z,1-9z/10\)
+on \([0,1]\). Interpolation fills them, and the half-widths
+are concave, so there are no further points. Integrating
+four times their product, and its first moment, gives
+\(V=|K|=59/10\) and \(g=(0,0,-203/354)\).
+For \(r=2/3\), \((1+r)g=(0,0,-1+d)\), where
+\(d=47/1062\). In \(L=(1+r)g-rK\) the images of the square
+and the top segment lie inside \(K\): at respective heights
+\(-1+d,-5/3+d\) their half-widths are \(2/3,2/3\) and
+\(0,1/15\), within the displayed widths. The remaining
+image is \(S=[-T/2,T/2]\times\{0\}\times\{1+d\}\),
+\(T=1/3\). Hence it suffices to sweep from \(K^p\) to
+\(\Delta_p S\).
+
+Put \(N=3p\) and \(A_+=11/10\), the \(yz\)-area under the
+upper \(x\)-facets. For a vertex of the segment, the
+only contributing product facets have one upper \(x\)-facet,
+\(\pm x+z=1\), in one row. The upper \(y\)-facets have
+negative support difference since \((9/10)(1+d)<1\); both
+lower pairs are also unexposed. The \(2p\) upper \(x\)-facets
+have area \(\sqrt2 A_+\) in their row and support difference
+\(d+T/2\) at a normal of length \(\sqrt2\).
+
+For the whole segment, a contributing product face must have
+codimension two and the sum of the \(x\)-components of its
+normals must vanish. In one row the only possible exposed
+edge transverse to \(x\) with positive velocity is the top
+edge: the \(yz\)-projection has a top edge lifting to it,
+slanted edges lifting to \(y\)-facets, and vertices lifting
+to a point or to edges parallel to \(x\). Its length is \(2b\),
+the support difference is \(d\) at \(+e_z\), and the projected
+segment length is \(T\). With two rows, each supplies a
+facet. Nonzero \(x\)-components must cancel, since if both
+are zero the segment gives no transverse length. Their
+absolute values can be taken equal to one. A lower \(x\)-facet
+has \(z\)-coefficient \(-1/4\) at that normalization; pairing
+it with an upper one gives difference \(3(1+d)/4-2<0\),
+and two lower ones also give negative difference. Thus only
+opposite upper \(x\)-facets contribute. The product face
+supplies factor \(2A_+^2\), the normal length is \(2\),
+the support difference \(2d\), and the projected segment
+length \(T\). There are \(p(p-1)\) choices, assigning the
+positive and negative normals to the rows.
+
+The integrals for the two codimensions are \(1/N\) and
+\(1/[N(N-1)]\), from \((1-\lambda)^{N-1}\) and
+\(\lambda(1-\lambda)^{N-2}\). Consequently
+\[
+ R_p(K,2/3)=1+\frac{2A_+(d+T/2)}{3V}
+ +\frac{Td}{3p(3p-1)}
+    \left(\frac{2bp}{V}+\frac{2p(p-1)A_+^2}{V^2}\right).
+\]
+Subtracting order one gives
+\(Td(p-1)(2A_+^2-3bV)/[3(3p-1)V^2]\).
+Here \(2A_+^2-3bV=13/20\) and the factor
+\((p-1)/(3p-1)\) is strictly increasing. The order-two
+excess is \(611/33271398\). All the values are below \(1.1\)
+(use \((p-1)/(3p-1)<1/3\) in the excess) and hence below the
+simplex value \(2\); this is not a counterexample to the
+join conjecture.
+\end{proof}
+
+\section{Recovery of the order sequence}\label{sec:recovery}
+
+\begin{proposition}\label{prop:recovery}
+For fixed convex bodies \(K,L\subset\R^n\), there is a polynomial
+\(Q\) of degree at most \(n-1\) such that
+\[
+ T_p(K,L)=\frac{Q(p)}{\prod_{j=1}^{n-1}(np-j)}
+ \qquad(p=1,2,\ldots).
+\]
+In particular the first \(n\) orders determine the entire
+sequence. If its successive difference is not identically
+zero, it has eventually fixed sign.
+\end{proposition}
+
+\begin{proof}
+Write \(P_p=K^p,D_p=\Delta_p L,H_p=P_p\vee D_p,N=np\),
+and interpret formal differences by linearity in support
+functions. The Gusev--Esterov cancellation in
+\cite[(1)]{Sch-formula} is
+\(V_N(H_p-P_p,H_p-D_p,\ldots)=0\). Telescope from
+\(|P_p|\) to \(|H_p|\) and apply cancellation to replace
+each remaining \(H_p\) by \(D_p\):
+\[
+ |H_p|-|P_p|=\sum_{j=1}^N
+    V_N(H_p-P_p,D_p[j-1],P_p[N-j]).
+\]
+Terms with \(j-1>n\) vanish by dimension. For \(j=n+1\le N\)
+the \(n\) copies of \(D_p\) project the other arguments to
+the quotient by the diagonal space; there \(P_p\) and \(H_p\)
+project to the same set, since the projection of \(D_p\)
+is zero and that of \(P_p\) contains zero. Thus we may stop
+the sum at \(j=n\). The \(N=1\) case follows directly from
+the two endpoint lengths.
+
+Expand \(P_p=\sum_i\iota_i K\), where \(\iota_i\) inserts
+one block. A block used more than \(n\) times contributes
+zero. If block \(i\) is used \(n-d_i\) times, then
+\(\sum_i d_i=j\). The \(n\) repeats for each \(d_i=0\)
+project all other arguments to the remaining block space.
+In particular the projections of \(P_p,D_p,H_p\) there are
+the same objects at the reduced order. For the block
+projection rule one may take the coefficient of \(s^n\)
+in the volume of a Minkowski sum with \(s\iota_i K\):
+by Fubini each nonempty fiber in that block has leading
+coefficient \(|K|\), giving \(|K|\) times the volume of the
+projection. Polarization gives the mixed-volume rule with
+factor \(n!(N-n)!/N!\) for one such block. See also
+\cite[Lemma~2.3 and Remark~3.5]{Kotrbaty} and
+\cite[Lemma~3.1 and Proposition~3.2]{FK} for the projection
+and block techniques.
+
+For \(a\) active blocks, order them by their original labels and set
+\[
+ W(d)=V_{na}\bigl(H_a-P_a,D_a[j-1],
+                    (\iota_i K[n-d_i])_{i=1}^{a}\bigr).
+\]
+The projection factor is
+\((n!)^{p-a}(na)!|K|^{p-a}/N!\); the multinomial factor
+is \((N-j)!/[(n!)^{p-a}\prod_i(n-d_i)!]\). With
+\((x)_{\underline j}=x(x-1)\cdots(x-j+1)\), we obtain
+\begin{equation}\label{eq:block}
+ T_p=1+\sum_{j=1}^n\sum_{a=1}^j
+  \frac{\binom pa}{(np)_{\underline j}}
+  \sum_{\substack{d_1+\cdots+d_a=j\\ d_i>0}}
+  \frac{(na)!\,W(d)}{|K|^a\prod_i(n-d_i)!}.
+\end{equation}
+The binomial is zero when \(p<a\); the inner coefficients
+do not depend on \(p\) and are nonnegative by mixed-volume
+monotonicity. The factor \(p\) cancels in every summand.
+Using the common denominator leaves a numerator of degree
+at most \(a-1+n-j\le n-1\). Interpolation determines it
+from the first \(n\) values. The difference of consecutive
+values is a rational function, so its sign is eventually
+constant if it is nonzero. Recovery alone is not a guarantee
+that inequalities checked at the first \(n\) orders hold at
+all orders.
+\end{proof}
+
+\section{Iterated pyramids}\label{sec:pyramids}
+
+\begin{theorem}\label{thm:pyramids}
+Let \(B\) be a planar convex body and let \(K\) be obtained by
+taking \(k\ge0\) successive pyramids over \(B\), with each apex
+outside the affine hull of the preceding body. Let \(n=k+2\).
+Then, for \(r\ge0\) and \(p\ge1\),
+\begin{align}
+ R_p(K,r)&\le R_1(K,r)\le M_n(r),\label{eq:pyrbound}\\
+ R_p(K,r)&=R_1(K,r)-
+ \frac{(2n-1)(p-1)}{np-1}\bigl(R_1(K,r)-R_2(K,r)\bigr).
+ \label{eq:two}
+\end{align}
+Measure \(B\) from its area centroid, and put
+\[
+ \tau=\min_{w\in\operatorname{supp}S_{-B}}
+              \frac{h_B(w)}{h_{-B}(w)},\qquad
+ r_*=\frac{3\tau}{k+3+k\tau}.
+\]
+For triangular \(B\) the order sequence is constant at every
+weight. For all other \(B\) it is constant for \(0\le r\le r_*\)
+and strictly decreasing for \(r>r_*\). This classifies
+equality \emph{between orders}, not equality in the simplex
+bound.
+\end{theorem}
+
+\subsection{Height coordinates and the integration rule}
+
+After an affine change, assume \(B\) is centered and write
+\[
+ K=\{(y,z): z\in\R_+^k,\ \textstyle\sum_j z_j\le1,\
+                    y\in(1-\sum_j z_j)B\}.
+\]
+Indeed the \(k\) apices can be put at the coordinate unit vectors
+in the height space. With \(c_n=n!/2\), the simplex integral
+of \((1-\sum z_j)^2\) is \(1/c_n\); its weighted average
+of each \(z_j\) is \(1/(n+1)\). These follow by iterating
+\(\int_0^s (s-u)^jdu=s^{j+1}/(j+1)\), or by the simplex
+Beta integral. Thus \(|K|=A/c_n\) and
+\(g=(0,\one/(n+1))\). First take polygonal \(B\) and
+replace the planar reflected base \(-B\) of \((1+r)g-rK\)
+by a small rotation \(C\), so the planar computation is in
+general position. Consider \(r>0\) excluding the finitely
+many values at which a velocity below is zero. The
+formulas at other weights follow by continuity as specified
+below. Empty height coordinates when \(k=0\) are allowed.
+
+Fix the total heights \(z_{ij}\), \(1\le i\le p,\ 1\le j\le k\),
+and put \(m_j=\min_i z_{ij}\), \(\gamma=(1+r)/(n+1)\).
+Let \(\lambda\) be the weight of the reflected diagonal body
+and \(h_j\) its contribution in height column \(j\). Necessarily
+\(h_j\le\min(m_j,\gamma\lambda)\). The residual scales are
+\[
+ v_i=1-\lambda-\sum_j(z_{ij}-h_j),\qquad
+ l=r\lambda-\sum_j(\gamma\lambda-h_j).
+\]
+These must all be nonnegative. Taking \(h_j\) at its upper
+bound enlarges all scales, and hence the slice because \(B,C\)
+contain zero. It yields \(F(v,l)\) of Section~\ref{sec:sweep}.
+The feasible \(\lambda\) form a closed interval or the empty
+set (the scales are concave). The lifted section is convex
+polyhedral, obtained from the convex hull with the parameter
+marked at its two endpoints by fixing all total heights and
+projecting to \((\lambda,y)\).
+
+On a piece, write
+\[
+ J=\{j:m_j<\gamma\lambda\},\quad q=|J|,\quad X=1-\lambda,
+ \qquad
+ \alpha=1-(k-q)\gamma,\quad\beta=r-q\gamma .
+\]
+Then \(v_i'=-\alpha,\ l'=\beta\) and \(\alpha+\beta=3\gamma\).
+As \(\lambda\) increases, \(q\) is nondecreasing. In
+particular all scales increase while \(\alpha<0\);
+the pieces with \(\alpha>0\) follow these.
+
+For a fixed \(J,\lambda\), change to \(x_{ij}=z_{ij}-h_j\).
+For \(j\in J\) one row has \(x_{ij}=0\) and there is an
+additional variable \(a_j=\gamma\lambda-m_j>0\); for all
+other columns the \(x_{ij}\) are free nonnegative variables.
+For a chosen minimum row the absolute Jacobian is one:
+the minimum is \(\gamma\lambda-a_j\) and each other entry
+is this minimum plus its own \(x_{ij}\). Ignore tied minima,
+which are null (or choose the sole row for \(p=1\)). Now
+\(v_i=X-\sum_j x_{ij}\) and
+\(l=r\lambda-\sum_{j\in J}a_j\).
+Let \(d\mu_q\) denote integration with these \(q\) prescribed
+minimum columns, over the nonnegative free \(x_{ij}\) with
+\(v_i\ge0\), summed over choices of the minimum rows.
+Choices in different columns can use the same row.
+
+Write \(N=np\) and \(H_j(X)=\partial_X^j X^N\). The
+needed integrals are
+\begin{align}
+ c_n^p\int (P,DP,D^2P)\,d\mu_q
+     &=(H_q,H_{q+1},H_{q+2})(X),\label{eq:minima}\\
+ c_n^p\int D_\times P\,d\mu_q
+     &=\frac{n(p-1)}{np-1}H_{q+2}(X).\label{eq:crossintegral}
+\end{align}
+Without minimum constraints the integral of \(P\) is \(X^N\)
+after normalization, by the one-row simplex integral. Imposing
+minimum at least \(t_j\ge0\) in each of \(q\) columns shifts
+every row by the same \(\sum_j t_j\). Taking one negative
+derivative in each \(t_j\) at zero imposes a zero minimum in
+each column, summed over its possible rows, by differentiation
+of the independent coordinate lower limits. This gives \(H_q\).
+For \(DP\) and \(D^2P\), differentiate in \(X\): extend each
+factor by \((X-\sum_j x_{ij})_+^2\) before differentiation.
+It and its first derivative vanish at the boundary, so
+there is no boundary term; on bounded \(X\)-intervals these
+integrands have bounded support. For \(D_\times P\) with
+no minimum constraints, differentiating two distinct row
+integrals separately gives \(p(p-1)n^2 X^{np-2}\).
+The same minimum shifts and differentiation multiply
+\(H_{q+2}\) by the ratio in \eqref{eq:crossintegral}.
+The endpoint identity used below is
+\begin{equation}\label{eq:beta}
+ \int_0^1 H_j(1-\lambda)\frac{\lambda^{j-1}}{(j-1)!}\,d\lambda=1,
+ \qquad 1\le j\le N .
+\end{equation}
+
+\subsection{Sweep and entrance contributions}
+
+All contributions here are divided by \(|K|^p\); we give
+them for a fixed column set without a binomial multiplicity.
+Let \(\theta_p=n(p-1)/(np-1)\).
+
+\paragraph{Ordinary sweep.}
+On a piece with \(\alpha>0\), integrate \eqref{eq:rate}
+over the \(q\)-simplex of the \(a_j\). The integrals of
+\(1,l\) are \((r\lambda)^q/q!\) and
+\((r\lambda)^{q+1}/(q+1)!\), respectively, including the
+zero-dimensional convention. Equations \eqref{eq:minima}--%
+\eqref{eq:beta} give the contribution
+\begin{equation}\label{eq:ordinary}
+ \frac{r^q U+r^{q+1}W}{2}
+      -\theta_p\frac{r^{q+1}(W-W_*)}{2}.
+\end{equation}
+If \(\beta<0\) all these velocities with positive part vanish,
+since \(B,C\) contain zero.
+
+\paragraph{An ordinary entrance.}
+If the feasible interval starts in a piece with \(\alpha>0\)
+and \(\lambda>0\), all \(v_i\) are decreasing. A first section
+must therefore enter through \(l=0\) with \(\beta>0\);
+the initial planar volume is \(A^p P\). This requires \(q\ge1\).
+The equation for entry is \(\sum_{j\in J}m_j=-\beta\lambda\).
+Replace one specified minimum by \(\lambda\), giving
+absolute Jacobian \(\beta\); at fixed \(\lambda\) the other
+\(q-1\) minima can be replaced by their \(a_j\) with
+unit absolute Jacobian. Their simplex has volume
+\((r\lambda)^{q-1}/(q-1)!\), since the missing \(a_j\)
+is the residual. The minimum-row measure remains
+\(d\mu_q\). Thus the initial contribution is
+\(\beta\int H_q(1-\lambda)(r\lambda)^{q-1}/(q-1)!\,d\lambda
+=\beta r^{q-1}\). If the entrance is at \(\lambda=0\)
+and the first piece has \(\alpha>0\), it is the initial
+\(K^p\), of normalized volume \(1\); here \(q=0\) off the
+null height boundaries.
+
+\paragraph{Merging an increasing part.}
+While \(\alpha<0\), \(\beta>0\) and all sections increase
+by inclusion. Once feasible, they cannot stop during this
+part. Apart from null height sets, an increasing part
+cannot run all the way to \(\lambda=1\) while remaining
+feasible: for \(p>1\) feasibility there forces all
+height rows equal; for \(p=1\), feasibility forces all
+columns into \(J\) by that endpoint, except on \(m_j=\gamma\),
+and \(q=k\) already gives \(\alpha=1\). Merge all earlier
+slices at the switch from \(\alpha<0\) to \(\alpha+\gamma>0\).
+At the switch one extra column \(j_*\notin J\) has
+\(m_{j_*}=\gamma\lambda\). It now contributes a zero
+minimum coordinate, but no \(a_{j_*}\). Replacing its minimum
+by \(\lambda\) gives absolute Jacobian \(\gamma\); at fixed
+\(\lambda\) the \(q\) other \(a_j\) have their previous
+simplex. Conversely, at a switch with strictly positive
+scales there is a feasible increasing piece immediately
+before it. Apply \eqref{eq:static} with
+\eqref{eq:minima}--\eqref{eq:beta} and \(q+1\) minimum
+columns. The integral of \(l^2/2\) in the \(q\) variables
+is \((r\lambda)^{q+2}/(q+2)!\). The merged contribution is
+\begin{equation}\label{eq:merged}
+ \gamma\left(r^q+\frac{U_0}{2}r^{q+1}+r^{q+2}\right)
+    -\theta_p\gamma r^{q+2}(1-\eta).
+\end{equation}
+Here \(q\le k-1\), so even \(q+3\) in \eqref{eq:beta} is
+at most \(n\).
+
+For these changes of variables we discard ties between
+minimum rows or switch parameters, entry on a switch, and
+zero-scale endpoints in the integration. The atypical
+entrances are in finitely many height hyperplanes: after
+choosing the active columns and minimum rows, a switch
+parameter and an ordinary \(l=0\) entrance are linear
+functions of the heights. At such a parameter each \(v_i\)
+is affine with constant term \(1\), so \(v_i=0\) is
+exceptional. At a switch the condition \(l=0\) is
+\(\beta m_{j_*}/\gamma+\sum_{j\in J}m_j=0\), a nontrivial
+linear condition since \(\beta\ne0\). This also covers the
+one-row case. Scales cannot vanish on an open piece of the
+feasible interval since their velocities are nonzero.
+Each ordinary piece is counted for its chosen set \(J\);
+each merged slice for its chosen \(J,j_*\). The numbers of
+column choices are independent of \(p\), and row choices
+are already in \(d\mu_q\). These are all the contributions
+by the least-parameter rule. If \(k=0\) only the initial
+\(K^p\) and the ordinary piece \(q=0,\alpha=1,\beta=r\)
+remain.
+
+All the first terms are exactly their order-one values.
+Every subtraction is nonnegative and has the common factor
+\(\theta_p\); its remaining coefficient does not depend
+on \(p\). This proves \(R_p\le R_1\), and dividing the common
+factor by \(\theta_2=n/(2n-1)\) proves \eqref{eq:two}.
+Uniform support convergence, weak area-measure convergence
+and volume continuity give these assertions for \(C=-B\),
+all convex bases and all weights, including \(r=0\).
+
+\subsection{Strictness and the order-one comparison}
+
+For a triangle, \(K\) is a simplex and the known simplex
+formula gives constant orders. Otherwise \(\eta<1\).
+Consider first \(k\gamma<1\), also including \(k=0\).
+There is no increasing piece. The ordinary coefficient
+\(W\) is largest at \(q=0\): \(\alpha\) increases and
+\(\beta\) decreases with \(q\), and the supports are positive.
+For each \(J\), \eqref{eq:ordinary} gives a loss between
+\(\theta_p(1-\eta)r^{q+1}W/2\) and
+\(\theta_p r^{q+1}W/2\). These bounds pass to the limit
+from perturbed polygons since \(W\) and \(\eta\) are
+continuous under this approximation, and then extend to
+any exceptional velocity by continuity in \(r\).
+At \(q=0\), \(W\) is positive precisely when
+\(r>(1-k\gamma)\tau\): a continuous nonnegative function has
+positive integral if and only if it is positive somewhere
+on the support of the measure. This condition is \(r>r_*\).
+Otherwise all losses are zero. This argument does not
+require continuity of \(\tau\) as a function of \(B\).
+
+If \(k\ge1\) and \(k\gamma=1\), then \(r=3/k>r_*\);
+the lower bound from \(q=0\) as \(r\) approaches from
+below remains positive, since \(W\to2r\). If \(k\gamma>1\)
+there is a switch type with \(\alpha<0<\alpha+\gamma\)
+at generic \(r\): the velocities start negative and end
+at \(1\). For each such type \eqref{eq:merged} has loss
+\(\theta_p\gamma r^{q+2}(1-\eta)>0\). This expression
+persists under polygonal approximation; at an exceptional
+weight with \(k\gamma>1\) approach from generic weights,
+using that the finite possibilities for \(q\) have their
+positive factors \(\gamma r^{q+2}\) bounded away from zero.
+Thus \(R_2<R_1\) in the stated strict region, and
+\eqref{eq:two} gives strict decrease there.
+
+It remains to bound the order-one value. In a polygonal
+base with more than three vertices, move one vertex
+parallel to the chord joining its two neighbors, through
+the interval preserving convexity. The bounded interval
+has endpoints at which at least one vertex becomes
+redundant: the moving vertex stays on the same side of
+the chord and at fixed positive distance, until one of
+the two neighboring turns becomes collinear. The signed
+ear area is constant, and relative to the fixed remaining
+polygon the moving ear's centroid varies affinely along
+the chord. Thus \(|B|\) and \(|K|\) stay constant and the
+horizontal component of \(g\) moves affinely along that
+direction (it is \(3/(n+1)\) times the centroid of \(B\)
+with the apices fixed at the height unit vectors).
+All labeled vertices of \(K\) and \((1+r)g-rK\) therefore
+move affinely along a single common direction, with fixed
+orthogonal projections. Above any point of the projected
+join, the admissible convex combinations of labels do not
+depend on the motion parameter. The fiber length is a
+maximum minus a minimum of affine functions over these
+fixed combinations, hence convex in the parameter.
+Integrating gives convexity of the join volume. Move to
+a nondecreasing endpoint and iterate to a triangle, then
+use the known simplex value. This is the planar parallel
+movement argument of \cite[\S4, Theorem~4.1]{AAEFO},
+applied here with the apices fixed and only at order one.
+Approximating the base proves \eqref{eq:pyrbound} for
+every convex base.
+
+\begin{corollary}
+Finite Cartesian products of bodies satisfying the centroidal
+simplex bound for every \(p,r\) again satisfy that bound.
+In particular one may use iterated pyramids over planar bases
+as factors. No order-reduction claim is made for products.
+\end{corollary}
+
+\begin{proof}
+The product centroid is the tuple of the centroids. Allow
+the convex-combination parameter to vary independently
+across the factors; this only enlarges the join. The
+normalized volume is thus at most the product of the
+factor bounds. In dimensions \(n_i\), choose a maximizing
+index \(j_i\) for each factor. In the binomial convolution
+\(\binom{\sum_i n_i}{\sum_i j_i}\) there is a term
+\(\prod_i\binom{n_i}{j_i}\), so the resulting product is at
+most \(M_{\sum_i n_i}(r)\).
+\end{proof}
+
+\section{Three-dimensional frusta}\label{sec:frusta}
+
+The same planar sections occur for a pyramid truncated by a
+plane parallel to its base, but the nonzero lower base changes
+the entrance geometry. Let \(B\) be a planar convex body of
+area \(A\) with centroid zero (a shear achieves this
+normalization) and let
+\[
+ K=K_{B,z}=\{(x,t): z\le t\le1,\ x\in tB\},\qquad 0\le z<1 .
+\]
+The results are invariant under affine changes of this model.
+Write
+\begin{align*}
+ H&=1+z+z^2,& R&=1-z^3,&
+ a&=(1-z^2)/R,& b&=(1-z)/R,\\
+ k&=p-1,& N&=3p,&
+ d&=\frac{2+3ka}{N-1},&
+ j&=\frac{2b+3ka^2}{N-1},\\
+ f&=\frac{2+12ka+6kb+9k(k-1)a^2}{(N-1)(N-2)}.
+\end{align*}
+Here \(k\) is local to this section. The volume is \(AR/3\)
+and the centroid has height \(c\), where
+\[
+ c=\frac{3(1-z^4)}{4R},\qquad
+ e_g=2c-1=\frac{3(1+z)(1+z^2)}{2H}-1 .
+\]
+For any \(e\) put \(y_e=(0,(1+e)/2)\), and for arbitrary centers
+put \(\Phi_p(y)=T_p(K,2y-K)\). Define the affine functions
+\begin{align}
+ \mathcal M_p(e)&=1+\frac{e-z}{R}(1+2zd+z^2 f)+a(2-e)
+              +\frac{1-z}{R}d(2e-1),\label{eq:Mp}\\
+ \mathcal G_p(e)&=1+\frac{e-z}{R}(1+2zd+z^2 f)+a(2-e)
+              + j(1-2e).\label{eq:Gp}
+\end{align}
+The two affine functions are used only in this section.
+
+\begin{theorem}\label{thm:frusta}
+At the centroid, for every \(0\le z<1\),
+\[
+ R_p(K,1)\le \mathcal M_p(e_g)
+       \le 3-\frac{z^2(3+2z+4z^2)}{H^2}.
+\]
+The first bound is attained by triangular bases at each
+\(p,z\). For \(0<z<1\) only triangles attain it. The second
+bound is best as a bound uniform in \(p\) for fixed \(z\).
+Moreover the same centroid satisfies \(R_p(K,r)\le M_3(r)\)
+at all \(r\ge0\).
+\end{theorem}
+
+\begin{theorem}\label{thm:center}
+For \(0<z<1\), with the supremum over planar convex bases
+of positive area, the best bound with the center chosen
+at each order is
+\[
+ \sup_B\min_{y\in K_{B,z}}\Phi_p(y)=
+ \begin{cases}
+ \min\{\mathcal G_p(z),\mathcal G_p(1/2)\},&0<z<1/2,\\
+ \mathcal M_p(z),&1/2\le z<1 .
+ \end{cases}
+\]
+Triangular bases attain the supremum; no uniqueness among
+extremizing bases is asserted. For a triangular base at
+\(z=9/20\), all minimizing centers at orders one and two
+have heights \(29/40\) and \(3/4\), respectively.
+\end{theorem}
+
+\subsection{Height slices and both entrances}
+
+Work first with polygons and rotate the reflected planar
+base to a general-position \(C\). We will return to \(C=-B\)
+in the resulting continuous integrals. At fixed total heights
+\(u_i\), let \(m=\min u_i\), \(M=\max u_i\), and
+\(s=1-\lambda\), where \(\lambda\) is the reflected body's
+weight. Its height contribution \(h\) satisfies
+\begin{equation}\label{eq:hfrustum}
+ \max(e\lambda,M-s)\le h\le
+       \min((1+e-z)\lambda,m-zs).
+\end{equation}
+This follows from the reflected height interval
+\([e,1+e-z]\), and the original residual heights in
+\([zs,s]\). In \(F(v,l)\) the scales are \(v_i=u_i-h\),
+\(l=(1+e)\lambda-h\); all are largest at the smallest \(h\).
+The lifted set is again a fixed-height slice and linear
+projection of a parameter-marked convex hull, as in the
+pyramid. Feasibility reduces exactly to
+\begin{equation}\label{eq:frustumdomain}
+ m\ge z+(e-z)\lambda,\quad
+ M\le1+(e-z)\lambda,\quad
+ M-m\le(1-z)(1-\lambda).
+\end{equation}
+As \(\lambda\) increases, the minimal \(h\) is first
+\(e\lambda\) and then \(M-s\), possibly omitting one piece
+(\(e<1\)). The velocities are \((\alpha,\beta)=(e,1)\)
+and \((1,e)\), respectively.
+
+At \(\lambda=0\) the original body product contributes \(1\).
+If \(e>z\), the only other entrance in \eqref{eq:frustumdomain}
+is \(M=1+(e-z)\lambda\): the minimum and spread conditions
+only become more restrictive. There \(h=M-s\) and
+\(l=z\lambda\); in the maximum row \(v_i=s\).
+Conversely these entrance points, with the other \(v_i\)
+in \([zs,s]\), are feasible and have no earlier parameter.
+Partition by the maximum row, ignoring ties. Replacing
+that height by \(\lambda\) and the remaining heights by
+\(v_i\) gives \(du=(e-z)d\lambda\prod_{i\ne i_{\max}}dv_i\),
+because \(h\) then depends only on \(\lambda\).
+If \(e<z\), the other entrance is instead
+\(m=z+(e-z)\lambda\), since only the minimum condition
+relaxes. There \(h=e\lambda\), \(l=\lambda\), the minimum
+row has \(v_i=zs\), and the other \(v_i\) again range
+freely in \([zs,s]\). The absolute Jacobian is \(z-e\),
+by the same change using the minimum row. At \(e=z\) the
+height bounds do not relax, so only the \(\lambda=0\)
+entrance contributes. For \(p=1\) the sole row plays the
+role of the extremal row in these changes.
+
+\subsection{Integrated rates}
+
+The height integration multiplies the planar formulas by
+\((3/R)^p\). On the box \([zs,s]^p\), the respective integrals
+of \(P,DP,D^2P\), including that factor, are
+\[
+ s^N,\qquad Na s^{N-1},\qquad N(2b+3ka^2)s^{N-2}.
+\]
+On the \(p\) upper faces \(v_i=s\) sum the integrals in the
+other variables; the answers are
+\[
+ \frac{N}{R}
+ \left(s^{N-1},(N-1)d s^{N-2},(N-1)(N-2)f s^{N-3}\right).
+\]
+Indeed integration of \(v^2,2v,2\) over one coordinate
+gives \(Rs^3/3,(1-z^2)s^2,2(1-z)s\).
+For example, in the upper-face second derivative, both
+derivatives on the maximum row give the coefficient \(2\),
+one on that row and one on another give \(12ka\), both on a
+single other row give \(6kb\), and two distinct other rows
+give \(9k(k-1)a^2\). Here \(b\le a\le1\), \(j\le a\)
+and \(0<f\le d\le1\). The latter comparison follows directly
+from \(d\le1\) and
+\[
+ (N-1)(N-2)(d-f)=6k(1-b)+9k(k-1)a(1-a)\ge0.
+\]
+
+Let \(U_i,W_i\) denote the planar velocity integrals in
+\eqref{eq:rate} on the first and second pieces. Dropping only
+the two-row subtraction, the three nontrivial contributions
+for \(e\ge z\), \(0<e<1\), are as follows:
+\begin{align}
+ &\frac{e-z}{R}\bigl(1+zdU_0/2+z^2f\bigr)
+          &&\text{(upper entrance)},\label{eq:rfstart}\\
+ &\frac12(aU_1+j W_1)
+          &&\text{(first piece)},\label{eq:rffirst}\\
+ &\frac{1-z}{2R}\bigl(dU_2+(1+z)fW_2\bigr)
+          &&\text{(second piece)}.\label{eq:rfsecond}
+\end{align}
+For \eqref{eq:rfstart}, insert \(l=z\lambda\) in the static
+formula and use the upper-face integrals and the entrance
+Jacobian. For \eqref{eq:rffirst}, \(h=e\lambda,\ l=\lambda\),
+and \(du=dv\) at fixed \(\lambda\). The whole box is feasible
+there, since \(M\le h+s\). For \eqref{eq:rfsecond}, fix
+\(\lambda\) and the maximum row. Then \(du=dh\prod_{i\ne i_{\max}}dv_i\)
+and \(v_{i_{\max}}=s\). The other scales range over the
+whole box in the remaining variables. The interval of
+\(h\) is \([e\lambda,(1+e-z)\lambda]\), or in \(l\) it is
+\([z\lambda,\lambda]\). Its integrals of \(1,l\) are
+\((1-z)\lambda\) and \((1-z^2)\lambda^2/2\).
+In all three cases use
+\(\int_0^1\lambda^i(1-\lambda)^{N-1-i}d\lambda
+=i!(N-1-i)!/N!\). In \eqref{eq:rfsecond} the factor
+\(2!\) accounts for the \(W_2\) coefficient after
+integrating \(l\). These two sweep domains at fixed
+\(\lambda\) remain the same when \(e<z\); only the entrance
+and the velocity integrals change.
+
+\subsection{The sharp centroid bound}
+
+Now put \(C=-B\). The planar centroid containment
+\(-B\subset2B\) and its reflection give
+\(Y=h_{-B}/h_B\in[1/2,2]\); we use the standard centroid
+containment in dimension \(n\), \(-(K-g)\subset n(K-g)\)
+(see also the slicing argument in \cite[\S2]{first}).
+With probability measure \(h_B\,dS_B/(2A)\), reflection of
+the normal in the integral for \(W_i\) gives
+\[
+ \frac{U_i+q_i W_i}{2}
+   =\E\bigl[\pos{\beta Y-\alpha}+q_i\pos{\beta-\alpha Y}\bigr].
+\]
+For \(e\ge1/2,\ e<1\), take \(q_1=1,q_2=1+z\).
+The two bounds are \(2-e,2e-1\): the integrand is convex
+in \(Y\), and at \(Y=2\) gives these values. At \(Y=1/2\)
+the first expression is \(1-e/2\le2-e\), while the second
+is \((1+z)(e-1/2)\le2e-1\). Thus by \(j\le a\) and
+\(f\le d\), the sweep terms are at most
+\(a(2-e)\) and \((1-z)d(2e-1)/R\).
+Using \(U_0=4\eta\le4\) in the entrance gives
+\(\Phi_p(y_e)\le \mathcal M_p(e)\) for \(e\ge\max(z,1/2)\),
+\(e<1\). All support integrals used here are continuous
+under the initial polygonal approximation and rotation.
+
+For triangular \(B\), the measure \(h_B\,dS_B\) sees
+only \(Y=2\), since on each edge normal the opposite vertex
+is at twice its distance to the centroid. Thus \(W_1=W_2=0\)
+in this range after taking the rotation limit, \(U_0=4\)
+and the static formula is exact without subtraction.
+This proves sharpness at the stated axial points. At the
+centroid, \(e_g-z=(1-z)^2(1+z)/(2H)>0\) and
+\(e_g-1/2=3z^3/(2H)\ge0\), with \(e_g<1\).
+For \(0<z<1\) a nontriangle has \(U_0<4\), so
+\eqref{eq:rfstart} alone saves
+\(zd(e_g-z)(4-U_0)/(2R)>0\) against \(\mathcal M_p(e_g)\).
+The argument extends to \(z=0\) by volume continuity, or
+by the pyramid theorem. Putting \(d=f=1\) can only increase
+\(\mathcal M_p(e_g)\); substituting \(e_g\) and \(R=(1-z)H\)
+then gives \(3-z^2(3+2z+4z^2)/H^2\). At order one
+\(d=f=1\), and a triangular base gives equality, proving
+optimality uniform in \(p\).
+
+For completeness, as \(z\uparrow1\) an affine height
+normalization gives a prism \(B\times[0,1]\). The limiting
+centroidal equal-weight bound is
+\(1+2/3+2p/[3(3p-1)]\):
+\(a\to2/3,\ (e_g-z)/R\to0,\ (1-z)/R\to1/3,\ e_g\to1\),
+and \(d\to 2p/(3p-1)\). A triangular prism attains the
+bound; no prism equality classification is asserted.
+
+To obtain the full-weight centroidal comparison, fix the
+center at \(g\). For \(r\le1/3\) containment gives
+\(R_p(K,r)=1\), and for \(r\ge3\) use
+\cite[Theorem~1]{first}. In between, Saroglou's
+vertex log-scaling theorem \cite[Theorem~6.2]{Saroglou}
+gives convexity of \(s\mapsto\log R_p(K,e^s)\): for
+polytopes scale the vertices of the diagonal body by
+\(e^s\) and keep those of the product fixed. This hull
+contains zero in its interior since the fixed product does.
+Pass to general bodies by approximation. On each of
+\([1/3,1]\) and \([1,3]\), \(\log M_3(e^s)\) is affine in
+\(s\), with the indicated endpoints understood in \(r=e^s\).
+The bound holds at all three nodes, by containment,
+the equal-weight result, and the earlier theorem. It
+therefore holds throughout these intervals. The interpolation
+is at a fixed center and does not assert sharp constants
+for individual unequal weights on the frustum family.
+
+\subsection{Optimizing the center at equal weight}
+
+Take \(0<z<1/2\) and \(z\le e\le1/2\). The second piece has
+both velocity integrals zero, since \(Y\in[1/2,2]\).
+For the first piece both positive parts can be integrated as
+linear expressions, giving \(U_1=U_0-2e\),
+\(W_1=2-eU_0\); this uses the reflected measure for \(W_1\).
+Then \((aU_1+jW_1)/2\le a(2-e)+j(1-2e)\), since
+\(a-ej\ge0\) and \(U_0\le4\). Together with the upper
+entrance this yields \(\Phi_p(y_e)\le \mathcal G_p(e)\). For a
+triangle, \(U_0=4\), and the triangle's additivity at
+the paired normals in \eqref{eq:rate} makes both sweep
+estimates exact even when \(W_1>0\). The static estimate
+is also exact. Hence the triangle attains \(\mathcal G_p(e)\)
+throughout this interval, and \(\mathcal M_p(e)\) throughout
+\(\max(z,1/2)\le e<1\). Both expressions agree at their
+common endpoint \(1/2\).
+
+The objective is convex as a function of \(y\) on all of
+\(\R^3\), an instance of translation convexity
+\cite[Satz~4 and \S4]{FR}. Indeed for
+\(P=K^p,D_y=\Delta_p(2y-K)\) the
+telescoping identity of Section~\ref{sec:recovery} expresses
+the gain over \(|P|\) as
+\[
+ \frac1{3p}\sum_{i=0}^{3p-1}
+   \int \pos{h_{D_y}-h_P}\,dS_{D_y[i],P[3p-1-i]} .
+\]
+Here \(S\) is the usual mixed area measure, characterized
+by integration of a support function giving \(3p\) times
+the corresponding mixed volume. The measures are independent
+of \(y\) by translation invariance; the integrands are
+positive parts of affine functions of \(y\). For a triangular
+base, average any center over the affine permutations of
+its three vertices extended to the frustum, as in the
+simplex averaging argument of \cite[Hilfssatz~4]{FR}. With centroid
+zero these act linearly on the horizontal coordinate,
+preserve \(K\) and the volume ratio, and fix the height.
+Their average sends the center to the axial point of the
+same height. Hence to bound the minimum below, and to locate
+heights of minimizers for a triangle, it suffices to work
+on the axis.
+
+We check the left slope at \(e=z\) for a triangle. For \(e<z\)
+sufficiently close to \(z\), keep \(0<e<1\) and use the
+lower entrance in \eqref{eq:frustumdomain}. Its contribution
+beyond the initial \(1\) is \((z-e)C_p(z)/R\), where \(C_p(z)\)
+is independent of \(e\) and \(C_p(z)\ge z^2\). In fact the
+static formula for a triangle has all terms nonnegative and
+no subtraction. At \(l=\lambda,v_{i_{\min}}=zs\) the sum
+of lower-face integrals from \(P\) alone is
+\((N/R)z^2s^{N-1}\); the lower-face Jacobian and the
+Beta integral give the stated \(z^2\) term in \(C_p(z)\).
+The other two contributions have the same sweep domains
+as before and retain their exact triangular values.
+For \(z\le1/2\), the left derivative is
+\(-C_p(z)/R-a-2j<0\). For \(z>1/2\), it is
+\(-C_p(z)/R-a+2(1-z)d/R\), bounded above by
+\[
+ \frac{-z^2-(1-z^2)+2(1-z)d}{R}
+          \le \frac{1-2z}{R}<0 .
+\]
+On the upper branch the slope of \(\mathcal M_p(e)\) is
+\((2zd+z^2(1+f)+2(1-z)d)/R>0\).
+Convexity now excludes a lower axial value to the left
+of \(z\) and, when present, beyond \(1/2\) on the right
+if \(z<1/2\). For \(z\ge1/2\), the minimum is at \(e=z\);
+for \(z<1/2\), the intervening affine branch has its
+minimum at one of its endpoints. These are global axial
+minima by convexity. Since the same candidate points
+provide upper bounds for every base and are in \(K\),
+this proves the extremal formula. They also belong to
+\(K\cap(2g-K)\): their heights lie between \((1+z)/2\)
+and \(c\); the lower end is at least \(2c-1\) by
+\(3z^2\le H\).
+
+Finally for \(z=9/20\) the intervening slope satisfies
+\[
+ R \mathcal G_p'(e)=2zd+z^2(1+f)-2Rj .
+\]
+At order one this is \(41/200>0\); at order two,
+\(d=3062/3305,\ f=5341/6610\), and it is
+\(-210929/2644000<0\). Together with the strict left and
+upper slopes this gives unique minimizing axial heights,
+\((1+z)/2=29/40\) and \(3/4\). By averaging, any nonaxial
+minimizer must have the same height as an axial minimizer
+at that order. This separates optimal heights, not the
+possibility of using a common center for the simplex bound:
+the centroid still works at both orders and all weights.
+
+\paragraph{Disclosure.}
+No priority claim is made for the order-one results. This
+manuscript is an unrefereed preprint. It was prepared with
+AI-assisted research and writing; Carptopus is responsible
+for the mathematical claims and the text.
+
+\begin{thebibliography}{10}
+
+\bibitem{AAEFO}
+S.~Artstein-Avidan, K.~Einhorn, D.~I.~Florentin, and Y.~Ostrover,
+\emph{On Godbersen's conjecture}, Geom. Dedicata \textbf{178}
+(2015), 337--350. Numbering of the cited statements follows
+\href{https://arxiv.org/abs/1408.2135v1}{arXiv:1408.2135v1}.
+
+\bibitem{first}
+Carptopus, \emph{Sharp volume bounds and stability for reflected
+diagonal joins in dimension three}, version 0.1-beta.
+\href{https://doi.org/10.5281/zenodo.25716918}{doi:10.5281/zenodo.25716918}.
+
+\bibitem{FR}
+I.~F\'ary and L.~R\'edei, \emph{Der zentralsymmetrische Kern
+und die zentralsymmetrische H\"ulle von konvexen K\"orpern},
+Math. Ann. \textbf{122} (1950), 205--220.
+\href{https://doi.org/10.1007/BF01342966}{doi:10.1007/BF01342966}.
+
+\bibitem{thesis}
+F.~Fry\v{s}, \emph{Godbersen's Conjecture and Its Generalization},
+Master's thesis, Charles University, 2026.
+\href{https://dspace.cuni.cz/handle/20.500.11956/208993}{CU Digital Repository}.
+
+\bibitem{FK}
+F.~Fry\v{s} and J.~Kotrbat\'y,
+\emph{Around higher-order Godbersen conjectures},
+\href{https://arxiv.org/abs/2609.08612v2}{arXiv:2609.08612v2} (2026).
+
+\bibitem{FKMW}
+F.~Fry\v{s}, J.~Kotrbat\'y, M.~A.~Mouamine, and S.~Wang,
+\emph{Higher-order Godbersen inequality and a characterization
+of simplices via the face lattice},
+\href{https://arxiv.org/abs/2610.06806v2}{arXiv:2610.06806v2} (2026).
+
+\bibitem{Kotrbaty}
+J.~Kotrbat\'y, \emph{On a generalization of Godbersen's conjecture},
+\href{https://arxiv.org/abs/2502.02149v2}{arXiv:2502.02149v2} (2025).
+
+\bibitem{RS}
+C.~A.~Rogers and G.~C.~Shephard, \emph{The difference body
+of a convex body}, Arch. Math. \textbf{8} (1957), 220--233.
+\href{https://doi.org/10.1007/BF01899997}{doi:10.1007/BF01899997}.
+
+\bibitem{Saroglou}
+C.~Saroglou, \emph{More on logarithmic sums of convex bodies},
+Mathematika \textbf{62} (2016), 818--841. Cited as
+\href{https://arxiv.org/abs/1409.4346v2}{arXiv:1409.4346v2},
+Theorem~6.2.
+
+\bibitem{Sch-cones}
+R.~Schneider, \emph{Mixed functionals of convex bodies},
+Discrete Comput. Geom. \textbf{24} (2000), 527--538.
+\href{https://doi.org/10.1007/s004540010054}{doi:10.1007/s004540010054}.
+
+\bibitem{Sch-formula}
+R.~Schneider, \emph{A formula for mixed volumes}, in
+\emph{Convexity and Discrete Geometry Including Graph Theory},
+Lecture Notes in Math. \textbf{2116}, Springer, 423--426.
+\href{https://home.mathematik.uni-freiburg.de/rschnei/MixVol.pdf}{Author's copy}.
+
+\end{thebibliography}
+
+\end{document}
