@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\R}{\mathbb R}
+
+\title{Alternating Tverberg partitions in dimension five with six or more parts}
+\author{Carptopus}
+\date{Version 0.1-beta}
+\hypersetup{pdftitle={Alternating Tverberg partitions in dimension five with six or more parts},pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Color an order-type homogeneous sequence in \(\R^5\) cyclically
+with \(r\) colors. For every \(r\ge6\) and \(t\ge0\), the least
+length that guarantees a common point of the color hulls after
+any deletion of at most \(t\) points is \(r(t+8)-3\). The answer
+is unchanged when the sequence is restricted to the moment curve.
+The lower bound starts from a 44-point example certified by six
+integer polynomials. For the upper bound we compress a hypothetical
+45-point counterexample with six colors to at most 14 rows.
+An exact finite enumeration rules out the resulting tables using
+both signs of affine subset sums and comparisons of their absolute
+values between rows.
+\end{abstract}
+
+\section{Setting and result}
+
+An ordered sequence \(x_1,\ldots,x_n\) in \(\R^d\) is
+\emph{order-type homogeneous} if the determinants of the columns
+\((1,x_{i_1}),\ldots,(1,x_{i_{d+1}})\), over all increasing index
+tuples, have the same nonzero sign. Let
+\(A_j=\{x_i: i\equiv j\pmod r\}\), \(1\le j\le r\), using \(r\)
+for the residue zero. The alternating partition has tolerance at
+least \(t\) if for every set \(Y\) of at most \(t\) points,
+\[
+ \bigcap_{j=1}^r\conv(A_j\setminus Y)\ne\varnothing,
+\]
+where the convex hull of the empty set is empty. Following
+\cite[\S1]{RP}, let \(c_t(d,r)\) be the least length for which
+every order-type homogeneous sequence has this property. Write
+\(c_t^{\mathrm{mc}}(d,r)\) for the same threshold when the points
+are \(\gamma_d(u_i)=(u_i,u_i^2,\ldots,u_i^d)\) with
+\(u_1<\cdots<u_n\). These sequences are order-type homogeneous by
+the Vandermonde determinant. Both guarantee properties are monotone
+in length: apply the guarantee to the first points and then enlarge
+the remaining hulls. In particular \(c_t^{\mathrm{mc}}(d,r)\le
+c_t(d,r)\) when the latter is finite.
+
+\begin{theorem}\label{thm:main}
+For all integers \(r\ge6\) and \(t\ge0\),
+\[
+ c_t^{\mathrm{mc}}(5,r)=c_t(5,r)=r(t+8)-3.
+\]
+\end{theorem}
+
+The zero-tolerance threshold is the quantity \(c(d,r)\) in
+Garc\'ia-Col\'in, Raggi, and Rold\'an-Pensado
+\cite[Lemma~3.2 and Problem~3.3 in the arXiv version]{GCR}.
+Perles and Sigron \cite{PS} studied alternating partitions on
+the moment curve; their sufficiently separated parameter regime
+and the distinction between the two thresholds at \(t=0\) are
+discussed in \cite[\S1]{RP}. These attributions use the public
+arXiv text of \cite{GCR} and the account in \cite{RP}; the
+journal versions of \cite{GCR,PS} are cited bibliographically,
+not as independently checked full texts.
+
+In this range, Rold\'an-Pensado
+\cite[Theorem~4 and \S5]{RP} gives
+\(r(t+7)-1\le c_t(5,r)\le r(t+8)-2\). In particular the earlier
+range for \(c_0(5,6)\) was 41 through 46. The sign constraints
+used in \cite[\S5]{RP} are satisfiable at 45 rows, as reported
+in the accompanying repository \cite[Upper bounds]{RP-code}.
+A satisfying sign array alone does not provide a realizing point
+sequence. We use the earlier separation, subset-sum, deletion,
+color-insertion, and Helly arguments
+\cite[\S\S1--5]{RP}. The additional steps are the strict
+44-point certificate, the compression at length 45, and the
+exclusion of the remaining tables by inequalities of ratios.
+Theorem~\ref{thm:main} answers Questions~1 and~2 of
+\cite[\S5]{RP} for \(d=5,\ r\ge6\) only. The upper bound below
+does not use the previously computed upper bound at 46.
+
+\section{The lower bound on the moment curve}\label{sec:lower}
+
+Let \(P_j(u)=\sum_{k=0}^5 a_{jk}u^k\) for \(1\le j\le6\).
+The following rows give \(a_{j0},\ldots,a_{j5}\):
+{\small
+\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{c|rrrrrr}
+j& a_{j0}& a_{j1}& a_{j2}& a_{j3}& a_{j4}& a_{j5}\\ \hline
+1&-44&1638&3426&-880&-2594&988\\
+2&-425&26549&-368880&-1111844&-387974&538971\\
+3&197501&1462286&-202972380&-111460794&268435456&-81082059\\
+4&9883&-332249&-738860&154890&581144&-216392\\
+5&-197525&-1464760&203040214&112374819&-267618889&80414273\\
+6&-9390&306536&1036480&43809&-1007143&344219
+\end{array}
+\]
+}
+Each column sums to zero. Fix \(D=750\). For each numerator \(A\)
+in the table below, \(w\) is the ordered word of colors to be
+placed near \(A/D\). The last column is the minimum, over the
+colors \(j\) appearing in \(w\), of the exact integer
+\[
+ D^5P_j(A/D)=\sum_{k=0}^5 a_{jk}A^kD^{5-k}.
+\]
+\[
+\begin{array}{r|c|r}
+A&w&\text{minimum}\\ \hline
+-489 & 1234  & 748968064032888\\
+-483 & 56123 & 132517012397211\\
+-481 & 45612 & 174626814260312\\
+ -21 & 345   & 9273448165332177\\
+  21 & 61234 & 1071521964789408\\
+  26 & 56123 & 1210467379531648\\
+1452 & 4561  & 2544110849631456\\
+1463 & 2345  & 3101781522764989\\
+1498 & 6123  & 1408442091400384\\
+1511 & 45612 & 5135607825915008
+\end{array}
+\]
+The entries can be checked directly by integer substitution
+or with the companion \texttt{verify44.py}. The words concatenate
+to the first 44 entries of the cyclic six-color sequence starting
+at color 1. The inequalities are all strict, so choose disjoint
+ordered intervals around the ten centers and distinct increasing
+parameters in each interval in the stated color order. This gives
+44 points on \(\gamma_5\). The affine functions
+\(x\mapsto a_{j0}+\sum_{k=1}^5 a_{jk}x_k\) sum to zero and each
+is strictly positive on the points of its own color, hence on
+their convex hull. Thus the six hulls cannot share a point.
+This uses the polynomial certificate and perturbation principle
+of \cite[\S3, equation~(2)]{RP}.
+
+At the second center, all five colors other than 4 have positive
+polynomial values. Before the word \(56123\) in its interval,
+insert \(t\) copies of the six-letter word \(561234\), and then
+delete the \(t\) newly inserted points of color 4. Choose all
+parameters strictly increasing as before. The full word before
+deletion is cyclic; the inserted points not deleted have strictly
+positive values for the required polynomials. This is the
+tolerance construction of \cite[\S3, equation~(3)]{RP} and gives
+a counterexample of length \(6(t+8)-4\).
+
+For general \(r\ge6\), take the first \(r(t+8)-4\) positions in
+the cyclic \(r\)-color word. Restricted to its last six colors
+\(r-5,\ldots,r\), it has \(t+7\) complete six-color periods and
+then two more entries. Place the six-color counterexample there,
+in order, and choose parameters for the other colors in the gaps
+or before or after the prescribed parameters, as necessary.
+Deleting the same \(t\) prescribed points already makes the six
+selected hulls have empty intersection. Adding the other hulls
+to the intersection cannot restore it. This is the insertion
+argument of \cite[Lemma~1]{RP}. Monotonicity now gives
+\(c_t^{\mathrm{mc}}(5,r)\ge r(t+8)-3\).
+
+\section{Reduction of the upper bound}\label{sec:reduction}
+
+It suffices to prove \(c_0(5,6)\le45\). In a cyclic \(r\)-color
+sequence of \(8r-3\) points, any six colors account for at least
+\(6\cdot8-3=45\) points, and their induced order is cyclic in
+those colors. The six hulls intersect by the seed bound and
+monotonicity. Helly's theorem in \(\R^5\) now gives a common point
+of all \(r\) hulls. This is the upper-bound reduction in
+\cite[Lemma~1 and \S3.2]{RP}.
+
+For tolerance, start with \(8r-3+rt\) points and mark the
+prescribed points to delete. While a marked point is still
+present, discard a block of \(r\) consecutive current entries
+containing it. Each discard preserves cyclic order and removes
+at least one remaining mark. There are at most \(t\) discards;
+before each one the current length is at least \(r\), and at
+the end it is at least \(8r-3\). The hulls of the surviving
+points have a common point, which also belongs to all the
+larger hulls obtained by removing only the prescribed points.
+This proves the upper bound for \(t\) from the bound at zero
+as in \cite[\S1, equation~(1)]{RP}; see also
+\cite[proof of Theorem~3.4 in the arXiv version]{GCR}.
+
+\section{Compressing a hypothetical counterexample}\label{sec:compress}
+
+Assume that 45 points of an order-type homogeneous sequence
+have six alternating hulls with empty intersection. Put
+\(C=\{1,\ldots,6\}\). We first recall two facts behind the sign
+array approach of \cite[\S\S2,4--5]{RP}.
+
+\begin{lemma}\label{lem:separate}
+There exist affine functions \(f_1,\ldots,f_6\) on \(\R^5\)
+with \(\sum_{j\in C} f_j=0\) identically and \(f_j>0\) at all
+points of color \(j\). They may be chosen so that
+\(F_S=\sum_{j\in S}f_j\) is nonzero at every sequence point for
+each nonempty proper subset \(S\subset C\).
+\end{lemma}
+
+\begin{proof}
+The product of the six hulls is compact and convex and
+disjoint from the diagonal subspace in \((\R^5)^6\). Project
+orthogonally onto the perpendicular complement of the diagonal
+and strictly separate the resulting compact convex set from
+zero. The resulting linear functional on the product space
+is a sum of six linear functions \(\ell_j\) on the respective
+coordinates. It vanishes on the diagonal, so
+\(\sum_j\ell_j=0\) on \(\R^5\). If \(b_j\) is the minimum of
+\(\ell_j\) on the \(j\)-th hull, then
+\(b=\sum_j b_j>0\) by taking the minimum over the product.
+The functions \(f_j=\ell_j-b_j+b/6\) have the required strict
+sign and zero sum. Finally perturb their constants slightly
+with total perturbation zero. For each \(S\) and sequence point,
+vanishing defines a proper affine hyperplane in the space of
+such perturbations, since \(S\) is nonempty and proper.
+Avoiding finitely many such hyperplanes preserves the strict
+signs and ensures nonvanishing.
+\end{proof}
+
+\begin{lemma}\label{lem:variation}
+On any increasing subsequence of an order-type homogeneous
+sequence in \(\R^5\), the values of an affine function, with
+zeros ignored, have at most five sign changes.
+\end{lemma}
+
+\begin{proof}
+This is the sign-variation property used in \cite[\S2]{RP}
+and \cite[Lemma~2.2 in the arXiv version]{GCR}. If there are
+six changes, choose seven points with strictly alternating
+signs. Their seven lifted columns \(z_1,\ldots,z_7\) in
+\(\R^6\) satisfy \(\sum_{j=1}^7(-1)^j M_j z_j=0\), where
+\(M_j\) is the determinant after deleting column \(j\) and
+keeping the remaining columns in order. All the \(M_j\) have
+one nonzero sign, so the dependence coefficients alternate in
+sign. Applying the affine function as a linear functional on
+the lifted columns makes all seven products have the same
+nonzero sign, contrary to their sum being zero.
+\end{proof}
+
+Keep the colors of the 45 positions fixed. Allow each position
+to be assigned to a representative from the original sequence,
+with representative indices nondecreasing and with the position's
+color function positive at its representative. Such an assignment
+exists, by using each point itself. Choose one with the fewest
+distinct representatives \(m\), and subject to that choose the
+lexicographically greatest list of cluster lengths
+\(\ell_1,\ldots,\ell_m\). A cluster is a maximal run of positions
+assigned to the same representative \(y_i\). Let \(B_i\) be its
+set of colors and \(N_i=\{j\in C:f_j(y_i)<0\}\).
+
+The strict signs and the zero sum give \(N_i\ne\varnothing\)
+and \(N_i\cap B_i=\varnothing\). Since a run of six positions
+contains every color, \(1\le\ell_i\le5\), and \(m\ge9\).
+For every boundary \(i\) between clusters \(i\) and \(i+1\),
+the following hold:
+\begin{enumerate}
+\item The first color of cluster \(i+1\) lies in \(N_i\).
+Otherwise move the first position of that cluster to \(y_i\).
+This either reduces \(m\) or increases the length list
+lexicographically at fixed \(m\).
+\item \(B_i\cap N_{i+1}\ne\varnothing\). Otherwise the entire
+cluster \(i\) could be assigned to \(y_{i+1}\), reducing \(m\).
+\end{enumerate}
+These conditions concern only actual boundaries; no preceding
+cluster for the first row or following cluster for the last
+row is assumed.
+
+In particular each boundary has at least one singleton color
+changing from negative to positive, and at least one changing
+from positive to negative. Write \(1+U_i=|N_i\setminus N_{i+1}|\)
+and \(1+D_i=|N_{i+1}\setminus N_i|\). Both \(U_i,D_i\) are
+nonnegative. Each singleton column has at most three runs of
+positive signs by Lemma~\ref{lem:variation}. Counting all
+positive runs by those present at the first row and those
+starting at a boundary gives
+\[
+ 5+m-|N_1|+\sum_{i=1}^{m-1}U_i\ \le\ 18.
+\]
+Thus \(q_i=-|N_1|+\sum_{j<i}U_j\le13-m\) at each row \(i\),
+including the last. Also, for each boundary,
+\begin{align*}
+ |N_i\cap N_{i+1}|
+  &=|N_i|-1-U_i\\
+  &=|N_1|-1+\sum_{j<i}D_j-\sum_{j\le i}U_j
+    \ \ge\ m-14 .
+\end{align*}
+If \(m\ge15\), each adjacent pair of clusters misses a common
+color. As their concatenation is a contiguous subword of the
+cyclic word, its length is at most five. The singleton columns
+have at most 30 changes in total and at least two per boundary;
+hence \(m\le16\). Pairing the clusters in order, and allowing
+five positions in the last cluster if unpaired, gives a total
+length at most 40 for either \(m=15\) or \(16\). This
+contradiction leaves \(9\le m\le14\).
+
+\section{The finite enumeration}\label{sec:enumeration}
+
+We describe the exact search implemented in \texttt{verify45.cpp}.
+In the search a row consists of the next block length and the
+negative singleton set. We infer some signs of all \(F_S\) from
+these data, without assuming that a surviving partial table is
+realizable. All arithmetic in the search is integer or bit-set
+arithmetic; in particular it does not approximate the affine
+functions or their ratios.
+
+\subsection{Suffix states and prefix pruning}
+
+For fixed \(m\), a state records how many rows still have to
+be placed, how many positions have been used, the last block
+length, the last negative set, and the current value of \(q_i\).
+Initially no positions have been used and there is no last row.
+For each state, \texttt{extend} tries every length from 1 through
+5 and every nonempty negative subset disjoint from the new block's
+colors. It checks that the unused positions can be filled by the
+remaining rows, with lengths 1 through 5. It requires the new
+negative set to contain the next position's color if another
+row follows, and to meet the preceding block's colors if there
+is a preceding row. The initial row sets \(q_1=-|N_1|\);
+each later row adds the number of negative-to-positive singleton
+changes minus one. The check \(q_i\le13-m\) is imposed at every
+row. At a terminal state the length must be exactly 45.
+These tests use only the state and the proposed new row. In
+particular the previous block's colors are recoverable from
+the number of positions used and the previous block length.
+Thus the state is sufficient for enumerating all structural
+suffixes, meaning continuations that satisfy these tests alone.
+The compression guarantees a path among these choices for
+any counterexample.
+
+In a row with negative set \(N\), the initial known sign of
+\(F_S\) is positive if \(S\cap N=\varnothing\) or \(S\cup N=C\).
+In the first case all its summands are positive; in the second
+all summands of the complement are negative and
+\(F_S=-F_{C\setminus S}\). A known negative sign is the known
+positive sign of the complementary column. All other cells
+start unknown. Deleting entries of a sign sequence cannot
+increase its sign variation.
+
+The memoized function \texttt{tail} first records whether a
+structural suffix exists. At a feasible state \(k\), for each
+column \(S\) and integer \(h=1,\ldots,6\) it additionally
+records a bit \(L_h(k,S)\). This bit is true precisely if
+\emph{every} structural suffix has at least \(h\) changes in
+column \(S\) when started with a known positive sign preceding
+the suffix, counting only the initial known entries within the
+suffix. Use \(L_0(k,S)=\mathrm{true}\) for feasible states.
+An empty feasible suffix has zero changes, so all bits for
+\(h\ge1\) are false. For a feasible successor \(k'\) reached by
+appending one row, the test for that choice of first row is
+\[
+ \begin{cases}
+ L_{h-1}(k',C\setminus S),
+    &\text{if the new row is initially known negative in \(S\)},\\
+ L_h(k',S),
+    &\text{if it is initially known positive or unknown in \(S\)}.
+ \end{cases}
+\]
+Indeed, a negative sign costs one change and starts the rest
+negative, which is the same change count as starting positive
+in the complement. A positive sign preserves the starting
+sign, and an unknown is skipped. Intersecting these tests over
+the feasible successors gives the stated meaning by induction
+on the remaining row count. There is no conditioning on
+unrecorded prefix signs in this computation: the structural
+suffixes may include continuations that cannot realize a
+particular prefix. The bits assert only columnwise lower
+bounds holding for all of them.
+
+The depth-first routine \texttt{visit} streams the prefixes.
+For each column it keeps the most recent initially known sign
+if there is one, and the number of known changes so far, via
+bit sets for the thresholds 1 through 5. With no sign yet
+known, the first known entry costs nothing; unknowns never
+replace the last known sign. Implementation-wise the most
+recent positive sign is stored in one of each complementary
+pair of columns (or neither if both are still unknown).
+A known flip is counted for both columns. For each new row
+the routine discards a prefix if any column has reached six
+known changes. It also discards one if a column with a known
+last sign has a count plus suffix lower bound exceeding five:
+for a column with last sign positive and count \(b\), this is
+the test \(L_{6-b}(k,S)\); a negative last sign is tested via
+the complement. A column with no sign yet known has no such
+starting-sign test. A structural successor with no structural
+suffix is also skipped.
+
+If the prefix belongs to an actual counterexample, its own
+remaining rows form a structural suffix. Keeping only entries
+initially known in the prefix and this suffix yields a
+subsequence of actual column values, with at most five changes
+by Lemma~\ref{lem:variation}. Thus none of these pruning rules
+can discard its path. Conversely, no geometric assumption
+is made about a surviving prefix.
+
+\subsection{Propagation on completed tables}
+
+The routine \texttt{close\_table} iterates the following
+implications and rejects any detected inconsistency:
+\begin{enumerate}
+\item In one row, the union of two disjoint known positive
+subsets is positive whenever that union is proper. In
+particular complements cannot both be positive.
+\item For an unknown cell, if assigning one sign gives more
+than five changes among the known entries of that column,
+assign the opposite sign. A column already known to have
+more than five changes is impossible.
+\end{enumerate}
+Negative signs are stored by placing a positive sign in the
+complementary column. The tests therefore need only one column
+from each complementary pair for sign variation. The union rule
+is additivity of subset sums, and the other rule follows from
+Lemma~\ref{lem:variation}. Propagation is monotone in the set
+of recorded signs and terminates because the table is finite.
+Unknown signs left at termination are not filled arbitrarily.
+
+\subsection{Ratio inequalities and strict cycles}\label{sec:ratio}
+
+For a completed table of block lengths and negative sets that
+survives propagation, we derive further necessary conditions
+from the real affine functions. Use one fixed representative
+of each pair \(\{S,C\setminus S\}\) of subset columns, since
+the absolute values in the two columns are equal. At a fixed
+row, orient a known column with representative \(S\) by taking
+the subset \(S^+\) equal to \(S\) or its complement, whichever
+has positive sum. Then \(|F_S|=F_{S^+}\) at this row.
+We get \(|F_S|<|F_T|\) if \(T^+\) contains \(S^+\) with a
+known positive difference subset, or if \(S^+\) contains
+\(T^+\) with a known negative difference subset. The routine
+\texttt{less\_than} also takes the transitive closure of
+these strict comparisons in each row.
+
+Fix two rows \(i<j\), and write \(R_S=|F_S(y_i)|/|F_S(y_j)|\).
+All these ratios would be positive and defined in a geometric
+realization by Lemma~\ref{lem:separate}. The search inserts two
+types of directed edge, from \(S\) to \(T\).
+\begin{enumerate}
+\item If \(|F_S(y_i)|<|F_T(y_i)|\) and
+\(|F_T(y_j)|<|F_S(y_j)|\) are both known, insert the strict
+edge \(R_S<R_T\).
+\item Choose \(V=T\) or \(V=C\setminus T\) so that
+\(F_V\) and \(F_S\) have known opposite signs at both \(i\)
+and \(j\); if this is not possible, do not apply this test.
+If \(R_S>R_T\), we would have
+\[
+ \frac{|F_S(y_j)|}{|F_V(y_j)|}
+     <\frac{|F_S(y_i)|}{|F_V(y_i)|}.
+\]
+Choose a positive \(\lambda\) strictly between the two sides.
+Then \(F_S+\lambda F_V\) has the sign of \(F_S\) at row \(i\)
+and the sign of \(F_V\) at row \(j\). At every other row
+where \(F_S\) and \(F_V\) are known to have the same sign,
+their sum with these positive coefficients has that sign.
+If these forced signs already have six changes, this affine
+function would violate Lemma~\ref{lem:variation}. In that
+case insert the weak edge \(R_S\le R_T\). No sign at an
+unknown or otherwise undecided row is needed in this test.
+\end{enumerate}
+
+The routine \texttt{ratio\_cycle} forms the reachability relation
+using both types of edges. If a strict edge \(S\to T\) has a
+return path \(T\to S\), the inequalities imply
+\(R_S<R_T\le R_S\). Thus it is sound to reject the table.
+A cycle of weak inequalities alone would not be an
+inconsistency and is not used for rejection. Edges and
+reachability are computed separately for each pair of rows.
+
+\subsection{Counts and reproduction}\label{sec:reproduce}
+
+The resulting enumeration counts are:
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+\(m\)&Memoized states&Complete tables&After propagation&After ratio test\\ \hline
+ 9&9&0&0&0\\
+10&1566&99&0&0\\
+11&6415&1253&0&0\\
+12&9181&5151&28&0\\
+13&9288&5612&8&0\\
+14&6883&1218&0&0
+\end{tabular}
+\end{center}
+Memoized states include terminal states; complete tables are
+the paths counted after the prefix checks and before
+propagation. In particular 36 tables survive the sign
+propagation stage of this search; all are rejected by the
+ratio test. Every counterexample would supply a path that
+passes all three stages, so the zero final counts prove
+\(c_0(5,6)\le45\). Together with
+Sections~\ref{sec:lower} and~\ref{sec:reduction}, this proves
+Theorem~\ref{thm:main}.
+
+In \texttt{verify45.cpp}, colors \(0,\ldots,5\) correspond to
+colors \(1,\ldots,6\) in the text. A subset is its six-bit
+mask, bit \(j-1\) for text color \(j\); the full set is mask
+63. The subset columns are indexed by masks 1 through 62;
+for tests on complementary pairs the code uses representatives
+1 through 31. From the directory of the companion source,
+one may build and run with GCC's C++17 compiler:
+\begin{verbatim}
+g++ -std=c++17 -O2 -Wall -Wextra -o verify45 verify45.cpp
+./verify45
+\end{verbatim}
+On Windows one may use output name \texttt{verify45.exe}
+and invoke it as \verb|.\verify45.exe|. The source SHA-256 is
+\begin{center}
+\texttt{D3BE1D9F173A609B2EDD4B0E5FA75606DE7D9FDA215CD06A4118CE0D6A5E164A}.
+\end{center}
+The program first checks two control tables of 12 rows.
+The one whose negative singleton colors are
+\(1,1,2,2,\ldots,6,6\) in order is not rejected by either table
+check. The one alternating negative singletons 1 and 2 is
+rejected by propagation. These are controls of the table checks,
+not instances of the 45-point geometry.
+
+Accept a run only if it prints \texttt{controls ok}, reports
+\texttt{unresolved=0} for each of all six row counts, and exits
+with status zero; the other counts can be compared with the
+table above. The search is single-process and streams the
+prefixes rather than storing the paths. Resource checks can
+abort a run if the memoized state count exceeds 75{,}000 or
+elapsed time exceeds 150 seconds at a checkpoint; there is
+also a limit of 150{,}000 complete tables per row count.
+An interrupted or resource-limited run is not a verification.
+
+\paragraph{Disclosure.}
+The proof and verification materials received internal review.
+This preprint has not undergone external peer review. OpenAI's
+Codex assisted with the research, verification code, and writing.
+Carptopus is responsible for the mathematical claims, code, and
+text. The comparison with prior bounds is not a priority claim.
+
+\begin{thebibliography}{9}
+
+\bibitem{GCR}
+N.~Garc\'ia-Col\'in, M.~Raggi, and E.~Rold\'an-Pensado,
+\emph{A note on the tolerant Tverberg theorem},
+Discrete Comput.\ Geom.\ \textbf{58} (2017), 746--754,
+\href{https://doi.org/10.1007/s00454-017-9875-x}{doi:10.1007/s00454-017-9875-x}.
+The cited public preprint is
+\href{https://arxiv.org/abs/1606.01559v2}{arXiv:1606.01559v2},
+titled \emph{A note on the tolerated Tverberg theorem}.
+
+\bibitem{PS}
+M.~A.~Perles and M.~Sigron,
+\emph{Tverberg partitions of points on the moment curve},
+Discrete Comput.\ Geom.\ \textbf{57} (2017), 56--70,
+\href{https://doi.org/10.1007/s00454-016-9813-3}{doi:10.1007/s00454-016-9813-3}.
+
+\bibitem{RP}
+E.~Rold\'an-Pensado,
+\emph{Alternating Tverberg partitions with tolerance},
+\href{https://arxiv.org/abs/2612.40327v1}{arXiv:2612.40327v1} (2026).
+
+\bibitem{RP-code}
+E.~Rold\'an-Pensado,
+\emph{Alternating Tverberg partitions with tolerance: computational checks},
+\href{https://github.com/edyrol/alternating-tverberg/blob/794ce20eabcc3f357a8d71fd74260e7b0ae84717/README.md#upper-bounds}
+{\texttt{edyrol/alternating-tverberg}, commit \texttt{794ce20}}.
+
+\end{thebibliography}
+
+\end{document}
