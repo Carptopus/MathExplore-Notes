@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint · Computer-assisted proof · External review pending
 
+Public preprint v0.1-beta, 29 December 2026:
+[Version DOI](https://doi.org/10.5281/zenodo.25727011) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25727010) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/6825b6c1b861757b5bcb0d2bfe2418ff71d07a07/research/alternating-tverberg-5d).
+
 [Paper](alternating-tverberg-5d.pdf) · [LaTeX](alternating-tverberg-5d.tex) · [BibTeX](CITATION.bib) · [Checksums](SHA256SUMS.txt) · [License](LICENSE.md)
 
 ## Why 45 points?
