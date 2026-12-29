@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 29 December 2026:
+[Version DOI](https://doi.org/10.5281/zenodo.25740025) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25740024) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/83971d567ff8ab15a471544a9ad2f8e21d0f3440/research/circular-dunkl-williams).
+
 [PDF](circular-dunkl-williams.pdf) · [LaTeX source](circular-dunkl-williams.tex) · [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt)
 
 ## When does a circle average detect an inner product?
