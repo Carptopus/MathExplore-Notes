@@ -1,0 +1,936 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\DW}{\mathrm{DW}_{C,q}}
+\newcommand{\TV}{\mathrm{TV}}
+
+\title{The lower endpoint of the finite-exponent circular Dunkl--Williams constants}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ December 29, 2026}
+\hypersetup{pdftitle={The lower endpoint of the finite-exponent circular Dunkl-Williams constants},pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix \(1\le q<\infty\). We characterize the nonzero complex Banach
+spaces for which the circular Dunkl--Williams constant formed with
+the \(L_q\) circle mean is \(2\). If \(q\ne4\), these are exactly the
+complex Hilbert spaces. If \(q=4\), the condition is that the fourth
+power of the norm be a polynomial of bidegree \((2,2)\) on every
+two-dimensional complex subspace. The equality first forces the
+norm on each such subspace to be smooth away from zero. A derivative
+in a rescaled integral then gives two angular identities on the
+third derivatives; one of them drops out precisely at \(q=4\).
+Both steps include the endpoint \(q=1\) by logarithmic normalization.
+\end{abstract}
+
+\section{Setting and result}
+
+Write \(m\) for normalized arc measure on the unit circle \(\T\).
+For a nonzero complex Banach space \(E\), with unit sphere \(S_E\),
+and \(1\le q<\infty\), put
+\[
+ M_q(x,y)=\left(\int_{\T}\|x+\zeta y\|^q\,dm(\zeta)\right)^{1/q},
+ \qquad
+ \DW(E)=\sup_{\substack{u,v\in S_E\\0\le r\le1}}
+ (1+r)\frac{M_q(u,v)}{M_q(u,rv)}.
+\]
+The circle mean is symmetric in its two vector arguments: multiply
+the vector in the integrand by \(\bar\zeta\) and change
+\(\zeta\) to \(\bar\zeta\). Jensen's inequality gives
+\(M_q(u,rv)\ge1\), and \(r=1\) gives \(\DW(E)\ge2\).
+These are the definitions of Li, Zhao, and Li \cite[\S6]{LZL}.
+
+\begin{theorem}\label{thm:main}
+Let \(E\) be a nonzero complex Banach space and fix a real
+\(q\in[1,\infty)\).
+\begin{enumerate}
+\item If \(q\ne4\), then \(\DW(E)=2\) if and only if the given
+norm of \(E\) is induced by a complex inner product.
+\item If \(q=4\), then \(\DW(E)=2\) if and only if, on every
+two-dimensional complex subspace of \(E\), the fourth power of
+the norm is a polynomial homogeneous of degree \(2\) in the
+complex coordinates and of degree \(2\) in their conjugates.
+\end{enumerate}
+\end{theorem}
+
+The second condition is independent of the complex basis, and
+is vacuous in dimension one, where the given norm is Hilbertian.
+The theorem answers the last question of \cite[\S7]{LZL}; no
+regularity or finite-dimensionality assumption is made on \(E\).
+The Hilbert sufficiency was proved in \cite[\S6]{LZL} for all the
+finite exponents, and the complex \(L_4\) sufficiency in
+\cite[Corollary~6.2]{LZL}. The polynomial condition at \(4\)
+describes the \(G_4\) spaces of Koehler as discussed by Reznick
+\cite[\S7, Corollary~15, p.~232]{Reznick}: the condition gives polynomial
+dependence of \(\|x+ty\|^4\) on the real variable \(t\) for each
+pair \(x,y\). Conversely, the form in that corollary, linear in
+two slots and conjugate linear in the other two, restricts to
+the indicated polynomial. We use the plane condition and do not
+assert an equivalence with isometric embeddability into complex
+\(L_4\). The sufficiency argument below extends the mean symmetry
+argument of \cite[Corollary~6.2]{LZL} directly to these quartics.
+
+The same authors characterize the infinite-exponent endpoint
+by reduction to complex planes and local analysis in
+\cite[\S4]{LZL}. Their mean-square characterization
+\cite[Theorem~4.2]{LZL-NJ} uses an upper bound for a quadratic
+mean for all pairs, rather than a comparison of the means at
+two radii on the same pair of unit vectors. Here the necessity
+argument starts from that two-radius comparison for a single
+fixed \(q\).
+
+\section{The midpoint inequality and a variational identity}
+\label{sec:variation}
+
+For unit \(u,v\), homogeneity and symmetry in the vector
+arguments show that \(\DW(E)=2\) is equivalent to
+\begin{equation}\label{eq:midpoint}
+ M_q(au,bv)\ \ge\ \frac{a+b}{2}M_q(u,v)
+ \qquad(a,b\ge0).
+\end{equation}
+Indeed, if \(0\le b\le a\) and \(a>0\), take \(r=b/a\);
+if \(b>a\), interchange the vector arguments first.
+Conversely, take \(a=1,\ b=r\) and use \(r=1\) for equality
+in the supremum.
+
+To see sufficiency in Theorem~\ref{thm:main}, the map
+\((a,b)\mapsto M_q(au,bv)\) is convex by Minkowski's inequality.
+Thus symmetry in the \emph{coefficients} \(a,b\), with \(u,v\)
+held fixed, implies \eqref{eq:midpoint}. For a Hilbert norm the
+squared norm in the integral is
+\(a^2+b^2+2ab\operatorname{Re}(\zeta c)\), with \(c\) the
+appropriate inner product of the unit vectors; this expression
+is symmetric in \(a,b\). For a norm satisfying the quartic
+condition, the phase average at \(q=4\) retains precisely the
+terms with the same degree in \(\zeta\) and \(\bar\zeta\).
+It has the form \(a^4+C(u,v)a^2b^2+b^4\), since the pure
+coefficients are fourth powers of the two unit norms.
+For dependent vectors the same argument uses the one-dimensional
+polynomial \(N(\lambda u)^4=|\lambda|^4\), where \(N\) denotes
+the norm. This proves both sufficient conditions. In particular
+the known example \(\ell_4^2\) belongs to the equality class at
+\(4\) but is not Hilbert: for its coordinate unit vectors the
+two squared norms on the left of the parallelogram identity
+sum to \(2\sqrt{2}\), not \(4\).
+
+For necessity, inequality \eqref{eq:midpoint} passes to every
+complex subspace. We now work on a two-dimensional complex
+subspace with norm \(N\), and set \(P=N^q\). In particular
+\(P\) is convex, locally Lipschitz, and satisfies
+\(P(\lambda x)=|\lambda|^qP(x)\).
+For any nonzero vectors \(u,v\), the function of \(b\in\R\)
+given by \(M_q(e^bu,e^{-b}v)^q\) is minimized at the unique point
+where \(e^b N(u)=e^{-b}N(v)\). In fact the product of the two
+scaled norms is fixed, and their sum is minimal when they are
+equal; apply \eqref{eq:midpoint} to \(u/N(u),v/N(v)\).
+
+For complex-linearly independent \(x,h\) and \(t>0\), apply
+this observation to \(u=x+th,\ v=x-th\). Define
+\begin{equation}\label{eq:cayley-data}
+ b=\frac{\log P(x-th)-\log P(x+th)}{2q},\qquad
+ \kappa=\frac{\tanh b}{t},\qquad
+ x_t=x+t^2\kappa h,\qquad w_t=h+\kappa x .
+\end{equation}
+Write \(D_w^+P(y)\) and \(D_w^-P(y)\) for the right and left
+derivatives of \(s\mapsto P(y+sw)\) at zero. For
+\((1-\zeta)/(1+\zeta)=i\tau\), the vector
+\(e^b(x+th)+\zeta e^{-b}(x-th)\) and its \(b\)-derivative are,
+after removing the common factor \((1+\zeta)\cosh b\),
+respectively
+\[
+ V=x_t+i t\tau w_t,\qquad t w_t+i\tau x_t.
+\]
+Every real subgradient of \(P\) at \(V\) annihilates \(iV\):
+the curve \(s\mapsto e^{is}V\) has constant \(P\)-value.
+The one-sided derivatives in a direction are the extremes
+of the subgradients evaluated on that direction. Subtracting
+\(i\tau V\) from the derivative direction therefore leaves
+the one-sided derivatives unchanged, and gives
+\(t(1+\tau^2)w_t\). One-sided differentiation under the circle
+integral is justified by the local Lipschitz bound for \(P\)
+on a ball containing all relevant vectors. Since
+\(|1+\zeta|=2(1+\tau^2)^{-1/2}\) and
+\(dm=d\tau/(\pi(1+\tau^2))\) under this substitution,
+minimality gives
+\begin{equation}\label{eq:stationarity}
+ \int_{\R} D_{w_t}^{-}P(V)\,d\nu_q(\tau)\ \le\ 0
+ \le\ \int_{\R} D_{w_t}^{+}P(V)\,d\nu_q(\tau),\qquad
+ d\nu_q(\tau)=(1+\tau^2)^{-q/2}d\tau .
+\end{equation}
+Where \(P\) is differentiable away from zero this is an equality
+with the ordinary directional derivative. It is important that
+\(\nu_q\) need not be finite when \(q=1\).
+
+We record the bounds used near \(t=0\). In a compact range of
+\(x\) away from zero, with \(h\) fixed, local Lipschitz continuity
+of \(\log P\) gives \(|\kappa|\le C\) for small \(t\).
+Then \(V,w_t\) stay bounded on \(|\tau|\le1/t\),
+giving a uniform bound on the two derivatives there. For
+\(|\tau|>1/t\), the identity \(iV=i x_t-t\tau w_t\)
+and the annihilation of \(iV\) bound the two derivatives in
+absolute value by
+\[
+ \frac{C(1+t|\tau|)^{q-1}}{t|\tau|}.
+\]
+Here the subgradient bound follows from \(q\)-homogeneity and
+bounded subgradients on a fixed ball. In the tail one has
+\((1+t|\tau|)^{q-1}\le C(t|\tau|)^{q-1}\); multiplying by
+the density of \(\nu_q\) bounds its integral by
+\(C t^{q-2}\int_{|\tau|>1/t}|\tau|^{-2}\,d\tau=O(t^{q-1})\).
+
+\section{Automatic smoothness on a complex plane}
+\label{sec:smoothness}
+
+\begin{lemma}\label{lem:smoothness}
+If a norm on a two-dimensional complex space satisfies
+\eqref{eq:midpoint} at one fixed \(q\in[1,\infty)\), then it is
+\(C^\infty\) away from zero.
+\end{lemma}
+
+\subsection{First derivatives}
+
+Take a complex basis \(e,f\). Write \(F(z)=P(e+zf)\),
+\(x=e+zf\), \(h=Hf\) for \(H\in\C\setminus\{0\}\).
+We use real derivatives on the \(z\)-plane, denoting by
+\(\partial_H^{\R}\) the derivative along \(H\).
+For a fixed \(z_0\) the convex functions
+\[
+ F_\rho(U)=\frac{F(z_0+\rho U)-F(z_0)}{\rho}\qquad(\rho>0)
+\]
+converge locally uniformly to the convex, Lipschitz,
+positively one-homogeneous function
+\(\phi(U)=D_U^+F(z_0)\). Indeed each ray has the limit by
+convexity and the difference quotients are locally
+equi-Lipschitz. If \(U_\rho\to U\) and \(\phi\) is
+differentiable at \(U\), all the subgradients of \(F_\rho\)
+at \(U_\rho\) converge to \(D\phi(U)\). To see this, bound
+their values in each coordinate direction between the two
+supporting difference quotients of step \(\varepsilon\);
+pass to the limit in \(\rho\) and then let
+\(\varepsilon\downarrow0\). These are also the subgradients
+of \(F\) at \(z_0+\rho U_\rho\).
+
+In \eqref{eq:cayley-data} take \(z=z_0+tZ\). The expansion by
+the first blow-up and the derivative of the logarithm give
+\[
+ \kappa\ \longrightarrow\
+ K=\frac{\phi(Z-H)-\phi(Z+H)}{2qF(z_0)} .
+\]
+For the vector \(V\) in \eqref{eq:stationarity}, put
+\[
+ c=1+i t\tau\kappa,\qquad
+ \Delta=\frac{t^2\kappa+i t\tau}{c},
+ \qquad V=c(e+(z+\Delta H)f).
+\]
+In the same chart \(V+s w_t\) has first coordinate
+\(c+s\kappa\) and its ratio of second to first coordinates
+has derivative \(H(1-t^2\kappa^2)/c^2\) at \(s=0\).
+Thus the derivative of \(P(V+s w_t)\) is computed by
+the product rule for \(|c+s\kappa|^q\) times \(F\) of
+that ratio. This also holds one-sided, by local Lipschitz
+continuity of \(F\), which makes the \(o(s)\) error in the
+chart immaterial. In the regimes \(t|\tau|\to0\) below, the
+derivative of the first factor times \(F\) tends to
+\(qKF(z_0)\), while the direction in the \(F\) term tends to
+\(H\) and its factor \(|c|^q\) tends to \(1\).
+
+\paragraph{The case \(q>1\).}
+For fixed \(\tau\), the blow-up with \(\rho=t\) has limiting
+point \(Z+i\tau H\) since \(\Delta/t\to i\tau\).
+Rademacher's theorem and Fubini give differentiability of
+\(\phi\) at that point for almost every \(\tau\) for almost
+every \(Z\), for each fixed \(H\). Thus both derivatives in
+\eqref{eq:stationarity} tend there to
+\(qKF(z_0)+\partial_H^{\R}\phi(Z+i\tau H)\). Use the
+uniform bound on \(|\tau|\le1/t\), dominated convergence
+and the preceding tail estimate. For the probability
+\(\mu=\nu_q/\nu_q(\R)\) this gives
+\begin{equation}\label{eq:blowup-fourier}
+ \int_{\R} \partial_H^{\R}\phi(Z+i\tau H)\,d\mu(\tau)
+ =\frac{\phi(Z+H)-\phi(Z-H)}{2}
+ =\frac12\int_{-1}^1\partial_H^{\R}\phi(Z+sH)\,ds.
+\end{equation}
+The last equality holds almost everywhere by absolute
+continuity on lines and Fubini.
+
+We use \eqref{eq:blowup-fourier} in tempered distributions.
+Identify \(\C\) with \(\R^2\) and use the Fourier convention
+\(e^{-i\xi\cdot Z}\). At any \(\xi_0\ne0\) choose \(H\)
+such that \(\xi_0\cdot iH=1\) and \(\xi_0\cdot H\) is
+nonzero and sufficiently small. The function
+\[
+ i(\xi\cdot H)
+ \left[\widehat\mu(\xi\cdot iH)
+        -\operatorname{sinc}(\xi\cdot H)\right],
+ \qquad \operatorname{sinc}(s)=\frac{\sin s}{s},
+\]
+is smooth and nonzero in a symmetric neighborhood of \(\{\xi_0,-\xi_0\}\).
+Indeed \(\widehat\mu(1)<1\) by evenness and the positive
+density of \(\mu\); the Fourier transform is smooth off
+zero because successive integrations by parts express it
+there using derivatives of the density, which have
+arbitrarily many integrable moments as the differentiation
+order increases. To justify the multiplier identity locally,
+test \eqref{eq:blowup-fourier} against the inverse transform
+of a smooth function compactly supported in this
+neighborhood. Fubini is valid since
+\(\partial_H^{\R}\phi\) is bounded and \(\mu\) is finite.
+The averages of the translates of this test function
+are the inverse transforms of its products with the two
+smooth multipliers. Consequently the displayed nonzero
+multiplier annihilates \(\widehat\phi\) in that neighborhood.
+Since \(\xi_0\ne0\) was arbitrary, \(\widehat\phi\) is
+supported at zero. A distribution supported at one point
+is a finite sum of derivatives of a point mass; hence
+\(\phi\) is a polynomial. Positive one-homogeneity makes
+it linear.
+
+\paragraph{The case \(q=1\).}
+Divide \eqref{eq:stationarity} by \(2\log(1/t)\).
+The tail \(|\tau|>1/t\) contributes \(o(1)\). On each half of
+\(|\tau|\le1/t\), the normalized mass tends to \(1/2\),
+since \(\int_0^{1/t}(1+\tau^2)^{-1/2}d\tau
+=\operatorname{arsinh}(1/t)\). The bounded parts
+\(|\tau|\le R\) and \(\epsilon\le t|\tau|\le1\) have
+normalized mass tending to zero for any fixed \(R>1\)
+and \(0<\epsilon<1\).
+Choose \(H\) such that \(\phi\) is differentiable at both
+\(iH\) and \(-iH\); these \(H\) form a dense set by
+Rademacher's theorem. For any fixed \(Z\), along
+\(|\tau|\to\infty\), \(t|\tau|\to0\) of a fixed sign,
+the blow-up with \(\rho=t|\tau|\) has
+\[
+ (tZ+\Delta H)/\rho\ \longrightarrow\
+ \operatorname{sgn}(\tau)iH .
+\]
+It follows that the two one-sided derivatives converge
+to \(KF(z_0)+\partial_H^{\R}\phi(\operatorname{sgn}(\tau)iH)\).
+The convergence in this two-variable limit gives arbitrarily
+small uniform error on \(R<|\tau|<\epsilon/t\) by taking \(R\)
+large and \(\epsilon\) small: otherwise a sequence with
+\(|\tau|\to\infty,\ t|\tau|\to0\) would violate the limit.
+Thus the normalized inequalities give
+\[
+ \phi(Z+H)-\phi(Z-H)
+ =\partial_H^{\R}\phi(iH)+\partial_H^{\R}\phi(-iH).
+\]
+The left side is independent of \(Z\) for these \(H\), and
+by continuity this independence extends to every \(H\).
+Every translation increment of \(\phi\) is therefore
+constant. With \(\phi(0)=0\) this gives additivity and,
+by continuity, real linearity.
+
+In either case the blow-up is linear at every \(z_0\),
+so local uniform convergence gives differentiability of \(F\)
+at every point. The supporting difference quotient argument
+also gives continuity of its derivative. Such charts cover
+the punctured complex plane of vectors, and
+\(P(c(e+zf))=|c|^q F(z)\) with \(c\ne0\). Thus \(P\)
+and \(N\) are \(C^1\) off zero.
+
+\subsection{Transferring derivatives to an averaging weight}
+\label{sec:transfer}
+
+Fix \(x_0\) with \(N(x_0)=1\). Choose a complex linear
+functional \(j\) of dual norm one that annihilates \(x_0\),
+and a unit \(v_0\) with \(j(v_0)=1\), using compactness in
+this plane. Then \(DN(v_0)=\operatorname{Re}j\): the right
+side supports the norm at \(v_0\) and the derivative is
+unique. Fix \(h\ne0\) in \(\ker j\), and for \(z\) near zero
+set
+\[
+ v(z)=\frac{v_0+zh}{N(v_0+zh)},\qquad W=x+\zeta v(z).
+\]
+At \(z=0\) the derivative is \(Dv(0)[b]=bh\).
+For \(x=x_0,z=0\), one has \(j(W)=\zeta\), so the map
+\((b,c)\mapsto \zeta Dv(z)[b]+cW\) is an isomorphism of
+real four-dimensional spaces. Choose fixed relatively compact
+neighborhoods of \(x_0\) and \(z=0\), small enough that
+\(W\) stays in an annulus off zero and that this map stays
+uniformly invertible for all \(\zeta\in\T\).
+For a real direction \(\alpha\) in the space of vectors
+write the unique decomposition as
+\begin{equation}\label{eq:splitting}
+ \alpha=\zeta Dv(z)[b_\alpha]+c_\alpha W,\qquad
+ b_\alpha,c_\alpha\in\C .
+\end{equation}
+Its coefficients are smooth functions of
+\(x,\zeta,v(z),Dv(z)\) in the chosen neighborhoods.
+
+For a nonnegative smooth weight \(\psi\) of compact support
+in the \(z\)-neighborhood with \(\int\psi(z)\,dz=1\),
+write
+\(\langle B\rangle=\int_{\T}\int B\,\psi(z)\,dz\,dm(\zeta)\),
+where \(dz\) is area measure. Define
+\begin{equation}\label{eq:A}
+ \mathcal A(x)=\big\langle DP(W)[x]-qP(W)/2\big\rangle .
+\end{equation}
+For \(N(x)=1\), the minimum under fixed-product variation
+applied to \(x,v(z)\) is attained at \(b=0\); differentiation
+gives \(\int_{\T}DP(W)[x-\zeta v(z)]\,dm(\zeta)=0\).
+Since \(DP(W)[W]=qP(W)\), it follows that \(\mathcal A(x)=0\)
+on the unit sphere in the neighborhood.
+
+Consider any continuous tensor field \(L=D^jP\) off zero
+(\(j\ge0\)) when this derivative is known to exist.
+We show that the integral of \(L(W)\) against a smooth
+weight \(a(x,z,\zeta)\), with compact \(z\)-support in
+the neighborhood, is \(C^1\) in \(x\). We allow
+componentwise integration and arbitrary tensor contractions
+with the weight. The required transformation rule of \(L\)
+is
+\[
+ L(r e^{i\theta}W)[d_1,\ldots,d_j]
+ =r^{q-j} L(W)[e^{-i\theta}d_1,\ldots,e^{-i\theta}d_j]
+ \qquad(r>0).
+\]
+For smooth \(L\) with this rule, \eqref{eq:splitting}
+gives
+\begin{equation}\label{eq:transfer}
+ D_\alpha L(W)
+ = b_\alpha\cdot\nabla_z\big(L(W)\big)+T_j(c_\alpha)L(W),
+\end{equation}
+where \(T_j(c)\) multiplies \(L\) by \((q-j)\operatorname{Re}c\)
+and subtracts \(\operatorname{Im}c\) times the sum of the
+\(j\) tensors obtained by inserting \(i\) in one argument.
+This follows by differentiating the transformation rule in
+the complex radial direction \(cW\). In the first term,
+\(b_\alpha\) is treated as a real two-vector.
+Integrating by parts in \(z\) transfers differentiation
+to the weight: in addition to \(D_\alpha a\) there is the
+term \(-\operatorname{div}_z(a b_\alpha)\) and the contraction
+coming from \(a T_j(c_\alpha)\).
+
+Here the transferred weight is a finite measure in \(z,\zeta\).
+Indeed, the distributional Hessian of the convex function
+\(z\mapsto N(v_0+zh)\) is a locally finite measure:
+directional second derivatives are positive distributions,
+and mixed entries follow by polarization. The quotient
+defining \(v\) gives \(D^2v\) as a finite measure on compact
+subsets, by the product and chain rules with continuous
+coefficients and a denominator bounded away from zero.
+For the chain rule for \(b_\alpha\), differentiation of
+the inverse matrix in \eqref{eq:splitting} introduces
+terms linear in \(D^2v\), together with continuous
+terms. One can justify this rule by mollifying \(v\) in
+a slightly larger \(z\)-neighborhood. The mollifications
+and their first derivatives converge uniformly on the
+chosen compact supports. The mollified second derivatives
+converge weakly as measures with uniformly bounded total
+variations there. The inverses remain uniformly bounded,
+and the continuous coefficients of the second-derivative
+terms converge uniformly, giving the stated measure rule.
+The same mollification justification applies to the
+quotient rule for \(D^2v\).
+The resulting measure weights depend smoothly on \(x\) in
+total variation norm: they are sums of fixed finite
+measures multiplied by coefficients whose \(x\)-derivatives
+of every needed order are continuous and bounded on the
+compact supports. The base for the absolutely continuous
+parts is \(dz\,dm(\zeta)\).
+
+To handle continuous \(L\), fix a Euclidean norm invariant
+under complex phases. Approximate \(L\) uniformly on its
+unit sphere by smooth tensor fields, and average the
+approximations over phases to impose the indicated
+equivariance. Explicitly, for a sphere approximation \(B\)
+use the average of \(B(e^{i\theta}W)\) evaluated on
+\((e^{i\theta}d_1,\ldots,e^{i\theta}d_j)\). Extend off zero
+by real homogeneity of degree \(q-j\).
+The smooth tensors converge to \(L\) uniformly on
+compact annuli. Their weighted integrals and the
+derivatives given by \eqref{eq:transfer} and integration
+by parts converge uniformly on compact sets of \(x\),
+by the total variation bound. The limit integral is
+therefore \(C^1\) with the asserted transferred derivative.
+
+Apply this to \eqref{eq:A} with \(L=DP\), and
+differentiate its \(P\)-term directly. Thus \(\mathcal A\)
+is \(C^1\), and one can write \(D\mathcal A(x)\)
+as an integral of \(DP(W)\) against a tensor-valued measure
+\(K(x)\), with the directional argument of \(D\mathcal A\)
+included in the contraction. The derivative of the
+factor \(x\) in \(DP(W)[x]\), the \(P\)-term, and the
+radial action \(T_1\) all give absolutely continuous
+weights. The singular part comes only from the second
+derivatives of \(v\) in the divergence of
+\(\psi b_\alpha\) (with the tensor contraction by \(x\)).
+In particular
+\begin{equation}\label{eq:singular}
+ \sup_x\|K_{\rm s}(x)\|_{\TV}
+ \le C\int\psi(z)\,d|D^2v|_{\rm s}(z).
+\end{equation}
+The constant is independent of the choice of \(\psi\):
+derivatives of \(\psi\) occur only in the absolutely
+continuous part. The singular measure
+\(|D^2v|_{\rm s}\) has zero area density at area-almost
+every point of the \(z\)-neighborhood, by the Lebesgue
+differentiation theorem. Choosing such a point and then
+shrinking a fixed normalized smooth kernel about it makes
+the right side of \eqref{eq:singular} as small as desired.
+The neighborhoods in \eqref{eq:splitting} are kept fixed.
+
+\subsection{A uniform radial bound and the bootstrap}
+\label{sec:bootstrap}
+
+For a unit \(x\) in the neighborhood let
+\(J(r)=\langle P(rx+\zeta v(z))\rangle\), with \(r\) close
+to \(1\). From
+\(\mathcal A(rx)=rJ'(r)-qJ(r)/2\) and
+\(\mathcal A\in C^1\) we get \(J\in C^2\) near \(1\);
+also \(J'(1)=qJ(1)/2\). By Minkowski, \(J^{1/q}\) is
+convex, so \(J''\ge (1-1/q)(J')^2/J\) there.
+It follows that
+\begin{equation}\label{eq:radial}
+ D\mathcal A(x)[x]=(1-q/2)J'(1)+J''(1)
+ \ \ge\ qJ(1)/4 .
+\end{equation}
+Since \(W\) stays in a fixed annulus and \(\psi\)
+has mass one, this lower bound is positive uniformly
+and independently of the weight.
+
+Suppose that \(N\) is \(C^k\) off zero, \(k\ge1\).
+Let \(\omega_k(r)\) be the supremum of
+\(\|D^kP(y)-D^kP(y')\|\) over pairs on the Euclidean unit
+sphere with \(|y-y'|\le r\). By real homogeneity, on any
+fixed annulus the analogous modulus is bounded by
+\(C(r+\omega_k(Cr))\): separate each tensor into its
+radial factor and its value on the unit sphere.
+In the integral for \(D\mathcal A\), differentiate
+\(k-1\) times in \(x\). This is allowed because \(K\)
+is smooth in total variation norm in \(x\),
+\(W=x+\zeta v(z)\), and all relevant derivatives of
+\(P\) are continuous on the fixed annulus. The terms
+with fewer than \(k-1\) derivatives on \(DP(W)\)
+are \(C^1\), since they use at most \(D^{k-1}P(W)\);
+there are no such terms for \(k=1\).
+The highest term is the integral of \(D^kP(W)\)
+against contractions of \(K\).
+
+For any \(\eta>0\), on each fixed compact neighborhood
+this highest term can be split into an integral with
+smooth weight and an integral with a measure weight of
+total variation at most \(\eta\), uniformly in \(x\).
+For \(k=1\) first use \eqref{eq:singular} to make the
+singular part small enough. For \(k\ge2\), \(v\in C^2\)
+already and there is no singular part. In both cases the
+absolutely continuous part can be approximated by
+mollifying its density in \(z\) and the circle variable.
+The family of densities over \(x\) in a compact set is
+compact in \(L^1(dz\,dm)\) by continuity in that norm,
+so the approximation is uniform in \(x\). This also
+applies to any of its required \(x\)-derivatives.
+Use supports inside the fixed chart, by taking the
+mollifiers small. The smooth-weight contribution is
+locally Lipschitz by the transfer argument. In the
+error contribution, varying the measure weight costs
+at most a constant times the displacement, because its
+\(x\)-derivative is bounded in total variation norm.
+Varying \(D^kP(W)\) costs at most the annular modulus
+times \(\eta\). Thus on smaller neighborhoods,
+\begin{equation}\label{eq:A-modulus}
+ \operatorname{osc}_r(D^k\mathcal A)
+ \ \le\ C_\eta r+C\eta\,\omega_k(Cr) .
+\end{equation}
+Here \(\operatorname{osc}_r\) is the supremum of the
+tensor increment at distance at most \(r\). Constants
+on terms proportional to \(r\) can depend on the weight
+and the approximation; the coefficient \(C\) of the
+modulus term does not.
+
+To transfer \eqref{eq:A-modulus} back to \(N\), write
+\(\pi(y)=y/N(y)\), and restrict to \(y\) for which
+\(\pi(y)\) lies in the chosen neighborhood. When \(k=1\),
+the identity \(\mathcal A(\pi(y))=0\) implies
+\[
+ D\mathcal A(x)=d(x)DN(x),\qquad
+ d(x)=D\mathcal A(x)[x],\qquad N(x)=1 .
+\]
+In fact the kernel of \(DN(x)\) is the tangent hyperplane
+to the unit sphere, and \(DN(x)[x]=1\).
+Since \(DN(y)=DN(\pi(y))\), compare
+\(DN(x)=D\mathcal A(x)/d(x)\) at two unit points.
+Upon subtracting, the numerator is the difference of
+\(D\mathcal A\) minus the difference of \(d\) times
+one of the bounded derivatives \(DN(x')\). The increment
+of \(d\) itself is bounded by
+\[
+ |d(x)-d(x')|
+ \le \|D\mathcal A(x)-D\mathcal A(x')\|\,|x|
+       +\|D\mathcal A(x')\|\,|x-x'|.
+\]
+Together with \eqref{eq:radial} this keeps the multiplier
+of \(\operatorname{osc}_r(D\mathcal A)\) independent of
+the averaging weight.
+
+For \(k\ge2\), differentiate \(\mathcal A(\pi(y))=0\)
+to order \(k\). The only terms not known to be locally
+Lipschitz are
+\[
+ D^k\mathcal A(\pi(y))[D\pi(y)]^{\otimes k}
+ - \frac{D\mathcal A(\pi(y))[y]}{N(y)^2}D^kN(y).
+\]
+Indeed, the first term uses all first derivatives of
+\(\pi\), and the second uses the highest derivative of
+\(\pi\) in \(D\mathcal A(\pi(y))D^k\pi(y)\).
+All other terms use derivatives of order at most \(k-1\)
+of \(\mathcal A\) and \(N\), and are \(C^1\).
+The coefficient of \(D^kN\) is bounded away from zero
+on compact annuli by \eqref{eq:radial}, and is locally
+Lipschitz. In taking increments of the first term,
+\(D\pi\) is bounded independently of the weight and
+is locally Lipschitz. These observations give the
+same estimate as for \(k=1\), with a weight-independent
+multiplier of the top \(D^k\mathcal A\) increment.
+Finally \(D^kP=qN^{q-1}D^kN\) plus terms involving
+only lower derivatives, which are locally Lipschitz.
+
+Cover the image under \(\pi\) of the Euclidean unit sphere
+by finitely many smaller chart neighborhoods before
+choosing the weights. Using a Lebesgue number of the
+induced cover on the Euclidean sphere and the Lipschitz
+bound for \(\pi\), the estimates give, for all
+sufficiently small \(r\),
+\[
+ \omega_k(r)\le C_\eta r+C\eta\,\omega_k(Cr).
+\]
+Choose \(C>1\) and then choose \(\eta\) so that
+\(C^2\eta<1\). Iterating until \(C^n r\) reaches a
+fixed small radius sums a geometric series on the
+linear term; the last term is bounded by
+\((C\eta)^n\sup\omega_k=O(r)\) since
+\((C\eta)^n\le C^{-n}\). Thus \(\omega_k(r)=O(r)\),
+and \(P,N\) are locally \(C^{k,1}\) off zero.
+
+Now \(Dv\) is locally Lipschitz, so \(D^2v\) has a locally
+bounded density. Consequently the whole weight \(K\) is
+absolutely continuous. Use smooth weights approaching
+its density and its first \(x\)-derivatives uniformly
+in \(L^1\) on compact sets as above. Because \(D^kP(W)\)
+is now Lipschitz, the error in the highest term tends to
+zero in the local Lipschitz norm: its increments are
+bounded by the displacement times a constant times the
+two uniform \(L^1\) errors for the weight and its first
+derivative. Each approximating integral is \(C^1\)
+by the transfer argument. On smaller balls the
+approximations are Cauchy in \(C^1\), since for a \(C^1\)
+function the derivative is bounded by the Lipschitz
+seminorm. The lower-order terms in \(D^k\mathcal A\)
+are already \(C^1\). Hence \(\mathcal A\in C^{k+1}\)
+locally. Use \(\mathcal A(y/r)=0\), whose derivative
+in \(r\) at \(r=N(y)\) is
+\(-D\mathcal A(\pi(y))[\pi(y)]/N(y)\ne0\).
+The implicit function theorem yields \(N\in C^{k+1}\).
+The base \(k=1\) and induction prove
+Lemma~\ref{lem:smoothness}.
+
+\section{A derivative in the squared scale}\label{sec:scale}
+
+We now use the smoothness from Lemma~\ref{lem:smoothness}.
+For \(x\ne0\), let \(h\ne0\) be a complex tangent direction:
+\(DP(x)[h]=DP(x)[ih]=0\). Such directions form the kernel
+of the complex differential \(\partial P(x)\); it is a
+complex line, since the radial derivative is nonzero.
+Thus \(x,h\) are complex-linearly independent. Put
+\(X=D_h\) and \(Y=D_{ih}\) for the real direction
+derivatives and set \(a=t^2\). Write \(\kappa(a)\) for the
+quantity in \eqref{eq:cayley-data} and let
+\[
+ u(a)=x+a\kappa(a)h,\qquad w(a)=h+\kappa(a)x .
+\]
+The numerator \(\tanh b\) in \(\kappa\) is odd and smooth
+in \(t\). Since \(XP(x)=0\), Taylor expansion gives
+\(\tanh b=-t^3 X^3P(x)/(6qP(x))+O(t^5)\):
+the first-order term of \(\log P(x+th)\) vanishes, and
+its third derivative is \(X^3P(x)/P(x)\).
+Dividing by \(t\) gives an even smooth function of \(t\),
+with continuous first derivative in the variable \(a\)
+at \(0\) from the right. For example, the \(a\)-derivative
+for \(a>0\) is the derivative in \(t\) divided by \(2t\),
+and has the limit given by the quadratic coefficient.
+In particular
+\[
+ \kappa(0)=0,\qquad \kappa'(0)=-\frac{X^3P(x)}{6qP(x)} .
+\]
+
+In the equality \eqref{eq:stationarity}, first change
+variables to \(y=t\tau\), removing the common nonzero factor
+\(t^{q-1}\), and average the integrands at \(y\) and \(-y\).
+This yields, for \(a>0\) small,
+\begin{equation}\label{eq:scale}
+ 0=\int_{\R}(a+y^2)^{-q/2}L(a,y)\,dy,\qquad
+ L(a,y)=\tfrac12\bigl(D_wP(u+iyw)+D_wP(u-iyw)\bigr),
+\end{equation}
+using \(u=u(a), w=w(a)\). Near \((0,0)\) we have
+\begin{equation}\label{eq:expand}
+ \begin{split}
+ L(a,y)&=A a+B y^2+o(a+y^2),\qquad L_a(a,y)=A+o(1),\\
+ A&=-\tfrac16 X^3P(x),\qquad B=\tfrac12 XY^2P(x).
+ \end{split}
+\end{equation}
+In fact \(L(0,0)=XP(x)=0\), and at \(a=0\) the
+even \(y\)-expansion follows by differentiating along
+\(ih\). The \(a\)-derivative at \((0,0)\) comes only from
+\(w'(0)=\kappa'(0)x\), since \(u'(0)=0\); it equals
+\(\kappa'(0)DP(x)[x]\). This proves the stated joint
+expansion by continuity of \(L_a\) and Taylor expansion of
+\(L(0,y)\).
+
+We next justify differentiating \eqref{eq:scale} in \(a\).
+On a fixed interval \(0\le a\le a_0\) with \(a_0\) small,
+\(u,w\) stay complex-linearly independent with uniformly
+bounded first \(a\)-derivatives. For \(|y|\ge1\) the norm
+of \(u+iyw\) is comparable to \(|y|\), with bounds uniform
+in \(a\) by compactness and independence. Phase invariance
+at \(u+iyw\) gives
+\[
+ D_wP(u+iyw)=y^{-1}DP(u+iyw)[iu] .
+\]
+Thus this expression is \(O(|y|^{q-2})\), and its
+\(a\)-derivative has the same bound. Indeed the derivative
+is \(y^{-1}\) times the sum of
+\(D^2P(u+iyw)[u'+iyw',iu]\) and \(DP(u+iyw)[iu']\).
+By homogeneity the first and second derivatives of \(P\)
+are bounded by constants times \(|y|^{q-1}\) and
+\(|y|^{q-2}\), respectively. The bounds apply also at
+\(-y\), so both \(L\) and \(L_a\) are \(O(|y|^{q-2})\),
+uniformly up to \(a=0\). On bounded \(y\)-intervals,
+\(u\pm iyw\) stays off zero by independence; for each
+fixed positive \(a\) the weight and its derivative are
+locally bounded in \(y\). This proves differentiation
+under the integral and gives
+\begin{equation}\label{eq:scale-derivative}
+ 0=\int_{\R}(a+y^2)^{-q/2}
+ \left[L_a(a,y)-\frac q2\frac{L(a,y)}{a+y^2}\right]dy.
+\end{equation}
+For every fixed \(\delta>0\) the integral on
+\(|y|\ge\delta\) is uniformly bounded as \(a\downarrow0\):
+on compact intervals away from zero this follows from
+continuity, and at infinity the integrand is
+\(O(|y|^{-2})\).
+
+\paragraph{The case \(q>1\).}
+Multiply \eqref{eq:scale-derivative} by \(a^{(q-1)/2}\).
+The part \(|y|\ge\delta\) tends to zero, and on
+\(|y|<\delta\) set \(y=\sqrt a\,s\). For \(\delta\)
+small, the bracket is uniformly bounded by
+\eqref{eq:expand}; at each fixed \(s\) it tends to
+\[
+ A-\frac q2\frac{A+B s^2}{1+s^2}.
+\]
+Dominated convergence now uses the integrable density
+\((1+s^2)^{-q/2}\). Its probability normalization satisfies
+\(\mathbb E[s^2/(1+s^2)]=1/q\): integrate the derivative
+of \(s(1+s^2)^{-q/2}\), whose boundary terms vanish when
+\(q>1\). The limiting equation is
+\((3-q)A-B=0\).
+
+\paragraph{The case \(q=1\).}
+Normalize \eqref{eq:scale-derivative} by
+\(I(a)=\int_{-1}^1(a+y^2)^{-1/2}dy\), which diverges
+logarithmically. The normalized integral over \(|y|\ge1\)
+vanishes in the limit, and the probability on \([-1,1]\)
+given by this normalization concentrates in every
+neighborhood of zero. By \eqref{eq:expand} the bracket
+differs from \(A-\frac12(Aa+By^2)/(a+y^2)\) by a
+bounded function tending to zero as \((a,y)\to(0,0)\).
+Its normalized integral tends to zero, using concentration
+near zero and the bounded off-zero contribution. Also
+\(\int_{-1}^1 a(a+y^2)^{-3/2}dy\le2\); hence under the
+normalization the mean of \(a/(a+y^2)\) tends to zero and
+that of \(y^2/(a+y^2)\) tends to one. The limiting equation
+is \(A-B/2=0\), again \((3-q)A-B=0\).
+
+Substitution of \(A,B\) proves the same local identity
+for every finite \(q\ge1\):
+\begin{equation}\label{eq:tangent}
+ (q-3)X^3P(x)-3XY^2P(x)=0
+ \qquad (DP(x)[h]=DP(x)[ih]=0).
+\end{equation}
+Neither limit required a finite second moment.
+
+\section{Angular identities and the classification}
+\label{sec:classification}
+
+Let \(U=\partial_h\) be the holomorphic Wirtinger derivative
+in the complex direction \(h\), and \(\bar U\) the conjugate
+directional operator. Replacing \(h\) by \(e^{i\theta}h\)
+preserves tangency. With \(U_\theta=e^{i\theta}U\),
+\(\bar U_\theta=e^{-i\theta}\bar U\) one then has
+\(X=U_\theta+\bar U_\theta\),
+\(Y=i(U_\theta-\bar U_\theta)\).
+The coefficients at the angular frequencies \(3\) and \(1\)
+in \(X^3\) are \(U^3\) and \(3U^2\bar U\), respectively.
+In \(XY^2=-(U_\theta+\bar U_\theta)
+(U_\theta-\bar U_\theta)^2\) they are \(-U^3\) and
+\(U^2\bar U\). Thus \eqref{eq:tangent} implies
+\begin{equation}\label{eq:angular}
+ q U^3P(x)=0,\qquad 3(q-4)U^2\bar U P(x)=0 .
+\end{equation}
+The first derivatives in both tangent directions are zero,
+so the third derivatives in \eqref{eq:angular} for
+\(G=P^{4/q}=N^4\) are just the corresponding derivatives
+of \(P\) multiplied by \((4/q)P(x)^{4/q-1}\).
+In particular the same vanishings hold for \(G\).
+
+By complex homogeneity, \(G(\lambda x)=|\lambda|^4G(x)\).
+The Wirtinger Euler identities are
+\(\sum_j x_jG_j=2G\) and
+\(\sum_j\bar x_jG_{\bar j}=2G\), with subscripts denoting
+derivatives in fixed complex coordinates. Differentiating
+the first identity twice holomorphically yields
+\(\sum_j x_j G_{jkl}=0\). Thus the pure holomorphic
+third derivative tensor vanishes whenever one slot is \(x\),
+and \eqref{eq:angular} shows that it vanishes on the triple
+\((h,h,h)\). Since \((x,h)\) is a complex basis, the whole
+tensor vanishes; its conjugate vanishes as well.
+Every derivative of order five therefore vanishes, as
+every combination of five Wirtinger derivatives includes
+at least three of one kind. It follows that \(G\) is
+a polynomial of degree at most four on the punctured
+plane: it agrees locally with a Taylor polynomial, and
+on overlapping open sets these polynomials agree by
+uniqueness. The punctured plane is connected, and
+continuity includes zero. Positive real homogeneity
+gives total degree four, and phase invariance makes each
+monomial have equal holomorphic and antiholomorphic
+degrees. Hence \(G\) has bidegree \((2,2)\). This is the
+required necessity at \(q=4\).
+
+For \(q\ne4\), the second angular identity also gives
+\(G_{hh\bar h}(x)=0\) in each complex tangent direction.
+In fixed coordinates let \(D=\det(G_{j\bar k})\).
+Since \(G\) is real, the matrix is Hermitian and \(D\)
+is real. A change of complex basis scales \(D\) by a
+positive constant. At a given point \(x\ne0\), use
+\((x,h)\) as a fixed basis to calculate the directional
+derivative at that point. The Euler identities give
+\[
+ G_{x\bar x}(x)=4G(x),\qquad
+ G_{h\bar x}(x)=2G_h(x)=0,\qquad
+ G_{hx\bar x}(x)=2G_h(x)=0.
+\]
+The first and second identities follow by applying
+the two Euler contractions to the indicated derivatives;
+in the third, \(G_h\) has bidegree \((1,2)\), so
+two radial contractions multiply it by \(1\cdot2\).
+The matrix is diagonal at \(x\), and the derivative of its
+determinant in the holomorphic direction \(h\) is zero: the two
+diagonal derivatives are \(G_{hx\bar x}=0\) and
+\(G_{hh\bar h}=0\), and the off-diagonal products
+differentiate to zero there. Thus the derivative of
+\(D/G\) is zero along \(h\) and its conjugate, since
+\(G_h(x)=0\). Each entry \(G_{j\bar k}\) has bidegree
+\((1,1)\), so \(D/G\) is invariant under nonzero complex
+radial scaling. All its real derivatives vanish, as the
+complex radial and tangent lines span the plane. The
+ratio is constant by connectedness, with no assumption
+that the determinant is nonzero.
+
+Fix \(x\) with \(G(x)=1\). Use the basis \((x,h)\);
+tangency eliminates the linear terms of \(G(x+zh)\),
+and \(G_{hh\bar h}(x)=0\) and its conjugate eliminate
+the cubic terms. Rotating \(h\) makes its quadratic
+pure term coefficient real. Thus for real \(\alpha,\beta,\gamma\)
+with \(\gamma=G(h)>0\),
+\[
+ G(x+zh)=1+\alpha|z|^2+\beta(z^2+\bar z^2)+\gamma|z|^4 .
+\]
+In the two coordinates \((s,z)\) of \(sx+zh\) this
+corresponds to
+\[
+ G(sx+zh)=|s|^4+\alpha|s|^2|z|^2+
+     \beta(\bar s^{\,2}z^2+s^2\bar z^{\,2})+\gamma|z|^4 .
+\]
+At \(s=1\), the diagonal entries of the complex Hessian
+are \(4+\alpha|z|^2,\ \alpha+4\gamma|z|^2\);
+the off-diagonal entry in row \(s\) and column \(\bar z\)
+is \(\alpha z+4\beta\bar z\). Here \(D/G=4\alpha\) at
+\(x\), so its constancy gives
+\[
+ (4+\alpha|z|^2)(\alpha+4\gamma|z|^2)
+       -|\alpha z+4\beta\bar z|^2
+   =4\alpha G(x+zh).
+\]
+Comparing the coefficients of \(z^2+\bar z^2\) and of
+\(|z|^2\) gives
+\(\alpha\beta=0\) and \(\gamma=\beta^2+\alpha^2/4\).
+If \(\alpha=0\), then \(\gamma>0\) forces \(\beta\ne0\)
+and \(G(x+zh)=|1+\beta z^2|^2\) has a zero, a
+contradiction. Thus \(\beta=0\); the expression becomes
+\((1+\alpha|z|^2/2)^2\) and again positivity forces
+\(\alpha>0\). Equivalently
+\(G(sx+zh)=(|s|^2+\alpha|z|^2/2)^2\).
+The norm on this plane is therefore Hilbertian.
+
+For \(q\ne4\) the parallelogram identity now holds for
+all pairs of vectors of \(E\), since each pair is
+contained in a complex plane or line. The
+Jordan--von Neumann characterization
+(see also \cite[\S2]{Reznick}) gives a complex inner
+product inducing the norm. Completeness gives a Hilbert
+space. For \(q=4\) the polynomial condition has been
+proved on every complex plane. These arguments and the
+sufficiency already shown prove Theorem~\ref{thm:main}.
+In particular the use of derivatives is confined to
+finite-dimensional restrictions, even when \(E\) is
+infinite-dimensional.
+
+\paragraph{A strict comparison.}
+As a direct check outside the equality class, in complex
+\(\ell_1^2\) take \(u=(\epsilon,1-\epsilon)\), \(v=(1,0)\)
+and fix \(0<r<1\). For \(\epsilon>0\) tending to zero,
+\[
+ \|u+r\zeta v\|_1=1+r+\epsilon(\operatorname{Re}\zeta-1)
+                   +O_r(\epsilon^2)
+\]
+uniformly on the circle. Expanding the \(q\)-power and
+then taking the \(q\)-th root gives
+\(M_q(u,rv)=1+r-\epsilon+O_{q,r}(\epsilon^2)\);
+the same formula at \(r=1\) gives
+\(M_q(u,v)=2-\epsilon+O_q(\epsilon^2)\). Thus the ratio in
+the definition is
+\(2+\epsilon(1-r)/(1+r)+O_{q,r}(\epsilon^2)>2\)
+for small enough \(\epsilon\), including when \(q=1\).
+This check and the \(\ell_4^2\) example are not needed
+for the general proof.
+
+\paragraph{Disclosure.}
+The proof received internal review. This preprint has not
+undergone external peer review. OpenAI's Codex assisted
+with the research and writing; Carptopus is responsible
+for the mathematical claims and text. The comparisons
+with prior work are not priority claims.
+
+\begin{thebibliography}{9}
+
+\bibitem{LZL}
+H.~Li, Y.~Zhao, and Y.~Li,
+\emph{A circular Dunkl--Williams constant in complex Banach spaces},
+\href{https://arxiv.org/abs/2612.38658v1}{arXiv:2612.38658v1} (2026).
+
+\bibitem{LZL-NJ}
+H.~Li, Y.~Zhao, and Y.~Li,
+\emph{Circular von Neumann--Jordan constants in complex Banach spaces},
+\href{https://arxiv.org/abs/2611.29266v1}{arXiv:2611.29266v1} (2026).
+
+\bibitem{Reznick}
+B.~Reznick,
+\emph{Banach spaces which satisfy linear identities},
+Pacific J.~Math.\ \textbf{74} (1978), 221--233,
+\href{https://msp.org/pjm/1978/74-1/pjm-v74-n1-p23-s.pdf}{journal text}.
+
+\end{thebibliography}
+\end{document}
