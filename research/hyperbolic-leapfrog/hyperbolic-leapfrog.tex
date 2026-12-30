@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\BoxD}{\mathcal B}
+\title{A nine-point counterexample to the hyperbolic leapfrog conjecture}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ December 30, 2026}
+\hypersetup{pdftitle={A nine-point counterexample to the hyperbolic leapfrog conjecture},pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an expansion of nine labelled points in the hyperbolic
+plane for which the only realizable distance matrices between the
+two endpoint matrices, coordinate by coordinate, are the endpoints
+themselves. This holds even when realizations in all finite hyperbolic
+dimensions are allowed. It rules out a continuous monotone motion
+and gives a negative answer to Connelly's hyperbolic leapfrog
+conjecture and the question that follows it. For every $d\ge 2$ and
+$n\ge 9$ we also obtain a nonempty open set of strict expansions
+of $n$ points in $\HH^d$ for which no continuous path of realizable
+distance matrices joins the two endpoint matrices while remaining
+in their coordinatewise box. Both configurations can be taken in
+general position.
+\end{abstract}
+
+\section{The motion problem}
+
+A labelled configuration in $\HH^d$ is an ordered tuple
+$P=(p_1,\ldots,p_n)$. Write $D(P)$ for its distance matrix, identified
+with the vector of entries $\dist(p_i,p_j)$ for $i<j$. An expansion
+$P\to Q$ means $D(P)\le D(Q)$ coordinate by coordinate. It is strict
+if every one of these inequalities is strict. For $a\le b$ put
+\[
+ \BoxD(a,b)=\{z\in\R^{\binom n2}: a_{ij}\le z_{ij}\le b_{ij}
+                         \text{ for all }i<j\}.
+\]
+Let $\mathcal D_n$ be the set of distance matrices of labelled
+$n$-point configurations in $\HH^m$ for some finite $m\ge 1$.
+A continuous motion from $P$ to $Q$ in $\HH^m$, $m\ge d$, uses the
+standard totally geodesic inclusion of $\HH^d$ and preserves the
+labels. If every distance is nondecreasing, the motion induces a
+continuous path from $D(P)$ to $D(Q)$ in
+$\mathcal D_n\cap\BoxD(D(P),D(Q))$.
+
+We use the hyperboloid model with
+\[
+ [x,y]=x_0y_0-\sum_{k=1}^m x_k y_k,\qquad
+ \HH^m=\{x\in\R^{m+1}:[x,x]=1,\ x_0>0\}.
+\]
+For points on this sheet the distance is given by
+\[
+ [x,y]=\cosh\dist(x,y)\quad(x,y\in\HH^m).
+\]
+A vector $x$ is future timelike if $[x,x]>0$ and $x_0>0$.
+Its unit representative is $\widehat x=x/\sqrt{[x,x]}$.
+A configuration in $\HH^d$ is in general position if the
+representatives of every set of at most $d+1$ labels are linearly
+independent in $\R^{d+1}$.
+
+Connelly's hyperbolic leapfrog conjecture
+\cite[Section 5, Conjecture 5.2, p.~195]{Connelly} asks for an
+analytic motion in $\HH^{2d}$ between two configurations in $\HH^d$,
+with each squared chord monotone. In the opposite sign convention
+used there, the squared chord is
+\[
+ -[x-y,x-y]=2\bigl(\cosh\dist(x,y)-1\bigr),
+\]
+a strictly increasing function of distance. Connelly then asks
+whether a continuous monotone motion exists in some finite dimension.
+Belk \cite[pp.~3, 17]{Belk} poses the expansion question with
+ambient dimension $N\ge d$. We treat the case in which all distances
+are required to be nondecreasing.
+
+\begin{theorem}\label{thm:exact}
+There are two configurations $P,Q$ of nine distinct points each
+in $\HH^2$ with $D(P)\le D(Q)$ and $D(P)\ne D(Q)$ such that
+\[
+ \mathcal D_9\cap\BoxD(D(P),D(Q))=\{D(P),D(Q)\}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:open}
+For every $d\ge 2$ and $n\ge 9$ there is a nonempty open subset of
+$(\HH^d)^n\times(\HH^d)^n$ consisting of pairs $(P,Q)$ in general
+position at each endpoint with $P\to Q$ a strict expansion and no
+continuous path from $D(P)$ to $D(Q)$ in
+$\mathcal D_n\cap\BoxD(D(P),D(Q))$.
+\end{theorem}
+
+Theorem~\ref{thm:exact} excludes a continuous motion staying in
+the box in any finite dimension: a changing distance would have
+to take a value strictly between its endpoint values. In
+Theorem~\ref{thm:open} the path need not be monotone, and the
+conclusion does not require the intersection to consist of just
+two matrices. We do not address the minimum number of points or
+the Kneser--Poulsen volume comparison.
+
+A related Euclidean construction is the rigid polar incidence family
+of Wu and Peng \cite[Section 4]{WuPeng}. Their 24- and 26-label
+examples in $\R^3$ have only the endpoint distance matrices in the
+corresponding box in $\R^3$ and admit no continuous contraction
+in $\R^5$. This is a dimension bound, not an obstruction in every
+dimension. Their argument uses two isometric frames and constrains
+a projected block by its eigenlines. We use the same type of
+linear constraint for two rigid groups. Here the displacement
+operator $T$ has a timelike vector in its image. This forces the
+projection inequality to fail at every interior parameter,
+irrespective of the dimension of the orthogonal complement.
+
+\section{An expansion in the hyperbolic plane}
+
+In $\R^3$ with the above Lorentz form set
+\[
+ g(t,x,y)=\left(\frac{5t+4x}{3},\frac{4t+5x}{3},-y\right),
+ \qquad T=g-I.
+\]
+The identity $5^2-4^2=9$ gives $[gz,gz]=[z,z]$, and $5t+4x>0$
+for future timelike $z=(t,x,y)$. Thus $g$ induces an isometry
+of $\HH^2$. Put $u_i=i/100$ for $0\le i\le 5$ and let
+\begin{align*}
+ A_j&=(1,\tfrac12-u_j u_{j+1},u_j+u_{j+1}) &&(0\le j\le 4),\\
+ B_i&=(\tfrac34-u_i^2/2,u_i^2,-u_i/2) &&(1\le i\le 4).
+\end{align*}
+All these vectors are future timelike. Indeed, for $A_j$ the
+absolute spatial coordinates are bounded by $1/2$ and $0.09$,
+and for $B_i$ they are bounded by $0.0016$ and $0.02$ while the
+time coordinate exceeds $0.74$. Define
+\[
+ \begin{split}
+ P&=(\widehat A_0,\ldots,\widehat A_4,\widehat B_1,\ldots,\widehat B_4),\\
+ Q&=(\widehat A_0,\ldots,\widehat A_4,g\widehat B_1,\ldots,g\widehat B_4).
+ \end{split}
+\]
+The ratios $x/t$ for $A_j$ lie in $(0.49,0.51)$, and those for
+$B_i$ lie in $(0,0.01)$. Under $g$ a ratio $r=x/t$ becomes
+$(4+5r)/(5+4r)$, which exceeds $4/5$ for $r>0$.
+Within the first group the ratios $y/t$ are distinct, and within
+the second the ratios $x/t$ are strictly increasing with $i$.
+Normalization does not change the ratios, so each endpoint has
+nine distinct points.
+
+The distances within each group are unchanged. For the cross pairs,
+direct calculation gives
+\begin{equation}\label{eq:cross}
+ C_i:=TB_i=(\tfrac12+u_i^2,1,u_i),\qquad
+ [A_j,C_i]=(u_i-u_j)(u_i-u_{j+1}).
+\end{equation}
+The increase in the hyperbolic cosine of the cross distance is
+$[A_j,C_i]/\sqrt{[A_j,A_j][B_i,B_i]}$, since $g$ preserves the
+normalizing factor. The product in \eqref{eq:cross} vanishes exactly
+for $j=i-1,i$ and is positive otherwise. Thus $P\to Q$ is an
+expansion with eight unchanged cross distances and twelve strictly
+increased ones.
+
+We record two spanning properties. For each $i$ the vectors
+$A_{i-1},A_i$ are independent and span $C_i^\perp$ by
+\eqref{eq:cross}, with orthogonality taken in the Lorentz form.
+The planes for $i=1,2$ are distinct since $C_1,C_2$ are not
+proportional. Hence the $A_j$ span $\R^3$. Also, any three $C_i$
+are independent: subtracting half the second coordinate from the
+first gives the Vandermonde columns $(u_i^2,1,u_i)$.
+Since
+\[
+ T(t,x,y)=\left(\frac{2t+4x}{3},\frac{4t+2x}{3},-2y\right)
+\]
+is invertible, any three $B_i$ are independent as well.
+
+\section{Excluding all intermediate matrices}
+
+\begin{lemma}\label{lem:frame}
+Suppose two nonempty lists of unit hyperboloid vectors have the
+same Lorentz Gram matrix, possibly in different ambient dimensions. The map
+sending the first list to the second extends uniquely to a linear
+isometry between their spans. In equal ambient dimensions this
+isometry extends to a Lorentz isometry preserving the future sheet.
+\end{lemma}
+
+\begin{proof}
+Each span contains a unit timelike vector $v=(v_0,v')$.
+For $w=(w_0,w')$ orthogonal to $v$, we have
+$|w_0|\le \|v'\|\,\|w'\|/v_0$ and $\|v'\|<v_0$.
+Thus $v^\perp$ is negative definite. Each span is the
+orthogonal sum of $\R v$ and a negative definite subspace, and is
+nondegenerate. A coefficient vector lies in the kernel of the Gram
+matrix precisely when its linear combination of the list is
+orthogonal to the span, hence zero. The lists therefore have the
+same linear relations, giving a unique linear map between the
+spans, which preserves the form by equality of the Gram matrices.
+In equal dimensions the orthogonal complements of the spans are
+negative definite of the same dimension. Matching orthonormal
+bases for the negative of the form extends the map. The extension
+sends a future unit vector to a future unit vector and so preserves
+the future sheet.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Take any configuration with distance matrix in the box of the
+constructed expansion. By adding zero coordinates if necessary,
+work in $\HH^m$ with $m\ge 2$ and identify $\R^3$ with the first
+three coordinate axes of $\R^{m+1}$. Within either group the box
+fixes all distances and hence all Gram entries. By
+Lemma~\ref{lem:frame} we can apply an ambient isometry to put the
+first group at $\widehat A_j$. The second group then consists of
+$F\widehat B_i$ for a linear isometric embedding
+$F:\R^3\to\R^{m+1}$, since the $B_i$ span $\R^3$.
+
+Let $K$ be $F$ followed by Lorentz orthogonal projection onto
+this copy of $\R^3$. Write $Fx=Kx+Lx$ with $Lx$ orthogonal to $\R^3$.
+Since the complement is negative definite,
+\begin{equation}\label{eq:projection}
+ [Kx,Kx]-[x,x]=-[Lx,Lx]\ge 0
+ \qquad (x\in\R^3).
+\end{equation}
+For the cross pairs, taking hyperbolic cosines and multiplying by
+the positive normalizing factors gives
+\begin{equation}\label{eq:box}
+ 0\le [A_j,(K-I)B_i]\le [A_j,TB_i].
+\end{equation}
+Here $[A_j,FB_i]=[A_j,KB_i]$ because $A_j$ lies in the projection
+space. For $j=i-1,i$ the right side vanishes, forcing
+$(K-I)B_i$ to lie in $(C_i^\perp)^\perp=\R C_i$. Since
+$C_i=TB_i$, each $B_i$ is an eigenvector of
+$M=T^{-1}(K-I)$, allowing eigenvalue zero.
+
+Use $B_1,B_2,B_3$ as a basis and write $B_4=\sum_{i=1}^3 b_i B_i$.
+All $b_i$ are nonzero because any three $B_i$ are independent.
+If $MB_i=s_i B_i$, comparison of coefficients in $MB_4=s_4 B_4$
+gives $b_i(s_i-s_4)=0$ for $1\le i\le 3$. Hence $M=sI$ and
+\[
+ K=I+sT=(1-s)I+sg.
+\]
+Any strictly increased cross distance in \eqref{eq:box} gives
+$0\le s\le 1$.
+
+For every $x\in\R^3$, expanding the square and using
+$[gx,gx]=[x,x]$ yields
+\begin{equation}\label{eq:sign}
+ [Kx,Kx]-[x,x]=-s(1-s)[Tx,Tx].
+\end{equation}
+For $x=(-1/2,1,0)$ we have $Tx=(1,0,0)$. Thus
+\eqref{eq:sign} is negative for $0<s<1$, contradicting
+\eqref{eq:projection}. At $s=0$ or $1$ the difference vanishes for
+every $x$, so negative definiteness gives $L=0$. Hence $F=I$ or
+$F=g$ under our identification, and the entire second group agrees
+with the corresponding endpoint after alignment of the first.
+Both endpoints are realized, proving the claimed equality.
+\end{proof}
+
+\section{Stability and strict expansions}
+
+\begin{lemma}\label{lem:stability}
+Let $a=D(P)$ and $b=D(Q)$ be the matrices of the nine-point
+construction. For all sufficiently close pairs $(a',b')$ with
+$a'\le b'$, no continuous path from $a'$ to $b'$ lies in
+$\mathcal D_9\cap\BoxD(a',b')$.
+\end{lemma}
+
+\begin{proof}
+Every matrix in $\mathcal D_9$ can be realized in $\HH^8$.
+Indeed, the span of nine hyperboloid vectors has dimension at most
+nine and splits into a future time axis and a negative definite
+subspace of dimension at most eight. Choosing the first point as
+the unit time vector and an orthonormal basis for the negative of
+the form on the remaining subspace gives the realization with first
+point $o=(1,0,\ldots,0)$. The time coordinates are positive since
+they are hyperbolic cosines of distances to the first point.
+
+For a fixed upper bound $R$ on all distances, the remaining points
+lie in the closed radius-$R$ ball about $o$ in $\HH^8$. This is
+compact: its spatial coordinates form a closed Euclidean ball of
+radius $\sinh R$ and the time coordinate is determined continuously
+by them. The set of matrices in $\mathcal D_9$ with entries at most
+$R$ is consequently compact, as the continuous distance image of
+a closed subset of a finite product of those balls.
+
+Choose open neighborhoods $U,V$ of $a,b$ respectively with
+disjoint closures. For $(a',b')$ close enough to $(a,b)$ we have
+$a'\in U$, $b'\in V$ and
+\begin{equation}\label{eq:separation}
+ \mathcal D_9\cap\BoxD(a',b')\subset U\cup V.
+\end{equation}
+Otherwise there would be pairs tending to $(a,b)$ and realizable
+matrices in their boxes outside $U\cup V$. The entries are uniformly
+bounded, so a subsequence converges to a realizable matrix outside
+$U\cup V$. The coordinate inequalities pass to the limit, placing
+that matrix in $\BoxD(a,b)$, contrary to
+Theorem~\ref{thm:exact}. Now \eqref{eq:separation} precludes the
+path by connectedness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open}]
+Embed the nine-point example in $\HH^d$. If $n>9$, add $n-9$
+distinct points, fixed at both endpoints, on the open geodesic
+segment from $\widehat A_0$ to $\widehat A_1$. These are normalized
+positive combinations of $A_0,A_1$. Indeed, with $p=\widehat A_0$,
+$q=\widehat A_1$ and $\ell=\dist(p,q)$, the point at distance
+$t\in(0,\ell)$ from $p$ on the segment is
+\[
+ \frac{\sinh(\ell-t)}{\sinh\ell}\,p+
+ \frac{\sinh t}{\sinh\ell}\,q.
+\]
+Its Lorentz square is $1$ and its pairings with $p,q$ are
+$\cosh t,\cosh(\ell-t)$, respectively. Choose the new points
+away from the finitely many original points at either endpoint.
+Their distances to the first group and to each other are unchanged.
+For a new representative $Z=\alpha A_0+\beta A_1$ with
+$\alpha,\beta>0$, equation \eqref{eq:cross} gives
+$[Z,C_i]\ge 0$ for every $i$. Thus the extended pair is still an
+expansion.
+
+Keep the initial configuration fixed and dilate the final one
+radially about $o\in\HH^d$, multiplying every distance from $o$
+by $1+\epsilon$ and keeping the directions unchanged. For two points
+$p,q$ at positive radii $r,s$ with angle $\theta$ at $o$, the
+hyperboloid formula gives
+\[
+ \cosh\dist(p,q)=\cosh(r-s)+(1-\cos\theta)\sinh r\,\sinh s.
+\]
+For $\epsilon>0$ the first term increases strictly if $r\ne s$
+and the second term never decreases. For two distinct points with
+$r=s$ the common radius is positive and $1-\cos\theta>0$, so the
+second term increases strictly. If a point is $o$, its distance
+to the other point increases by construction. The new expansion is
+therefore strict.
+
+As $\epsilon\downarrow 0$, the two distance matrices restricted
+to the first nine labels tend to $(a,b)$ of
+Lemma~\ref{lem:stability}. Choose $\epsilon>0$ small enough that
+these matrices are in the neighborhood of that lemma. Strictness
+and membership in this neighborhood persist under all sufficiently
+small perturbations of both configurations in $\HH^d$. A path in
+the full distance box would restrict to a path for the first nine
+labels, since every realization restricts to a realization in the
+same dimension. This contradicts the lemma.
+
+Finally, for any $k\le d+1$ chosen labels, independence of their
+representatives is an open dense condition on $(\HH^d)^n$. Indeed,
+the determinant of their Euclidean Gram matrix is real analytic
+and not identically zero: one may take the vectors
+$(1,0)$ and $(\sqrt 2,e_j)$ for $1\le j\le k-1$, where $e_j$ are
+spatial coordinate vectors. The configuration space is connected,
+so the zero set has empty interior. Intersecting these finitely
+many open dense sets for both endpoints with the open set just
+constructed gives the asserted nonempty open set.
+\end{proof}
+
+\paragraph{Disclosure.}
+OpenAI Codex was used for AI-assisted research and writing,
+including mathematical exploration, drafting and checking.
+The author is responsible for the statements and proofs.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{Connelly}
+R.~Connelly, \emph{Structures in Hyperbolic Space}, in
+\emph{Non-Euclidean Geometries}, pp.~189--196, 2006.
+\href{https://doi.org/10.1007/0-387-29555-0_9}{DOI: 10.1007/0-387-29555-0\_9}.
+
+\bibitem{Belk}
+M.~Belk, \emph{Monotonicity of the volume of four balls in hyperbolic space},
+\href{https://faculty.bard.edu/mbelk/HyperbolicMonotonicity.pdf}{manuscript},
+December 4, 2007.
+
+\bibitem{WuPeng}
+P.~Wu and Q.~Peng, \emph{Lift Obstructions, Exact Rank Thresholds,
+and Arbitrary-Cardinality Regimes for the Kneser--Poulsen Conjecture},
+version 1.0.0, December 14, 2026.
+\href{https://doi.org/10.5281/zenodo.25174050}{DOI: 10.5281/zenodo.25174050}.
+
+\end{thebibliography}
+\end{document}

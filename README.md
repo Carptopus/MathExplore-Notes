@@ -6,6 +6,13 @@ reproducible verification materials.
 
 ## Representative results
 
+- **A nine-point counterexample to the hyperbolic leapfrog conjecture.**
+  Constructs an expansion of nine labelled points in the hyperbolic plane
+  for which the only realizable distance matrices in the coordinatewise box
+  between the endpoints are the endpoints themselves, even after allowing
+  any finite hyperbolic dimension. This rules out a continuous monotone
+  motion and extends by an open-set argument to strict expansions in every
+  dimension $d\ge2$ with $n\ge9$ points. [Paper, source and scope](research/hyperbolic-leapfrog/README.md).
 - **Unique transition and two-sided stability for complex hyperplane sections.**
   Building on the earlier classification of maximizing directions, proves
   for every complex dimension $n\ge3$ a unique transverse transition in the
@@ -54,6 +61,7 @@ AI-assisted research and writing are disclosed in each manuscript.
 
 | Result and files | Areas and keywords | Main result | Version and review |
 | --- | --- | --- | --- |
+| [A nine-point counterexample to the hyperbolic leapfrog conjecture](research/hyperbolic-leapfrog/README.md) · [PDF](research/hyperbolic-leapfrog/hyperbolic-leapfrog.pdf) · [TeX](research/hyperbolic-leapfrog/hyperbolic-leapfrog.tex) · [BibTeX](research/hyperbolic-leapfrog/CITATION.bib) | Hyperbolic geometry, rigidity, monotone motions | For an explicit nine-point expansion in the hyperbolic plane, only the two endpoint distance matrices are realizable within their coordinatewise bounds, even allowing any finite hyperbolic dimension. For every $d\ge2$ and $n\ge9$, an open set of strict expansions admits no path between the endpoint matrices within those bounds. This concerns motions, not the Kneser–Poulsen volume comparison. | v0.1-beta; internally audited, external review pending |
 | [A unique transition and two-sided stability for complex hyperplane sections of ℓp balls](research/complex-lp-switch/README.md) · [PDF](research/complex-lp-switch/complex-lp-switch.pdf) · [TeX](research/complex-lp-switch/complex-lp-switch.tex) · [BibTeX](research/complex-lp-switch/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25780560) | Convex geometry, complex hyperplane sections, stability, convolution | For each complex dimension $n\ge3$, the diagonal and two-coordinate volumes cross exactly once for finite $p>2$, at a simple threshold $p_n$ strictly increasing with $n$. Using the earlier classification of maximizers, the paper gives two-sided bounds on the deficit for every direction with absolute constants, including at a tie. Uniqueness for $n=3$ was known. | v0.1-beta; internally audited, external review pending |
 | [Maximizing complex hyperplane sections of complex ℓp balls](research/complex-lp-sections/README.md) · [PDF](research/complex-lp-sections/complex-lp-sections.pdf) · [Complete source and certificates](research/complex-lp-sections/complex-lp-sections-source.zip) · [BibTeX](research/complex-lp-sections/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25777144) | Convex geometry, complex hyperplane sections, Fourier analysis, Banach spaces | For every complex dimension $n\ge3$ and finite $p>2$, a central complex hyperplane section of the complex $\ell_p^n$ unit ball can maximize only with two nonzero coordinates of equal modulus or all $n$ moduli equal. The larger of the two normalized volumes is the maximum; a tie leaves exactly those two families, up to independent phases and coordinate permutations. A unique crossover is proved for $n=3$. Overlapping high-$p$ subranges are credited to earlier work. | v0.1-beta; internally audited, external review pending |
 | [The lower endpoint of the finite-exponent circular Dunkl–Williams constants](research/circular-dunkl-williams/README.md) · [PDF](research/circular-dunkl-williams/circular-dunkl-williams.pdf) · [BibTeX](research/circular-dunkl-williams/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25740025) | Functional analysis, complex Banach spaces, circular means | For each fixed $1\le q<\infty$, the circular Dunkl–Williams constant equals $2$ exactly for Hilbert norms if $q\ne4$. At $q=4$ the exact criterion is that the fourth power of the norm is a polynomial of bidegree $(2,2)$ on each complex two-dimensional subspace. | v0.1-beta; internally audited, external review pending |
