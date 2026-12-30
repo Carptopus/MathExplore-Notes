@@ -6,6 +6,14 @@ reproducible verification materials.
 
 ## Representative results
 
+- **Unique transition and two-sided stability for complex hyperplane sections.**
+  Building on the earlier classification of maximizing directions, proves
+  for every complex dimension $n\ge3$ a unique transverse transition in the
+  finite exponent $p>2$ from the diagonal to two equal nonzero coordinate
+  moduli, with thresholds strictly increasing in dimension, and gives
+  absolute-constant two-sided bounds on the deficit for every direction,
+  including at a tie. Uniqueness for $n=3$ was already known.
+  [Paper, source and scope](research/complex-lp-switch/README.md).
 - **Maximizing complex hyperplane sections of complex ℓp balls.** For every
   complex dimension $n\ge3$ and finite $p>2$, a central section can attain
   the maximum only at two equal nonzero coordinate moduli or at all $n$
@@ -46,6 +54,7 @@ AI-assisted research and writing are disclosed in each manuscript.
 
 | Result and files | Areas and keywords | Main result | Version and review |
 | --- | --- | --- | --- |
+| [A unique transition and two-sided stability for complex hyperplane sections of ℓp balls](research/complex-lp-switch/README.md) · [PDF](research/complex-lp-switch/complex-lp-switch.pdf) · [TeX](research/complex-lp-switch/complex-lp-switch.tex) · [BibTeX](research/complex-lp-switch/CITATION.bib) | Convex geometry, complex hyperplane sections, stability, convolution | For each complex dimension $n\ge3$, the diagonal and two-coordinate volumes cross exactly once for finite $p>2$, at a simple threshold $p_n$ strictly increasing with $n$. Using the earlier classification of maximizers, the paper gives two-sided bounds on the deficit for every direction with absolute constants, including at a tie. Uniqueness for $n=3$ was known. | v0.1-beta; internally audited, external review pending |
 | [Maximizing complex hyperplane sections of complex ℓp balls](research/complex-lp-sections/README.md) · [PDF](research/complex-lp-sections/complex-lp-sections.pdf) · [Complete source and certificates](research/complex-lp-sections/complex-lp-sections-source.zip) · [BibTeX](research/complex-lp-sections/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25777144) | Convex geometry, complex hyperplane sections, Fourier analysis, Banach spaces | For every complex dimension $n\ge3$ and finite $p>2$, a central complex hyperplane section of the complex $\ell_p^n$ unit ball can maximize only with two nonzero coordinates of equal modulus or all $n$ moduli equal. The larger of the two normalized volumes is the maximum; a tie leaves exactly those two families, up to independent phases and coordinate permutations. A unique crossover is proved for $n=3$. Overlapping high-$p$ subranges are credited to earlier work. | v0.1-beta; internally audited, external review pending |
 | [The lower endpoint of the finite-exponent circular Dunkl–Williams constants](research/circular-dunkl-williams/README.md) · [PDF](research/circular-dunkl-williams/circular-dunkl-williams.pdf) · [BibTeX](research/circular-dunkl-williams/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25740025) | Functional analysis, complex Banach spaces, circular means | For each fixed $1\le q<\infty$, the circular Dunkl–Williams constant equals $2$ exactly for Hilbert norms if $q\ne4$. At $q=4$ the exact criterion is that the fourth power of the norm is a polynomial of bidegree $(2,2)$ on each complex two-dimensional subspace. | v0.1-beta; internally audited, external review pending |
 | [Alternating Tverberg partitions in dimension five with six or more parts](research/alternating-tverberg-5d/README.md) · [PDF](research/alternating-tverberg-5d/alternating-tverberg-5d.pdf) · [BibTeX](research/alternating-tverberg-5d/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25727011) | Discrete geometry, Tverberg partitions, moment curve, tolerance | In dimension five, the sharp length for cyclic $r$-colourings of order-type homogeneous sequences after up to $t$ deletions is $r(t+8)-3$ for every $r\ge6$. The same threshold holds on the moment curve. Computer-assisted proof: 44 points can fail for six colours; 45 suffice without deletions. | v0.1-beta; internally audited, external review pending |

@@ -2,6 +2,8 @@
 
 Carptopus · v0.1-beta · English preprint · Internally audited; external review pending
 
+**Later work.** [A unique transition and two-sided stability for complex hyperplane sections of ℓp balls](../complex-lp-switch/README.md) uses this classification to prove the unique transverse transition and two-sided deficit estimates; it does not revise this paper.
+
 Public preprint v0.1-beta, 30 December 2026:
 [Version DOI](https://doi.org/10.5281/zenodo.25777144) ·
 [Concept DOI](https://doi.org/10.5281/zenodo.25777143) ·

@@ -1,0 +1,1162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\diag}{\mathbf h}
+\title{A unique transition and two-sided stability\\
+for complex hyperplane sections of $\ell_p$ balls}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ December 30, 2026}
+\hypersetup{pdftitle={A unique transition and two-sided stability for complex hyperplane sections of lp balls},pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge3$ there is a unique exponent $p_n>6$ at which the
+maximal central complex hyperplane section of the unit ball of
+$\ell_p^n(\C)$ switches from the diagonal to a two-coordinate
+direction as $p$ increases from $2$ to infinity. The two volumes
+cross transversely, and $p_n$ increases strictly with $n$. The proof
+uses a strictly positive derivative of the diagonal volume after
+normalization by the Gaussian limit in dimension. The key is that
+the density of a sum of at least two independent copies of a
+suitable planar random variable is convex in the squared radius.
+We also give a two-sided estimate of the deficit from the maximum
+for every direction, with constants independent of $n$ and $p$.
+It accounts for the loss at the less favorable candidate, the
+degeneracy at $p=2$, and a change from quadratic to linear loss
+near the two-coordinate direction as $p$ grows.
+\end{abstract}
+
+\section{Results}
+For $2<p<\infty$ let $K_{n,p}=\{z\in\C^n:\sum_j |z_j|^p\le1\}$.
+For a Euclidean unit vector $a$ write
+\[
+ a^\perp=\{z:\textstyle\sum_j\overline{a_j}z_j=0\},\qquad
+ F_p(x)=\frac{\operatorname{vol}_{2n-2}(K_{n,p}\cap a^\perp)}
+              {\operatorname{vol}_{2n-2}(K_{n-1,p})},
+ \qquad x_j=|a_j|^2.
+\]
+Both volumes are Euclidean. By symmetry we take
+$a_1\ge\cdots\ge a_n\ge0$. Let $e^{(k)}$ have first $k$
+entries $1/\sqrt k$ and the rest zero. Write $\diag=(1/n,\ldots,1/n)$,
+$g=(1/2,1/2,0,\ldots,0)$ and
+\[
+ D_n(p)=F_p(\diag),\qquad B(p)=F_p(g)=2^{1-2/p},\qquad
+ M=\max\{D_n(p),B(p)\}.
+\]
+By \cite[Theorem 1.1]{Sections}, $M$ is the maximum of $F_p$,
+and only those of $\diag,g$ that realize $M$ are maximizers in
+decreasing order. We use this classification, including the
+equality statement, as a prior result.
+
+\begin{theorem}\label{thm:switch}
+For each $n\ge3$ there is exactly one $p_n\in(2,\infty)$ with
+$D_n(p_n)=B(p_n)$. We have $6<p_3<p_4<\cdots$ and
+\[
+ D_n>B\quad(2<p<p_n),\qquad D_n<B\quad(p>p_n),\qquad
+ (D_n-B)'(p_n)<0.
+\]
+Thus up to phases and permutations the only maximizing normal is
+$e^{(n)}$ before the transition and $e^{(2)}$ after it. At the
+transition exactly these two are maximizing.
+\end{theorem}
+
+Set $u=1/p$, $u_n=1/p_n$, $\theta=1-2/p$, and
+\[
+ V=\sum_j(x_j-1/n)^2,\qquad r=\|a-e^{(2)}\|_2,\qquad
+ W=\min\{r,pr^2\}.
+\]
+Write $v_+=\max(v,0)$. The symbols $\lesssim$ and $\asymp$
+denote upper and two-sided bounds up to positive absolute constants;
+subscripts allow dependence on the indicated parameters.
+
+\begin{theorem}\label{thm:stability}
+For all $n\ge3$, $2<p<\infty$ and all normals as above,
+\begin{equation}\label{eq:stability}
+ M-F_p(x)\asymp
+ \theta\min\{V+(u_n-u)_+,\, W+(u-u_n)_+\}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:gap}
+ |D_n-B|\asymp\theta |u-u_n|.
+\end{equation}
+\end{theorem}
+
+At a tie the loss is governed by the smaller of the two distance
+terms. Away from a tie, even the losing direction can be nearly
+optimal if the gap is small. The factor $\theta$ is necessary since
+all directions give the same volume at $p=2$. At fixed $p>p_n$
+a small imbalance between the two nonzero weights costs only
+quadratically, whereas at fixed nonzero $r$ the loss stays bounded
+as $p\to\infty$. Thus neither $r$ nor $pr^2$ alone suffices.
+
+\paragraph{Relation to earlier work.}
+Jakimiuk and K\"onig \cite[Theorems 1.1 and 1.2]{JK} established
+$D_n>B$ for fixed $2<p<\infty$ and sufficiently large $n$, and
+two-coordinate maximality in a range of large $p$ relative to $n$.
+Eriksson \cite[Theorem 1.1]{Threshold} gives existence of a crossing
+in $[3,\infty)$ in each dimension $n\ge3$ and the asymptotic
+$p\sim6n\log 2$ for any choice of crossings in that interval as
+$n\to\infty$. The three-dimensional uniqueness and
+transversality, with $13/2<p_3<7$, and the strict order of the
+diagonal values in dimension are in
+\cite[Proposition 4.1 and Lemma 3.7]{Sections}. The new range of
+the crossing assertion is $n\ge4$. We give a short independent
+comparison in dimension three to start the argument.
+
+For the polydisc, Glover, Tkocz and Wyczesany
+\cite[Theorem 1]{GTW} proved a one-sided stability bound.
+The approximation by the polydisc, the separation at scale $1/p$
+and the spherical cap argument in \cite[Proposition 2.5 and
+Section 4]{JK} are important here. See also the local bounds in
+\cite[Module 4A]{Threshold} and the diagonal lower bound for the
+deficit when $x_1\le1/6$ in \cite[Section 3]{Sections}.
+Eriksson \cite[Theorem 1.1]{Sharp} gives the sharp upper bound
+$C$ (defined in Section~\ref{sec:convex}) uniformly in dimension.
+Our estimate uses the actual maximum at each $n,p$ and is two-sided
+over the whole simplex, including both sides of the transition.
+We do not optimize the constants.
+
+\paragraph{Method.}
+Section~\ref{sec:convex} proves the convexity statement and
+differentiates the normalized diagonal density. Section~\ref{sec:switch}
+uses it to locate the crossing. For stability we first estimate
+the gap and the loss for small maximum weight in large dimensions.
+We then treat normals with a large weight, including the two
+endpoints of the exponent range. Finally we prove nondegeneracy
+at the two candidates where needed and use compactness for the
+remaining finitely many dimensions.
+
+\section{Convexity of planar convolution densities}\label{sec:convex}
+
+\begin{lemma}\label{lem:convex}
+Let $h(z)=f(|z|^2)/\pi$ be a planar probability density, where
+$f$ is continuously differentiable on $[0,\infty)$ and tends to
+zero. Suppose $\rho=-f'$ is nonnegative, bounded and log-concave
+on $(0,\infty)$. For every $k\ge2$ the function $H_k$ defined by
+$h^{*k}(z)=H_k(|z|^2)$ is convex and nonaffine on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+The density $\rho(|x|^2)/\pi^2$ on $\R^4$ projects onto $h$ in
+the first two coordinates, so it too has mass one. If its $k$-fold
+convolution has density $J_k(|x|^2)$, then
+\[
+ H_k(s)=\pi\int_s^\infty J_k(t)\,dt.
+\]
+It suffices to show that $J_k$ is nonincreasing. Nonaffinity follows
+from nonnegativity, integrability and positive mass. Convolution
+preserves radial monotonicity for nonnegative radial nonincreasing
+functions: by layer cake it suffices to consider the intersection
+of two balls, and slicing parallel to the line of centers gives
+intervals whose overlap decreases with separation. Thus it suffices
+to treat $k=2,3$.
+
+For two independent uniform directions in $\R^4$ with fixed squared
+radii $s,t>0$, the cosine of their angle has density
+$2\sqrt{1-v^2}/\pi$ on $[-1,1]$. Changing variables to the squared
+length of their sum gives a four-dimensional density at radius $r>0$
+proportional to
+\[
+ \frac{\sqrt{[4st-(r^2-s-t)^2]_+}}{st\,r^2}.
+\]
+The squared radii have weights proportional to $s\rho(s)$ and
+$t\rho(t)$. For two terms set $c=0$. For three terms separate
+the smallest radius $c$ and integrate the two others over
+$s,t\ge c^2$; the smallest direction is still independent and
+uniform. Ties have probability zero.
+
+Put $T=s+t$, $w=|s-t|$, $A=2T$, $u=r^2$. For fixed $T>2c^2$
+the remaining weight
+$\rho((T+w)/2)\rho((T-w)/2)$ is nonincreasing on
+$0\le w\le T-2c^2$ by log-concavity and symmetry. Decomposing
+it into indicators of initial intervals gives a positive mixture
+of the kernels
+\[
+ K_z(r)=J(u)/u,\qquad J(u)=Q_z(u(A-u)),\qquad
+ Q_z(v)=\int_0^z\sqrt{(v-w^2)_+}\,dw ,
+\]
+where $0\le z\le T-2c^2$. Indeed the expression under the original
+square root is $u(A-u)-w^2$. For $v>0$,
+$Q_z'(v)=\frac12\arcsin\min\{1,z/\sqrt v\}$, so $Q_z$ is
+increasing and concave there. Hence $J$ is concave on $[0,A]$
+with $J(0)=0$. The kernel is nonincreasing, vanishes outside
+$r\le\sqrt A$, and is superharmonic inside this ball:
+\[
+ \Delta_{\R^4} K_z=4J''(u)\le0
+\]
+in distributions, by local smooth approximation of $J$ away from
+zero. At zero the continuous extension for $z>0$ is given near
+zero by $\pi(A-u)/4$; for $z=0$ the kernel is identically zero.
+
+This proves the two-term case. For three terms average $K_z$ over
+translations by $c\xi$, with $\xi$ uniform on $S^3$. On $|x|<c$
+all sampled radii are less than $2c<\sqrt A$, so this radial
+average is superharmonic there. It is nonincreasing: mollify
+radially on smaller balls and use $(r^3 K'(r))'\le0$ for the
+smooth average, then pass to the limit. For $|x|\ge c$ each
+$|x-c\xi|$ increases weakly along a ray. The two ranges join by
+continuity. No superharmonicity across the support boundary is
+needed. Positive mixtures preserve monotonicity, and the resulting
+densities agree almost everywhere with the continuous convolution
+densities (the original density is bounded and integrable). This
+gives the claimed monotonicity for their continuous versions.
+\end{proof}
+
+\begin{proposition}\label{prop:derivative}
+Suppose $f_\lambda$ satisfies Lemma~\ref{lem:convex} for each
+parameter in an open interval, with fixed finite first moment
+$\int s f_\lambda(s)\,ds$. Assume differentiability in
+$L^1((1+s)\,ds)\cap L^\infty$ and that $\dot f_\lambda$ has
+strict signs $+,-,+$ almost everywhere on the three successive
+intervals cut out by $0<s_1<s_2<\infty$. Then
+$(d/d\lambda)h_\lambda^{*n}(0)>0$ for every $n\ge3$.
+\end{proposition}
+\begin{proof}
+The derivative has zero mass and first moment. At a fixed
+parameter let $\ell$ be the affine function agreeing with
+$H_{n-1}$ at $s_1,s_2$. By the convolution product rule and
+polar integration,
+\[
+ \frac{d}{d\lambda}h_\lambda^{*n}(0)
+ =n\int_0^\infty (H_{n-1}(s)-\ell(s))\dot f_\lambda(s)\,ds.
+\]
+The product rule follows from the $L^1$ and $L^\infty$ bounds
+by telescoping the factors. Convexity gives the required sign on
+each interval, and nonaffinity gives strictness on an open
+subinterval. This is the two-crossing convex test
+\cite[Section 1, Lemma b]{KN} with a test function supplied by
+the remaining $n-1$ identically distributed summands.
+\end{proof}
+
+\subsection{The normalized diagonal volume}
+Use the parameters
+\[
+ \alpha=2/p,\quad q=1/\alpha,\quad G=\Gamma(1+\alpha),\quad
+ m=\frac{\Gamma(1+2\alpha)}{2G},\qquad
+ C=\frac Gm=\frac{2G^2}{\Gamma(1+2\alpha)}.
+\]
+Let $Z$ have density $k_p(z)=e^{-|z|^p}/(\pi G)$ on $\C$,
+so $\E|Z|^2=m$. For independent copies $Z_j$, the density
+of $\sum_j\sqrt{x_j}Z_j$ at zero times $\pi G$ is $F_p(x)$
+\cite[Section 2]{Sections}. Indeed the orthogonal projection
+has real coarea Jacobian one, and radial integration on the
+hyperplane and on the coordinate section gives the same factor
+$\Gamma(1+(n-1)\alpha)$ in both integrals. In particular, for
+$x_1>0$,
+\begin{equation}\label{eq:projection}
+ F_p(x)=\frac1{x_1}\E\exp\left(-\left|
+ \sum_{j>1}\sqrt{x_j/x_1}\,Z_j\right|^p\right).
+\end{equation}
+This gives joint continuity on compact exponent intervals and
+the closed simplex, using any positive coordinate locally.
+For two weights the value is $(x_1^q+x_2^q)^{-\alpha}$.
+
+The density of $|Z|^2/m$ is
+$f_\alpha(s)=(m/G)e^{-(ms)^{1/\alpha}}$. With
+$h_\alpha(z)=f_\alpha(|z|^2)/\pi$, scaling the density of the
+sum gives
+\begin{equation}\label{eq:normalized}
+ D_n/C=\pi n h_\alpha^{*n}(0).
+\end{equation}
+
+\begin{theorem}\label{thm:derivative}
+For each $n\ge3$ and $0<\alpha<1$,
+\[
+ \frac{d}{d\alpha}\left(\frac{D_n(2/\alpha)}{C}\right)>0 .
+\]
+\end{theorem}
+\begin{proof}
+Here $-f_\alpha'$ is proportional to
+$s^{q-1}e^{-(ms)^q}$, satisfying Lemma~\ref{lem:convex}. For
+$v=(ms)^{1/\alpha}$ we have
+\[
+ \partial_\alpha\log f_\alpha(s)
+ =(\log(m/G))'+\frac{v}{\alpha}\big(\log v-(\log m)'\big).
+\]
+On compact parameter intervals the density derivative is uniformly
+bounded near zero and has a common polynomial times exponential
+majorant at infinity. Its continuity, with $v\log v=0$ at zero,
+gives differentiability in the two norms in
+Proposition~\ref{prop:derivative}. The displayed expression is
+strictly convex in $v$ and nonconstant. Since the derivative of
+$f_\alpha$ has zero mass and first moment, there must be at least
+two sign changes: otherwise a constant or a linear polynomial
+vanishing at the sole crossing would give a nonzero integral.
+Strict convexity forces exactly the signs $+,-,+$. Apply
+Proposition~\ref{prop:derivative} to \eqref{eq:normalized}.
+\end{proof}
+
+The convex ordering of the individual squared radii is consistent
+with the generalized gamma criterion in \cite[Section 5.1,
+(5.19)]{KK}, with power $1/\alpha$, shape $\alpha$ and scale
+$1/m$; compare also the exponential comparison in
+\cite[Section 3, Laplace Convex-Order Identity]{Sharp}. The point here
+is to obtain a strict derivative for the density of the sum at
+zero. The argument does not extend to $n=2$, when the remaining
+single density need not be convex in squared radius.
+
+\section{The crossing}\label{sec:switch}
+Write $P=B/C$ and let $\psi=\Gamma'/\Gamma$. Gamma duplication
+gives
+\[
+ (\log P)'=\log 2+\psi(\alpha+1/2)-\psi(\alpha+1).
+\]
+The derivative increases strictly since $\psi'$ decreases.
+At $\alpha=1/3$ it is still negative:
+\[
+ \psi(4/3)-\psi(5/6)>
+ \sum_{k=0}^{7}\frac{1}{2(k+5/6)(k+4/3)}>7/10>\log 2 .
+\]
+Thus $P$ decreases on $(0,1/3]$. Its limit at zero is $1$.
+By Theorem~\ref{thm:derivative} and continuity at the Gaussian
+endpoint, where $D_n/C=1$, the ratio $D_n/C$ is bounded strictly
+below $1$ for $\alpha$ near zero. In particular $D_n/C<P$
+there.
+
+\begin{lemma}\label{lem:three}
+For $1/3\le\alpha<1$ we have $D_3>B$.
+\end{lemma}
+\begin{proof}
+Let $b_i$ be the squared moduli of the coordinates of a uniform
+unit vector in $(1,1,1)^\perp\subset\C^3$, and $S_q=\sum_i b_i^q$.
+Polar integration gives
+\[
+ D_3/C=\E S_q^{-2\alpha}/C^2,
+\]
+since the section-to-Euclidean-ball volume ratio is
+$\E S_q^{-2\alpha}$ and the corresponding ratio in $\C^2$ is $C$.
+
+At $\alpha=1/3$ parameterize the vector by
+$(\omega^j z+\omega^{-j}w)/\sqrt3$, $j=0,1,2$, with
+$\omega=e^{2\pi i/3}$ and $(z,w)$ uniform on the unit sphere of
+$\C^2$. This is an isometry. The $b_i$ are, up to permutation,
+$(1+R\cos(\varphi+2\pi j/3))/3$, where $R=\sqrt{1-X^2}$,
+$X=2|z|^2-1$ is uniform on $[-1,1]$, and the phase difference
+$\varphi$ is independent and uniform. Thus
+\[
+ Y=\tfrac92 S_3-1=-\tfrac12+\tfrac34 R^2+\tfrac18 R^3\cos(3\varphi),
+ \qquad \E Y=0,\quad \E Y^2=3/56,\quad \E Y^3=-3/560.
+\]
+These moments follow by expansion using
+$\E R^{2j}=4^j/((2j+1)\binom{2j}{j})$. The cubic Taylor polynomial
+of $(1+Y)^{-2/3}$ at zero is a lower bound by positivity of the
+fourth derivative. Hence
+\[
+ \E S_3^{-2/3}\ge(9/2)^{2/3}
+ \left(1+\tfrac59\E Y^2-\tfrac{40}{81}\E Y^3\right)
+ =(9/2)^{2/3}\tfrac{223}{216}.
+\]
+Euler's product
+\begin{equation}\label{eq:product}
+ C=2\prod_{k\ge1}\left(1-\frac{\alpha^2}{(k+\alpha)^2}\right)
+\end{equation}
+gives $1.766<C(1/3)<1.767$: use the first $20$ factors and
+bound the remaining product between $1-1/183$ and
+$(1+1/192)^{-1}$ by integral bounds on the sum of $(3k+1)^{-2}$
+and $1-z\le(1+z)^{-1}$. Cubing gives $D_3/C>.901$ at $1/3$.
+On $[1/3,1/2]$, $P$ is convex and both endpoint values
+$2^{2/3}/C(1/3)$ and $2\sqrt2/\pi$ are less than $.901$.
+Theorem~\ref{thm:derivative} gives the comparison throughout.
+
+For $1/2\le\alpha<1$, each $b_i$ is uniform on $[0,2/3]$,
+since the squared length of the corresponding coordinate projection
+is $2/3$. Jensen's inequality with
+$\E S_q=3(2/3)^q/(1+q)$ gives
+\[
+ \log(D_3/B)\ge L(\alpha)
+ :=2\log(3/2)-2\alpha\log\frac{3\alpha}{1+\alpha}-\log(BC).
+\]
+Here $L(1)=0$, $L(1/2)=\log(9/(2\sqrt2\pi))>0$, and
+\[
+ L''=-\frac{2}{\alpha(1+\alpha)^2}
+ +\psi'(\alpha+1/2)-\psi'(\alpha+1)
+ \le-\frac{2}{\alpha(1+\alpha)^2}+\frac{1}{2(\alpha+1/4)^2}<0.
+\]
+Indeed the trigamma difference has integrand
+$t e^{-(\alpha+1/2)t}/(1+e^{-t/2})\le(t/2)e^{-(\alpha+1/4)t}$,
+and $4(\alpha+1/4)^2-\alpha(1+\alpha)^2
+=1/4+\alpha+2\alpha^2-\alpha^3>0$. Concavity proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:switch}]
+By \cite[Lemma 3.7]{Sections}, $D_{n+1}>D_n$ for $n\ge3$.
+Lemma~\ref{lem:three} therefore excludes crossings in
+$[1/3,1)$. On $(0,1/3]$ the difference $D_n/C-P$ has strictly
+positive derivative and changes sign. The unique root is simple,
+with negative derivative of $D_n-B$ in $p$ because
+$d\alpha/dp<0$. Strict order in dimension gives $p_{n+1}>p_n$.
+The assertion about maximizers follows from
+\cite[Theorem 1.1]{Sections}.
+\end{proof}
+
+\section{Large dimensions: the gap and small weights}\label{sec:large}
+For stability we need bounds that do not deteriorate as $n$ grows.
+We first control the candidate gap and the diagonal loss for small
+weights. The estimates here include the two limits in $p$.
+
+\subsection{Fourier representation}
+Let $R^p$ have the gamma distribution of shape $1+\alpha$ and rate
+one, independently of a uniform $\xi\in S^3\subset\R^4$. The first
+two coordinates of $R\xi$ have the law of $Z$, since the projection
+of $\xi$ is uniform on the unit disc. Write
+\[
+ j(w)=2J_1(w)/w,\quad j(0)=1,\qquad
+ \phi(w)=\E e^{iw\operatorname{Re} Z}=\E j(wR),\quad
+ y(t)=\phi(2\sqrt{t/m}),
+\]
+where $J_1$ is the Bessel function of the first kind. With independent
+copies $R_i,\xi_i$, the formulas of \cite[Propositions 2.1 and
+2.2]{JK} in the normalization of \cite[Section 2]{Sections} are
+\begin{equation}\label{eq:fourier}
+ F_p(x)=G\E\left|\sum_i a_iR_i\xi_i\right|^{-2}
+ =\frac G2\int_0^\infty w\prod_i\phi(\sqrt{x_i}w)\,dw
+ =C\int_0^\infty\prod_i y(x_it)\,dt.
+\end{equation}
+We use the integrals with at least two positive weights, when they
+converge absolutely by Plancherel and Cauchy--Schwarz. In particular
+$D_n/C=n\int_0^\infty y^n$ and $B/C=2\int_0^\infty y^2$.
+
+For the moment write $\phi_u$ to indicate $u=1/p$, and put
+$\phi_0=j$. The representation
+\[
+ \phi_u(w)=\frac1G\int_0^\infty e^{-t}t^{2u}j(wt^u)\,dt
+\]
+is valid up to both endpoints of $[0,1/2]$. Uniformly there,
+\begin{equation}\label{eq:decay}
+ \phi_u(w)=1-\beta(u)w^2+O(w^4),\quad
+ \beta=\frac{\Gamma(1+4u)}{8G},\qquad
+ |\phi_u(w)|\le(1+c w^2)^{-1/2}
+\end{equation}
+for some $c>0$. The expansion uses the moments of $R$. For large
+$w$ use $|J_1|\le1$ and bounded $\E R^{-1}=\Gamma(1+u)/G$.
+On a compact interval away from zero use continuity and strict
+inequality $|\phi_u|<1$ from the continuous projection law.
+The expansion at zero has a remainder $O(w^4)$ also in $C^2$
+with respect to $u$: up to four $w$ derivatives and two $u$
+derivatives under the integral for $|w|\le1$ are dominated by
+a constant times $e^{-t}(1+t^4)(1+|\log t|^2)$, since $j$ is
+the characteristic function of a bounded variable. On the whole
+axis $|\partial_u^k\phi_u(w)|\lesssim(1+|w|)^k$ for $k\le2$.
+
+\subsection{Uniform size of the gap}
+\begin{lemma}\label{lem:gap}
+For all sufficiently large $n$, \eqref{eq:gap} holds, and
+$u_n\to0$.
+\end{lemma}
+\begin{proof}
+We have $D_n(1/u)\to C$ in $C^2[0,1/2]$, with the value at zero
+defined by continuity. Indeed \eqref{eq:fourier} gives
+\[
+ D_n(1/u)=\tfrac G2\int_0^\infty s\,\phi_u(s/\sqrt n)^n\,ds.
+\]
+For $w=s/\sqrt n$ sufficiently small,
+$\log\phi_u(w)=-\beta w^2+O(w^4)$ in $C^2$. The power and
+its first two $u$ derivatives are bounded by
+$C_0(1+s^4)e^{-c_0s^2}$ with absolute $C_0,c_0>0$ and converge
+for each $s$ in $C^2$ to the corresponding values for
+$e^{-\beta s^2}$. For $w\ge w_0>0$ the integral and its derivatives
+are bounded in absolute value by
+\[
+ O\left(n^3\int_{w_0}^\infty w(1+w)^2
+ (1+cw^2)^{-(n-2)/2}\,dw\right),
+\]
+exponentially small by retaining a fixed integrable power. The
+limit is $G/(4\beta)=C$.
+
+Consequently $R_n(u)=\log(D_n/B)$ tends in $C^2$ to
+$R_*(u)=\log(C/B)$. By duplication,
+\[
+ R_*''=4[\psi'(1+2u)-\psi'(1/2+2u)]<0
+\]
+uniformly on the closed interval. Since $R_*$ vanishes at both
+ends, it is positive inside; hence $u_n\to0$ by Theorem~\ref{thm:switch}.
+For large $n$ the second derivative of $R_n$ lies between two
+negative constants. Interpolate at its zeros $u_n,1/2$: the
+second-order remainder gives $|R_n(u)|\asymp |u-u_n|(1/2-u)$
+also outside the interval between the zeros. Since $R_n$ is
+uniformly bounded and $1\le B\le2$, this gives \eqref{eq:gap}.
+\end{proof}
+
+\subsection{Small maximum weight}
+\begin{lemma}\label{lem:small}
+There exists an absolute $\eta\in(0,1/20]$ such that for
+$x_1\le\eta$ and all $2<p<\infty$,
+\[
+ D_n-F_p(x)\asymp\theta V.
+\]
+\end{lemma}
+\begin{proof}
+Let $h(z)=\phi_u(\sqrt z)$ in this proof and write
+\[
+ K(v,w)=\frac{h'(v)h(w)-h(v)h'(w)}{v-w}
+\]
+with continuous extension to $v=w$. The first three derivatives
+of $h$ are uniformly bounded, by averaging
+$\cos\sqrt{z(R\xi_1)^2}$ and using bounded derivatives of
+$\cos\sqrt z$ and bounded moments of $R$. Further,
+$|\partial_p\partial_z^k h(z)|\lesssim 1+z$ for $k\le2$,
+$2\le p\le3$: differentiating the gamma integral introduces at
+most a logarithm of the integration variable and one extra
+factor $zt^{2u}$ from the argument. Splitting the numerator
+into differences gives bounded $K$ and
+$|\partial_p K(v,w)|\lesssim1+v+w$ in this range.
+At $p=2$, $h=e^{-z/4}$ and $K=0$. Thus
+$|K|/\theta\lesssim1+v+w$, with continuous extension in $p$
+at $2$.
+
+At the origin,
+\[
+ K(0,0)=h''(0)-h'(0)^2
+ =\beta^2\left(\frac{\Gamma(3\alpha)\Gamma(\alpha)}
+ {2\Gamma(2\alpha)^2}-1\right).
+\]
+The gamma ratio without the factor $1/2$ has log derivative
+$\sum_{k\ge1}2k\alpha/((k+\alpha)(k+2\alpha)(k+3\alpha))>0$.
+It equals $2$ at $\alpha=1$ and tends to $4/3$ at zero.
+So $K(0,0)/\theta$ is continuous and strictly negative on
+$0\le u\le1/2$, including the endpoint limits.
+
+In the interior of the simplex with $x_1\le\eta_0=1/20$, for
+$x_i\ne x_j$ we have
+\[
+ \frac{(\partial_i-\partial_j)F_p}{\theta(x_i-x_j)}
+ =\frac G2\int_0^\infty s^5\frac{K(s^2x_i,s^2x_j)}{\theta}
+ \prod_{k\ne i,j}h(s^2x_k)\,ds.
+\]
+The remaining product is bounded by $(1+c s^2\eta_0)^{-9}$
+by \eqref{eq:decay} and concavity of $\log(1+c s^2x)$ in $x$.
+This justifies differentiation and dominates the integrand with
+the polynomial factor $s^5(1+s^2)$. Along any sequence with
+$x_1\to0$, $u\to u_*$, the remaining product tends to
+$e^{-\beta(u_*)s^2}$ for fixed $s$ by \eqref{eq:decay} and
+$\sum x_i^2\le x_1$. The integral therefore tends to the
+strictly negative finite value obtained with $G,\beta$ and
+$K(0,0)/\theta$ at $u_*$. This works for any chosen pair and
+any dimensions. Compactness of the parameter interval gives
+uniform negative upper and lower bounds for the quotient when
+$x_1\le\eta$ for some $\eta>0$.
+
+On $x(t)=\diag+t(x-\diag)$, $0<t<1$, the derivative of $F_p$
+is
+\[
+ \frac1n\sum_{i<j}(x_i-x_j)(\partial_i-\partial_j)F_p(x(t)).
+\]
+Since $\sum_{i<j}(x_i-x_j)^2=nV$, its negative is comparable
+to $\theta tV$. Integration and continuity at the endpoints prove
+the result.
+\end{proof}
+
+\section{Normals with a large weight}\label{sec:largeweight}
+We next treat $x_1\ge\eta$ for a fixed $\eta>0$. Constants in this
+section may depend on $\eta$ but not on the dimension.
+
+\subsection{The Euclidean endpoint}
+\begin{lemma}\label{lem:euclidean}
+Uniformly for $x_1\ge\eta$ as $p\downarrow2$,
+\begin{equation}\label{eq:entropy}
+ F_p(x)=1+(p-2)E(x)+o_\eta(p-2),\qquad
+ E(x)=-\tfrac12\sum_j(1-x_j)\log(1-x_j)
+\end{equation}
+with $0\log0=0$. In fixed dimension the expansion holds in $C^2$
+in a neighborhood of $\diag$ in the simplex.
+\end{lemma}
+\begin{proof}
+First fix $n$. Differentiate the hyperplane integral of
+$\exp(-\sum |z_j|^p)$ divided by $(\pi G)^{n-1}$ at $2$,
+justified by exponential decay. In the normalized Gaussian on the
+hyperplane, $|z_j|^2$ has the law of $(1-x_j)T$ with $T$ of
+exponential law of mean one. Thus the derivative from the numerator
+is $-\tfrac12\sum_j(1-x_j)(\log(1-x_j)+\E T\log T)$.
+The terms involving $\E T\log T$ cancel against the denominator
+since $\sum_j(1-x_j)=n-1$.
+
+For uniformity put $b_j=\sqrt{x_j/x_1}$ for $j>1$,
+$\sum b_j^2\le1/\eta$, and $A_p(z)=e^{-|z|^p}$. Use
+\eqref{eq:projection}. We have first-order expansions for $A_p$
+in supremum norm and $k_p$ in $L^1((1+|z|^2)\,dz)$ by direct
+differentiation and exponential decay. Couple each $Z_j$ at $p$
+to its Gaussian counterpart using their common density part,
+drawing independently on the remaining mass. The expected squared
+difference is $O(p-2)$ by the weighted norm bound. The differences
+are centered and independent across indices, so any mixed sum
+with coefficients $b_j$ differs from its all-Gaussian counterpart
+in mean square by $O_\eta(p-2)$. Since $\dot A_2$ is bounded and
+uniformly continuous, the contribution from varying $A_p$ in the
+difference quotient can be evaluated at the Gaussian sum with
+error $o_\eta(1)$.
+
+Keep the test function $A_2$ fixed and replace densities one at a
+time. The $j$th contribution to the difference quotient before
+the factor $1/x_1$ is
+\[
+ \E\int\frac{k_p(z)-k_2(z)}{p-2}
+ [A_2(S+b_jz)-A_2(S)-b_j\nabla A_2(S)\cdot z]\,dz,
+\]
+where $S$ is the mixed sum excluding $j$. The subtractions use
+zero mass and first moment of the density difference. The bracket
+and its Lipschitz constant in $S$ are $O(b_j^2|z|^2)$ by bounded
+second and third derivatives. Replacing $S$ by its Gaussian
+counterpart and the quotient by $\dot k_2$ therefore costs
+$b_j^2 o_\eta(1)$. Summation gives the uniform expansion, with
+coefficient already identified at fixed $n$.
+
+For the $C^2$ claim take a small neighborhood where $x_1,x_2$
+and all other weights stay positive. In \eqref{eq:projection}
+use $S=\sum_{j>1} b_j Z_j$ in place of $Z_2$ as integration
+variable. Derivatives in $x$ up to order two fall on the
+prefactors and on
+$k_p((S-\sum_{j>2} b_j Z_j)/b_2)$, not on $A_p(S)$.
+After one more $p$ derivative the only possible singularity is
+bounded near zero by a constant times $1+|\log |Z_2||$ from
+second spatial derivatives of $\dot k_p$. The other factors are
+controlled by polynomials times common Gaussian tails in the
+original variables, with uniform constants for fixed $n$.
+The contribution from $|Z_2|\le\epsilon$ is
+$O_n(\epsilon^2(1+|\log\epsilon|))$ by changing back to $Z_2$.
+Away from this set the differentiated integrals are continuous
+by domination (the change of variables and its inverse are uniformly
+bounded linear maps). This gives continuity up to $p=2$ of the
+mixed derivatives, and integrating in $p$ proves the claim.
+\end{proof}
+
+The summand of $E$ has second derivative $-1/(2(1-x_j))$.
+Thus by symmetry and continuity
+\begin{equation}\label{eq:entropy-gap}
+ 0\le E(x)\le1/2,\qquad E(\diag)-E(x)\ge V/4.
+\end{equation}
+The upper bound uses $-(1-x_j)\log(1-x_j)\le x_j$.
+
+\subsection{A strict gap on compact exponent intervals}
+We need a gap below $C$ when a weight is bounded away from zero.
+The following argument uses only a restricted range of the strict
+moment inequality considered in \cite{Sharp}.
+
+\begin{lemma}\label{lem:compact}
+For every compact interval $I\subset(2,\infty)$ and $\eta>0$
+there is $\epsilon>0$ such that for all $p\in I$ and
+$x_1\ge\eta$,
+\[
+ F_p(x)\le C-\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Set $\Psi(s)=s\int_0^\infty |y(t)|^s\,dt$. We establish
+$\Psi(s)<1$ for $s\ge2$, and for $s\ge C$ if $p\ge4$.
+
+First recall from \cite[Lemmas 3.1--3.3]{Sections} that
+$d=1-\E|Z|^4/(2m^2)\in(0,1/3]$. Up to the first zero $\tau$
+of $y$ (or infinity), $v=-\log y(t)$ increases from zero to
+infinity and $v'\ge1+dv$. For $t\ge\tau$ we have
+$|y(t)|\le\sqrt3 d/2$. Also $\int y^2=B/(2C)<1/2$.
+For $s=2+h$, $h>0$, put
+\[
+ A=6/5+\log(1/(3d)),\qquad T=e^{-A}>\sqrt3 d/2.
+\]
+The positive part of $|y|^s-T^h y^2$ is supported on the
+first positive interval where $v<A$. Using the square integral
+and comparing to $\int_0^\infty e^{-sv}\,dv$ gives
+\[
+ \int_0^\infty |y|^s\,dt-\frac1s
+ \le T^h\left[\frac{e^{-2A}h}{2(2+h)}
+ -\int_0^A e^{-2v}(e^{h(A-v)}-1)
+ \left(1-\frac{dt}{dv}\right)dv\right].
+\]
+Here the first term in brackets comes from discarding the
+negative part of $e^{-sv}-T^he^{-2v}$ for $v>A$.
+Since $1-dt/dv\ge d\,v/(1+d\,v)$, the
+integral is at least
+\[
+ h d\int_0^{6/5} e^{-2v}(6/5-v)v(1-v/2)\,dv
+ =h d(7/80-47e^{-12/5}/400)>3hd e^{-12/5}/4 .
+\]
+We used $10<e^{12/5}<12$. As $e^{-2A}/4\le3d e^{-12/5}/4$,
+this proves the first range.
+
+For $p\ge4$, $\pi/2\le C<2$ by \eqref{eq:product}. For
+$C\le s<2$ use weighted H\"older as in \cite[Section 4,
+Region II]{Sharp}. Two-dimensional Plancherel on $k_p$ and
+its gradient gives
+\[
+ J=\int_0^\infty w|\phi(w)|^2dw=B/G,\qquad
+ K=\int_0^\infty w^3|\phi(w)|^2dw=2/(\alpha G^2).
+\]
+For any $\lambda>0$, using weight $1+\lambda w^2$ gives
+\[
+ \Psi(s)\le\frac{Gs}{2C}(J+\lambda K)^{s/2}
+ \left(\frac{2-s}{4(s-1)\lambda}\right)^{1-s/2}.
+\]
+With $\lambda=(2-s)J/(2(s-1)K)$ the bound becomes
+\[
+ H(s)=\frac{Gs}{4C}\left(\frac{s}{s-1}\right)^{s/2}
+ J^{s-1}K^{1-s/2}.
+\]
+Now $(\log H)''=(2-s)(2s-1)/(2s^2(s-1)^2)\ge0$ and
+$H(2)=B/C<1$. To check the other endpoint, the convex function
+$f(z)=(z/2)\log(z/(z-1))$ satisfies
+$f(39/25)<\log 2+(2-39/25)/4$, so the same upper bound with
+$z$ in place of $39/25$ holds up to $2$ by the chord inequality.
+Substitution gives
+\[
+ \log H(C)\le-\alpha\log 2+(2-C)T_0(\alpha),
+ \qquad T_0(z)=\tfrac12\log(2/z)-(1-z)\log 2+\tfrac14 .
+\]
+On $(0,1/2]$, $T_0$ is positive decreasing and $zT_0(z)$
+increases, since its derivative $T_0(z)-1/2+z\log 2$ is positive.
+By \eqref{eq:product},
+$2-C\le2\alpha^2((1+\alpha)^{-2}+2/3)$.
+For the successive intervals $(l,b]$ with endpoints
+$0,1/4,3/8,7/16,1/2$, the values $T_0(b)$ are less than
+$.770,.654,.621,.597$, respectively. Thus on each interval
+\[
+ (2-C)T_0(\alpha)/\alpha
+ \le2b T_0(b)((1+l)^{-2}+2/3)<.69<\log 2 .
+\]
+The logarithm bounds here follow, for $1\le x\le8$, by taking
+$z=(x-1)/(x+1)$ and summing
+$2\sum_{k=0}^{19}z^{2k+1}/(2k+1)$ with error at most
+$2z^{41}/(41(1-z^2))$. This proves the second range.
+
+For $2<p\le4$ and $x_1\ge1/2$ we instead use the geometric
+Brascamp--Lieb inequality. Write $c_i=1-x_i$. The coordinate
+projections restricted to $a^\perp$, divided by $\sqrt{c_i}$
+for $c_i>0$, are coisometries $U_i$ to $\R^2$ satisfying
+$\sum c_i U_i^*U_i=I$. Apply the inequality to
+$\exp(-c_i^{p/2-1}|z|^p)$ and divide by $(\pi G)^{n-1}$ to get
+\[
+ \log F_p(x)\le(1-\alpha)\sum_i -c_i\log c_i
+ \le(1-\alpha)c_1(1-\log c_1)
+ \le(1-\alpha)(1+\log 2)/2 .
+\]
+The second inequality uses $-c_i\log c_i\le x_i$ for $i>1$.
+By concavity of $\log C$ on $[1/2,1]$,
+$\log C\ge2(1-\alpha)\log(\pi/2)$, strictly larger than this
+bound with a uniform gap on compact subintervals of $2<p\le4$.
+
+Finally $\Psi$ is jointly continuous for $p\in I$, $s>1$:
+the $L^1$ norm of $\Delta k_p$ is uniformly bounded, giving
+$|\phi(w)|\lesssim_I (1+w^2)^{-1}$. In the range $2<p\le4$
+with $x_1<1/2$, use H\"older in \eqref{eq:fourier}:
+\[
+ F_p(x)/C\le\prod_{x_i>0}\Psi(1/x_i)^{x_i}.
+\]
+All factors are at most one, and $\Psi(1/x_1)$ is uniformly
+below one by compactness since $2\le1/x_1\le1/\eta$.
+For $p\ge4$ the strict bound extends by continuity to
+$C-\delta\le s\le1/\eta$ for a fixed small $\delta>0$, with
+uniform gap there. If $1/x_1<C-\delta$ use
+\eqref{eq:projection}; otherwise use H\"older as above.
+This proves the lemma.
+\end{proof}
+
+\subsection{The large exponent endpoint}
+\begin{lemma}\label{lem:infinity}
+For $x_1\ge\eta$ and $p$ sufficiently large depending only on
+$\eta$,
+\[
+ B-F_p(x)\asymp_\eta W.
+\]
+\end{lemma}
+\begin{proof}
+The polydisc estimate \cite[Theorem 1, (4)]{GTW} and the
+approximation \cite[Proposition 2.5]{JK} give, for $p>8$,
+\[
+ B-F_p(x)\ge\min(10^{-40}r,\eta^2/76)-20/p
+ \ge c_\eta r-20/p,\quad c_\eta=\min(10^{-40},\eta^2/152),
+\]
+since $\sum x_i^2\ge\eta^2$, $B\ge2-4/p$ and $r\le2$.
+Thus the linear lower bound holds for $r\ge K/p$ with
+$K=40/c_\eta$. For $r\ge1/10$ the upper bound follows from
+$B-F_p\le2$ if $p>10K$. We may assume $r<1/10$.
+
+Write
+\[
+ t^2=\sum_{j>2}x_j,\qquad b_i=a_i/\sqrt{1-t^2}\ (i=1,2),
+ \qquad z=b_1^2-b_2^2,\qquad H=(b_1^p+b_2^p)^{-2/p}.
+\]
+Then $r^2\asymp t^2+z^2$: the distance of $(b_1,b_2)$ from
+$(1,1)/\sqrt2$ is comparable to $|b_1-b_2|\asymp z$, and
+normalizing the pair changes it by $O(t^2)$. By convexity and
+$b_1^p+b_2^p\le2b_1^p$,
+\begin{equation}\label{eq:head}
+ \frac{B}{1+z}=\frac{2^{-2/p}}{b_1^2}\le H\le B,
+ \qquad 0\le B-H\le 2z.
+\end{equation}
+For $r\le K/p$ there is a sharper comparison
+$B-H\asymp_K pz^2$. Indeed
+\[
+ H/B=\left(\frac{(1+z)^q+(1-z)^q}{2}\right)^{-1/q}.
+\]
+The average in parentheses is $1$ with derivative zero at
+$z=0$; its second derivative is comparable to $q^2$ for
+$0\le z\lesssim K/p$ at sufficiently large $p$, and its value is
+bounded above in terms of $K$. Taylor's theorem and the mean
+value theorem give the comparison.
+
+Let $X=a_1R_1\xi_1+a_2R_2\xi_2$ and
+$Y=\sum_{j>2} a_jR_j\xi_j$. The four-dimensional spherical
+shell formula for independent rotationally invariant vectors
+\cite[Section 4]{JK} gives
+$\E|X+Y|^{-2}=\E\min(|X|^{-2},|Y|^{-2})$ by conditioning on
+their lengths. By \eqref{eq:fourier} and the two-weight formula,
+\begin{equation}\label{eq:tail-loss}
+ B-F_p=(B-H)-\frac{Ht^2}{1-t^2}+T,\qquad
+ T=G\E(|X|^{-2}-|Y|^{-2})_+ ,
+\end{equation}
+with $T=0$ if $t=0$.
+
+We claim $T\lesssim\min(t,pt^2)$. The density of $a_1R_1\xi_1$
+is bounded by $O(p)$: before scaling it is proportional to
+$p v^{p-2}e^{-v^p}/G$ at radius $v$, and $a_1$ stays bounded
+away from zero. Thus $\Prob(|X|<v)\lesssim p v^4$. Alternatively,
+given $R_1$ and the second term, the portion of the first sphere
+in a ball of radius $v$ is at most a constant times
+$(v/(a_1R_1))^3$, by centering a cap of chordal radius $2v$
+at any point of intersection. Since
+$\E R_1^{-3}=\Gamma(1-1/p)/G$ is bounded,
+$\Prob(|X|<v)\lesssim v^3$. For $w>0$,
+\[
+ \E_X(|X|^{-2}-w^{-2})_+
+ =\int_0^w 2v^{-3}\Prob(|X|<v)\,dv\lesssim\min(w,pw^2).
+\]
+The claim follows from $\E |Y|^2=t^2\E R^2\lesssim t^2$.
+
+For $0<t\le r\le K/p$ we also have $T\gtrsim_K pt^2$.
+Indeed $\E|Y|^2\asymp t^2$ and $\E|Y|^4\lesssim t^4$ by
+expansion, since only indices appearing at least twice contribute
+and the fourth moments are bounded. By Paley--Zygmund,
+$\Prob(|Y|\ge\rho t)\gtrsim1$ for an absolute $0<\rho<1$.
+For $X$ use the cap argument of \cite[Section 4]{JK}.
+The density $p v^{p+1}e^{-v^p}/G$ of $R$ is bounded below by
+$c_M p$ on $|v-1|\le M/p$ for each fixed $M$ and sufficiently
+large $p$. Require
+\[
+ |R_1-1|\le1/p,\quad |R_2-a_1R_1/a_2|\le\rho t/8,\quad
+ |\xi_1+\xi_2|\le\rho t/8.
+\]
+The second interval stays within $M/p$ of one for a fixed
+$M$ depending only on $K$. The two radial events together have
+probability $\gtrsim_K pt$, and the last has probability
+$\gtrsim t^3$ by the $\sin^2$ angular density on $S^3$.
+These events give $|X|\le\rho t/2$ since $a_2R_2\le2$.
+Independence of $X,Y$ gives the asserted lower bound on $T$.
+
+For $r\le K/p$ the negative term in \eqref{eq:tail-loss} is
+absorbed by the lower estimate on $T$ at sufficiently large
+$p$. Thus $B-F_p\asymp_K p(z^2+t^2)\asymp_K pr^2$, comparable
+to $W$ on this range. For $K/p\le r<1/10$, \eqref{eq:head}
+and $T\lesssim t$ give the linear upper bound. This completes
+the proof.
+\end{proof}
+
+\subsection{Assembly for large dimensions}
+By Lemma~\ref{lem:gap} and the sign in Theorem~\ref{thm:switch},
+for all sufficiently large $n$,
+\begin{equation}\label{eq:penalties}
+ M-D_n\asymp\theta(u_n-u)_+,\qquad M-B\asymp\theta(u-u_n)_+ .
+\end{equation}
+Use $\eta$ from Lemma~\ref{lem:small}. If $x_1\le\eta$, then
+$r$ is bounded away from zero and $V\le1$. Hence the minimum
+in \eqref{eq:stability} is comparable to its first term, and
+the result follows from Lemma~\ref{lem:small} and
+\eqref{eq:penalties}.
+
+If $x_1\ge\eta$, then $V\ge\eta^2/4$ for $n\ge2/\eta$.
+Choose a fixed $L$ large enough for Lemma~\ref{lem:infinity}.
+For $p\ge L$, $\theta\asymp1$ and $W\le2$, so the minimum
+is comparable to its second term. Apply Lemma~\ref{lem:infinity}
+and \eqref{eq:penalties}.
+
+For $2<p\le L$ increase the dimension threshold so that
+$u_n\le1/(2L)$ by Lemma~\ref{lem:gap}. Now $M=D_n$ and
+both terms of the minimum are bounded above and away from zero.
+For $p$ close to $2$, Lemma~\ref{lem:euclidean} and
+\eqref{eq:entropy-gap} give $D_n-F_p\asymp_\eta p-2$.
+Here the uniform expansion at $\diag$ follows also from
+the $C^2$ convergence in Lemma~\ref{lem:gap}, which bounds the
+second derivatives of $D_n$ uniformly in $u$; the first-order
+coefficient is $E(\diag)$ by the fixed-dimensional calculation.
+On the remaining compact interval Lemma~\ref{lem:compact} and
+uniform convergence of $D_n$ to $C$ give a positive gap bounded
+away from zero, and $D_n$ is bounded. Thus
+$M-F_p\asymp\theta$ there as well. The thresholds were chosen
+in the order $\eta,L,n$, so \eqref{eq:stability} holds with
+absolute constants above a fixed dimension.
+
+\section{Local behavior in fixed dimension}\label{sec:local}
+For $p$ in a compact subinterval of $(2,\infty)$, $F_p$ has
+jointly continuous derivatives through order two in $x$ near
+$\diag$. Indeed \eqref{eq:projection} has smooth coefficients
+there and the first two spatial derivatives of $e^{-|z|^p}$ are
+bounded and continuous uniformly on such intervals. The remaining
+variables have uniform exponential tails.
+
+\begin{lemma}\label{lem:hessian}
+For every $n\ge3$ and $2<p<\infty$, the Hessian of $F_p$ at
+$\diag$ on the tangent space $\sum_j v_j=0$ is negative definite.
+\end{lemma}
+\begin{proof}
+Permutation symmetry makes the Hessian a scalar on the tangent
+space, and the tangential gradient vanishes.
+
+First take $n=3$. Write the normal as $(a,b,c)$ with $a>b=c$
+near the diagonal. Rotate $(a,b)$ with velocity $(-b,a)$,
+keeping $c$ fixed. By the rotation formula of
+\cite[Section 4.1]{Sections}, the derivative is a positive
+factor, bounded away from zero here, times
+\[
+ \int_0^1 s^2(1-s^{p-2})[J(A)-J(A_*)]\,ds,
+\]
+where
+\[
+ A=(a^2+b^2s^2)/c^2,\quad A_*=(b^2+a^2s^2)/c^2,\quad
+ k=2abs/c^2,\quad
+ J(v)=\E X\big(1+s^p+(v+kX)^q\big)^{-1-2/q},
+\]
+and $X$ is the cosine of a uniform angle. Indeed the rotation
+of the first two integration variables in \eqref{eq:projection}
+with $c$ eliminated leaves their linear form fixed; pairing
+the two orders of the radii and integrating out the larger one
+gives this expression with a factor proportional to $c^{-2}$.
+For $A_*\le v\le A$ we have $v\ge k$ and
+$v\ge1+s^2\ge(1+s^p)^{1/q}$. Hence $J'(v)>0$ by
+\cite[Section 4.1, Lemma 4.2]{Sections}: its sign is that of
+\[
+ -\E X\frac{(1+\nu X)^{q-1}}{(1+\lambda(1+\nu X)^q)^{2+2/q}},
+ \qquad \nu=k/v,\quad \lambda=v^q/(1+s^p)\ge1 .
+\]
+The lemma treats $\lambda=1$, and the ratio of the weights to
+those at $\lambda=1$ decreases weakly in $X$. Comparing this
+ratio with its value at zero gives the stated sign. On
+$1/3\le s\le1/2$, strict positivity persists at the limiting
+diagonal and gives a uniform lower bound by continuity. Since
+$A-A_*=(a^2-b^2)(1-s^2)/c^2$, the rotational derivative is
+$\gtrsim_p a^2-b^2$. If the tangent scalar is $\lambda_0$,
+the derivative is
+$-2ab\lambda_0(a^2-b^2)+o_p(a^2-b^2)$ by the gradient
+expansion along $b=c$. Thus $\lambda_0<0$.
+
+For $n\ge4$, differentiation in \eqref{eq:fourier} shows that
+the tangent scalar is $Cn^3 H$ with
+\[
+ H=\int_0^\infty t^2 y^{n-2}(yy''-y'^2)\,dt.
+\]
+Indeed the scalar is the difference of a diagonal and an
+off-diagonal entry, followed by rescaling the integration
+variable. For justification, $y$ and its first two dilation
+derivatives $(t\partial_t)^j y$ are $O_p(t^{-2})$ at infinity.
+In the planar Fourier integral these differentiations correspond
+to applying spatial dilation operators with constant terms to
+$k_p$ by integration by parts. The resulting functions have
+integrable weak derivatives of order four: after subtracting
+a smooth cutoff times the constant value at zero, derivatives
+of order $l\le4$ are $O_p(|z|^{p-l})$ there, and the boundary
+terms on a circle of radius $\epsilon$ are $O_p(\epsilon^{p-2})$
+or smaller. At infinity all derivatives decay exponentially up
+to polynomial factors. Four integrations by parts give decay
+of order four in frequency, as required.
+
+For an interval $I$ with endpoints among zeros of $y$, zero
+and infinity, write $H_I$ for the corresponding integral and
+put
+\[
+ A_I=\int_I t^2y^{n-2}y'^2\,dt,\qquad B_I=\int_I y^n\,dt,
+ \qquad L=(t^2y')'.
+\]
+Integration by parts gives
+\begin{equation}\label{eq:parts}
+ H_I=2B_I/n-nA_I
+ =2B_I/n+\frac n{n-1}\int_I y^{n-1}L\,dt .
+\end{equation}
+On the first positive interval $I_0=[0,\tau)$ use
+$(-y'/y)'\ge d(-y'/y)^2$ from
+\cite[Lemma 3.2]{Sections}. Thus $H_{I_0}\le-d A_{I_0}$ and
+$A_{I_0}\ge2B_{I_0}/[n(n-d)]$. Since $|y'|\le1$ by the
+dilation equation in \cite[Section 3]{Sections}, $y(t)\ge1-t$
+on $[0,1]$. Hence
+\[
+ H_{I_0}\le-\frac{2d}{n^2(n+1)}.
+\]
+
+On the tail, use \cite[Lemmas 3.3--3.5]{Sections}:
+\[
+ |y|\le m_0:=\sqrt3 d/2,\qquad |yL|\le.139,\qquad
+ \int_\tau^\infty y^2\,dt<.085 .
+\]
+In \eqref{eq:parts} the first expression bounds $H_I$ from
+above by $(2/n)m_0^{n-2}\int_I y^2$ for even $n$ or positive
+lobes. For odd $n$ on negative lobes use the second expression
+to bound it by
+$\frac n{n-1}\cdot.139\,m_0^{n-4}\int_I y^2$.
+The maximum of the applicable coefficients times $.085$ is
+strictly less than $2d/[n^2(n+1)]$. For the first coefficient
+check $n=4$ using $d\le1/3$; for the second check $n=5$ using
+$.085\cdot(5/4)\cdot.139\cdot\sqrt3/2<2/150$.
+The ratio to the target then decreases, with step factor at
+most $(\sqrt3/6)(n+1)(n+2)/n^2<1$. Summing proves $H<0$.
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+For fixed $n$ and $p$ in a compact subinterval of $[6,\infty)$
+we have $B-F_p(x)\asymp r^2$ near $g$, uniformly in $p$,
+with constants and neighborhood allowed to depend on the interval
+and $n$.
+\end{lemma}
+\begin{proof}
+Let $s=\sum_{j>2}x_j$, $z=(x_1-x_2)/(1-s)$ and
+$Q=\alpha CB$. For $s>0$ let $U=\sum_{j>2}\sqrt{x_j/s}Z_j$,
+so $\E|U|^2=m$ and the fourth moment is uniformly bounded.
+Let $H_z$ be $\pi G$ times the planar density of
+$\sqrt{(1+z)/2}Z_1+\sqrt{(1-z)/2}Z_2$. Then
+\[
+ F_p(x)=(1-s)^{-1}\E H_z\big(\sqrt{s/(1-s)}\,U\big),\qquad
+ H_z(0)=B\big(1-(q-1)z^2/2+O(z^4)\big).
+\]
+The formula at zero follows from the two-weight expression.
+For small $z$, the spatial derivatives through order four of
+$H_z$ are uniformly bounded and continuous in the parameters:
+in the convolution place at most two derivatives on each scaled
+density and use continuity in $L^2$ and Cauchy--Schwarz.
+At $z=0$, $H_0(v)=2\pi G(k_p*k_p)(\sqrt2 v)$, so
+\[
+ \Delta H_0(0)=-4\pi G\int_{\C}|\nabla k_p|^2=-2p/G
+\]
+by radial integration. By radial symmetry the quadratic
+coefficient of $|v|^2$ is $\Delta H_z(0)/4$. Taylor expansion
+with fourth-order remainder now gives, uniformly in the tail
+weights and in $p$,
+\[
+ B-F_p(x)=B\left(\frac{q-1}{2}z^2+(1/Q-1)s\right)
+ +o(z^2+s).
+\]
+This includes $s=0$ by the two-weight formula. Now
+$\log Q$ is strictly concave since $\log C$ is concave,
+$\log B$ is affine and $\log\alpha$ is strictly concave.
+At $1/3$ we have $Q<1.767\cdot2^{2/3}/3<1$ by the
+product estimate in Lemma~\ref{lem:three}, while $Q(1)=1$.
+Concavity gives $Q<1$
+throughout $(0,1/3]$. Both coefficients are therefore positive
+and uniformly bounded away from zero on the specified interval.
+Finally $r^2\asymp s+z^2$ as in Lemma~\ref{lem:infinity}.
+\end{proof}
+
+\section{Completion of the stability estimate}\label{sec:end}
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+It remains to prove \eqref{eq:stability} for each fixed $n$ with
+constants depending on $n$, since Section~\ref{sec:largeweight}
+already covers all but finitely many dimensions.
+
+Near $p=2$ take $\eta=1/n$ in Lemma~\ref{lem:euclidean}.
+In a neighborhood of $\diag$, the $C^2$ expansion and
+\eqref{eq:entropy-gap} give a uniformly negative definite,
+bounded tangent Hessian for $(F_p-1)/(p-2)$, using the
+second derivative of the entropy summand. Its tangential
+gradient at $\diag$ is zero by symmetry. Integrating on line
+segments gives $D_n-F_p\asymp_n(p-2)V$. Outside this neighborhood
+$V$ is bounded away from zero, so the uniform expansion gives
+the same estimate. Here $M=D_n$, $\theta\asymp p-2$ and
+$u-u_n$ is bounded away from zero, so the minimum in
+\eqref{eq:stability} is comparable to $V$.
+
+For sufficiently large $p$, Lemma~\ref{lem:infinity} with
+$\eta=1/n$ gives $B-F_p\asymp_n W$. Here $M=B$,
+$\theta\asymp1$ and $u_n-u\ge u_n/2$, so the minimum is
+comparable to $W$.
+
+Take the remaining compact interval $I=[2+\delta_n,L_n]$
+with $6,p_n$ in its interior. Here $\theta$ is bounded away
+from zero. The quotient $|D_n-B|/|u-u_n|$ extends continuously
+at $u_n$ with a positive value by Theorem~\ref{thm:switch}.
+It has positive lower and finite upper bounds, giving
+\eqref{eq:penalties} on $I$ with constants depending on $n$.
+
+In a uniform neighborhood of $\diag$, Lemma~\ref{lem:hessian},
+joint continuity of the Hessian and symmetry give
+$D_n-F_p\asymp_n V$. Since $W$ is bounded away from zero,
+the minimum is comparable to its first term. In a neighborhood
+of $g$ for $p>6$, Lemma~\ref{lem:pair} gives
+$B-F_p\asymp_n r^2\asymp_n W$. Here $V$ is bounded away from
+zero and the minimum is comparable to its second term.
+In both cases add the corresponding penalty from
+\eqref{eq:penalties}.
+
+Removing these two relatively open sets leaves a compact set.
+There $M-F_p$ is strictly positive by the full equality
+classification of \cite[Theorem 1.1]{Sections} and
+Theorem~\ref{thm:switch}. The minimum is also strictly positive,
+since its only possible zeros occur at the winning candidates.
+By continuity their ratio is bounded above and away from zero.
+This proves \eqref{eq:stability} on $I$ and hence in all
+dimensions by taking the extremal constants over the finite
+exceptional set.
+
+Finally evaluate \eqref{eq:stability} at the losing candidate.
+At $g$ we have $V=1/2-1/n\ge1/6$, and at $\diag$ we have
+$r^2=2-2\sqrt{2/n}\ge2-2\sqrt{2/3}$. Since $|u-u_n|\le1/2$,
+the minimum is comparable to $|u-u_n|$ with absolute constants.
+This gives \eqref{eq:gap}, which also holds at a tie.
+\end{proof}
+
+\paragraph{Scope and disclosure.}
+This preprint has not undergone peer review. The results concern
+complex hyperplanes, of real codimension two. OpenAI Codex was
+used for AI-assisted research and writing, including mathematical
+exploration, computation, drafting and checking. The author is
+responsible for the statements and proofs. Comparisons with earlier
+work are not claims of priority.
+
+\begin{thebibliography}{9}
+
+\bibitem{Sections}
+Carptopus, \emph{Maximizing complex hyperplane sections of complex
+$\ell_p$ balls}, preprint, version 0.1-beta (2026),
+\href{https://doi.org/10.5281/zenodo.25777144}{doi:10.5281/zenodo.25777144}.
+
+\bibitem{Threshold}
+L.~Eriksson, \emph{Exact-slope quantitative resolution of complex
+polydisc slicing resilience in $\ell_p^n(\C)$: vanishing $O(n^{-2})$
+cancellation, dimension-free partial-coordinate kernels, and closure
+for $p\ge20$}, \href{https://airr.science/papers/ARR-2026-6N2DSEDWGY9VVV5D/versions/v1/}{preprint, version 1} (2026);
+\href{https://github.com/lluiseriksson/complex-polydisc-slicing-threshold/blob/336da71049ac7adb62ba8a6ebffe459005a50a07/paper.tex}{source at revision 336da71}.
+
+\bibitem{Sharp}
+L.~Eriksson, \emph{Sharp dimension-free maximal complex hyperplane
+sections of complex $\ell_p^n$ balls for all $p>2$},
+\href{https://airr.science/papers/ARR-2026-2HKCEAS2KY9TARR9/versions/v1/}{preprint, version 1} (2026);
+\href{https://github.com/lluiseriksson/complex-lp-slicing-sharp-bound/blob/28e8fd44208f399235195f24a31f3d7a60ec19e9/paper/main.tex}{source at revision 28e8fd4}.
+
+\bibitem{GTW}
+N.~Glover, T.~Tkocz and K.~Wyczesany,
+\emph{Stability of polydisc slicing},
+\href{https://arxiv.org/abs/2303.16896v3}{arXiv:2303.16896v3} (2024).
+
+\bibitem{JK}
+J.~Jakimiuk and H.~K\"onig,
+\emph{Maximal sections of the unit ball of $\ell_p^n(\C)$ for $p>2$},
+\href{https://doi.org/10.4064/sm240526-12-3}{Studia Math.\ \textbf{283} (2025), 177--201};
+\href{https://arxiv.org/abs/2402.12552v2}{arXiv:2402.12552v2}.
+
+\bibitem{KN}
+S.~Karlin and A.~Novikoff, \emph{Generalized convex inequalities},
+\href{https://msp.org/pjm/1963/13-4/pjm-v13-n4-p18-p.pdf}
+{Pacific J.\ Math.\ \textbf{13} (1963), 1251--1279}.
+
+\bibitem{KK}
+C.~Kleiber and S.~Kotz, \emph{Statistical Size Distributions in
+Economics and Actuarial Sciences}, Wiley, 2003.
+
+\end{thebibliography}
+\end{document}
