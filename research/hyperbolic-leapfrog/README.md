@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 30 December 2026:
+[Version DOI](https://doi.org/10.5281/zenodo.25782819) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25782818) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/9e96db4ae6be85a7cc6e6f9f857793225bc83939/research/hyperbolic-leapfrog).
+
 [PDF](hyperbolic-leapfrog.pdf) · [TeX source](hyperbolic-leapfrog.tex) ·
 [BibTeX](CITATION.bib)
 
