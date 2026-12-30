@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 30 December 2026:
+[Version DOI](https://doi.org/10.5281/zenodo.25780560) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25780559) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/644ba952434783efa0128ed68fe39e706bfa389f/research/complex-lp-switch).
+
 [PDF](complex-lp-switch.pdf) · [TeX source](complex-lp-switch.tex) ·
 [BibTeX](CITATION.bib)
 
