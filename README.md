@@ -8,8 +8,9 @@ certificates.
 
 [Representative results](#representative-results) · [Browse by subject](#browse-by-subject) · [Full research index](#research-index) · [Review status](#status-and-review-policy) · [How to cite](#citation)
 
-These are AI-assisted research preprints. Carptopus is responsible for the
-mathematics and writing. Internal checks are distinct from peer review.
+These preprints were developed with extensive AI assistance in mathematical
+research, proof development and writing. Internal checks are distinct from
+peer review.
 
 ## Representative results
 
@@ -208,5 +209,6 @@ typically use CC BY 4.0, while Python verification code typically uses the MIT
 License. Some entries separately place specified JSON results, certificates,
 or manifests under CC0 1.0; the declaration inside each entry is authoritative.
 
-Unless an entry states otherwise, the responsible author is **Carptopus**.
+Author: **Carptopus**
+
 Contact: [carptopus@163.com](mailto:carptopus@163.com).
