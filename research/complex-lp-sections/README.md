@@ -2,6 +2,11 @@
 
 Carptopus · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 30 December 2026:
+[Version DOI](https://doi.org/10.5281/zenodo.25777144) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25777143) ·
+[First public package](https://github.com/Carptopus/MathExplore-Notes/tree/7c7e218763f35653d26aabde410c9d84bda61f57/research/complex-lp-sections).
+
 [PDF](complex-lp-sections.pdf) · [Complete LaTeX and verification archive](complex-lp-sections-source.zip) ·
 [BibTeX](CITATION.bib) · [SHA-256 checksums](SHA256SUMS.txt)
 
