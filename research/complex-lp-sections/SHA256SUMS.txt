@@ -1,0 +1,4 @@
+9de493dd72fcd6daddb87f2516b70b2d47a90897bef0832036095037f3f0a3dd  complex-lp-sections.pdf
+7c168efd238abf27e2ecd25942cf0868a9c297e6353f68e14ef2df0043a18bc1  complex-lp-sections-source.zip
+a775d1bec32540d5270c90cb21d46384c5963ec97ea842f17984f40bed1cb638  CITATION.bib
+4d9f79edcbb3e2842978aac68b780d7ae3b77c9be540a1ae12fd0f6908339757  README.md

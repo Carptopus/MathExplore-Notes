@@ -6,6 +6,13 @@ reproducible verification materials.
 
 ## Representative results
 
+- **Maximizing complex hyperplane sections of complex ℓp balls.** For every
+  complex dimension $n\ge3$ and finite $p>2$, a central section can attain
+  the maximum only at two equal nonzero coordinate moduli or at all $n$
+  equal moduli; the maximum is the larger of these two volumes, and a tie is
+  attained by both families and no others, up to phases and permutations.
+  For $n=3$ the crossover in $p$ is unique.
+  [Paper, source and scope](research/complex-lp-sections/README.md).
 - **Cyclotomic minimum degree, for every order.** Proves Steinberger's
   conjectured minimum degree for nonnegative multiples of cyclotomic
   polynomials for every integer `n>1`, and classifies every equality case.
@@ -39,6 +46,7 @@ AI-assisted research and writing are disclosed in each manuscript.
 
 | Result and files | Areas and keywords | Main result | Version and review |
 | --- | --- | --- | --- |
+| [Maximizing complex hyperplane sections of complex ℓp balls](research/complex-lp-sections/README.md) · [PDF](research/complex-lp-sections/complex-lp-sections.pdf) · [Complete source and certificates](research/complex-lp-sections/complex-lp-sections-source.zip) · [BibTeX](research/complex-lp-sections/CITATION.bib) | Convex geometry, complex hyperplane sections, Fourier analysis, Banach spaces | For every complex dimension $n\ge3$ and finite $p>2$, a central complex hyperplane section of the complex $\ell_p^n$ unit ball can maximize only with two nonzero coordinates of equal modulus or all $n$ moduli equal. The larger of the two normalized volumes is the maximum; a tie leaves exactly those two families, up to independent phases and coordinate permutations. A unique crossover is proved for $n=3$. Overlapping high-$p$ subranges are credited to earlier work. | v0.1-beta; internally audited, external review pending |
 | [The lower endpoint of the finite-exponent circular Dunkl–Williams constants](research/circular-dunkl-williams/README.md) · [PDF](research/circular-dunkl-williams/circular-dunkl-williams.pdf) · [BibTeX](research/circular-dunkl-williams/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25740025) | Functional analysis, complex Banach spaces, circular means | For each fixed $1\le q<\infty$, the circular Dunkl–Williams constant equals $2$ exactly for Hilbert norms if $q\ne4$. At $q=4$ the exact criterion is that the fourth power of the norm is a polynomial of bidegree $(2,2)$ on each complex two-dimensional subspace. | v0.1-beta; internally audited, external review pending |
 | [Alternating Tverberg partitions in dimension five with six or more parts](research/alternating-tverberg-5d/README.md) · [PDF](research/alternating-tverberg-5d/alternating-tverberg-5d.pdf) · [BibTeX](research/alternating-tverberg-5d/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25727011) | Discrete geometry, Tverberg partitions, moment curve, tolerance | In dimension five, the sharp length for cyclic $r$-colourings of order-type homogeneous sequences after up to $t$ deletions is $r(t+8)-3$ for every $r\ge6$. The same threshold holds on the moment curve. Computer-assisted proof: 44 points can fail for six colours; 45 suffice without deletions. | v0.1-beta; internally audited, external review pending |
 | [Order reduction for diagonal joins: iterated pyramids and three-dimensional frusta](research/diagonal-joins-pyramids/README.md) · [PDF](research/diagonal-joins-pyramids/diagonal-joins-pyramids.pdf) · [BibTeX](research/diagonal-joins-pyramids/CITATION.bib) · [DOI](https://doi.org/10.5281/zenodo.25719641) | Convex geometry, diagonal joins, iterated pyramids, frusta | The first two orders determine all centroidal reflected joins over iterated pyramids with a planar base, with an exact threshold for strict decrease and the simplex bound at every weight. For three-dimensional frusta the equal-weight bounds are sharp both at the centroid and after optimizing the center. Counterexamples to order reduction are not counterexamples to the simplex bound. | v0.1-beta; external review pending |
