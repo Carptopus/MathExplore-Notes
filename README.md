@@ -1,61 +1,79 @@
-# MathExplore Notes
+# MathExplore Notes: Mathematical Preprints
 
-All-orders theorems, complete classifications and counterexamples in
-combinatorics, algebra, geometry and analysis, with full proofs and
-reproducible verification materials.
+MathExplore Notes collects mathematical preprints by **Carptopus** on
+combinatorics, geometry, algebra and analysis. The papers present proofs,
+classifications and counterexamples. Each entry links to a PDF and a Zenodo
+record. Many also include source files, verification code or computational
+certificates.
+
+[Representative results](#representative-results) · [Browse by subject](#browse-by-subject) · [Full research index](#research-index) · [Review status](#status-and-review-policy) · [How to cite](#citation)
+
+These are AI-assisted research preprints. Carptopus is responsible for the
+mathematics and writing. Internal checks are distinct from peer review.
 
 ## Representative results
 
-- **A nine-point counterexample to the hyperbolic leapfrog conjecture.**
-  Constructs an expansion of nine labelled points in the hyperbolic plane
-  for which the only realizable distance matrices in the coordinatewise box
-  between the endpoints are the endpoints themselves, even after allowing
-  any finite hyperbolic dimension. This rules out a continuous monotone
-  motion and extends by an open-set argument to strict expansions in every
-  dimension $d\ge2$ with $n\ge9$ points. [Paper, source and scope](research/hyperbolic-leapfrog/README.md).
-- **Unique transition and two-sided stability for complex hyperplane sections.**
-  Building on the earlier classification of maximizing directions, proves
-  for every complex dimension $n\ge3$ a unique transverse transition in the
-  finite exponent $p>2$ from the diagonal to two equal nonzero coordinate
-  moduli, with thresholds strictly increasing in dimension, and gives
-  absolute-constant two-sided bounds on the deficit for every direction,
-  including at a tie. Uniqueness for $n=3$ was already known.
-  [Paper, source and scope](research/complex-lp-switch/README.md).
-- **Maximizing complex hyperplane sections of complex ℓp balls.** For every
-  complex dimension $n\ge3$ and finite $p>2$, a central section can attain
-  the maximum only at two equal nonzero coordinate moduli or at all $n$
-  equal moduli; the maximum is the larger of these two volumes, and a tie is
-  attained by both families and no others, up to phases and permutations.
-  For $n=3$ the crossover in $p$ is unique.
-  [Paper, source and scope](research/complex-lp-sections/README.md).
-- **Cyclotomic minimum degree, for every order.** Proves Steinberger's
-  conjectured minimum degree for nonnegative multiples of cyclotomic
-  polynomials for every integer `n>1`, and classifies every equality case.
-  [All-orders theorem](research/cyclotomic-minimum-degree-all-orders/README.md).
-- **Two-vertex polytope realization, in every rank.** Realizes every connected
-  two-vertex premaniplex of rank at least three as the full symmetry type graph
-  of a finite abstract polytope, completing the remaining two-vertex types.
-  [All-rank realization theorem](research/two-vertex-polytopality/README.md).
-- **Central graphical zonotopal algebras, completely classified.** Resolves
-  Nenashev's graphical classification conjecture for all finite connected
-  loopless multigraphs over the real numbers, allowing algebra isomorphisms
-  that need not preserve grading.
-  [Classification theorem](research/central-graphical-zonotopal-classification/README.md).
-- **Sharp matrix triangle inequalities (MI-09).** How large can the arithmetic
-  symmetric modulus of a sum be compared with the sum of the moduli?
-  For $m\ge 2$ summands, the paper finds the best constant in dimension
-  two for $1<p<\infty$ and, in dimensions three and higher, for the Frobenius
-  norm when the sum has rank at most two.
-  [Sharp constants and scope](research/arithmetic-symmetric-modulus-low-rank-phase-diagram/README.md).
+### Maximal hyperplane sections of complex ℓp balls
 
-Further complete results include the
-[dual Fano representation-degree spectrum and characterization of regular matroids by 6-entropicity](research/dual-fano-partition-degrees/README.md)
-and the
-[log-concavity classification for every order of higher-order Stirling cycle rows](research/higher-order-stirling-cycle-logconcavity/README.md).
+For complex ℓp balls in every dimension $n\ge 3$ and $2<p<\infty$, the
+[classification of maximal central sections](research/complex-lp-sections/README.md)
+identifies two possible types of hyperplane normal: all coordinates have equal
+modulus, or exactly two are nonzero and have equal modulus. The
+[transition and stability theorem](research/complex-lp-switch/README.md)
+shows that the maximizing type switches exactly once as $p$ increases and
+bounds the volume deficit in every direction. At the transition both types
+maximize, and no other type does.
 
-These are preprints with project-internal checks; external mathematical review
-and formal peer review are pending. Carptopus is the responsible human author;
-AI-assisted research and writing are disclosed in each manuscript.
+### Steinberger’s conjecture on cyclotomic polynomials
+
+For every integer $n>1$ with smallest prime divisor $p$, the
+[all-orders theorem](research/cyclotomic-minimum-degree-all-orders/README.md)
+gives the minimum degree of a nonzero polynomial with nonnegative real
+coefficients divisible by the cyclotomic polynomial $\Phi_n$. The minimum is
+$n-n/p$, and the monic polynomial attaining it is unique.
+
+### Symmetry types of finite abstract polytopes
+
+[The realization theorem](research/two-vertex-polytopality/README.md)
+shows that every connected two-vertex premaniplex of rank at least three
+occurs as the full symmetry type graph of a finite abstract polytope.
+This covers all $2^r-1$ connected two-vertex types in each rank $r\ge 3$.
+
+### Nenashev’s conjecture on central graphical zonotopal algebras
+
+For finite connected loopless multigraphs, two central graphical zonotopal
+algebras over the reals are isomorphic exactly when their graphical matroids
+are isomorphic after deleting bridges. The
+[classification theorem](research/central-graphical-zonotopal-classification/README.md)
+does not require the algebra isomorphism to preserve the grading.
+
+### Sharp matrix inequalities for the arithmetic symmetric modulus (MI-09)
+
+For sums of two or more complex matrices, the
+[MI-09 paper](research/arithmetic-symmetric-modulus-low-rank-phase-diagram/README.md)
+determines the sharp Schatten norm constants in dimension two for
+$1<p<\infty$. In higher dimensions the result covers the Frobenius norm
+when the sum has rank at most two. See the
+[correction to Section 5](research/arithmetic-symmetric-modulus-low-rank-phase-diagram/README.md#correction-to-section-5)
+and [subsequent work](research/arithmetic-symmetric-modulus-low-rank-phase-diagram/README.md#subsequent-work).
+
+### Further classifications
+
+- [Dual Fano matroid](research/dual-fano-partition-degrees/README.md): the partition-representation degrees are exactly the positive powers of two. A finite matroid is 6-entropic if and only if it is regular.
+- [Higher-order Stirling cycle rows](research/higher-order-stirling-cycle-logconcavity/README.md): the orders for which all rows are log-concave are precisely 1 through 5.
+
+## Browse by subject
+
+- **Graph theory and algebraic combinatorics:** [chromatic symmetric functions of trees](research/four-branch-tree-csf/README.md), [directed circular squares](research/directed-circular-squares/README.md), [weak saturation of the cube](research/exact-weak-saturation-of-the-cube/README.md).
+- **Convex and discrete geometry:** [complex hyperplane sections](research/complex-lp-sections/README.md), [planar lattice width](research/planar-width-three-and-four/README.md), [Tverberg partitions in dimension five](research/alternating-tverberg-5d/README.md).
+- **Matroids and polytopes:** [paving matroids and Ehrhart h-star polynomials](research/paving-hstar-eventual-real-rootedness/README.md), [cographic orderability](research/complete-cographic-orderability/README.md), [abstract polytopes](research/two-vertex-polytopality/README.md).
+- **Algebra and number theory:** [cyclotomic polynomials](research/cyclotomic-minimum-degree-all-orders/README.md), [periodic ringsets in the Lipschitz quaternions](research/complete-periodic-quaternion-ringsets/README.md), [combinatorial designs over finite fields](research/proper-sesqui-all-powers/README.md).
+- **Analysis and matrix inequalities:** [Dunkl–Williams constants](research/circular-dunkl-williams/README.md), [cosine sums](research/near-unit-cosine-negative-values/README.md), [rank-two cases of the Lu–Wenzel conjecture](research/rank-two-lu-wenzel-isoclinic-stability/README.md).
+- **Enumeration and order theory:** [Stirling numbers](research/higher-order-stirling-cycle-logconcavity/README.md), [peak polynomials](research/peak-polynomial-real-rootedness/README.md), [antichain polynomials](research/antichain-box-palindromicity-classification/README.md).
+
+The index below lists every paper. Select a title for the precise statement,
+its relation to earlier work and any corrections. Use **PDF** to read the
+paper or **DOI** to open its archived record on Zenodo.
 
 ## Research index
 
