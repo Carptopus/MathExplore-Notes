@@ -2,6 +2,11 @@
 
 Carptopus · 2027-01-01 · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 1 January 2027:
+[Version DOI](https://doi.org/10.5281/zenodo.25862230) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25862229) ·
+[Initial public package](https://github.com/Carptopus/MathExplore-Notes/tree/612d780d85d60c263ea0cc4c7b0e4517015e0f0d/research/hyperbolic-six-balls).
+
 [PDF](hyperbolic-six-balls.pdf) · [TeX source](hyperbolic-six-balls.tex) ·
 [BibTeX](CITATION.bib)
 
