@@ -2,6 +2,11 @@
 
 Carptopus · 2027-01-01 · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 1 January 2027:
+[Version DOI](https://doi.org/10.5281/zenodo.25864047) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25864046) ·
+[Public package](https://github.com/Carptopus/MathExplore-Notes/tree/ba3c38d4bfc6d7ccf0d1354ed40bc526da22b949/research/hyperbolic-intersection-walls).
+
 [PDF](hyperbolic-intersection-walls.pdf) · [TeX source](hyperbolic-intersection-walls.tex) ·
 [BibTeX](CITATION.bib)
 
