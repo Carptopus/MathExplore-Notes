@@ -2,6 +2,11 @@
 
 Carptopus · 2027-01-01 · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 1 January 2027:
+[Version DOI](https://doi.org/10.5281/zenodo.25862939) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25862938) ·
+[Public package](https://github.com/Carptopus/MathExplore-Notes/tree/8dede84f86a4a1801a103c2b39ce3acbfc388852/research/hyperbolic-large-balls).
+
 [PDF](hyperbolic-large-balls.pdf) · [TeX source](hyperbolic-large-balls.tex) ·
 [BibTeX](CITATION.bib)
 
