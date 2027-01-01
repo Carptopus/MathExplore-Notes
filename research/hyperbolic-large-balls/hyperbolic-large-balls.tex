@@ -1,0 +1,1345 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Large balls and intersection volume under expansions in hyperbolic three-space}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ January 1, 2027}
+\hypersetup{pdftitle={Large balls and intersection volume under expansions in hyperbolic three-space},
+  pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an expansion of finitely many labelled centers in hyperbolic
+three-space and positive weights $a_i$. For all sufficiently large
+$L$, balls with $\cosh r_i=L a_i$ have nondecreasing union volume
+and nonincreasing common intersection volume. For each comparison
+separately, equality of the leading terms at infinity is equivalent
+to equality of the volumes for every positive $L$. We prove this
+by studying which labels can be extremal on a pair of light cones
+and transferring the resulting restrictions to a positive mixture
+of hyperbolic shells. For arbitrary nonnegative radii, the increase
+in common intersection volume is strictly less than
+$\pi(1-\log 2)$ at curvature $-1$. We give sharp bounds for a single
+intersection in terms of the leading coefficient obtained by adding
+a common increment to the radii. The sharpness of these bounds does
+not establish optimality for a pair related by an expansion.
+\end{abstract}
+
+\section{Results}
+
+Let $P=(P_1,\ldots,P_n)$ and $Q=(Q_1,\ldots,Q_n)$ be labelled
+configurations in real hyperbolic space $\HH^3$ of curvature $-1$,
+where $1\le n<\infty$. An \emph{expansion} $P\to Q$ means that
+\[
+ \dist(P_i,P_j)\le\dist(Q_i,Q_j)\qquad(i<j).
+\]
+We allow repeated centers and preserved distances. No motion
+between the endpoints is assumed. Write $B(X,r)$ for the closed
+ball about $X$ of radius $r\ge0$. The Kneser--Poulsen comparisons
+ask whether, for the same radii at the two endpoints, the volume
+of the union cannot decrease and the volume of the common
+intersection cannot increase.
+
+Use the hyperboloid model
+\[
+ [x,y]=x_0y_0-x'\cdot y',\qquad
+ \HH^3=\{x\in\R^4:[x,x]=1,\ x_0>0\},\qquad
+ [x,y]=\cosh\dist(x,y).
+\]
+Put $o=(1,0,0,0)$, $\ell_\theta=(1,\theta)$ for $\theta\in S^2$,
+and $d_i^X(\theta)=[X_i,\ell_\theta]>0$ for $X=P,Q$.
+Given $a_i>0$ and $L>0$, use the sets
+\[
+ B_i^X(L;a)=\{x\in\HH^3:[X_i,x]\le L a_i\}.
+\]
+They are empty for $L a_i<1$ and otherwise are balls of radius
+$\arcosh(L a_i)$. Let $V_X(L;a)$ be the volume of their union or
+common intersection. Throughout, a statement for either type uses
+that type consistently, with $\ext$ denoting maximum for the union
+and minimum for the intersection. Define
+\begin{equation}\label{eq:J}
+ J_X(a)=\int_{S^2}\ext_i\left(\frac{a_i}{d_i^X(\theta)}\right)^2
+             d\sigma(\theta),
+\end{equation}
+where $\sigma(S^2)=4\pi$.
+
+\begin{theorem}\label{thm:large}
+For every expansion $P\to Q$ and every fixed $a\in(0,\infty)^n$,
+\[
+ J_P(a)\le J_Q(a)\quad\text{for the union},\qquad
+ J_P(a)\ge J_Q(a)\quad\text{for the intersection}.
+\]
+There is an $L_0(P,Q,a)$ such that for every $L\ge L_0$,
+\[
+ V_P(L;a)\le V_Q(L;a)\quad\text{for the union},\qquad
+ V_P(L;a)\ge V_Q(L;a)\quad\text{for the intersection}.
+\]
+For each type separately the volume comparison is eventually
+strict if the comparison of $J$ is strict. Moreover,
+\begin{equation}\label{eq:rigidity}
+ J_P(a)=J_Q(a)
+ \quad\Longleftrightarrow\quad
+ V_P(L;a)=V_Q(L;a)\quad\text{for every }L>0.
+\end{equation}
+\end{theorem}
+
+In particular, the theorem applies to all sufficiently large
+equal balls for any fixed expansion. It does not assert a uniform
+radius threshold. The choice of scale matters in
+\eqref{eq:rigidity}: Section~\ref{sec:example} gives four balls for
+which adding a common increment to the radii does not preserve
+the equality.
+
+For the second result fix arbitrary finite $r_i\ge0$ and write
+\begin{equation}\label{eq:W}
+ K_X(t)=\bigcap_i B(X_i,r_i+t),\qquad
+ W_X(t)=\vol K_X(t),\qquad V_X=W_X(0)\qquad(t\ge0).
+\end{equation}
+The scalar used for these intersections is
+\begin{equation}\label{eq:B}
+ B_X=\lim_{t\to\infty}\frac{2}{\pi}e^{-2t}W_X(t)
+ =\frac{1}{4\pi}\int_{S^2}\min_i
+ \frac{e^{2r_i}}{d_i^X(\theta)^2}\,d\sigma(\theta).
+\end{equation}
+Here the weights are $e^{r_i}$, rather than $\cosh r_i$.
+For $B>1$ put
+\begin{align}
+ U(B)&=\pi\left(\frac B2-\frac{1}{2B}-\log B\right),\label{eq:U}\\
+ D(B)&=
+ \begin{cases}
+  0,&1<B\le2,\\
+  \pi\left(B/2-1-\log(B/2)\right),&B\ge2.
+ \end{cases}\label{eq:D}
+\end{align}
+
+\begin{theorem}\label{thm:bound}
+For a single finite nonempty family with $V_X>0$ one has
+$B_X>1$ and
+\begin{equation}\label{eq:interval}
+ D(B_X)\le V_X\le U(B_X).
+\end{equation}
+At each fixed $B_X>1$ these are the infimum and maximum,
+respectively, over such families.
+
+For every expansion with the radii fixed label by label,
+\begin{equation}\label{eq:constant}
+ V_Q-V_P<\pi(1-\log 2).
+\end{equation}
+If $V_Q>0$, then $1<B_Q\le B_P$ and
+\begin{equation}\label{eq:pair}
+ V_Q-V_P\le U(B_Q)-D(B_P).
+\end{equation}
+\end{theorem}
+
+The lower bound in \eqref{eq:interval} uses the reverse
+isoperimetric theorem of Drach, Solanes and Tatarko
+\cite[Main Theorem]{DST}. Appendix~\ref{app:direct} gives a direct
+proof of \eqref{eq:constant} without that input, by bounding the
+error $U(B_X)-V_X$ sharply at fixed inradius. Neither argument
+gives a positive example of $V_Q-V_P$ or proves the general
+conjecture.
+
+\subsection*{Relation to earlier work}
+
+Gorbovickis \cite[Theorem~1.3]{Gorb} proves the large equal ball
+comparisons in Euclidean space. In hyperbolic space, Bezdek
+\cite[Theorem~2(iii)]{Bezdek} gives an intersection comparison for
+equal balls under uniform separation for the reverse contraction
+and additional restrictions on the number of balls and the radius.
+A counterexample to the hyperbolic leapfrog conjecture
+\cite{Leapfrog} concerns the existence of a monotone motion,
+not the volume comparisons. The six-ball theorem \cite{Six}
+allows arbitrary radii for at most six balls, or for larger
+families under structural conditions. These include preservation
+of all distances on a subfamily omitting at most four labels,
+as well as a criterion using the balls meeting each initial
+growing-pair lens in positive volume. The exact comparisons
+in that paper and in Theorem~\ref{thm:large} have different
+ranges: here there is no restriction on the number of centers
+or the preserved pairs, but the scale is restricted.
+
+Our integral comparisons use the positive quotient and mixed
+derivative method of Wu and Peng \cite[Section~4]{WPplane}.
+Their paper \cite{WPlift} treats the obstruction for independent
+vectors in the single-shell setting in \emph{Two independent
+vectors in curved space}, part (b). We instead use a mixture
+adapted to a truncated quadratic integral. The proof of
+strictness in the angular lemma just before \emph{Large unequal
+radii} in \cite{WPlift} already uses paired Euclidean points,
+a positive cone of edge vectors, normalization by a sum of
+norms and a transverse comparison. In \emph{Large unequal radii},
+Wu and Peng give volume comparisons in Euclidean three-space
+under a lower bound on the minimum radius and a uniform
+contraction factor. For the union and the intersection separately,
+they also allow an ordinary contraction together with a quantitative
+decrease of the corresponding angular mean, retaining the same
+lower bound on the minimum radius. Here the scores are Lorentz
+pairings, and the equality argument must also handle labels
+which never win strictly on the paired light cones. The point
+of the mixture is that its support lets us use this argument
+to prove an identity at every truncation, before differentiating.
+
+\section{The leading term and its comparison}\label{sec:cone}
+
+\subsection{Radial expansion}
+
+Consider first the radii $T+\log a_i$. Let $D_0$ bound
+$\dist(o,X_i)$ for all centers under consideration and put
+$A_0=\max_i|\log a_i|$. For $T>A_0+D_0$ each ball contains
+$o$ in its interior. Along the ray of direction $\theta$ write
+$w_i=e^{\rho_i}$, where $\rho_i$ is the distance to the exit
+from the $i$th ball. The ray is parametrized by
+$(\cosh\rho,\sinh\rho\,\theta)$, so
+\[
+ d_i^X(\theta)w_i+d_i^X(-\theta)/w_i=e^T a_i+e^{-T}/a_i,\qquad
+ e^{T-D_0}a_i\le w_i\le e^{T+D_0}a_i
+\]
+by the ball equation and the triangle inequality. Both $d_i^X$
+values are in $[e^{-D_0},e^{D_0}]$. Thus
+\[
+ \left|w_i^2-\left(\frac{e^T a_i}{d_i^X(\theta)}\right)^2\right|
+ \le 2 e^{2D_0}(1+e^{2D_0}),
+\]
+by factoring the difference and using the equation to bound the
+first factor. The bound passes to the extrema. For $w=\ext_i w_i$
+the volume density along the ray is
+\begin{equation}\label{eq:v}
+ v(w)=\int_0^{\log w}\sinh^2\rho\,d\rho
+     =\frac{w^2-w^{-2}}8-\frac{\log w}2.
+\end{equation}
+Since $|\log w-T|\le A_0+D_0$, the volume for these radii is
+\begin{equation}\label{eq:T}
+ \frac{e^{2T}}8 J_X(a)-2\pi T+O(1),
+\end{equation}
+uniformly for bounded $A_0,D_0$. This proves \eqref{eq:B} and
+also shows that $J_X(a)$ does not depend on the frame. For a
+union, adding $T$ to the radii of a fixed family gives its
+outer parallel set, as in the relative volume setting of
+Jin \cite[Section~3]{Jin}. For an intersection this operation
+need not give the outer parallel set of the intersection.
+
+For the threshold family in Theorem~\ref{thm:large} take
+$T=\log(2L)$. For large $L$,
+\[
+ \arcosh(L a_i)=T+\log a_i+O(L^{-2}).
+\]
+Absorbing the error into $\log a_i$ changes $J_X(a)$ by
+$O(L^{-2})$ since the weights change by a relative
+$O(L^{-2})$ uniformly. Hence
+\begin{equation}\label{eq:asymptotic}
+ V_X(L;a)=\frac{L^2}{2}J_X(a)-2\pi\log(2L)+O(1).
+\end{equation}
+This gives the strict conclusion when the leading terms are
+strictly ordered and the reverse implication in
+\eqref{eq:rigidity}.
+
+\subsection{A convolution on the light cone}
+
+For $X=P,Q$ let $\mu_0^X$ be the pushforward of
+$r\,dr\,d\sigma(\theta)/(4\pi)$, $r>0$, under
+\[
+ (r,\theta)\longmapsto z,\qquad z_i=[X_i,r\ell_\theta].
+\]
+For $s\in(0,\infty)^n$ put
+\[
+ u_X=\sum_i s_i X_i,\qquad C_X=[u_X,u_X]>0,\qquad
+ \Delta_{ij}=[Q_i,Q_j]-[P_i,P_j]\ge0.
+\]
+The transform of $\mu_0^X$ is
+\begin{equation}\label{eq:zero}
+ G_0(C_X)=\int e^{-s\cdot z}\,d\mu_0^X(z)
+ =\frac1{4\pi}\int_{S^2}[u_X,\ell_\theta]^{-2}\,d\sigma(\theta)
+ =\frac1{C_X}.
+\end{equation}
+The first integration is in $r$; the last equality follows
+by integrating in the cosine of the angle to $u_X'$.
+Since $C_Q-C_P=2\sum_{i<j}\Delta_{ij}s_i s_j$, we obtain
+\begin{equation}\label{eq:cone}
+ \mu_0^P-\mu_0^Q
+ =2\sum_{i<j}\Delta_{ij}\partial_i\partial_j
+                   (\mu_0^P*\mu_0^Q).
+\end{equation}
+
+Here and below the derivatives are distributions on all of
+$\R^n$. To justify the transform argument, the measures are
+supported in the closed positive orthant and have finite
+Laplace transforms for all $s>0$ componentwise, including
+the convolution by multiplication. Such transforms are
+holomorphic for $\Re s_i>0$, by domination using smaller
+positive real parts. The transform identity with factors
+$s_i s_j$ therefore extends one variable at a time to this
+domain. For fixed $\tau>0$ componentwise, multiplying the
+measures by $e^{-\tau\cdot z}$ makes them finite. On a
+derivative the same tilt gives
+\[
+ e^{-\tau\cdot z}\partial_i\partial_j\mu
+ =(\partial_i+\tau_i)(\partial_j+\tau_j)(e^{-\tau\cdot z}\mu).
+\]
+The transformed identity at $s=\tau+\mathrm i\xi$ is now an
+equality of Fourier transforms of tempered distributions.
+Uniqueness and removal of the tilt give \eqref{eq:cone},
+with no boundary terms to add.
+
+For thresholds $a_i$ choose smooth nonincreasing $h_i$ with
+values in $[0,1]$, equal to $1$ below $a_i-\epsilon$ and $0$
+above $a_i+\epsilon$. Test \eqref{eq:cone} with
+\[
+ H_\epsilon(z)=
+ \begin{cases}
+  1-\prod_i(1-h_i(z_i)),&\text{union},\\
+  \prod_i h_i(z_i),&\text{intersection}.
+ \end{cases}
+\]
+For $i\ne j$ the mixed derivative is respectively
+\begin{equation}\label{eq:test}
+ -h_i'h_j'\prod_{k\ne i,j}(1-h_k),\qquad
+ h_i'h_j'\prod_{k\ne i,j}h_k.
+\end{equation}
+To use a compactly supported test, observe that for every
+future causal vector $x$ (including zero),
+\[
+ e^{-D_0}x_0\le [X_i,x]\le e^{D_0}x_0.
+\]
+This also bounds the coordinate ratios of sums of such
+pairings. Thus on the supports in \eqref{eq:cone}, outside a
+fixed large ball all coordinates exceed their thresholds by
+more than $\epsilon$. There the test and its derivatives
+vanish, and we may multiply by a smooth cutoff equal to one
+on the large ball. The measures on the left give zero mass to
+each threshold hyperplane by integration in $r$. As
+$\epsilon\downarrow0$ their integrals converge to the masses
+of the union or intersection of $\{z_i\le a_i\}$. Integrating
+in $r$ gives $J_X(a)/(8\pi)$. The signs in \eqref{eq:test}
+now prove the first comparison in Theorem~\ref{thm:large}.
+
+\subsection{A strictness criterion}
+
+By a future causal vector we mean $x_0\ge |x'|$; it is
+timelike for strict inequality and light for equality
+with $x\ne0$. For future light vectors $x,y$ define
+\begin{equation}\label{eq:score}
+ S_i(x,y)=\frac{[P_i,x]+[Q_i,y]}{a_i}.
+\end{equation}
+The winning labels are the minimizers for the union and
+maximizers for the intersection. This reversal of $\ext$
+comes from taking reciprocals. We also use the scores for
+future causal vectors, at least one nonzero.
+
+\begin{lemma}\label{lem:strict}
+Suppose that on the product of the two nonzero future light
+cones exactly $i,j$ win at a point, that $S_i-S_j$ has nonzero
+differential there on this product, and that $\Delta_{ij}>0$.
+Then the corresponding comparison of $J$ is strict.
+\end{lemma}
+
+\begin{proof}
+Scale both vectors together to make $S_i=S_j=1$.
+The coordinate pair $(z_i,z_j)=(a_iS_i,a_jS_j)$ of the
+convolution has rank two there: the common scaling direction
+changes the common score, and a transverse direction changes
+the difference. On the product of cones the original measures
+have smooth positive densities in local coordinates. We can
+therefore use $z_i,z_j$ and four further coordinates in a
+small closed box, with density bounded below by a positive
+constant. Keep the box small enough that the other $z_k$ stay
+strictly above $a_k$ for the union, or below $a_k$ for the
+intersection, with a uniform margin. The first two intervals
+contain the thresholds in their interiors. For sufficiently
+small $\epsilon$ the other factors in \eqref{eq:test} are all
+one on the box, and $|h_i'h_j'|$ integrates to one over the
+first two intervals. Thus the absolute contribution from this
+pair has a positive lower bound independent of $\epsilon$.
+All other contributions have the same weak sign, so the
+strict inequality survives the limit.
+\end{proof}
+
+\section{A positive mixture of shells}\label{sec:shell}
+
+Fix the weights $a_i$ and one of the two types. Define
+\[
+ M_X(x)=\ext_i\frac{a_i^2}{[X_i,x]^2},\qquad
+ F_X(b)=\int_{\HH^3}(M_X(x)-b)_+^2\,dx\quad(b\ge0).
+\]
+Here $dx$ denotes hyperbolic volume and $u_+=\max(u,0)$.
+The integrals are finite because $M_X^2=O(e^{-4\dist(o,x)})$.
+By integrating the level sets,
+\begin{equation}\label{eq:levels}
+ F_X(b)=2\int_b^\infty (m-b)V_X(m^{-1/2};a)\,dm .
+\end{equation}
+The value at $m=0$ is immaterial. For $m>0$ the closed level
+set $\{M_X\ge m\}$ gives precisely the stated volume.
+
+\subsection{Transforms and the mixing measure}
+
+For $m>0$ let $\mu_m^X$ be the pushforward of $m\,dx/(4\pi)$
+under $z_i=\sqrt m[X_i,x]$. Use $\mu_0^X$ from
+Section~\ref{sec:cone} at $m=0$. The shell transform, also
+used in \cite[Appendix~A]{Six}, is
+\begin{equation}\label{eq:mass}
+ \int e^{-s\cdot z}\,d\mu_m^X(z)=G_m(C_X),\qquad
+ G_m(C)=\int_0^\infty e^{-tC-m/(4t)}\,dt.
+\end{equation}
+For $m=0$ this is \eqref{eq:zero}. For $m>0$ move $u_X$ to
+$\sqrt{C_X}\,o$ and use $v=\cosh\dist(o,x)$. The left side is
+$m\int_1^\infty e^{-\sqrt{mC_X}v}\sqrt{v^2-1}\,dv$.
+Integration by parts and $v=\cosh r$ give
+\[
+ \sqrt{m/C_X}\int_0^\infty
+     e^{-\sqrt{mC_X}\cosh r}\cosh r\,dr.
+\]
+The same expression follows on the right of \eqref{eq:mass}
+by putting $t=\tfrac12\sqrt{m/C_X}\,e^r$ and pairing the two
+signs of $r$.
+
+Put $w_b(m)=(1-b/m)_+$ for $m>0$ and
+\[
+ \Phi_b(C)=\int_0^\infty w_b(m)G_m(C)\,dm,\qquad
+ H_b(z)=\int_0^\infty w_b(m)e^{-m/z}\,dm\quad(z>0).
+\]
+Since $H_b(z)\le z$, $\Phi_b(C)$ is finite for $C>0$.
+We claim there is a positive measure $\nu_b$ on $[0,\infty)^2$
+such that for all $C,E>0$
+\begin{equation}\label{eq:mix}
+ \frac{\Phi_b(C)-\Phi_b(E)}{E-C}
+ =\int G_m(C)G_n(E)\,d\nu_b(m,n),
+ \qquad
+ \supp\nu_b\subset\{(m,n):\sqrt m+\sqrt n\ge\sqrt b\}.
+\end{equation}
+At $C=E$ the left side is $-\Phi_b'(C)$.
+Indeed, integrating the exponential divided difference
+over a segment of total length $u=t+r$ gives the left side as
+\begin{equation}\label{eq:time}
+ \int_{t,r>0} e^{-tC-rE}H_b(4t+4r)\,dt\,dr .
+\end{equation}
+Here the segment integral is
+$\int_0^u e^{-tC-(u-t)E}\,dt$, and finiteness follows from
+$H_b(4u)\le4u$. It suffices to write
+$K_b(x,y)=H_b(1/x+1/y)$ as a positive Laplace transform in
+$x=1/(4t)$ and $y=1/(4r)$.
+
+Differentiating under the integral gives $H_b'(z)=e^{-b/z}$.
+Consequently, for $e\in\R^4$ with $|e|^2=b$,
+\begin{equation}\label{eq:gauss}
+ \partial_x\partial_y K_b(x,y)
+ =\frac{b}{(x+y)^2}e^{-bxy/(x+y)}
+ =\frac b{\pi^2}\int_{\R^4}e^{-x|h|^2-y|h-e|^2}\,dh.
+\end{equation}
+The Gaussian identity follows by completing the square;
+see also Scott and Sokal \cite[Lemma~3.7, (3.18)]{SS}.
+Integrating in both variables from $x,y$ to infinity gives
+$K_b(x,y)-H_b(1/x)-H_b(1/y)$, since $H_b(0+)=0$.
+Thus $\nu_b$ has the two axis terms
+\[
+ w_b(m)\,dm\,\delta_0(dn),\qquad
+ \delta_0(dm)\,w_b(n)\,dn .
+\]
+For $b>0$ it also has the pushforward of
+\[
+ \frac{b\,dh}{\pi^2 |h|^2 |h-e|^2}
+ \quad\text{under}\quad h\mapsto(|h|^2,|h-e|^2).
+\]
+The isolated singularities are locally integrable in
+$\R^4$. For $b=0$ only the axes occur. These formulas follow
+by Tonelli's theorem and give the required support by the
+axis cutoffs and the triangle inequality. Substitution in
+\eqref{eq:time} proves \eqref{eq:mix}.
+
+\subsection{The truncated comparison}
+
+Define measures on the coordinate space by
+\[
+ \rho_X=\int_0^\infty w_b(m)\mu_m^X\,dm,\qquad
+ \eta_b=\int(\mu_m^P*\mu_n^Q)\,d\nu_b(m,n).
+\]
+Their Laplace transforms are finite at all positive arguments
+by \eqref{eq:mass}--\eqref{eq:mix}. As in \eqref{eq:cone},
+the identity for $C_Q-C_P$ and exponential tilting give
+\begin{equation}\label{eq:rho}
+ \rho_P-\rho_Q=2\sum_{i<j}\Delta_{ij}\partial_i\partial_j\eta_b.
+\end{equation}
+The coordinate ratio bounds of Section~\ref{sec:cone} apply
+uniformly, and the threshold hyperplanes have $\rho_X$-measure
+zero by integration in $m$. The same test $H_\epsilon$ gives
+the same signs. Its limiting integral against $\rho_X$ is
+\[
+ \frac1{4\pi}\int_b^\infty (m-b)V_X(m^{-1/2};a)\,dm
+ =\frac{F_X(b)}{8\pi}.
+\]
+We have therefore proved
+\begin{equation}\label{eq:F}
+ F_P(b)\le F_Q(b)\quad\text{for the union},\qquad
+ F_P(b)\ge F_Q(b)\quad\text{for the intersection}.
+\end{equation}
+These inequalities cannot simply be differentiated twice to
+obtain the ordinary volume comparisons. We will instead show
+that equality of the leading terms forces equality in
+\eqref{eq:F} for every $b>0$.
+
+\section{Equality of the leading terms}\label{sec:equality}
+
+Fix one type and assume $J_P(a)=J_Q(a)$. Call a pair
+\emph{tight} if $\Delta_{ij}=0$ and \emph{loose} otherwise.
+Our aim is to exclude a loose pair of simultaneous winners
+on the support of the mixed test in \eqref{eq:rho}. We first
+work with the labels visible on the pair of light cones.
+
+\subsection{Selection on the two cones}
+
+Identify labels with identical pairs $(P_i/a_i,Q_i/a_i)$,
+which changes neither the scores nor the volumes. Let $T$
+be the set of labels which win strictly somewhere in
+\eqref{eq:score} with both $x,y$ nonzero and light. Two
+distinct scores cannot coincide on an open subset of this
+product. Indeed, independent variation of the two positive
+scales makes each difference of the corresponding linear
+forms vanish separately on an open set of light directions,
+which span $\R^4$. It follows that strict winners occur on a
+dense open set. In particular $T$ is nonempty and realizes
+the original extremum everywhere on this product, also when
+one light vector is zero by continuity. Hence the two
+single-end integrals $J_X$ are unchanged by restriction to
+$T$. Moreover among the pairs of normalized vectors in $T$
+no three are affinely collinear: the middle point could
+never win strictly. We do not yet know that restriction to
+$T$ preserves any finite volume.
+
+\subsection{Tight constraints and the interior}
+
+Fix a base label $i$, allowing for now any label, and move
+$P_i,Q_i$ to $o$ in their respective frames. Write
+\[
+ P_j=(p_j,u_j),\qquad Q_j=(q_j,v_j),\qquad
+ \delta_j=q_j-p_j=\Delta_{ij},\qquad \alpha_j=a_j/a_i .
+\]
+For a pair of future causal vectors not both zero, normalize
+by common scaling so that $[P_i,x]+[Q_i,y]=1$. Then
+\begin{equation}\label{eq:norm}
+ x=(r,z),\quad y=(1-r,w),\quad |z|\le r\le1-|w|,\qquad
+ N(z,w)=|z|+|w|\le1.
+\end{equation}
+The boundary $N=1$ corresponds to two light vectors,
+allowing one zero. By the \emph{interior} we mean $N<1$,
+equivalently at least one vector is timelike. The score
+difference is
+\[
+ a_j(S_j-S_i)=p_j+(1-r)\delta_j-u_j\cdot z-v_j\cdot w-\alpha_j .
+\]
+For any chosen set $K$ of tight neighbors, excluding $i$,
+let $\mathcal D$ be the closed polyhedron
+\begin{equation}\label{eq:Dset}
+ p_k-u_k\cdot z-v_k\cdot w\le\alpha_k\quad(k\in K)
+\end{equation}
+for the intersection, with reversed inequalities for the
+union. Write $\mathcal D_*$ for the open set with all these
+inequalities strict. The outward normals are
+$(-u_k,-v_k)$ for the intersection and their negatives for
+the union. For $k,l\in K$ the expansion gives
+$u_k\cdot u_l\ge v_k\cdot v_l$, since $p_k=q_k$ and
+$p_l=q_l$. Thus every nonnegative combination $(A,B)$ of
+the outward normals satisfies
+\begin{equation}\label{eq:coneineq}
+ |A|\ge |B|.
+\end{equation}
+The assertion also holds if we change the right sides in
+\eqref{eq:Dset} without changing the normals.
+
+\begin{lemma}\label{lem:interior}
+Let $j$ be loose with respect to $i$. If $j$ beats $i$
+strictly at a feasible point of \eqref{eq:norm} with
+$(z,w)\in\mathcal D$, it does so at such a point with
+$N=1$. The same conclusion holds if $j$ only ties $i$ at
+a feasible point with $N<1$.
+\end{lemma}
+
+\begin{proof}
+For the intersection maximize $a_j(S_j-S_i)$ and for the
+union minimize it, over the compact feasible set. For the
+intersection we may take $r=|z|$, and for the union
+$r=1-|w|$. The resulting objectives on
+$\mathcal D\cap\{N\le1\}$ are respectively
+\[
+ q_j-\delta_j|z|-u_j\cdot z-v_j\cdot w-\alpha_j,\qquad
+ p_j+\delta_j|w|-u_j\cdot z-v_j\cdot w-\alpha_j.
+\]
+Neither optimum can occur at $N<1$. Indeed, there the norm
+constraint is inactive. For minimization of the negative
+of the first objective or of the second objective, the
+subgradient plus the normal cone of $\mathcal D$ must
+contain zero. This is the convex subgradient sum rule,
+applicable since the objectives are continuous on the
+whole space. The normal cone is generated by the active
+outward normals, and the subgradients of the Euclidean
+norm have length at most one. Thus for some
+$\lambda_k\ge0$ the intersection case gives
+\[
+ v_j=\sum_{k\in K}\lambda_k v_k,\qquad
+ \left|u_j-\sum_{k\in K}\lambda_k u_k\right|\le\delta_j,
+\]
+and the union case gives
+\[
+ u_j=\sum_{k\in K}\lambda_k u_k,\qquad
+ \left|v_j-\sum_{k\in K}\lambda_k v_k\right|\le\delta_j.
+\]
+In both cases \eqref{eq:coneineq} implies
+$|v_j|\le|u_j|+\delta_j$. But
+$\sqrt{q_j^2-1}-\sqrt{p_j^2-1}>q_j-p_j$ for
+$q_j>p_j\ge1$, a contradiction. The optimum is therefore
+on $N=1$, and it strictly improves on any interior tie.
+\end{proof}
+
+\begin{lemma}\label{lem:trace}
+If $\mathcal D_*$ is nonempty, from any of its points a ray
+in $\mathcal D_*$ reaches arbitrarily large $N$. If
+$\mathcal D_*\cap\{N=1\}$ is nonempty, it is path connected.
+\end{lemma}
+
+\begin{proof}
+For $|a|<1$, $|b|=1$ the vector $(a,b)$ is outside the
+closed polyhedral cone generated by the outward normals,
+by \eqref{eq:coneineq}. Separation gives a direction with
+nonpositive pairing with all normals and strictly positive
+pairing with $(a,b)$. From any strict point the ray in this
+direction stays strict, and $a\cdot z+b\cdot w$ tends to
+infinity. This proves the first assertion.
+
+The open set $\mathcal D_*\cap\{N>1\}$ is the union of
+\[
+ \mathcal D_*\cap\{a\cdot z+b\cdot w>1\},
+ \qquad |a|<1,\quad |b|=1.
+\]
+Indeed the supremum of the linear forms is $N$. These open
+convex sets are all nonempty by the ray argument. Their
+union is connected: each set lies in a single component,
+and the component is locally constant in the parameters
+because a witness point persists under small changes.
+The parameter space is connected. The union is open, hence
+path connected.
+
+If the strict trace on $N=1$ is nonempty, moving slightly
+toward zero from a point of the trace gives a strict point
+with $N<1$. Project the union radially from this interior
+point to the first exit from $\{N\le1\}$. This projection
+is continuous: along each ray the value of $N$ is strictly
+below one before the exit and strictly above one after it,
+by convexity and the strict initial inequality. It maps
+into the strict trace by convexity of $\mathcal D_*$ and
+is onto since any strict trace point can be extended a
+little farther along its ray. This proves the claim.
+\end{proof}
+
+We will use the following consequence. Suppose
+$\mathcal D_*$ contains a point with $N<1$ and a loose
+neighbor $j$ never strictly beats $i$ on the strict trace.
+Then $i$ strictly beats $j$ whenever $N<1$ and the closed
+constraints \eqref{eq:Dset} hold. Otherwise
+Lemma~\ref{lem:interior} yields a strict loss on $N=1$.
+Mix this point with a small positive proportion of a
+strict interior point, including the coordinate $r$ in
+the convex combination. We still have a strict loss and
+now all tight constraints are strict. Tighten each
+inequality in \eqref{eq:Dset} by a common sufficiently
+small positive amount, retaining this point. Applying
+Lemma~\ref{lem:interior} with these new bounds gives a
+strict loss on the original strict trace, a contradiction.
+This argument also works for $K=\varnothing$.
+
+\subsection{Avoiding multiple and singular ties}
+
+Now fix $i\in T$ and take as $K$ all its tight neighbors in
+$T$. The strict trace contains a point where $i$ beats every
+other label of $T$, with both light vectors nonzero. We show
+that $i$ cannot lose strictly to a loose neighbor in $T$ on
+this trace. If it did, the strict loss would also occur with
+both vectors nonzero, by density. In the region $0<r<1$
+of the trace use the five coordinates
+\[
+ z=r\theta,\qquad w=(1-r)\phi,\qquad
+ (\theta,\phi,r)\in S^2\times S^2\times(0,1).
+\]
+This region is still path connected. Near $z=0$ the surface
+$N=1$ has coordinates $(z,\phi)$ with
+$w=(1-|z|)\phi$. In a small product of a three-ball and an
+open disk, removing $z=0$ leaves a path connected set.
+The same holds near $w=0$. Covering a path on the strict
+trace by a finite chain of such neighborhoods and ordinary
+interior charts, we can take intermediate points in their
+open overlaps away from both end sets.
+
+For each loose neighbor $j\in T$, the difference on this
+region is
+\begin{align}
+ a_j(S_j-S_i)&=r f_j(\theta)+(1-r)g_j(\phi),\label{eq:fg}\\
+ f_j(\theta)&=p_j-u_j\cdot\theta-\alpha_j,\qquad
+ g_j(\phi)=q_j-v_j\cdot\phi-\alpha_j.\notag
+\end{align}
+We can avoid all ties in \eqref{eq:fg} with zero
+differential and all simultaneous ties with two distinct
+loose neighbors. We detail the exceptional sets because
+the endpoints need not be in general position.
+
+Since $q_j>p_j\ge1$, $g_j$ is nonconstant. Its zero set is
+a circle, a point or empty. The same holds for a nonconstant
+$f_j$. If $f_j\equiv0$, then $P_i=P_j$ and $a_i=a_j$,
+so $g_j$ changes sign and its zero circle is regular.
+A tie with zero differential requires $f_j=g_j=0$
+by differentiating in $r$, and both angular differentials
+zero. This can occur only with two nonconstant functions,
+each vanishing at its unique critical zero. It gives at
+most a one-dimensional set.
+
+For distinct loose $j,k\in T$ put
+\[
+ H(\theta,\phi)=f_j(\theta)g_k(\phi)-f_k(\theta)g_j(\phi).
+\]
+At a simultaneous tie $H=0$. If $H$ is not identically
+zero, its zero set is covered by countably many smooth
+hypersurface pieces in the four angular variables. Indeed
+in analytic charts at each zero some derivative has first
+nonzero order, by analyticity and connectedness. A derivative
+of one lower order vanishes there with nonzero gradient;
+the regular zero sets of the countably many such derivatives
+admit countable chart covers. If either row $(f_j,g_j)$ or
+$(f_k,g_k)$ is nonzero at the tie, that row determines $r$
+smoothly, for example $r=g_j/(g_j-f_j)$. This gives pieces
+of dimension at most three. If both rows vanish, at least
+one $f$ is not identically zero, and the two directions
+each lie in sets of dimension at most one. Adding the free
+$r$ again gives at most three dimensions.
+
+If $H\equiv0$, independence of $\theta,\phi$ and the
+nonzero functions $g_j,g_k$ imply either that both $f$'s
+vanish identically or that the rows are proportional by
+a constant. In the latter case the linear forms defining
+the normalized differences are proportional, since the
+light directions span the ambient space. This makes the
+three normalized pairs for $i,j,k$ collinear, excluded by
+selection of $T$. In the former case both $g$'s have
+regular zero circles. These are distinct, since coincident
+circles would give proportional affine functions and again
+collinearity. Thus $\phi$ has only finitely many choices,
+with $\theta,r$ free, giving dimension at most three.
+
+In each convex coordinate box the exceptional sets just
+described are contained in countably many smooth pieces of
+dimension at most three. From a point outside the exceptional
+sets the rays through their points form a set of
+five-dimensional measure zero: they are covered by smooth
+images with at most four parameters, including the ray
+parameter. Two points outside the exceptional sets can
+therefore be joined within the box by two segments via
+a point avoiding both families of rays. Using a finite
+chain of boxes with intermediate points outside the
+exceptional sets gives a path avoiding them. The initial
+strict win and the putative strict loss are open conditions,
+so the endpoints can also be chosen outside the exceptional
+sets.
+
+Along this path, at the first tie after the strict win
+there is exactly one loose neighbor tying $i$, and
+all other labels in $T$ lose strictly. The tie is
+transverse by the avoidance just proved. Its differential
+is nonzero also on the unrestricted product of cones,
+since the trace is a section by common scaling. Applying
+Lemma~\ref{lem:strict} to the family on $T$ contradicts
+equality of the two $J$ integrals for that family.
+Thus $i$ never loses strictly on the strict trace. By the
+tightening argument after Lemma~\ref{lem:trace}, at $N<1$
+the closed tight constraints alone force $i$ to beat every
+loose neighbor in $T$ strictly. In particular, in the
+interior all simultaneous winners in $T$ are pairwise tight.
+
+\subsection{Restoring the other labels}
+
+Let $h\notin T$. For each $i\in T$ loose with respect to
+$h$, use the same $\mathcal D$ as in the preceding argument
+with base $i$. On its strict trace, $i$ wins among $T$ and
+therefore $h$ cannot strictly beat it, by the selection
+property on the light cones. The tightening argument
+applies with $j=h$. Consequently, whenever $i$ wins among
+$T$ in the interior and $i,h$ are loose, $i$ strictly
+beats $h$.
+
+Suppose now that $h$ strictly beats all of $T$ at an
+interior point. Make $h$ slightly less competitive by
+decreasing $a_h$ for the union or increasing it for the
+intersection, preserving this strict win. The conclusion
+of the preceding paragraph still holds. Moreover, at
+every pair of light vectors, including a zero vector on
+one side, $h$ now loses strictly to the extremum over $T$:
+its original score could at best tie and its numerator
+is positive.
+
+With $h$ as base, take the tight constraints from $T$.
+They are all strict at the given point. By
+Lemma~\ref{lem:trace} follow a ray in the strict domain
+to the first point of $N=1$. Along the ray choose $r$
+continuously in $[|z|,1-|w|]$, keeping the initial
+relative position in this interval and using its unique
+value at the end. By continuity there must be a first
+tie with the extremum over $T$ before the end, where
+$N<1$. A tying label is loose with respect to $h$ since
+the tight constraints remain strict. This contradicts
+the preceding paragraph. We conclude for the original
+weights that $T$ realizes the full extremum in the
+interior as well. In particular, by setting one vector
+to zero and the other in $\HH^3$, restriction to $T$
+preserves all the ordinary volumes and all the
+integrals $F_X(b)$.
+
+\subsection{Recovery of ordinary volume}
+
+Apply \eqref{eq:rho} to the family on $T$ for a fixed
+$b>0$. Each point of the mixed measure is represented,
+up to taking closure, by
+\[
+ z_k=[P_k,x]+[Q_k,y],\qquad [x,x]=m,\quad [y,y]=n,
+ \qquad \sqrt m+\sqrt n\ge\sqrt b,
+\]
+with $x,y$ future causal. This follows from the shell
+definitions, including the light cone at mass zero, and
+the support in \eqref{eq:mix}. At least one vector is
+timelike. For a loose pair $i,j$ there can be no contact
+\[
+ z_i=a_i,\qquad z_j=a_j,\qquad
+ \begin{cases}
+  z_k\ge a_k\quad(k\ne i,j),&\text{union},\\
+  z_k\le a_k\quad(k\ne i,j),&\text{intersection}.
+ \end{cases}
+\]
+Such a contact would make $i,j$ simultaneous winners in
+the interior. Nor can the mixed derivative in
+\eqref{eq:test} be nonzero on the support for arbitrarily
+small $\epsilon$: otherwise there are approximate contacts
+with the displayed equalities and inequalities relaxed
+by $\epsilon$. The bounded $i$th coordinate bounds both
+time components by the estimate in Section~\ref{sec:cone},
+so a subsequence of the representing vectors converges,
+preserving the mass constraint and giving the forbidden
+contact. The same compactness argument covers closure
+points of the support.
+
+Thus for small enough $\epsilon$ all loose terms vanish
+in the test of \eqref{eq:rho}; the tight terms have zero
+coefficients. Passing to the limit and restoring the
+labels gives $F_P(b)=F_Q(b)$ for every $b>0$.
+For $m>0$ the function $V_X(m^{-1/2};a)$ is continuous:
+the varying balls stay in a fixed compact set locally,
+and the threshold equalities at the limiting $m$ are
+spheres, points or empty, of volume zero. It also
+vanishes for $m>\max_i a_i^2$. Hence \eqref{eq:levels}
+gives
+\[
+ F_X''(b)=2V_X(b^{-1/2};a)\qquad(b>0).
+\]
+Differentiating the identity proves the forward implication
+in \eqref{eq:rigidity}. Together with \eqref{eq:asymptotic}
+and the comparison of $J$, this proves
+Theorem~\ref{thm:large}, taking the larger of the two
+eventual thresholds.
+
+\section{Adding a common increment to the radii}\label{sec:example}
+
+We give a four-ball example for the intersection. In
+coordinates $(t,x,y,z)$ keep the first three centers fixed:
+\[
+ A,B=(5/4,0,0,\pm3/4),\qquad C=(9/4,-1/4,2,0),
+\]
+and change the last from $D_P=(9/4,-1/4,-2,0)$ to
+$D_Q=(9/4,1/4,-2,0)$. All are future unit vectors.
+Only the inner product for $C,D$ increases, by $1/8$.
+Set $a_A=a_B=5/4$ and $a_C=a_D=5/2$.
+
+For a light direction $(1,x,y,z)$ the maximum of the
+normalized pairings for $A,B$ is $1+3|z|/5$. The mean
+of the two normalized pairings for $C,D$ is
+$9/10+x/10\le1$ at $P$ and $9/10$ at $Q$.
+Thus $C,D$ cannot both exceed the maximum for $A,B$.
+In the integrand of $J$ the reciprocal square of this
+maximum is reduced by two separate corrections, one
+for each of $C,D$. The correction for $C$ is unchanged,
+and the integral of the one for $D$ is preserved by a
+rotation around the $z$-axis fixing $A,B$. Hence
+$J_P(a)=J_Q(a)$ and the intersection volumes agree at
+every scale with thresholds $L a_i$.
+
+Instead take radii $\log(2L)+\log a_i$ for $L\ge2$.
+The thresholds are $L a_i+1/(4L a_i)$. Inside the
+intersection of the first two balls one has
+$t\le t_*:=L+4/(25L)$. At $Q$ the mean of the
+unnormalized pairings for $C,D_Q$ is
+\[
+ \tfrac94 t\le\tfrac94 t_*<\tfrac52 L+\tfrac1{10L},
+\]
+so no point is excluded by both last balls. At $P$,
+on the boundary of the first two balls at
+$(t_*,\sqrt{t_*^2-1},0,0)$ the last two pairings are
+both equal to
+\[
+ \tfrac94 t_*+\tfrac14\sqrt{t_*^2-1}
+ \ \ge\ \tfrac52 t_*-\tfrac1{4t_*}
+ \ >\ \tfrac52 L+\tfrac1{10L}.
+\]
+Moving slightly inward along the $x$-axis makes the
+first two conditions strict while retaining the last
+two violations. Hence a set of positive volume is
+excluded by both last balls. The individual excluded
+volumes within the first intersection are unchanged
+by the same rotation argument. Inclusion--exclusion
+therefore gives a strictly larger common intersection
+at $P$ than at $Q$ for every $L\ge2$. This is a
+failure of equality under a different scaling, not
+a counterexample to the volume conjecture.
+
+\section{The intersection bound at arbitrary radii}\label{sec:bound}
+
+We return to \eqref{eq:W} with arbitrary $r_i\ge0$.
+Theorem~\ref{thm:large} applied to the intersection
+with $a_i=e^{r_i}$ gives $B_Q\le B_P$. To use the
+single-family bounds we first check the interiors.
+
+\subsection{Transfer of nonempty interior}
+
+Put $p_i=P_i/\cosh r_i$ and $q_i=Q_i/\cosh r_i$.
+The function $\max_i[p_i,x]$ on $\HH^3$ has a minimum
+$c_P$ at a point $x_*$, since each pairing tends to
+infinity at infinity. At $x_*$ the convex hull of the
+tangent gradients for the active labels contains zero;
+otherwise a tangent direction would decrease all the
+active functions, and the inactive ones have a strict gap.
+For some nonnegative weights $\lambda_i$ on the active
+labels summing to one we therefore have
+\[
+ \sum_i\lambda_i p_i=c_P x_*.
+\]
+Indeed the average has zero tangential component and
+pairing $c_P$ with $x_*$. Since
+$[q_i,q_j]\ge[p_i,p_j]$, the future timelike average
+$\sum_i\lambda_i q_i$ has Lorentz length at least $c_P$.
+Its pairing with every future unit vector is at least
+that length, so $c_Q\ge c_P$ for the corresponding
+minimum at $Q$. A positive intersection volume is
+equivalent to the minimum being less than one: strict
+feasibility gives an open set, and the union of the
+individual threshold surfaces has zero volume. Thus
+$V_Q>0$ implies $V_P>0$.
+
+\subsection{Area and volume along the enlargement}
+
+Consider one family with $V=V_X>0$ and suppress $X$.
+Write $b(s)$ for the volume of the ball of radius $s$
+and $l(s)$ for that of the horoball lens
+\[
+ \mathcal L_s=\{x\in\HH^3:x_0\pm x_1\le e^s\}.
+\]
+For $s>0$ these volumes are
+\begin{equation}\label{eq:bl}
+ b(s)=\pi(\sinh(2s)-2s),\qquad
+ l(s)=\pi(e^{2s}-1-2s).
+\end{equation}
+The first follows from \eqref{eq:v}. For the second
+use the coordinates
+\[
+ x=(\sqrt{1+u^2}\cosh w,\sqrt{1+u^2}\sinh w,
+          u\cos\phi,u\sin\phi).
+\]
+The metric is $du^2/(1+u^2)+(1+u^2)dw^2+u^2d\phi^2$,
+so the volume element is $u\,du\,dw\,d\phi$.
+The constraint is $\sqrt{1+u^2}e^{|w|}\le e^s$,
+giving $2\pi\int_0^s(e^{2s-2w}-1)\,dw=l(s)$.
+The respective areas are $b'(s)$ and $l'(s)$.
+For the lens, each function $\log(x_0\pm x_1)$ has
+unit gradient, by projecting the corresponding light
+vector onto the tangent space and dividing by the
+pairing. The coarea formula for their maximum gives
+the area identity almost everywhere, hence everywhere
+by continuity of the areas of the two horospherical
+caps. Equivalently, on each cap the coordinates
+$(x_2,x_3)$ give the Euclidean metric on a disk of
+radius $\sqrt{e^{2s}-1}$, by substitution of
+$x_0\pm x_1=e^s$ in the hyperboloid equation.
+Both areas increase strictly from zero to infinity.
+
+For $f(x)=\max_i(\dist(x,X_i)-r_i)$ the set $K(t)$ is
+$\{f\le t\}$. For $t\ge0$ its boundary is $\{f=t\}$:
+a point of equality lies on a supporting ball boundary.
+The Lipschitz function $f$ has gradient of length one
+almost everywhere on $\{f>0\}$, since at a differentiability
+point it shares the gradient of any active distance
+function there. By coarea, $W$ is locally absolutely
+continuous and $W'(t)$ is the boundary area for almost
+every $t>0$. This argument concerns the intersection of
+the separately enlarged balls. It does not identify
+$K(t)$ with the outer parallel set of $K(0)$, whose
+relative volume is used, for example, in the smooth
+horospherically convex setting of Jin and Xiao
+\cite[Theorem~5.1(ii)]{JX}.
+
+The ordinary hyperbolic isoperimetric inequality
+\cite[Theorem~2.4]{SWW} bounds the area below by
+that of a ball of equal volume. For the upper bound
+we use the reverse isoperimetric inequality for
+$1$-convex bodies in $\HH^3$ of Drach, Solanes and
+Tatarko \cite[Main Theorem]{DST}, also covered by
+Drach and Tatarko \cite[Main Theorem]{DT}.
+At fixed area, a lens of two horoballs has minimum
+volume in that class. Each $K(t)$ is a convex body
+and satisfies the supporting horoball condition
+\cite[Definition~2.1]{DST}: at each boundary point
+take an active ball, move its center to $o$, and
+write the point as $(\cosh R,\sinh R\,u)$ for its
+radius $R$ and a unit direction $u$. The ball is
+contained in $x_0+u\cdot x'\le e^R$, with equality
+at the point. No smoothness of the intersection is
+required. Since the lens area and volume both
+increase with $s$, the reverse inequality gives an
+upper bound on area at fixed volume.
+
+Let $s_b(t)=b^{-1}(W(t))$ and $s_l(t)=l^{-1}(W(t))$.
+The two inequalities give
+\[
+ b'(s_b(t))\le W'(t)\le l'(s_l(t))
+ \qquad\text{for almost every }t>0.
+\]
+The two inverse functions are smooth at positive
+volumes. Thus $s_b(t)-t$ is nondecreasing and
+$s_l(t)-t$ is nonincreasing. By \eqref{eq:B} and
+\eqref{eq:bl} their limits are respectively
+$\tfrac12\log B$ and $\tfrac12\log(B/2)$. In particular
+\[
+ 0<b^{-1}(V)\le\tfrac12\log B,\qquad
+ l^{-1}(V)\ge\tfrac12\log(B/2).
+\]
+These give $B>1$ and \eqref{eq:interval}, with only
+the trivial lower bound needed for $B\le2$.
+
+\subsection{Sharpness for one family}
+
+The upper bound is attained by one ball of radius
+$\tfrac12\log B$. For the lower bound take two centers
+at distance $d>0$ from $o$ in opposite directions
+along the first axis, both radii $d+\rho$ with
+$\rho>0$. Their intersection has inradius $\rho$,
+by the triangle inequality between centers and the
+ball about $o$ of radius $\rho$. Its defining inequality
+and its scalar are
+\begin{align}
+ x_0+\tanh d\,|x_1|&\le\cosh\rho+\tanh d\,\sinh\rho,\label{eq:lens}\\
+ B&=e^{2\rho}\int_0^1
+ \frac{e^{2d}}{(\cosh d+u\sinh d)^2}\,du
+ =e^{2\rho}(1+\tanh d).\label{eq:lensB}
+\end{align}
+Here $|\theta_1|$ is uniform on $[0,1]$ for normalized
+area. For fixed $B\ge2$ let $d\to\infty$ and choose
+$\rho=\tfrac12\log(B/(1+\tanh d))>0$ throughout.
+The limit in \eqref{eq:lens} is $\mathcal L_s$ for
+$s=\tfrac12\log(B/2)$, a single point at $B=2$.
+For $1<B<2$ let $d$ increase to
+$\operatorname{arctanh}(B-1)$ with the same choice of
+$\rho$. Then $\rho\to0$ and the limiting balls are
+externally tangent. In both cases the intersections
+lie in a common compact set by \eqref{eq:lens} and
+the limiting boundary has zero volume. Dominated
+convergence gives the required infimum.
+
+\subsection{The paired estimate}
+
+If $V_Q=0$ the strict constant bound is immediate.
+Otherwise both volumes are positive and
+$1<B_Q\le B_P$. By \eqref{eq:interval} and the
+monotonicity of $U$,
+\[
+ V_Q-V_P\le U(B_Q)-D(B_P)\le U(B_P)-D(B_P).
+\]
+For $1<B\le2$ the difference $U(B)-D(B)$ increases
+to $U(2)$, and for $B\ge2$ it is
+$\pi(1-\log 2-1/(2B))$. This proves
+Theorem~\ref{thm:bound}. In particular, the conjectured
+sign follows whenever $U(B_Q)\le D(B_P)$.
+
+Using only the two scalar values and their ordering,
+one cannot decrease the uniform constant: independently
+choose a ball and a family approaching the lower bound
+at the same $B$, then let $B$ tend to infinity. These
+choices do not provide a label-by-label expansion with
+fixed radii. The argument makes no claim of sharpness
+for expansions.
+
+\appendix
+\section{A direct estimate at fixed inradius}\label{app:direct}
+
+We prove the constant bound without the reverse
+isoperimetric theorem. The argument uses the upper
+bound $V\le U(B)$ from ordinary isoperimetry and the
+interior transfer in Section~\ref{sec:bound}. We retain
+the notation for one family with $V>0$.
+
+\begin{proposition}\label{prop:inradius}
+If the intersection has inradius $\rho>0$ and
+$A=e^\rho$, then
+\begin{equation}\label{eq:inradius}
+ 0\le U(B)-V\le\pi\left(1-\log 2-\frac1{4A^2}\right).
+\end{equation}
+The right side is the supremum at every fixed $\rho$.
+\end{proposition}
+
+The radial estimates below are related to those of
+Borisenko and Miquel \cite[Theorems~1(a) and~2]{BM}.
+For the angular comparison see Akopyan and Karasev
+\cite[Lemma~6.5]{AK} and Drach and Tatarko
+\cite[Lemma~2.6]{DT}. The latter authors also use
+truncation and a lens comparison at fixed surface
+area \cite[Section~4, Theorem~4.2]{DT}. Here the
+quantity matched by truncation is the mean square
+of a directional function from \eqref{eq:B}.
+
+\subsection{Radial and angular estimates}
+
+Place the center of a largest inscribed ball at $o$,
+so that
+\[
+ \rho=\min_i(r_i-d_i),\qquad d_i=\dist(o,X_i).
+\]
+Such a center exists by maximizing the minimum over
+all possible centers, a continuous function tending
+to minus infinity at infinity. In direction $\theta$
+write $a$ for the exponential of the exit distance
+and set
+\[
+ L=\min_i\frac{e^{r_i}}{[X_i,\ell_\theta]},\qquad Z=L/A.
+\]
+For uniform $\theta$ we have $V=4\pi\E v(a)$ and
+$B=A^2\E Z^2$. We claim
+\begin{equation}\label{eq:radial}
+ A\le a\le a_*:=A+\sqrt{A^2-1},\qquad
+ a\le L,\qquad Z\le z(a):=\frac{a^2-1}{Aa-1}.
+\end{equation}
+The inscribed ball gives $a\ge A$. If some active
+constraint $r_i-d_i=\rho$ has $d_i=0$, the
+intersection is this ball and $a=L=A$. Otherwise
+the unit directions to the active centers have zero
+in their convex hull, by the first variation of
+distance: if not, moving toward a separating direction
+would decrease all active distances. Thus some active
+center has direction with nonpositive dot product
+with $\theta$. The hyperbolic cosine law gives
+\[
+ \cosh(\log a)\le\frac{\cosh(d_i+\rho)}{\cosh d_i}\le A,
+\]
+equivalent to $a\le a_*$. Extending the exit point
+by distance $t$ on the same ray gives a point in
+$K(t)$ by the triangle inequality. Dividing its
+ball inequalities by $e^t$ and taking $t\to\infty$
+gives $a\le L$.
+
+For a ball active at the exit write $c=e^{r_i}$,
+$d=[X_i,\ell_\theta]$, $b=[X_i,\ell_{-\theta}]$.
+Then $d+b\le c/A+A/c$ by $d_i\le r_i-\rho$ and
+$ad+b/a=c+c^{-1}$. Eliminating $b$ gives
+\[
+ \frac dc\ge\frac{a-1/A+(a-A)/c^2}{a^2-1},
+ \qquad L\le\frac cd\le\frac{a^2-1}{a-1/A},
+\]
+proving \eqref{eq:radial}. The function $z$ is
+strictly increasing from $1$ to $2$ on $[A,a_*]$,
+since its derivative is
+$(A(a^2+1)-2a)/(Aa-1)^2$. Denote its inverse
+by $a(z)$.
+
+We next show that $Z$ is stochastically bounded
+above by $Z_0=2/(1+U_0)$, where $U_0$ is uniform
+on $[0,1]$. The centered active ball case is
+immediate. Otherwise take the distinct opposite
+directions $u_i$ to the active centers and put
+$c(\theta)=\max_i u_i\cdot\theta\ge0$. For an
+active center realizing this maximum,
+\[
+ Z\le\frac{e^{d_i}}{\cosh d_i+c(\theta)\sinh d_i}
+ \le\frac{2}{1+c(\theta)}.
+\]
+On the cell where $u_i$ realizes the maximum,
+use it as north pole. The cell lies in the northern
+hemisphere and is cut out by hemispheres containing
+the pole in their interiors. Along each meridian
+it retains an initial interval from the pole:
+each defining linear inequality has positive value
+there and can change sign at most once before the
+equator. At fixed longitude the area element is
+uniform in the cosine of colatitude, now restricted
+to an interval $[b,1]$, $b\ge0$. Thus on each cell
+the distribution of $c(\theta)$ stochastically
+dominates the uniform distribution on $[0,1]$.
+The cell boundaries have zero area, so this gives
+the claimed domination.
+
+\subsection{Truncation at the prescribed mean}
+
+Let $g(x)=v(a(\sqrt x))$ on $[1,4]$. By
+\eqref{eq:radial}, $V/(4\pi)\ge\E g(Z^2)$.
+Differentiating with $a=a(\sqrt x)$ gives
+\[
+ 8g'(x)=\left(A-\frac1a\right)^3
+ \frac{a^2-1}{A(a^2+1)-2a}
+ \le \left(A-\frac1a\right)^2.
+\]
+The inequality is equivalent to $a+1/a\le2A$.
+The fraction is nondecreasing since the numerator
+of its derivative is $2(2Aa-a^2-1)\ge0$.
+Consequently $g$ is convex.
+
+Couple $Z$ and $Z_0$ by their quantiles using the
+same uniform variable, so $Z\le Z_0$ almost surely.
+Choose $h\in[1,2]$ with
+\[
+ \E Z^2=M(h):=\E\min(Z_0,h)^2=4h-h^2-2.
+\]
+The formula follows by splitting the integral at
+$U_0=2/h-1$, and $M$ increases from $1$ to $2$.
+With $Y=\min(Z_0,h)$ we have
+$\E g(Z^2)\ge\E g(Y^2)$. Indeed,
+$g(x)-g'(h^2)x$ is nonincreasing up to $h^2$
+and has a minimum there. This gives the pointwise
+comparison for $Z^2,Y^2$ whether $Z_0\le h$ or
+$Z_0>h$, and the linear terms cancel by equal means.
+
+Since $U(B)=4\pi v(\sqrt B)$, the error divided by
+$4\pi$ is bounded above by
+\[
+ F(h)=v(A\sqrt{M(h)})-\E g(\min(Z_0,h)^2).
+\]
+On $1<h<2$ the derivative of the expectation is
+$g'(h^2)M'(h)$, by splitting at the same cutoff
+with matching integrands. Thus
+\[
+ 8F'(h)=M'(h)
+ \left\{\left(A-\frac1{A M(h)}\right)^2-8g'(h^2)\right\}\ge0.
+\]
+Indeed $M(h)-h=(h-1)(2-h)\ge0$ and $a(h)\le Ah$
+by $z(a)-a/A=(a-A)/(A(Aa-1))\ge0$. The derivative
+bound for $g$ now gives the sign. By continuity
+it suffices to evaluate $F(2)$.
+
+For the lens $\mathcal L_\rho$ of
+Section~\ref{sec:bound}, the exit equation is
+\[
+ a+1/a+|\theta_1|(a-1/a)=2A,
+ \qquad z(a)=2/(1+|\theta_1|).
+\]
+Hence $4\pi\E g(Z_0^2)=l(\rho)$ and
+\[
+ 4\pi F(2)=4\pi v(\sqrt2 A)-l(\rho)
+ =\pi\left(1-\log 2-\frac1{4A^2}\right).
+\]
+The two ordinary balls of \eqref{eq:lens} with fixed
+$\rho$ and $d\to\infty$ have volumes converging to
+$l(\rho)$ and $B\to2A^2$ by \eqref{eq:lensB}.
+This proves sharpness in Proposition~\ref{prop:inradius};
+one ball gives equality on the left.
+
+Finally, if $V_Q>0$, then $V_P>0$ and
+$1<B_Q\le B_P$. Thus
+$V_Q-V_P\le U(B_P)-V_P$, and
+\eqref{eq:inradius} at $P$ gives
+\eqref{eq:constant} independently of the reverse
+isoperimetric theorem.
+
+\paragraph{Disclosure.}
+OpenAI Codex was used for AI-assisted research and writing,
+including mathematical exploration, drafting and checking.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{AK}
+A.~Akopyan and R.~Karasev,
+\emph{Kadets type theorems for partitions of a convex body},
+\href{https://arxiv.org/abs/1106.5635v2}{arXiv:1106.5635v2}.
+
+\bibitem{Bezdek}
+K.~Bezdek, \emph{From $r$-dual sets to uniform contractions},
+\href{https://arxiv.org/abs/1704.08290v1}{arXiv:1704.08290v1}.
+
+\bibitem{BM}
+A.~A.~Borisenko and V.~Miquel,
+\emph{Total curvatures of convex hypersurfaces in hyperbolic space},
+Illinois J. Math. \textbf{43} (1999).
+\href{https://doi.org/10.1215/ijm/1255985337}{DOI: 10.1215/ijm/1255985337}.
+
+\bibitem{Leapfrog}
+Carptopus, \emph{A nine-point counterexample to the hyperbolic
+leapfrog conjecture}, version 0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25782819}{DOI: 10.5281/zenodo.25782819}.
+
+\bibitem{Six}
+Carptopus, \emph{A Kneser--Poulsen theorem for six balls in
+hyperbolic three-space}, version 0.1-beta, 2027.
+\href{https://doi.org/10.5281/zenodo.25862230}{DOI: 10.5281/zenodo.25862230}.
+
+\bibitem{DST}
+K.~Drach, G.~Solanes and K.~Tatarko,
+\emph{A reverse isoperimetric inequality in three-dimensional
+space forms}, preprint,
+\href{https://arxiv.org/abs/2603.08132v1}{arXiv:2603.08132v1}.
+
+\bibitem{DT}
+K.~Drach and K.~Tatarko,
+\emph{A complete solution to the reverse isoperimetric problem
+for $\lambda$-convex bodies}, preprint,
+\href{https://arxiv.org/abs/2610.40291v1}{arXiv:2610.40291v1}.
+
+\bibitem{Gorb}
+I.~Gorbovickis,
+\emph{Strict Kneser--Poulsen conjecture for large radii},
+\href{https://arxiv.org/abs/1006.0531v2}{arXiv:1006.0531v2}.
+
+\bibitem{Jin}
+X.~Jin, \emph{The relative volume function and the capacity of sphere
+on asymptotically hyperbolic manifolds},
+\href{https://arxiv.org/abs/2207.02012v3}{arXiv:2207.02012v3}.
+
+\bibitem{JX}
+X.~Jin and J.~Xiao, \emph{Sharply estimating hyperbolic capacities},
+\href{https://arxiv.org/abs/2502.13651v1}{arXiv:2502.13651v1}.
+
+\bibitem{SS}
+A.~D.~Scott and A.~D.~Sokal,
+\emph{Complete monotonicity for inverse powers of some
+combinatorially defined polynomials},
+\href{https://arxiv.org/abs/1301.2449v3}{arXiv:1301.2449v3}.
+
+\bibitem{SWW}
+J.~Sun, L.~Wang and T.~Wang,
+\emph{The Weinstock inequality for convex domains in hyperbolic space},
+\href{https://arxiv.org/abs/2608.10771v1}{arXiv:2608.10771v1}.
+
+\bibitem{WPplane}
+P.~Wu and Q.~Peng, \emph{The Kneser--Poulsen inequalities on the
+sphere and the hyperbolic plane}, version 2.0.0.
+\href{https://doi.org/10.5281/zenodo.24789090}{DOI: 10.5281/zenodo.24789090}.
+
+\bibitem{WPlift}
+P.~Wu and Q.~Peng, \emph{Lift Obstructions, Exact Rank Thresholds,
+and Arbitrary-Cardinality Regimes for the Kneser--Poulsen Conjecture},
+version 1.0.0, 2026.\newline
+\href{https://doi.org/10.5281/zenodo.25174050}{\mbox{DOI: 10.5281/zenodo.25174050}}.
+
+\end{thebibliography}
+\end{document}
