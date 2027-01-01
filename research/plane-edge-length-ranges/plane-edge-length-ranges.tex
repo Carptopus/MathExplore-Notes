@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\title{Length ranges of edge-coloured graphs in the plane}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ January 1, 2027}
+\hypersetup{pdftitle={Length ranges of edge-coloured graphs in the plane},
+  pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix finitely many colours and assign a positive length to each.
+For a finite edge-coloured graph, consider the length tuples for which
+the vertices can be placed at distinct points of the plane with each
+edge at the length of its colour. Crossings are allowed. We prove that
+the possible ranges are exactly the sets invariant under common positive
+scaling and semialgebraic over the rationals. Equivalently, after fixing
+one length to be~$1$, every rationally defined semialgebraic set of
+positive real tuples is the range of a single graph. The construction
+uses equal chords to multiply squared length ratios and a chain of
+grids of different colours to implement disjunction without any bound
+on the ratios. In particular, the two-colour classification holds
+without a positive lower bound or a finite upper bound.
+\end{abstract}
+
+\section{The classification}
+
+With three colours of lengths $1,x,y$, can a single graph require
+$xy=1$ and impose no other restriction on $x,y>0$? Can it also
+exclude just the point $(1,1)$ from that hyperbola? Both are possible.
+The conditions are $x^2y^2=1$ and, for the punctured hyperbola,
+$(x^2-y^2)^2>0$ as well. The product couples the two lengths:
+even the full hyperbola is not a finite union of products of
+one-variable sets, since every nonempty product contained in it
+is a singleton.
+
+Fix an integer $r\ge1$. A graph $G$ here is finite and simple, with
+a fixed map $c:E(G)\to\{1,\ldots,r\}$. For
+$\ell=(\ell_1,\ldots,\ell_r)\in(0,\infty)^r$, a realization is an
+injection $p:V(G)\to\R^2$ such that
+\[
+ |p(v)-p(w)|=\ell_{c(vw)}\qquad(vw\in E(G)).
+\]
+There are no pins, no constraints on nonedges beyond injectivity,
+and no restrictions on crossings. Different colours may have equal
+lengths. Write $S_G$ for the set of $\ell$ admitting a realization.
+By semialgebraic over $\Q$ we mean a set of \emph{real} points
+defined by a finite Boolean combination of polynomial sign conditions
+with rational coefficients.
+
+\begin{theorem}\label{thm:main}
+A set $S\subseteq(0,\infty)^r$ is $S_G$ for some graph $G$ if and
+only if it is semialgebraic over $\Q$ and invariant under
+$\ell\mapsto a\ell$ for all $a>0$.
+Equivalently, the sections
+\[
+ \{(x_2,\ldots,x_r)\in(0,\infty)^{r-1}:
+                  (1,x_2,\ldots,x_r)\in S_G\}
+\]
+are exactly the subsets of this orthant semialgebraic over $\Q$.
+The graph and its colouring are fixed before the lengths are given.
+\end{theorem}
+
+Indeed, a section determines a scaling-invariant set by substituting
+$x_i=\ell_i/\ell_1$ and clearing positive denominators. If every
+colour is to occur, one can add a separate single edge of each missing
+colour and translate it away from the other vertices.
+
+For necessity, scale the realization by $a$. For semialgebraicity,
+write the squared edge equations and the strict inequalities
+$|p(v)-p(w)|^2>0$ for all distinct vertices. Elimination of the
+vertex coordinates by quantifier elimination for real closed fields
+gives a formula over $\Q$. The same class results if real algebraic
+coefficients are allowed: each such constant is uniquely specified
+by an integer polynomial and a rational isolating interval, so it
+too can be eliminated.
+
+\begin{corollary}\label{cor:axis}
+For red length $1$ and blue length $d>0$, the ranges are precisely
+the finite unions of intervals and isolated points in $(0,\infty)$
+with all finite endpoints and isolated points real algebraic.
+Endpoints may be included or excluded, and intervals may reach
+down to zero or extend to infinity.
+If $d=0$ is also allowed, the only range containing zero is
+$[0,\infty)$, and every positive-axis range remains possible
+without zero.
+\end{corollary}
+
+\begin{proof}
+The nonzero polynomials in a one-variable sign formula have only
+finitely many roots, all algebraic, and their signs are constant
+between consecutive roots. Conversely, algebraic endpoints can
+be specified as above. If $d=0$ is feasible, injectivity rules out
+any blue edge, so the same realization works for all $d\ge0$.
+The full range is obtained, for example, with one red edge.
+To exclude zero from any positive-axis construction, add a separate
+blue edge.
+\end{proof}
+
+\subsection*{Earlier results and scope}
+
+For two colours, the necessity argument goes back to Laczkovich
+as credited by \'Agoston \cite[Proposition~10]{AgRange}; the zero
+observation is \cite[Lemma~8]{AgRange}. The bounded classification,
+with a positive lower bound and a finite upper bound, appears in
+\'Agoston \cite[Theorem~1.9, PDF p.~84]{AgYRF} and
+\cite[Theorem~11]{AgRange}. The 2025 problem collection
+\cite[Problems~1 and~4, p.~1 (PDF p.~3)]{AgProblems} asks about removing
+the bounds and about extensions in the number of distances or
+dimensions. These are Problems~40 and~43 in \cite{AgRange} and
+Problems~3.4.8 and~3.4.11 on p.~65 of \cite{AgThesis}.
+The thesis uses $d>0$ in Definitions~3.2.4--3.2.5 (p.~51);
+on p.~52, Observation~3.2.11 gives necessity and Theorem~3.2.12
+gives bounded sufficiency. Definition~3 of \cite{AgRange}
+instead allows $d\ge0$. Corollary~\ref{cor:axis} covers both
+conventions, and Theorem~\ref{thm:main} treats the fixed-colouring,
+multiple-length question in the plane.
+
+The one-tail cases already follow from the stated results
+of \cite{AgRange}. If a target $T$ as in Corollary~\ref{cor:axis}
+is bounded above by $U$ and accumulates at zero, take a rational
+$L>0$ with $(0,L]\subset T$. Theorem~11 realizes
+$T\cap[L,U]$, which contains $L$. Proposition~35 then includes
+$(0,L]$ and the whole truncated range, and adds no points above
+$L$ outside that range. Lemma~7 gives the reciprocal case. Thus the remaining
+two-colour issue is to retain both tails with arbitrary permitted
+behaviour in between. We prove the classification independently
+of these realization results.
+
+We use \'Agoston's idea of copying a vector by a monochromatic
+grid and the use of unit directions for polynomial tests
+\cite[Sections~3.1--3.2]{AgRange}. Grid completion, simultaneous
+placement and switching between alternatives on a bounded scale
+also have precedents there (Lemmas~23, 26, 28, 36 and~38--39);
+see also \cite[Section~3.4.4]{AgThesis}.
+Here we first enforce local linear equations even when partial
+sums vanish. We then prove closure under union
+on the entire positive orthant. Finally, in each region where
+a given colour is longest, we implement polynomial tests that
+remain necessary even outside that region.
+
+\paragraph{Comparison with linkage universality.}
+For fixed bar lengths, linkage results describe projections onto
+vertex positions or functions of such positions
+\cite[Theorem~1.1]{King}, \cite[Theorems~A and~B]{KM}.
+Those configuration spaces need not impose injectivity on all
+vertices. In the work of Abel \cite[Section~2.7.7]{AbelThesis}
+and Abel et al.~\cite{Abel}, the unit-distance result for compact
+sets (Theorem~5.9 of \cite{Abel}) also permits coincidences.
+Their matchstick result (Theorem~7.25) covers bounded, possibly
+nonclosed semialgebraic sets. Its proof uses several traced points
+and excludes zeros by crossings (Lemma~7.26). In particular, the
+conversion to unit bars on p.~72 invokes Construction~6.4, whose
+orientation constraints use noncrossing (Lemmas~6.2--6.3).
+Thus this construction cannot simply be read as a test in our
+model, where crossings are allowed and the parameters are the
+bar lengths themselves.
+
+\section{Local vector equations}
+
+We identify a placed vertex with its position. An ordered pair of
+distinct vertices represents the displacement from its first to
+its second vertex, whether or not it is an edge. We call such a
+displacement an \emph{atom}. An atom is always nonzero, but a sum
+of atoms need not be. A fresh pair has two new vertices, and we
+can specify its displacement in a construction of a realization
+by choosing its first point and then adding the displacement.
+For a prescribed nonzero displacement, avoiding finitely many
+previously placed points forbids only finitely many choices for
+the first point.
+
+\begin{lemma}[Unit chains]\label{lem:chain}
+Let $M\ge6$ be even and $0<|b|<M$ in $\R^2$. Given a finite
+set $F$ of vectors, there is a chain
+$P_0=0,P_1,\ldots,P_M=b$ of unit steps such that
+\[
+ P_i-P_j\notin F
+ \quad\text{if }i\ne j\text{ and }\{i,j\}\ne\{0,M\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let the internal even-indexed points vary independently in small
+open disks about their equally spaced positions on the segment
+from $0$ to $b$. The disks can be chosen so that consecutive
+even-indexed points have distance strictly between $0$ and $2$.
+For each odd point take the intersection on the left of the
+directed segment between its even neighbours of the two unit
+circles about them. This is real analytic in the two centres:
+it is their midpoint plus a left unit normal times
+$\sqrt{1-d^2/4}$, where $d$ is their distance.
+
+Each difference under consideration is nonconstant on the
+product of disks. For two even indices, at least one point
+varies freely. For an odd point compared with an even point,
+vary one of its internal even neighbours other than the point
+of comparison, if available. With the other centre fixed, the
+intersection cannot stay fixed, since the moving centre would
+be confined to a circle. Otherwise the only movable centre is
+the point of comparison. If the difference were constant,
+the intersection would be a fixed translate of that centre,
+yet would lie on the unit circle about the fixed centre.
+For two odd indices there is an internal even neighbour of one
+that is not a neighbour of the other. Indeed, the two pairs
+of centres share at most one point, and the only way for both
+to have just that shared point movable would be $M=4$.
+Vary this unshared neighbour as before.
+
+By the identity theorem for real analytic functions on a
+connected open set, each forbidden equality defines a closed
+subset relative to the product of disks with empty interior.
+Finitely many such sets cannot cover the product.
+\end{proof}
+
+\begin{lemma}[Copying a displacement]\label{lem:grid}
+Take the rectangular grid on
+$\{0,\ldots,m\}\times\{0,\ldots,n\}$, with edges at lattice
+distance one, all of a colour of length $q$. Identify the corners
+$(0,0)$, $(m,0)$, $(0,n)$, $(m,n)$ with four distinct vertices $A,B,C,D$,
+respectively. Every realization satisfies
+\begin{equation}\label{eq:copy}
+ B-A=D-C.
+\end{equation}
+Conversely, suppose four distinct points satisfy \eqref{eq:copy}
+and $m,n$ are even integers at least $6$ with
+\[
+ |B-A|<mq,\qquad |C-A|<nq.
+\]
+The remaining grid vertices can be placed injectively while
+avoiding any prescribed finite set of points.
+\end{lemma}
+
+\begin{proof}
+In each cell the ends of one diagonal are distinct, and the ends
+of the other diagonal are distinct intersections of the two circles
+of radius $q$ about the first two points. The intersections are
+symmetric about the first diagonal, with midpoint at its midpoint.
+Thus each cell is a parallelogram. Horizontal displacements agree
+in successive rows, so summation across a row gives \eqref{eq:copy}.
+
+For the converse take $q=1$ by scaling, put $v=B-A$, $h=C-A$,
+and let $T$ be the finite set to avoid, enlarged by the four
+corners. Use chains $P:0\to v$ and $Q:0\to h$ of $m$ and $n$
+steps, respectively, and place $(i,j)$ at $A+P_i+Q_j$.
+First choose $P$ by Lemma~\ref{lem:chain} with forbidden vectors
+\[
+ 0,\ \pm h,\quad z-A,\ z-A-h\quad(z\in T).
+\]
+This makes the two end rows disjoint and individually injective:
+the exceptional full-chain difference cannot cause a collision
+because the four corners are distinct. The noncorner points of
+these rows avoid $T$. Next choose $Q$ forbidding
+\[
+ P_i-P_{i'}\quad(0\le i,i'\le m),\qquad
+ z-A-P_i\quad(z\in T,\ 0\le i\le m).
+\]
+Every middle row avoids $T$. A collision between rows other than
+the pair of end rows would give a forbidden difference of $Q$;
+within a row, injectivity follows from that of $P$. The steps
+give the required edge lengths.
+\end{proof}
+
+When several grids are used, only the corners are identified
+with existing vertices. Once all corners have been placed, we
+can complete the grids one at a time, avoiding all points
+already placed. Every grid edge has a fresh endpoint, so this
+operation preserves simplicity.
+
+\begin{lemma}[Local equations]\label{lem:local}
+On marked vertices, prescribe a homogeneous rational linear
+equation in atoms, which may share endpoints. Fix a working
+colour of length $q$ and a real constant $R\ge1$. There is a
+fixed finite graph extension using only the working colour for
+new edges that forces the equation in every realization.
+Conversely, if the marked vertices are placed injectively,
+satisfy their existing edge constraints and the equation,
+and the endpoints of the atoms in the equation lie in a disk
+of radius $Rq$, the placement extends injectively. Finitely
+many such extensions can be made simultaneously, with
+different disks and working colours.
+\end{lemma}
+
+\begin{proof}
+Clear denominators, repeat atoms for multiplicities and reverse
+pairs for negative signs. The equation becomes
+$\sum_{i=1}^b a_i=0$. The empty sum needs no extension.
+For $b\ge1$ take fresh nonadjacent pairs with displacements
+$V_0,\ldots,V_b$. Take a cyclic list of $3b+2$ further new
+vertices, with successive steps in the following order:
+\begin{equation}\label{eq:ring}
+ V_0,\quad (a_i,\ V_i,\ -V_{i-1})_{i=1}^b,\quad -V_b .
+\end{equation}
+The last step returns to the first vertex. These steps are
+not edges. For each step use a square grid as in
+Lemma~\ref{lem:grid} to copy the indicated source pair,
+reversing its order for a minus sign, to the two vertices
+of the step. The four labels are distinct. Use the same
+even side count greater than $4bR+10$ for every grid.
+Summation around the list cancels all the $V_i$ and forces
+the equation.
+
+For extension, take $q=1$ and write $S_i=\sum_{j=1}^i a_j$
+with $S_0=0$. Relative to the first vertex, the successive
+positions before the final return are $V_0$ and, for
+$i=1,\ldots,b$,
+\[
+ S_i+V_{i-1},\qquad S_i+V_{i-1}+V_i,\qquad S_i+V_i .
+\]
+The last is $V_b$ since $S_b=0$. Choose the $V_i$ independently
+in the open punctured unit disk. Positions with different sets
+of $V$-indices coincide only on a proper affine subset, as
+does any listed position with the origin. Equal index sets
+occur only immediately before and after a step $a_i$, where
+the positions differ by the nonzero atom $a_i$. Thus we can
+avoid every collision, even if some $S_i$ vanish.
+
+Place the first vertex and the first points of the $V_i$ pairs
+by independent translations within distance $1$ of the disk
+centre, avoiding all earlier points. Since $|a_i|\le2R$, all
+auxiliary corners lie within $2bR+4$ of that centre. Hence every
+distance between corners is less than the chosen side count.
+The copying equations hold by construction, so the grids can
+be filled as in Lemma~\ref{lem:grid}. For several equations,
+place all auxiliary corners first, then fill all grids.
+\end{proof}
+
+In particular, to force a linear expression to be nonzero,
+equate it to the atom of a fresh nonadjacent pair. In the
+extension direction this pair can be translated independently.
+An expression allowed to vanish is used directly in the
+equations, without assigning it a pair of vertices.
+
+\section{Unions without bounds on length ratios}
+
+The disjoint union of graphs realizes the intersection of their
+ranges, since one realization can be translated away from the
+other \cite[Lemma~6]{AgRange}. For union we need to allow all
+the edges of one graph to be inactive without knowing in advance
+which graph will be realized.
+
+\begin{proposition}\label{prop:union}
+For any two graphs $G,H$ on the same palette, there is a graph
+$K$ with $S_K=S_G\cup S_H$.
+\end{proposition}
+
+\begin{proof}
+Keep disjoint copies of the vertices of $G,H$ and delete all
+their edges. Take two fresh nonadjacent pairs representing
+nonzero vectors $t,u$. For each deleted edge $e$, let $X$ be
+its displacement in a fixed orientation, $l$ its prescribed
+length, and $\sigma=1$ for $G$ or $-1$ for $H$. Take two
+fresh nonadjacent pairs for local copies $t_e,u_e$ of $t,u$.
+We specify the copying grids below.
+
+For this edge introduce five fresh edges of its colour, with
+displacements $Z$ and $Y_{\epsilon,\delta}$ for
+$\epsilon,\delta\in\{-1,1\}$, and a fresh nonadjacent pair
+with displacement $C$. Impose by Lemma~\ref{lem:local}, with
+this colour and $R=5$, the four equations
+\begin{equation}\label{eq:choice}
+ Y_{\epsilon,\delta}=C+\epsilon A+\delta B,\qquad
+ A=\tfrac14(X-Z),\quad B=\tfrac14(t_e-\sigma u_e).
+\end{equation}
+Here $A,B$ are expressions, not atoms. In every realization
+the four squared norms on the left are $l^2$. Expanding and
+summing with weights $\epsilon,\delta,\epsilon\delta$ in turn
+gives
+\[
+ C\cdot A=C\cdot B=A\cdot B=0.
+\]
+Since $C\ne0$, the vectors $A,B$ lie on one line through
+the origin in the plane. Their orthogonality forces one of
+them to vanish. Thus $|X|=l$ or $t=\sigma u$. If each graph
+had an edge of incorrect length, we would have $t=u=-u$,
+contradicting $u\ne0$. This proves $S_K\subseteq S_G\cup S_H$
+once the copies are enforced.
+
+For each local copy, put $r$ square grids in series from the
+global pair to the local pair, using the colours in order
+$1,\ldots,r$, with a fresh intermediate pair between consecutive
+grids. Each grid copies the displacement of the preceding pair
+to the following one by Lemma~\ref{lem:grid}. All have side
+count $100N$, where
+\[
+ N=1+|V(G)|+|V(H)|.
+\]
+This completes the specification of $K$, independently of
+the lengths.
+
+Conversely, suppose one graph is realizable and call it the
+chosen graph. Put $m=\min_i\ell_i$ and $L=\max_i\ell_i$.
+Realize the chosen graph, translating each connected component
+so that a designated vertex lies in the open disk of radius
+$L$ about the origin. Each component has diameter at most
+$NL$ by paths in a spanning tree. Place all vertices of the
+other graph in a disk about the origin of diameter less than
+$m/10$. Take $0<|u|<m/10$ and $t=\sigma u$ with the sign
+of the other graph. Place the first points of the global
+pairs within distance $L$ of the origin. All placements can
+avoid earlier vertices by translations or by individual choices.
+
+Use $t_e=t$, $u_e=u$. For a chosen edge take $Z=X$, so
+$A=0$ and $|B|<l/20$. For an edge of the other graph take
+any $Z$ of length $l$, so $B=0$ and $|A|<11l/40$.
+In either case take $C$ perpendicular to both $A,B$ with
+\[
+ |C|=\sqrt{l^2-|A|^2-|B|^2}>0.
+\]
+Then \eqref{eq:choice} gives four vectors of length $l$.
+Place the first points of all local pairs for $e$ within
+distance $l$ of the initial vertex of $e$, avoiding collisions
+even when displacements agree. The endpoints used in the four
+equations now lie within $5l$ of that vertex, as required.
+
+It remains to place the intermediate pairs in each series.
+The first points of its global and local pairs are at distance
+at most $(2N+6)L$ by the component bounds and the placement
+of the local pairs. Choose one grid in the series of colour
+length $L$. For intermediate pairs before this grid, place
+the first points within $m/10$ of the first point of the
+global pair; for those after it, within $m/10$ of the first
+point of the local pair. Give every pair the displacement
+being copied, again avoiding all existing points.
+
+In every grid the copied displacement has length less than
+$m$. The distance between first points is less than $m$
+except in the selected grid, where it is less than
+$(2N+7)L<100NL$. Hence Lemma~\ref{lem:grid} applies throughout.
+We can place all auxiliary corners for \eqref{eq:choice}
+and then fill every grid, avoiding all previously placed
+vertices. The choice of grid for the long transfer affects
+only the placement. This proves the reverse inclusion,
+including when either graph has no edges.
+\end{proof}
+
+By iteration we can realize any nonempty finite union of ranges.
+For the empty union take a monochromatic $K_4$: two distinct
+points at the prescribed distance have only two common points
+at that distance from both, and those two are farther apart.
+The entire orthant is the range of a single edge.
+
+\section{Polynomial tests in a longest-colour region}
+
+Fix a colour $o$. Normalize $\ell_o=1$ and put
+\[
+ s_i=(\ell_i/\ell_o)^2\quad(i\ne o),\qquad
+ \mathcal D_o=\{s:0<s_i\le1\text{ for all }i\ne o\}.
+\]
+We will not assume in advance that the input lies in
+$\mathcal D_o$. In this section the working colour is $o$,
+and a unit vector is represented by an oriented edge of
+that colour.
+
+\begin{lemma}\label{lem:sign}
+For $P\in\Q[s_i:i\ne o]$ and
+$\bowtie\in\{=,\ge,>\}$ there is a graph with the following
+properties:
+\begin{enumerate}
+\item At any positive lengths, a realization implies
+$P(s)\bowtie 0$.
+\item In $\mathcal D_o$, if $P(s)\bowtie 0$, there is a
+realization.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First we describe multiplication by $s_i$. Given a unit vector
+$W$, introduce fresh unit vectors $W_+,W_-$ and two fresh
+edges of colour $i$ with displacements $D_+,D_-$. Impose
+\begin{equation}\label{eq:chord}
+ D_\pm=W_\pm-W,\qquad W_+-W_-\ne0
+\end{equation}
+by Lemma~\ref{lem:local} and the nonzero test following it.
+Squaring the first equations gives
+$W\cdot W_\pm=1-s_i/2$. The components of $W_+,W_-$
+perpendicular to $W$ have equal norm and are distinct by
+the nonzero test. In the plane they must be opposite. Thus
+every realization gives
+\begin{equation}\label{eq:mult}
+ 2W-W_+-W_-=s_i W .
+\end{equation}
+For $0<s_i\le1$ the constraints are attainable: with $J$
+a quarter-turn, take
+\[
+ W_\pm=(1-s_i/2)W\ \pm\sqrt{s_i-s_i^2/4}\,JW.
+\]
+They are distinct unit vectors at the required distance from
+$W$. The distinctness condition in \eqref{eq:chord} rules out
+choosing the same chord endpoint twice.
+
+Start with a unit edge $E$. For each monomial of $P$, begin
+with $E$ and for each factor $s_i$ replace every term $W$
+in the current linear combination by $2W-W_+-W_-$, retaining
+its coefficient and imposing \eqref{eq:chord} with new edges
+for each occurrence. By \eqref{eq:mult} this multiplies the
+combination by $s_i$. Adding the resulting combinations with
+their polynomial coefficients gives a rational linear
+expression $F$ in unit displacements with
+\[
+ F=P(s)E
+\]
+in every realization. This finite construction uses no pair
+for a partial sum.
+
+For equality impose $F=0$. For $P\ge0$ write
+$P=\sum_\alpha p_\alpha s^\alpha$, take
+$\lambda=(1+\sum_\alpha |p_\alpha|)^{-1}$ and introduce
+fresh unit edges $U,V$ with
+\begin{equation}\label{eq:sign}
+ U+V=2E-\lambda F.
+\end{equation}
+For $P>0$ also impose $U-V\ne0$. Every realization gives
+$|2-\lambda P(s)|\le2$ by the triangle inequality, hence
+$P(s)\ge0$. If $U\ne V$, the norm is strictly less than
+$2$, so $P(s)>0$. This proves necessity everywhere.
+
+In $\mathcal D_o$ we have $|\lambda P(s)|<1$.
+When $P(s)\ge0$, put $a=2-\lambda P(s)$, so $1<a\le2$.
+Take
+\[
+ U=\tfrac a2 E+\sqrt{1-a^2/4}\,JE,\qquad
+ V=\tfrac a2 E-\sqrt{1-a^2/4}\,JE.
+\]
+The vectors are distinct for $P(s)>0$ and equal for
+$P(s)=0$, when the two edges can still have disjoint
+endpoints. Thus all equations for the required test can be
+satisfied.
+
+To extend to a realization, take the first point of every
+source pair in the open unit disk, avoiding earlier points.
+The displacements of edges have length at most $1$ and those
+of pairs witnessing nonzero differences have length at most
+$2$. All equations therefore admit the same fixed $R=5$ in
+Lemma~\ref{lem:local}. No uniform positive lower bound for
+the nonzero differences is needed.
+\end{proof}
+
+\section{Completion of the proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:main}]
+Let $S$ be scaling-invariant and semialgebraic over $\Q$.
+For each $o$, take its section $\ell_o=1$ and write membership
+in this section as a formula in the $s_i$ of Section~4.
+Indeed, one may quantify over $x_i>0$ with $x_i^2=s_i$ and
+then eliminate the $x_i$ over $\Q$. Uniqueness of the positive
+square roots ensures equivalence.
+
+Conjoin the resulting formula with $1-s_i\ge0$ for every
+$i\ne o$. Write it as a finite disjunction of conjunctions
+of sign tests as in Lemma~\ref{lem:sign}, using $-P$ for
+negative signs. Realize each conjunction by disjoint union,
+and the disjunction by Proposition~\ref{prop:union}, with
+the constant cases as at the end of Section~3.
+
+If the resulting graph is realizable, every test in some
+conjunction is true, even without assuming that $o$ is
+longest. In particular all $1-s_i\ge0$ hold and the tuple
+belongs to $S$. Conversely, for a tuple in $S$ with $o$
+longest, one conjunction holds in $\mathcal D_o$, so all
+its tests can be realized. The graph thus has range exactly
+\[
+ S\cap\{\ell:\ell_i\le\ell_o\text{ for every }i\}.
+\]
+Take the union over all $o$ by Proposition~\ref{prop:union}.
+Every tuple has a longest colour, and ties are allowed.
+This also works for $r=1$, when the section has no variables.
+\end{proof}
+
+\paragraph{Disclosure.}
+OpenAI Codex was used for AI-assisted research, proof
+development, checking and writing.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{AbelThesis}
+Z.~Abel, \emph{On folding and unfolding with linkages and origami},
+PhD thesis, Massachusetts Institute of Technology, 2016.
+\href{https://erikdemaine.org/theses/zabel.pdf}{Thesis}.
+
+\bibitem{Abel}
+Z.~Abel, E.~D.~Demaine, M.~L.~Demaine, S.~Eisenstat, J.~Lynch
+and T.~B.~Schardl,
+\emph{Who needs crossings?: Noncrossing linkages are universal,
+and deciding (global) rigidity is hard},
+Journal of Computational Geometry \textbf{16} (2025), no.~1.
+\href{https://doi.org/10.20382/jocg.v16i1a12}{DOI: 10.20382/jocg.v16i1a12}.
+Page references are to \href{https://arxiv.org/abs/2510.17737}{arXiv:2510.17737}.
+
+\bibitem{AgYRF}
+P.~\'Agoston, \emph{On the range of two-distance graphs},
+\href{https://www.computational-geometry.org/old/YRF/cgyrf2021.pdf}
+{CG Week Young Researchers Forum 2021, Booklet of Abstracts}, 2021,
+Theorem~1.9, PDF p.~84.
+
+\bibitem{AgProblems}
+P.~\'Agoston, \emph{Ranges of two-distance graphs},
+\href{https://www.renyi.hu/~emlektab/Emlektabla2025_1.pdf}
+{Extremal Combinatorics problem collection}, 2025, p.~1 (PDF p.~3).
+
+\bibitem{AgRange}
+P.~\'Agoston, \emph{On the range of two-distance graphs},
+\href{https://arxiv.org/abs/2601.07828v1}{arXiv:2601.07828v1}, 2026.
+
+\bibitem{AgThesis}
+P.~\'Agoston, \emph{Problems in combinatorial geometry:
+distance graphs, colourings and orientations},
+PhD thesis, E\"otv\"os Lor\'and University, 2026.
+\href{https://doi.org/10.15476/ELTE.2026.010}{DOI: 10.15476/ELTE.2026.010}.
+
+\bibitem{KM}
+M.~Kapovich and J.~J.~Millson,
+\emph{Universality theorems for configuration spaces of planar linkages},
+\href{https://arxiv.org/abs/math/9803150}{arXiv:math/9803150}.
+
+\bibitem{King}
+H.~C.~King, \emph{Semiconfiguration spaces of planar linkages},
+\href{https://arxiv.org/abs/math/9810130}{arXiv:math/9810130}.
+
+\end{thebibliography}
+\end{document}
