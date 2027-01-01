@@ -2,6 +2,11 @@
 
 Carptopus · 2027-01-01 · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 1 January 2027:
+[Version DOI](https://doi.org/10.5281/zenodo.25867887) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25867886) ·
+[Public package](https://github.com/Carptopus/MathExplore-Notes/tree/e712ed62f8603c2abcb8b065f7030eb5fcdc493f/research/plane-edge-length-ranges).
+
 [PDF](plane-edge-length-ranges.pdf) · [TeX source](plane-edge-length-ranges.tex) ·
 [BibTeX](CITATION.bib)
 
