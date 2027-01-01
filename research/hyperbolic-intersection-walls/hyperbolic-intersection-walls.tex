@@ -1,0 +1,1408 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\aff}{\operatorname{aff}}
+\title{Local comparison and equality for intersections of hyperbolic balls}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ January 1, 2027}
+\hypersetup{pdftitle={Local comparison and equality for intersections of hyperbolic balls},
+  pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider an expansion of finitely many centers in hyperbolic space,
+with fixed, possibly unequal radii. Assume the initial intersection
+has interior and every ball is necessary. Inside the intersection,
+partition by the largest ratio $\cosh d_i/\cosh R_i$, where $d_i$ is the
+distance to center $i$ and $R_i$ its radius. If the distances
+across all positive-area walls are preserved, the two intersection
+volumes agree for all common reductions $\cosh R_i\mapsto
+\cosh R_i/\sqrt m$, $m\ge1$. In dimension three the converse holds
+for equality of the whole curve. For a fixed initial family in any
+dimension at least two, small increases in the hyperbolic cosines
+of the center distances on a larger set of pairs
+suffice for nonincrease of volume simultaneously at all these scales.
+At the original scale the decrease is strict exactly when some
+positive-area wall has a growing pair. No separate smallness
+assumption is imposed on the other increases. We also give a
+three-dimensional comparison
+uniform over varying initial families near a reference with specified
+independence conditions. Adjacencies may change. None of the
+comparisons requires a monotone motion between the endpoints.
+\end{abstract}
+
+\section{Results and contact sets}\label{sec:results}
+
+Use the hyperboloid model of curvature $-1$ in dimension $d\ge2$:
+\[
+ \begin{gathered}
+ {}[x,y]=x_0y_0-x'\cdot y',\qquad
+ \HH^d=\{x\in\R^{1+d}:[x,x]=1,\ x_0>0\},\\
+ {}[x,y]=\cosh\dist(x,y)\quad(x,y\in\HH^d).
+ \end{gathered}
+\]
+Write $o=(1,0,\ldots,0)$, and call a vector future causal if
+$x_0\ge |x'|$, allowing zero. On this cone put $|x|_L=\sqrt{[x,x]}$.
+We call $[x,x]$ the mass. For a labelled configuration
+$X=(X_1,\ldots,X_N)$ in $\HH^d$, $1\le N<\infty$, set
+$g^X_{ij}=[X_i,X_j]$. An \emph{expansion} $P\to Q$ means
+\[
+ \Delta_{ij}=g^Q_{ij}-g^P_{ij}\ge0\qquad(i<j).
+\]
+Call a pair tight if $\Delta_{ij}=0$, growing otherwise.
+Put $a_i=\cosh R_i>1$ for the fixed radius $R_i$ of label $i$.
+For $m>0$ use
+\[
+ K_X(m;a)=\{Z\in\HH^d:[X_i,Z]\le a_i/\sqrt m\ \text{for all }i\},
+ \qquad V_X^d(m;a)=\vol_d K_X(m;a).
+\]
+A threshold less than $1$ gives an empty ball. We omit $a$ when
+fixed. The original scale is $m=1$. The volume is continuous in
+centers and positive thresholds: nearby intersections lie in a
+common compact set and each limiting equality set has volume zero.
+
+Throughout the main results $K_P(1)$ has interior and every ball
+is necessary, meaning that deleting it strictly enlarges the
+intersection. Equivalently, for each $i$ there is a point $Z_i$
+with $[P_i,Z_i]=a_i$ and every other inequality strict. Indeed,
+join an interior point to a point gained by deletion; up to the
+first equality the other inequalities are strict by convexity.
+Conversely one can move a little past the single boundary.
+These witnesses and interior persist under small perturbations,
+and the centers are distinct, since concentric balls are nested.
+
+Put $p_i=P_i/a_i$ and $q_i=Q_i/a_i$. In the interior of $K_P(1)$
+consider the maximum of $[p_i,Z]$ over the labels. Let $E=E(P,a)$
+consist of pairs $ij$ for which \emph{exactly} $i,j$ maximize
+somewhere in this interior. The locus of such a tie is relatively
+open in a totally geodesic hyperplane: $p_i-p_j\ne0$ is orthogonal
+to a timelike vector there. Thus each such wall has positive
+$(d-1)$-area. This definition does not require either ball to
+have its boundary at the tie.
+
+We also use the closed convex set and its linear faces
+\begin{align}
+ B&=\{x\text{ future causal}:[x,x]\ge1\},&
+ D_X(a)&=B\cap\bigcap_i\{[X_i,x]\le a_i\},\label{eq:D}\\
+ F_I^X(a)&=D_X(a)\cap\bigcap_{i\in I}\{[X_i,x]=a_i\},&
+ \mathcal N_X(a)&=\{I\ne\varnothing:F_I^X(a)\ne\varnothing\}.
+ \label{eq:nerve}
+\end{align}
+The domain $B$ is the epigraph of $\sqrt{1+|x'|^2}$.
+Each bound controls $x_0$ since $[X_i,x]\ge(X_{i,0}-|X_i'|)x_0$.
+In particular $D_X$ is compact, uniformly so for nearby data.
+Call labels with equality active. The \emph{closed contacts} $S$
+are the pairs of $\mathcal N_P(a)$. A point of $F_I^P$ of mass
+$>1$ normalizes to an interior point $Z=x/|x|_L$ where all
+labels in $I$ maximize. Conversely divide such a $Z$ by the
+maximum to obtain this witness. Thus $E\subset S$, with $E$
+requiring a witness of mass $>1$ with exactly two active labels.
+Write $H$ for the pairs in $S$ having witnesses only on the
+unit shell, and $L=S\setminus(E\cup H)$. The latter are ties
+inside involving additional labels at every witness. In the
+three-dimensional setting below these are diagonals of
+polyhedra.
+
+\begin{theorem}[Equality under preservation of walls]\label{thm:eq}
+For an expansion $P\to Q$, if every pair in $E$ is tight, then
+\[
+ V_P^d(m;a)=V_Q^d(m;a)\qquad(m\ge1).
+\]
+For each fixed $m>1$ this equality persists for all $u$ in a
+neighborhood of $a$, with $u$ replacing $a$ at both endpoints.
+In dimension $3$, equality for every $m\ge1$ implies that all
+pairs in $E$ are tight. This converse concerns the entire curve.
+\end{theorem}
+
+\begin{theorem}[Fixed initial data]\label{thm:fixed}
+For each fixed $(P,a)$ as above there exists $\epsilon>0$ such
+that every expansion $P\to Q$ satisfying
+\[
+ \Delta_{ij}\le\epsilon\qquad(ij\in S)
+\]
+has $V_Q^d(m)\le V_P^d(m)$ for all $m\ge1$. At $m=1$ the
+inequality is strict if and only if a pair in $E$ grows.
+No separate smallness assumption is imposed on $\Delta_{ij}$
+outside $S$.
+\end{theorem}
+
+\begin{theorem}[Varying initial data in three dimensions]\label{thm:vary}
+Fix reference data $(P^0,a^0)$ in $\HH^3$ with interior and
+all balls necessary. Assume the following at every point of
+$D_{P^0}(a^0)$:
+\begin{enumerate}
+\item On the unit shell all active $P_i^0$ are linearly independent.
+\item At mass $>1$ every subset of at most four active $P_i^0$
+is linearly independent.
+\end{enumerate}
+Let $E,H$ be the reference sets. There are a neighborhood of
+$(P^0,a^0)$ and $\epsilon>0$ such that for any $(P,a)$ in it
+and any expansion $P\to Q$ with
+\[
+ \Delta_{ij}\le\epsilon\qquad(ij\in E\cup H),
+\]
+one has $V_Q^3(1;a)\le V_P^3(1;a)$, strictly if a pair in $E$
+grows. If all pairs of $E\cup H$ are tight, equality holds.
+There is no assertion of strictness from growth in $H$ alone.
+\end{theorem}
+
+Theorem~\ref{thm:fixed} needs no independence assumption, but
+does not supply a neighborhood uniform in the initial data.
+Theorem~\ref{thm:vary} permits multiple interior meetings of
+unbounded multiplicity, and its comparison is at the original
+scale. In both theorems the small quantities are increments of
+$\cosh\dist(X_i,X_j)$, not changes of $\cosh R_i$.
+
+\subsection*{Relation to earlier work}
+
+For the weak planar comparison the smallness hypothesis is
+unnecessary by Csik\'os and Horv\'ath \cite[Theorem~3.1]{CH};
+see also Wu and Peng \cite{WP}. The motion formula of Csik\'os
+\cite[Theorem~5.1]{Csikos} already gives wall coefficients in
+hyperbolic space. His nearby estimate \cite[Lemma~6.2]{Csikos}
+has a quadratic error for small displacements of the full
+configuration and assumes separation of the radii
+($|R_i-R_j|>\delta$ for $i\ne j$ with fixed $\delta>0$;
+see also \cite[Lemma~3.4]{CsikosD}). The comparison in
+\cite[Theorem~6.4]{Csikos}
+uses a motion; see also \cite[Chapter~3]{CsikosD}. Even allowing
+extra dimensions, an expansion need not admit a continuous
+monotone motion \cite{Leap}. Our short curves will start at
+selected endpoints and need not reach the initial configuration.
+
+The closest equality mechanism is Sra's for congruent Euclidean
+balls \cite[Supplement, Section~S4, especially Theorem~S4.3]{Sra}.
+It includes the wall condition, equality throughout a shrinking
+range, perturbations and the two-visible-facet argument. We
+adapt that argument to unequal hyperbolic balls, with a mass
+cutoff on a product of future cones. We use the shell mixture
+of \cite[Section~3]{Large}; the equality criterion there uses
+the leading term at infinity, whereas here the test is at a
+given finite initial intersection. The earlier three-dimensional
+comparisons in \cite{Six} concern small families or structural
+conditions, including a local test based on positive triple
+overlaps rather than the contacts in \eqref{eq:nerve}. The
+present conclusions do not give a comparison for arbitrary
+expansions in higher dimensions.
+
+\section{Why the outer boundary does not suffice}\label{sec:example}
+
+\begin{example}\label{ex:five}
+In $\HH^3$ five necessary balls can have every pair meeting on
+the initial outer boundary tight, yet strictly lose intersection
+volume under an expansion.
+\end{example}
+
+\begin{proof}
+Use coordinates
+\[
+ Z=(\cosh\rho\cosh t,\sinh\rho\,u,\cosh\rho\sinh t),
+ \qquad u\in S^1,\quad \rho\ge0.
+\]
+Let $u_i$ be three unit vectors forming an equilateral triangle.
+Take three fixed centers $(5/4,(3/4)u_i,0)$ with common radius
+$R$ given by $\cosh R=(5/4)A$, $A=1.021$. Take two further
+balls $C,D$ of radius $r=0.1$ on the axis $\rho=0$ at
+$c=0.090$ and $b=0.089$. Reflect only $D$ to $-b$. Only
+$CD$ grows, from $0.001$ to $0.179$.
+
+The three fixed balls impose
+\[
+ \cosh\rho\cosh t-0.6\sinh\rho\min_i u\cdot u_i\le A.
+\]
+Since the minimum is at most $-1/2$, this gives $\rho<0.07$.
+At a fixed transverse coordinate the two axial balls cut out
+intervals with half-length
+$h=\arcosh(\cosh r/\cosh\rho)\ge r-\rho>0.03$,
+using $\cosh\rho\cosh(r-\rho)\le\cosh r$.
+Their intersection changes from $[c-h,b+h]$ to
+$[c-h,-b+h]$, the latter possibly empty. Thus the final
+intersection is contained in the initial one. The axis point
+$t=0.1$ lies strictly inside the initial intersection and
+strictly outside the final one. The origin is interior to both.
+
+Initially a simultaneous boundary point of $C,D$ would require
+$h=(c-b)/2$, impossible. Finally their common circle has
+$t=0.0005$ and $\cosh\rho_*=\cosh(0.1)/\cosh(0.0895)$,
+so $0.04<\rho_*<0.05$. At $u=u_i$ the fixed constraints
+are strict since
+$\cosh(0.05)\cosh(0.0005)+0.3\sinh(0.05)<A$.
+At $u=-u_i$ the left side exceeds $1+0.6(0.04)>A$.
+In particular a new common arc appears.
+
+The axis interval endpoints are $-0.010,0.189$ initially and
+$-0.010,0.011$ finally, with the three fixed constraints strict
+there. For each fixed ball take $u=-u_i$ and increase $\rho$
+from zero at $t=0.0895$ initially or $t=0.0005$ finally.
+The $i$th constraint first reaches equality before $\rho=0.04$,
+while the other fixed constraints are strict and the two axial
+balls are still strict by the bounds on $h$ and $\rho_*$
+respectively. Thus all five balls are necessary at both ends.
+
+At the initial axis point $t=0.0895$ the two normalized values
+for $C,D$ are
+\[
+ \cosh(0.0005)/\cosh(0.1)>0.99,
+\]
+whereas those
+for the fixed balls are $\cosh(0.0895)/A<0.99$. Hence $CD$
+is in $E$ despite its absence from the outer boundary.
+All numerical bounds above follow, for $0\le s\le0.21$, from
+\[
+ 1+s^2/2\le\cosh s\le1+s^2/2+s^4/23,\qquad
+ s\le\sinh s\le s+s^3/5
+\]
+by bounding the positive series tails geometrically.
+\end{proof}
+
+This differs from the Euclidean reflection in
+\cite[Supplement, Example~S4.7]{Sra}, where the positive walls
+are preserved and the volumes agree.
+
+\section{Rigidity at an interior tie}\label{sec:rigidity}
+
+We first record a rigidity argument; compare
+\cite[Supplement, Section~S4]{Sra} for the Euclidean setting.
+
+\begin{lemma}\label{lem:poly}
+Let the vertices of a convex polytope in Euclidean or hyperbolic
+space be mapped to a space of the same geometry, possibly of
+different dimension. Suppose all vertex distances are
+nondecreasing and every edge length is preserved. Then all
+vertex distances are preserved.
+\end{lemma}
+
+\begin{proof}
+Work in the intrinsic span. In dimension two let $A$ be the
+original polygon. Join the image vertices in the same order.
+By Reshetnyak majorization \cite[9.54 and 9.56]{AKP} this
+closed polygonal curve is majorized by the boundary of a convex
+polygon $D$ in the model plane, with a nonexpanding map taking
+boundary to curve by arclength. The marked consecutive points
+on the boundary of $D$ are joined by straight edges, since the
+arclength between them is already the distance of their images.
+All marked distances on $D$ are at least the corresponding
+distances on $A$.
+
+The nonexpanding map from the marks on $D$ to the vertices of
+$A$ extends to the plane by \cite[10.14]{AKP}, in the hyperbolic
+case with both curvatures $-1$ and no diameter restriction.
+It sends the boundary edges to the corresponding edges by
+arclength. The case of a degenerate segment is impossible:
+the closed boundary walk would factor through an interval and
+have winding number zero about an interior point of $A$.
+For the same reason every interior point of $A$ lies in the
+image of $D$, since otherwise the boundary loop would contract
+in its complement. Nonexpansion of Hausdorff area gives
+$|D|\ge |A|$. By the cosine law the angles of $D$ at the marks
+are at least those of $A$. In the hyperbolic case Gauss--Bonnet
+now gives $|D|\le |A|$ and equality of all angles. In the
+Euclidean case the angle sums already give equality of angles.
+The consecutive lengths and angles reconstruct the polygon,
+so all distances of the image vertices are squeezed between
+equal distances.
+
+Induct simultaneously in both geometries on dimension $k$,
+the cases $0,1$ being immediate. For $k\ge3$ all proper faces
+are rigid by induction. At a vertex let $u_j$ be the unit
+tangents of the outgoing edges and $v_j$ their image tangents.
+The cosine law gives nondecreasing angles, with equality for
+the two edges of any two-dimensional face through the vertex.
+Choose a vector $e$ strictly positive on the pointed tangent
+cone away from zero, and let $h_j=e\cdot u_j$. The section at
+height one has vertices $u_j/h_j$ and its edges correspond
+to two-dimensional faces. In the Euclidean tangent spaces
+the points $v_j/h_j$ have nondecreasing distances, with equality
+on these edges, since the denominators are unchanged. Apply
+Euclidean induction in dimension $k-1$. Thus all tangent
+inner products agree.
+
+The tangent isometry at each vertex extends to a totally
+geodesic isometric embedding of the intrinsic span taking that
+vertex and its neighbors to their images. On every proper face
+through the vertex it agrees with the face isometry: the edges
+of the face there span its tangent space. At the two ends of
+an edge the embeddings therefore agree on the vertices of two
+distinct facets containing the edge. Their union spans the
+intrinsic space, so the embeddings coincide. Connectivity of
+the edge graph finishes the induction.
+\end{proof}
+
+\begin{lemma}\label{lem:ties}
+If all pairs in $E$ are tight, every pair active together at a
+point of $D_P$ of mass $>1$ is tight.
+\end{lemma}
+
+\begin{proof}
+Normalize the point to $Z\in\HH^d$, and let $I$ be the full
+maximizing set with value $s$. The vectors $p_i$ for $i\in I$
+lie in $[p,Z]=s$ and each is exposed by its single-ball witness
+$Z_i$. In a frame with $Z=o$ they have form $(s,v_i)$; the
+Klein coordinates of the corresponding centers are $v_i/s$.
+Thus the convex hull of these $p_i$ has the same face structure
+as the hyperbolic convex hull of the centers. Expose any edge
+by a linear functional represented by $[\,\cdot\,,h]$ and
+perturb $Z$ to $Z+\tau h$ with $\tau>0$ small, then normalize.
+The other labels remain below the maximum, the point remains
+interior, and only the two edge labels maximize. For a segment
+one can use $Z$ itself. All edges are therefore tight, so
+Lemma~\ref{lem:poly} gives the result.
+\end{proof}
+
+\section{Transfer to two future cones}\label{sec:transfer}
+
+Use the sum of the Lorentz pairings on two copies of
+$\R^{1+d}$, again written $[\,\cdot\,,\,\cdot\,]$. For
+$f_i=(p_i,q_i)$ and a pair $z=(x,y)$ of future causal vectors
+put $T(z)=|x|_L+|y|_L$. Call $z$ feasible if $[f_i,z]\le1$
+for all $i$, and again call equality active. The feasible set
+is compact since each constraint bounds $x_0+y_0$. Each label
+has a feasible witness $(x_i,0)$ of $|x_i|_L>1$ with only that
+label active: move a little from $Z_i$ toward the interior and
+divide by the new maximum.
+
+\begin{lemma}\label{lem:mix}
+Assume there is no growing active pair at a feasible $(x,0)$
+with $|x|_L>1$. Then there is no growing active pair at any
+feasible $z$ with $T(z)>1$.
+\end{lemma}
+
+\begin{proof}
+\emph{An interior maximum.}
+First suppose there is a counterexample $z_*$ with both blocks
+future timelike. Choose
+\[
+ 1<A<\min\{T(z_*),\min_i |x_i|_L\},\qquad A_0=(1+A)/2.
+\]
+On feasible points with both blocks future timelike and at
+least one growing active pair maximize
+\[
+ \Phi(z)=T(z)-\kappa y_0+
+    \delta(\log[x,x]+\log[y,y]),\qquad \delta>0,\quad\kappa\ge0.
+\]
+The maximum is attained since the logarithms force the value to
+$-\infty$ at the cone boundaries and the active-pair condition
+is closed. The maximum is Lipschitz in $\kappa$ by compactness.
+On the closed feasible set with a growing active pair and
+$T\ge A_0$ we have $y_0\ge c>0$ by the hypothesis. The log sum
+is bounded above. For small $\delta$ one can thus choose
+$\kappa$ giving maximum exactly $A$, with
+$0<\kappa_-\le\kappa\le\kappa_+$ independently of $\delta$:
+evaluation at $z_*$ gives a lower bound, and splitting at $A_0$
+gives an upper bound. Any maximizer has $T\ge A_0$, hence
+$y_0\ge c$. From each $(x_i,0)$ obtain a witness $w_i$ by
+adding a common small timelike second block and rescaling the
+first to keep label $i$ active. It still has only $i$ active
+and $\Phi(w_i)>A$, by choosing the block small for $\kappa_+$
+and then $\delta$ small.
+
+At the maximizer $z=(x,y)$ write $r=|x|_L$, $s=|y|_L$,
+$X=x/r$, $Y=y/s$. The gradient for the indicated pairing is
+\[
+ g=(\alpha X,\beta Y-\kappa o),\qquad
+ \alpha=1+2\delta/r,\quad \beta=1+2\delta/s.
+\]
+Here $[g,z]=T-\kappa y_0+4\delta\ge A-O(\delta)>0$.
+Put $G=g/[g,z]$. The future timelike norm is concave by the
+reverse triangle inequality, as is its logarithm. Hence
+$[G,w_i-z]>0$ for every $i$.
+
+\emph{Two visible facets.}
+Let $C$ be the convex hull of the active $f_i$ at $z$.
+These are all vertices, exposed by the $w_i$. We have
+$G\in\aff C$: otherwise, since $[G,z]=[f_i,z]=1$ on the
+active set, $G$ would be outside its linear span. A direction
+annihilating that span and positive on $G$ would preserve all
+active constraints and increase $\Phi$. Also
+$[G,w_i]>1\ge[f_j,w_i]$ for all $j$, so $G\notin C$.
+Every vertex lies on a facet strictly visible from $G$, meaning
+a facet inequality $L\ge0$ with $L(G)<0$. Otherwise a small
+step from the vertex toward $G$ would stay in $C$, contradicting
+the inequality with its $w_i$.
+
+Each such facet contains only tight pairs. Indeed, on $\aff C$
+write $-L(f)=[f,h]$, using $[f,z]=1$ for the constant term.
+A small positive step from $z$ along $h$ keeps that facet
+active, releases other active labels, and increases $\Phi$.
+A growing pair on the facet would contradict maximality.
+
+Define a symmetric form by
+\[
+ B_*(f,f)=[q,q]-[p,p]\quad(f=(p,q)),\qquad
+ B_*(f_i,f_j)=\Delta_{ij}/(a_i a_j)\ge0 .
+\]
+The quadratic is positive in the relative interior of $C$
+because there is a growing pair and every relative interior
+point is a convex combination with all coefficients positive.
+It vanishes on the affine span of each visible facet by
+bilinearity. There are at least two such facets since they
+cover all vertices, and there are at most two since their
+distinct affine equations divide a nonzero polynomial of
+degree at most two on $\aff C$. Hence there are exactly two
+and on $\aff C$
+\[
+ B_*(f,f)=\gamma L(f)M(f),\qquad \gamma>0,\qquad
+ L(G),M(G)<0 .
+\]
+In particular $B_*(G,G)>0$. The two facets intersect: on
+the segment between points in their relative interiors choose
+$u$ with $L(u)/(-L(G))=M(u)/(-M(G))$. On the way from $u$
+to $G$ both functions reach zero together, with all other
+facet inequalities satisfied. Their common face contains a
+vertex $f_l$. Differentiating along $G-f_l$ there gives
+$B_*(G,f_l)=0$.
+
+\emph{Causal contradiction.}
+Since $B_*(g,g)>0$, $\beta Y-\kappa o$ is timelike.
+It cannot be past directed, as that would give
+$B_*(g,f_l)<0$. If future directed, the reverse triangle
+inequality gives $\beta>\kappa$. Expanding $B_*(g,g)>0$ and
+using $y_0/s\ge1$ yields
+\[
+ 2\kappa\beta y_0/s
+ <\beta^2-1+\kappa^2
+ \le 4\delta\beta/s+\kappa\beta y_0/s,
+\]
+contrary to $4\delta<\kappa_-c$.
+
+\emph{Closed cones.}
+For a counterexample on the closed cones choose
+$1<D<\min\{T(z_*),\min_i|x_i|_L\}$. Perturb both blocks
+to future timelike $x',y'$ and replace $a_i$ on the original
+active set by $[P_i,x']+[Q_i,y']$. This preserves activity,
+strict slack elsewhere and $T>D$. The single-label witnesses
+at the first endpoint persist by rescaling. Absence of growing
+pairs at $(x,0)$ with $|x|_L\ge D$ persists for small threshold
+perturbations, by uniform compactness and passage to a limit.
+The argument for two timelike blocks applies with cutoff $D$
+instead of $1$ (divide the vectors and denominators by $D$).
+This is again a contradiction.
+\end{proof}
+
+By Lemma~\ref{lem:ties}, preservation of $E$ supplies the
+hypothesis of Lemma~\ref{lem:mix}. The proof of transfer itself
+only needs the single-label witnesses, the first-block
+condition and the expansion.
+
+\section{From support to volume equality}\label{sec:shell}
+
+We prove Theorem~\ref{thm:eq}. In dimension three we use the
+positive mixture and quadratic truncation from
+\cite[Section~3]{Large}. In higher odd dimensions we use
+derivatives of shell measures. Only support, not positivity,
+is needed for the forward implication.
+
+\subsection{Shells and the divided difference}
+
+For $d=2k+3$, $k\ge0$, and $m>0$, let $\mu_m^{X,k}$ be the
+pushforward of $C_k m^{k+1}\dd Z$ on $\HH^d$ by
+$z_i=\sqrt m[X_i,Z]$, with $\dd Z$ hyperbolic volume and
+\[
+ C_k=(4\pi)^{-k-1},\qquad C_{k+1}=C_k/(4\pi).
+\]
+For positive Laplace arguments $\lambda_i$ put
+$U_X=\lambda^\top g^X\lambda=[\sum_i\lambda_i X_i,\sum_i\lambda_i X_i]$.
+Then
+\begin{equation}\label{eq:transform}
+ \int e^{-\lambda\cdot z}\dd\mu_m^{X,k}(z)
+ =G_m^k(U_X),\qquad
+ G_m^k(U)=\int_0^\infty t^k e^{-tU-m/(4t)}\dd t .
+\end{equation}
+In the rest frame of the sum the left side is
+\[
+ C_k |S^{2k+2}|m^{k+1}
+ \int_1^\infty e^{-\sqrt{mU_X}v}(v^2-1)^{k+1/2}\dd v.
+\]
+At $k=0$ integration by parts and $v=\cosh r$ give
+$\sqrt{m/U_X}\int_0^\infty e^{-\sqrt{mU_X}\cosh r}\cosh r\dd r$,
+also obtained on the right by $t=\tfrac12\sqrt{m/U_X}\,e^r$
+and pairing the two signs of $r$. Applying $-\partial_U$ to
+the radial integral increases the power of $v^2-1$ by one
+and supplies a factor $m/(2(2k+3))$ by integration by parts.
+Since $|S^{2k+4}|/|S^{2k+2}|=2\pi/(2k+3)$, we have
+\[
+ C_{k+1}|S^{2k+4}|=\frac{C_k|S^{2k+2}|}{2(2k+3)} .
+\]
+Thus the new radial coefficient agrees with the one obtained
+by $-\partial_U$, proving \eqref{eq:transform} inductively.
+
+For $m\ge0$ the shell acts by
+\begin{equation}\label{eq:chart}
+ \mu_m^{X,k}(\phi)=C_k\int_{\R^d}
+ \phi\big(([X_i,(h,v)])_i\big)\,\frac{\dd v}{h},
+ \qquad h=\sqrt{|v|^2+m}.
+\end{equation}
+For $m>0$ this is the spatial coordinate formula after
+scaling by $\sqrt m$; for $m=0$ it defines the light-cone
+measure. In particular \eqref{eq:transform} extends to zero.
+
+Here are the three-dimensional identities from
+\cite[Section~3]{Large}. For $b>0$ set $w_b(m)=(1-b/m)_+$
+for $m>0$ and $\Phi_b(U)=\int_0^\infty w_b(m)G_m^0(U)\dd m$.
+Then
+\begin{equation}\label{eq:diff}
+ \frac{\Phi_b(U)-\Phi_b(V)}{V-U}
+ =\int G_m^0(U)G_n^0(V)\dd\nu_b(m,n),\qquad
+ \supp\nu_b\subset\{\sqrt m+\sqrt n\ge\sqrt b\},
+\end{equation}
+with the continuous interpretation at $U=V$.
+The positive measure $\nu_b$ has axis terms
+$w_b(m)\dd m\,\delta_0(\dd n)$ and
+$\delta_0(\dd m)\,w_b(n)\dd n$. Its remaining term is the
+pushforward by $h\mapsto(|h|^2,|h-e|^2)$ of
+\[
+ \frac{b\,\dd h}{\pi^2 |h|^2|h-e|^2}\quad
+ (h\in\R^4,\ |e|^2=b).
+\]
+The support follows from the axis cutoffs and the triangle
+inequality. To recall the identity, for
+$H_b(z)=\int_0^\infty w_b(m)e^{-m/z}\dd m$ the divided
+difference equals
+$\int_{t,r>0} e^{-tU-rV}H_b(4t+4r)\dd t\dd r$
+by integrating along $t+r$ constant. Since $H_b'(z)=e^{-b/z}$,
+\[
+ \partial_x\partial_y H_b(1/x+1/y)
+ =\frac{b}{(x+y)^2}e^{-bxy/(x+y)}
+ =\frac b{\pi^2}\int_{\R^4}e^{-x|h|^2-y|h-e|^2}\dd h .
+\]
+Integration from $x,y$ to infinity gives the stated Laplace
+representation, the two axis terms coming from the limiting
+values. Substitute $x=1/(4t)$ and $y=1/(4r)$.
+
+Write $*$ for convolution in label coordinates and $\partial_i$
+for distributional differentiation there. In dimension three,
+\begin{align}
+ \rho_X&=\int w_b(m)\mu_m^{X,0}\dd m,&
+ \eta_b&=\int(\mu_m^{P,0}*\mu_n^{Q,0})\dd\nu_b(m,n),\notag\\
+ \rho_P-\rho_Q&=2\sum_{i<j}\Delta_{ij}\partial_i\partial_j\eta_b.
+ \label{eq:rho}
+\end{align}
+Indeed $U_Q-U_P=2\sum_{i<j}\Delta_{ij}\lambda_i\lambda_j$.
+The measures have finite Laplace transforms at positive
+arguments. Here and below we use uniqueness also for
+distributions which, after multiplication by an exponential
+tilt $e^{-\lambda\cdot z}$ for every positive $\lambda$, are
+finite sums of derivatives of finite measures. The transforms
+extend holomorphically to positive real parts, so equality on
+the positive real orthant extends by continuation in one
+variable at a time. Fourier uniqueness after tilting then
+gives the distribution identity.
+
+\subsection{Testing the threshold box and the converse}
+
+Use a smooth product $\phi_\tau(z)=\prod_i h_{i,\tau}(z_i)$,
+each factor decreasing from $1$ to $0$ within $\tau$ of $a_i$
+and constant elsewhere. Add a compact cutoff equal to one on
+a neighborhood of the part of the nonnegative orthant with
+all $z_i\le a_i+1$; take $\tau<1$. This does not change the
+tests or their derivatives on the supports in question.
+The mixed derivatives for distinct indices are nonnegative
+there. The mixed measure is supported on
+\begin{equation}\label{eq:support}
+ z_i=[P_i,x]+[Q_i,y],\qquad x,y\text{ future causal},\qquad
+ |x|_L+|y|_L\ge\sqrt b .
+\end{equation}
+Bounded label coordinates bound both blocks, so this set is
+closed. For $b>1$ and $E$ tight, Lemma~\ref{lem:mix} excludes
+any point of this set with all $z_l\le a_l$ and
+$z_i=a_i,z_j=a_j$ for a growing pair. Thus for small $\tau$
+the corresponding mixed derivative vanishes on a neighborhood
+of the support: otherwise a sequence of contributing points
+would have a forbidden limit. This argument only uses support.
+
+The limit of $\rho_X(\phi_\tau)$ is
+$\frac1{4\pi}\int_b^\infty(m-b)V_X^3(m)\dd m$.
+Equivalently, with $M_X(Z)=\min_i a_i^2/[X_i,Z]^2$,
+\begin{equation}\label{eq:trunc}
+ W_X(b)=\int_{\HH^3}(M_X-b)_+^2\dd Z
+       =2\int_b^\infty(m-b)V_X^3(m)\dd m
+\end{equation}
+by integration of levels. Hence \eqref{eq:rho} gives
+$W_P(b)=W_Q(b)$ for $b>1$. Differentiate twice using
+continuity and bounded support in $m$ to get equality of
+volumes, extending to $m=1$ by continuity.
+
+Conversely suppose $ij\in E$ grows. There is a witness $x_0$
+of mass $>1$ with exactly $i,j$ active. Put $y=\varepsilon o$
+for small $\varepsilon>0$ and adjust $x$ near $x_0$ so that
+$z_i=a_i,z_j=a_j$ in \eqref{eq:support}. This is possible
+by independence of $P_i,P_j$, and the other inequalities
+remain strict. Set $b=[x,x]>1$. The lengths
+$\sqrt{[x,x]},\sqrt{[y,y]},\sqrt b$ satisfy the strict triangle
+inequalities. Consequently the interior term of $\nu_b$ has
+density bounded below by a positive constant near
+$([x,x],[y,y])$: the map $h\mapsto(|h|^2,|h-e|^2)$ has rank
+two at a noncollinear preimage, where the density before
+projection is smooth and positive. Restriction to a local
+coordinate box already gives the lower bound.
+
+Before the pushforward to $z$, the mixed measure thus dominates
+a positive multiple of eight-dimensional Lebesgue measure near
+$(x,y)$, by \eqref{eq:chart} and the change from mass and
+spatial coordinates to time and spatial coordinates. Take
+$z_i,z_j$ as two of the local coordinates, and restrict the
+remaining six to a fixed small box. The other steps are one
+there. For each $l=i,j$, the nonnegative function
+$-h'_{l,\tau}$ integrates to one in its coordinate.
+The $ij$ term of \eqref{eq:rho} therefore
+has a positive lower bound independent of small $\tau$.
+All other terms are nonnegative. This gives $W_P(b)>W_Q(b)$,
+hence $V_P^3(m)>V_Q^3(m)$ for some $m>b$. It does not locate
+a strict inequality at $m=1$.
+
+\subsection{Higher odd dimensions}
+
+For $k\ge1$ take $w\in C_c^\infty((1,\infty))$, not identically
+zero. By two integrations by parts,
+\[
+ w(m)=\int_0^\infty (bw(b))''w_b(m)\dd b.
+\]
+Thus with $F_w(U)=\int w(m)G_m^0(U)\dd m$ and
+$\nu_w=\int(bw(b))''\nu_b\dd b$, equation \eqref{eq:diff}
+holds with $\Phi_b,\nu_b$ replaced by $F_w,\nu_w$. The support
+now satisfies $\sqrt m+\sqrt n\ge\sqrt{\min\supp w}>1$.
+The total variation is integrable against
+$e^{-c(\sqrt m+\sqrt n)}$ for every $c>0$: use the absolute
+coefficient in the $b$ integral, the two axis formulas and
+the four-dimensional integral with $b$ in a compact subset of
+$(1,\infty)$. The two isolated singularities stay separated
+and the exponential controls the tails uniformly.
+
+We have
+\[
+ (-4)^k\partial_m^k G_m^k(U)=G_m^0(U),\qquad
+ \int w^{(k)}(m)G_m^k(U)\dd m=4^{-k}F_w(U).
+\]
+The first identity includes right derivatives at zero.
+Define
+\begin{align*}
+ \rho_{X,k}&=\int w^{(k)}(m)\mu_m^{X,k}\dd m,\\
+ \eta_k&=4^k\int(\partial_m^k\mu_m^{P,k})*
+                   (\partial_n^k\mu_n^{Q,k})\dd\nu_w(m,n).
+\end{align*}
+The derivatives in these formulas act on the shells, not on
+the outer measure. To justify them at zero as well as at
+positive mass, in \eqref{eq:chart} each differentiation
+acts by $(2h)^{-1}\partial_h$. Up to $k$ differentiations the
+worst denominator is $h^{2k+1}$, dominated near zero by
+$|v|^{-(2k+1)}$, locally integrable in dimension $2k+3$.
+Each label coordinate is at least $c_0 h$ for a fixed
+$c_0>0$. Thus compactly supported tests give uniform local
+bounds, and for an exponential tilt we can reserve part of
+the exponential to control the $v$ tails and another part
+to bound the result by a constant times $e^{-c\sqrt m}$.
+The same bounds hold in both variables for the convolution.
+More explicitly, differentiating the integrand gives a finite
+sum of derivatives of the test at the shell coordinates with
+coefficients bounded by powers of $1/h$. After tilting,
+these coefficients integrate absolutely by the preceding
+bounds, giving a finite sum of derivatives of finite measures.
+This also shows that no support is added, including at zero.
+
+Taking transforms as in \eqref{eq:rho} gives
+\[
+ \rho_{P,k}-\rho_{Q,k}
+   =2\sum_{i<j}\Delta_{ij}\partial_i\partial_j\eta_k .
+\]
+Indeed the transform of $\eta_k$ is $4^{-k}$ times the
+divided difference of $F_w$. Testing as before, every
+growing term vanishes by support separation and the tight
+terms have zero coefficient. Taking the limit of the smooth
+box tests gives
+\[
+ \int w^{(k)}(m)m^{k+1}\big(V_P^d(m)-V_Q^d(m)\big)\dd m=0 .
+\]
+The weighted difference has zero $k$th distributional
+derivative on $(1,\infty)$, so it is a polynomial of degree
+less than $k$. It vanishes for large $m$ and hence everywhere
+on that interval, giving the conclusion by continuity.
+
+\subsection{Even dimensions and perturbations}
+
+For even $d$ embed the centers in $\HH^{d+1}$ by appending a
+zero coordinate. The absence of growing mixed contacts above
+the cutoff remains true: dropping the last spatial coordinate
+preserves each label value and can only increase the causal
+norm of each block. Thus the odd-dimensional support argument
+gives equality in dimension $d+1$. Slice its shell at mass
+$m>1$ by the last spatial coordinate $t$ in \eqref{eq:chart}.
+The remaining shell has mass $s=m+t^2$, and the spatial
+integral with factor $1/h$ is $s^{(d-1)/2}V_X^d(s)$.
+Changing from $t$ to $s$ gives
+\[
+ \int_m^\infty \frac{s^{(d-1)/2}(V_P^d(s)-V_Q^d(s))}
+                        {\sqrt{s-m}}\dd s=0 .
+\]
+Apply the same Abel integral once more. The inner integral
+$\int_m^s (u-m)^{-1/2}(s-u)^{-1/2}\dd u=\pi$ justifies
+the interchange by absolute integrability and leaves the
+ordinary tail integral of the numerator. Differentiation
+and continuity prove equality down to $m=1$.
+
+Finally, for a specified $m>1$ choose
+$1<D<\min\{\sqrt m,\min_i |x_i|_L\}$ using the individual
+witnesses of Section~\ref{sec:transfer}. For all sufficiently
+small independent changes of the denominators $a_i$, the
+witnesses persist above $D$ and no growing pair is active
+in the first block at norm $\ge D$ by compactness.
+Lemma~\ref{lem:mix} with cutoff $D$ and the preceding support
+arguments with $1$ replaced by $D^2$ give equality at the
+specified $m$. This completes Theorem~\ref{thm:eq}.
+
+\begin{corollary}
+For equal radii and tight $E$, the minimum enclosing radii of
+the two center sets agree. If the initial intersection has
+interior but some balls are redundant, choose any minimal
+subfamily retaining that intersection. If the wall condition
+holds for this subfamily, the full intersection at the
+original scale cannot increase.
+\end{corollary}
+\begin{proof}
+For equal radii the infimum of common radii giving positive
+volume is the minimum enclosing radius, since every larger
+radius gives interior. The initial radius gives positive
+volume and the whole shrinking curve is preserved.
+For the second assertion the subfamily has all balls necessary;
+its final intersection has the original volume by
+Theorem~\ref{thm:eq} and contains the full final intersection.
+\end{proof}
+
+\section{Closed contacts and local threshold response}\label{sec:contacts}
+
+We now return to arbitrary dimension. A visible-face argument
+will serve two purposes: it gives connectivity for compactness,
+and in dimension three it permits a common inclusion--exclusion
+formula even when the contacts change. Compare Naiman and Wynn
+\cite[Section~2.2.1]{NW} on visible faces and abstract
+inclusion--exclusion, and Kuriki, Miwa and Hayter
+\cite[Theorem~2.1]{KMH} on perturbations.
+
+\subsection{First entry and connectivity}
+
+For a finite simplicial complex $\mathcal N$ written with
+nonempty simplices only, denote its Euler sum by
+$\chi(\mathcal N)=\sum_{I\in\mathcal N}(-1)^{|I|+1}$ and
+its restriction to a label set $J$ by $\mathcal N|_J$.
+
+\begin{lemma}\label{lem:entry}
+In an affine subspace $A$ let $C$ be a nonempty compact
+intersection of $B\cap A$ with finitely many closed linear
+halfspaces. If $z\in B\cap A$ strictly violates the nonempty
+set $J$ of constraints and satisfies the others, the union of
+the corresponding closed faces of $C$ is contractible.
+The nerve of those faces has Euler sum one.
+\end{lemma}
+\begin{proof}
+The union is the set of first entry points of segments from
+$z$ to $C$. Indeed, the segment stays in $B\cap A$, and the
+last of the violated inequalities to become satisfied is an
+equality at entry. Conversely a point on a violated face
+cannot be preceded by a point of $C$ on its segment.
+Central projection from $z$ to a strictly separating
+hyperplane in $A$ is therefore a continuous bijection from
+this compact union onto the convex shadow of $C$, hence a
+homeomorphism. The Euler sum follows by inclusion--exclusion
+for compact semialgebraic sets since every nonempty
+intersection of faces is convex. No interior condition on
+$C$ is required.
+\end{proof}
+
+For $C=D_P$ a sufficiently large multiple of $o$ violates
+all constraints. Thus $\chi(\mathcal N_P)=1$, and the face
+union is connected. Every label contributes a nonempty face
+by necessity. Since the faces are compact, their intersection
+graph, with edge set $S$, is connected.
+
+\subsection{Recovering the closed nerve}
+
+For arbitrary positive thresholds $u$ define
+\[
+ C_X(u)=\vol_{d+1}^{\rm Leb}D_X(u)
+ =\frac12\int_1^\infty m^{(d-1)/2} V_X^d(m;u)\dd m.
+\]
+Here the volume on the left is ordinary Lebesgue measure.
+In $x=\sqrt m Z$ the Jacobian is
+$\frac12m^{(d-1)/2}\dd m\dd Z$ by the spatial coordinates
+in \eqref{eq:chart}.
+
+\begin{lemma}\label{lem:response}
+If $C_P(u)=C_Q(u)$ throughout a neighborhood of $a$, then
+$\mathcal N_P(a)=\mathcal N_Q(a)$. In particular this holds,
+and equality of $C$ holds locally, for any expansion with
+all pairs of $S$ tight.
+\end{lemma}
+\begin{proof}
+For nonempty $I$ take a forward difference from $a_i-\eta$
+to $a_i+\eta$ in each coordinate of $I$, fixing all remaining
+coordinates at $a_j+\eta$. The mixed difference is the
+Lebesgue measure in $B$ with
+\[
+ a_i-\eta<[X_i,x]\le a_i+\eta\quad(i\in I),\qquad
+ [X_j,x]\le a_j+\eta\quad(j\notin I).
+\]
+It is positive for every small $\eta>0$ if $F_I^X(a)$ is
+nonempty: a neighborhood of a witness has positive measure
+in $B$, including at mass one. Conversely positivity for
+arbitrarily small $\eta$ gives a witness by compactness.
+This proves the first assertion.
+
+For the second, small perturbations of $a$ preserve
+necessity and interior and introduce no new faces at $P$,
+by compactness and finiteness of the label set. Thus
+$E(P,u)\subset S(P,a)$, so Theorem~\ref{thm:eq} applied
+anew at each $u$ gives equality for all $m\ge1$ and hence
+equality of $C$. This uses tightness on the entire reference $S$, not an
+extension of strict-shrinkage stability to $m=1$.
+\end{proof}
+
+\section{A short retreat and the fixed initial data}\label{sec:fixed}
+
+We prove Theorem~\ref{thm:fixed}. The one-label case is
+immediate, so assume $N\ge2$. Fix $Q_1=o$ by isometry and
+write $h(Q)=\sum_{ij\in S}\Delta_{ij}$. Among expansions,
+$0\le h\le\eta$ is a compact constraint: the graph of $S$
+is connected and the upper bounds along its edges bound
+all distances to $o$.
+
+\subsection{Retreat on a stratum}
+
+The next argument is a direct stratified version of the
+small-positive-perturbation method of Bolte, Hochart and
+Pauwels \cite[Theorem~3.1 and Remark~3.2(b)]{BHP}.
+We use semialgebraic projection, stratification and
+analytic curve selection as in
+\cite[Theorems~1.1, 1.5, 1.14 and 1.15]{Coste}.
+
+\begin{lemma}\label{lem:retreat}
+There is $\eta>0$ such that at each expansion $Q$ with
+$0<h(Q)\le\eta$ there is a local $C^1$ curve through $Q$
+keeping every currently tight pair fixed, with strictly
+negative derivative of $g_{ij}$ at $Q$ for every growing
+pair in $S$. In that direction a sufficiently short arc
+consists of expansions, with $h$ strictly decreasing.
+\end{lemma}
+\begin{proof}
+For each exact tight set $T$ the conditions on $Q$ are
+semialgebraic, including the strict inequalities off $T$.
+Partition each such set into finitely many $C^1$
+semialgebraic manifolds. On the stratum containing $Q$
+ask for a tangent vector $v$ with $dg_{ij}(v)<0$ for
+$ij\in S\setminus T$. A solution gives the desired local
+curve in the stratum, with all signs persisting for a
+short interval. The no-solution set is semialgebraic:
+the tangent bundle is semialgebraic by local graph
+differentiation (or the limit definition of the tangent
+space), and projection eliminates the vector variable.
+
+Otherwise there would be a sequence of no-solution
+points in a single stratum with $h>0$ tending to zero,
+and $S\setminus T\ne\varnothing$. Take a limit $Q_*$ by
+compactness. Analytic curve selection gives a Nash arc
+from $Q_*$ into the no-solution set of that stratum.
+For $ij\in S\setminus T$ the analytic function $\Delta_{ij}$
+of the parameter vanishes at zero and is positive to its right.
+Its first nonzero Taylor coefficient is positive, so
+after shortening the arc every such derivative is
+strictly positive.
+The negative velocity of the arc solves the tangent inequalities,
+a contradiction.
+\end{proof}
+
+In particular there is no requirement on derivatives of
+growing pairs outside $S$. Nor does the lemma provide a
+path back to $P$.
+
+\subsection{A variation formula without transversality}
+
+We derive a form of the motion formula suitable for
+degenerate contacts; compare \cite[Theorem~5.1]{Csikos}.
+Along a real $C^1$ curve $X(t)$ of centers let $\mu$ be the
+pushforward of hyperbolic volume on $\HH^d$ by
+$z_i=[X_i,Z]$, and $\nu$ the pushforward of Lebesgue
+measure on $B$ by $z_i=[X_i,x]$. Then
+\begin{equation}\label{eq:variation}
+ \dot\mu=-\sum_{i<j}\dot g_{ij}\partial_i\partial_j\nu .
+\end{equation}
+Indeed, the transform of $\mu$ is
+\[
+ L_d(U)=|S^{d-1}|\int_1^\infty e^{-\sqrt U v}
+             (v^2-1)^{(d-2)/2}\dd v,\qquad U=U_X.
+\]
+Integration by parts with $(v^2-1)^{d/2}$ and the sphere
+area ratio give $L_{d+2}(U)=-4\pi L_d'(U)$.
+Embed the centers by two zero coordinates. The projection of
+$\HH^{d+2}$ volume to the original Lorentz space is
+$2\pi$ times Lebesgue measure on $B$, since in coordinates
+$(x,w)$, $w\in\R^2$, the volume is
+\[
+ 2\ind_{x_0>0}\delta([x,x]-|w|^2-1)\dd x\dd w
+\]
+and integrating in $w$ gives the factor $2\pi$ for $[x,x]>1$.
+Thus the transform of $\nu$ is $L_{d+2}/(2\pi)$. Now
+$\dot U=2\sum_{i<j}\dot g_{ij}\lambda_i\lambda_j$, which
+proves \eqref{eq:variation} by transform uniqueness.
+Differentiation is justified locally uniformly in time:
+the label values control $Z_0$ from below by a positive
+multiple, and their derivatives are $O(Z_0)$. Hence
+exponential tilts dominate the differentiated tests, which
+are of order at most one on the left.
+
+For a fixed $m\ge1$ use the smooth product test from
+Section~\ref{sec:shell}, now at thresholds $a_i/\sqrt m$.
+The derivative of its integral against $\mu$ is a sum of
+$-\dot g_{ij}$ times nonnegative integrals of the mixed
+derivatives against $\nu$. A pair contributes nothing for
+small smoothing width if it has no closed contact at these
+thresholds along the compact arc. Indeed a sequence of
+contributions for widths tending to zero would yield a
+witness in $B$ by compactness of times and of the possible
+$x$. At the unsmoothed limit the integrals against $\mu$
+give the actual intersection volume, without any assumption
+on multiple ties.
+
+\subsection{Maximization and strictness}
+
+When $h=0$, Theorem~\ref{thm:eq} gives equality at all scales
+and Lemma~\ref{lem:response} gives the same closed nerve.
+By compactness, for all sufficiently small $\eta$ every
+expansion with $h\le\eta$ has closed contacts only in $S$:
+otherwise take a limit at $h=0$ with a witness for a fixed
+pair outside $S$. This holds simultaneously for all
+$m\ge1$, since multiplying a witness at thresholds
+$a_i/\sqrt m$ by $\sqrt m$ gives a witness at $a_i$.
+
+Choose $\eta$ also small enough for Lemma~\ref{lem:retreat}.
+For any specified $m\ge1$, maximize $V_Q^d(m)$ over this
+compact set of expansions and minimize $h$ among maximizers.
+Both extrema exist by continuity. If the selected point has
+$h>0$, take a short closed retreat arc from it within the
+set. The contributions from outside $S$ vanish for small
+smoothing width, and the derivatives on $S$ are nonpositive.
+By \eqref{eq:variation} the smoothed volume is nondecreasing
+on the arc, hence so is the true volume by passage to the
+limit. This contradicts minimality of $h$. The maximum
+therefore occurs at $h=0$ and equals $V_P^d(m)$.
+Taking $\epsilon=\eta/|S|$ gives the same budget for every
+$m$, although the smoothing width and the maximizing point
+may depend on $m$.
+
+For strictness first show that every $ij\in E$ still has a
+witness with only these labels active and mass $>1$ at each
+endpoint with $h$ small. At $h=0$ take such a witness at $P$,
+tighten the thresholds of all other labels slightly, then
+multiply all thresholds by $\lambda<1$ close to one. Scaling
+the witness by $\lambda$ keeps its mass above one. By the
+local equality of $C$ in Lemma~\ref{lem:response} and the
+mixed difference argument at these new thresholds, $Q$ also
+has a common witness for $ij$ there. Dividing by $\lambda$
+gives the required strict witness at the original thresholds.
+The property is open by independence of the two normals:
+one can solve the two equalities continuously while retaining
+strict slack and mass $>1$. Compactness and finiteness of $E$
+now give the claim after decreasing $\eta$ if needed.
+
+If a pair in $E$ grows and $V_Q^d(1)=V_P^d(1)$, then $Q$ is
+already a maximizer. Take its short retreat arc. For that
+pair $-\dot g_{ij}$ stays bounded below by a positive constant.
+Near the strict witness use the two label values as coordinates,
+with a fixed small box in the remaining $d-1$ coordinates.
+On a sufficiently short arc the Jacobian is bounded below,
+the whole box remains inside $B$, and all other steps are one.
+For each of the two labels $l$, the nonnegative function
+$-h'_{l,\tau}$ integrates to one in its coordinate.
+Thus this contribution to the derivative is bounded below
+by a positive constant uniformly for small smoothing widths.
+The true volume strictly increases on the arc, a contradiction.
+If no pair in $E$ grows, equality follows from
+Theorem~\ref{thm:eq}. This proves Theorem~\ref{thm:fixed}.
+
+\section{One formula for changing contacts}\label{sec:common}
+
+We prepare for the varying initial data by fixing a reference
+$(X,a)$ in any dimension with $D_X(a)\ne\varnothing$. Put
+$\mathcal N=\mathcal N_X(a)$. Let $U_I$ and $V_I$ denote the
+union and common intersection volumes of the balls with
+labels in $I$ at the original scale, evaluated at the data
+in question.
+
+\begin{lemma}\label{lem:common}
+In a neighborhood of the reference, for all actual center
+and threshold data there,
+\begin{equation}\label{eq:common}
+ V_{\{1,\ldots,N\}}=
+ \sum_{I\in\mathcal N}(-1)^{|I|+1}U_I
+ =\sum_{I\in\mathcal N} c_I V_I,\qquad
+ \sum_{I\supseteq T} c_I=\ind_{\{T\in\mathcal N\}}
+ \quad(T\ne\varnothing).
+\end{equation}
+The coefficients use the reference nerve, not the perturbed one.
+\end{lemma}
+\begin{proof}
+At $z\in B$ let $J$ be the strictly violated reference
+constraints and $A$ the equalities. If $J\ne\varnothing$,
+then for all $T\subseteq A$,
+$\chi(\mathcal N|_{J\cup T})=1$. Indeed the part in $J$
+has Euler sum one by Lemma~\ref{lem:entry}. Group the
+remaining terms by their nonempty intersection $I$ with
+$T$. For $I\in\mathcal N$ the contribution is
+\[
+ (-1)^{|I|+1}\left(1-\chi\big(\{L\ne\varnothing:
+                   L\subseteq J,\ I\cup L\in\mathcal N\}\big)\right)=0 .
+\]
+Here we apply Lemma~\ref{lem:entry} to $F_I^X$ in the
+affine space of the $I$ equalities, which contains $z$.
+If $J$ is empty, each nonempty subset of $A$ belongs to
+$\mathcal N$, so every nonempty $T\subseteq A$ likewise
+has Euler sum one.
+
+At a true point $Z\in\HH^d$ let $J'$ be the strictly
+violated labels for perturbed data. The sum of union
+indicators with the displayed signs is
+$1-\chi(\mathcal N|_{J'})$ since $\chi(\mathcal N)=1$.
+If the required pointwise identity failed arbitrarily near
+the reference, take a sequence of failures with $J'$ fixed.
+It is nonempty and proper, so the points lie in a common
+compact set by one satisfied ball. At the limit $z$ we have
+$J\subseteq J'\subseteq J\cup A$. The preceding Euler
+calculation gives one for the restriction to $J'$, a
+contradiction. Integrating gives the first equality.
+
+Expand each union by inclusion--exclusion. The coefficient
+of $V_I$ is $\sum_{T\in\mathcal N,\ T\supseteq I}
+(-1)^{|T|-|I|}$, giving the stated identity by summing over
+supersets. Equivalently, if $\mathcal M$ consists of the
+maximal simplices, then
+\[
+ c_I=\sum_{\substack{\varnothing\ne\mathcal A\subseteq\mathcal M\\
+                         \bigcap_{M\in\mathcal A}M=I}}
+                    (-1)^{|\mathcal A|+1}.
+\]
+Indeed this gives the same superset sums by
+inclusion--exclusion among maximal simplices containing $T$.
+In particular a maximal simplex has coefficient one, and
+any proper subset contained in just one maximal simplex has
+coefficient zero.
+\end{proof}
+
+\section{Varying initial data in dimension three}\label{sec:vary}
+
+Fix the reference of Theorem~\ref{thm:vary}. In this section
+$\mathcal N,E,H,L$ refer to that reference. We show how to
+evaluate \eqref{eq:common} in independent coordinates on
+$E\cup H$. The coordinates need not define a joint
+configuration of all centers.
+
+\subsection{Multiple meetings and their coordinates}
+
+For $ij\in H$, $F_{ij}$ is a singleton: the midpoint of two
+distinct future unit vectors has mass $>1$. Thus $ij$ lies
+in just one maximal simplex, the full active set at that
+point, which is independent by assumption.
+
+Any simplex of size at least five meets only at mass $>1$,
+and at a unique point since four of the normals are
+independent. Hence it belongs to a unique maximal simplex.
+Call maximal simplices of size at least five large.
+Every $ij\in L$ belongs to a large simplex: at an interior
+witness, if the active set had at most four labels, one
+could keep the two equalities and release all others by
+independence, giving $ij\in E$.
+
+For a large simplex $M$, in the rest frame of its witness
+the vectors $p_i^0=P_i^0/a_i^0$ are $(s,v_i)$ with common
+$s$. Individual witnesses expose all $v_i$ as vertices.
+Any four are affinely independent, so their three-dimensional
+convex hull has triangular facets. Its edges are in $E$ by
+the perturbation argument of Lemma~\ref{lem:ties}. For a
+nonedge pair to be active together, the functional on these
+vertices must be constant, since no proper face contains a
+nonedge pair. This means all labels of $M$ are active, at
+the unique witness. Thus the nonedges are in $L$, each
+belonging to just this maximal simplex, and every pair in
+$L$ is of this form. In particular $E\cup H$ is connected
+as a graph: replace each $L$ edge in the connected graph
+of $S$ by a path on the corresponding polyhedron.
+
+On $M$ the edge values $g_{ij}$ are smooth local coordinates
+modulo isometries. To see this, vary the centers with the
+reference denominators fixed. If all edge derivatives vanish,
+then on each edge
+\[
+ 0=\frac{d}{dt}[p_i-p_j,p_i-p_j]
+   =-2(v_i-v_j)\cdot(\dot v_i-\dot v_j)
+\]
+at the reference, since the time coordinates agree there.
+By infinitesimal rigidity of convex triangulated polyhedra
+\cite[Theorem~3.4]{Izm}, $\dot v_i=A v_i+b$ for $A$
+skew-symmetric. Fixed Lorentz norms give
+$\dot p_{i,0}=v_i\cdot b/s$. These are a common infinitesimal
+Lorentz isometry with boost $b/s$. Fix a frame using four
+independent centers: put the first at rest, the second on the
+positive first spatial axis, the third in the first two
+spatial coordinates with positive second coordinate, and
+the fourth with positive third coordinate. This removes
+the isometry freedom, including reflections, smoothly.
+There are $3|M|-6$ free parameters, equal to the edge
+count by Euler's formula. The inverse function theorem
+gives the asserted coordinates and smooth functions for
+all diagonal $g_{ij}$.
+
+Choose an open box in the $E\cup H$ coordinates about the
+reference, and a neighborhood of $a^0$. For each nonzero
+term of the last sum in \eqref{eq:common} use a separate
+realization. Large maximal simplices use the preceding
+coordinates. Every other term has at most four labels,
+is independent, and contains no $L$ pair, by the
+coefficient rule of Lemma~\ref{lem:common}. For these
+terms use their own Gram matrices with diagonal one.
+In the rest frame of the first center the spatial Gram
+matrix is $(g_{1i}g_{1j}-g_{ij})_{i,j\ne1}$, with indices
+local to the group. It is positive definite at the
+reference, so a smooth Cholesky realization exists on a
+small box. The values are independent of the choice of
+frame. Denote the resulting sum by $\mathcal F(a,g)$.
+There is no requirement of simultaneous realization.
+
+\subsection{Derivative signs on the box}
+
+For any of the groups, along a smooth variation of its
+centers at fixed thresholds we have
+\begin{align}
+ dV_I&=-\sum_{ij\subseteq I} W^I_{ij}\dd g_{ij},\label{eq:trace}\\
+ W^I_{ij}&=\int_B\delta([P_i,x]-a_i)\delta([P_j,x]-a_j)
+       \prod_{l\in I\setminus\{i,j\}}\ind_{\{[P_l,x]\le a_l\}}
+       \dd x .\notag
+\end{align}
+Here $P$ denotes the realization for the term, and the two
+delta factors mean integration on the two-equality plane
+with its coordinate Jacobian. This follows from
+\eqref{eq:variation} by smoothing the steps. In a frame
+with $P_i=o$, $P_j=(g_{ij},\sqrt{g_{ij}^2-1},0,0)$,
+the two traces fix
+\[
+ x_0=a_i,\qquad x_1=(g_{ij}a_i-a_j)/\sqrt{g_{ij}^2-1}.
+\]
+The remaining disk has squared radius $a_i^2-x_1^2-1$,
+with empty or point disks giving zero, and the Jacobian is
+$1/\sqrt{g_{ij}^2-1}$.
+
+All other constraints cut the disk by nonconstant affine
+inequalities because any three normals in the term are
+independent, a property persisting on the small box.
+Thus the integral is continuous in the centers and
+thresholds by dominated convergence on a common bounded
+disk, including at radius zero. In the smoothed expression
+the two factors $-h'_{i,\tau}$ and $-h'_{j,\tau}$ average these traces over
+nearby thresholds; the other steps may likewise be written
+as averages of threshold indicators. The convergence is
+therefore uniform on compact parameter neighborhoods.
+Integrating along smooth curves gives \eqref{eq:trace}
+with continuous derivatives in the chosen coordinates.
+This works on large groups without varying their full
+Gram matrices independently.
+
+At the reference, for every pair in $\mathcal N$,
+\begin{equation}\label{eq:cancel}
+ \sum_{I\supseteq\{i,j\}}c_I W^I_{ij}=W^{\{1,\ldots,N\}}_{ij}.
+\end{equation}
+The right side is defined by the integral, irrespective
+of independence for the full family. At a point on the
+two-equality plane in $B$, let $J$ consist of other
+strict violations. Expand the product of indicators as a
+product of one minus violation indicators. The coefficient
+rule in \eqref{eq:common} gives the integrand multiplier
+\[
+ \sum_{T\subseteq J}(-1)^{|T|}
+     \ind_{\{\{i,j\}\cup T\in\mathcal N\}} .
+\]
+This is one for empty $J$, and zero otherwise by
+Lemma~\ref{lem:entry} applied to the nonempty $F_{ij}$
+in that plane. This proves \eqref{eq:cancel}.
+
+For $ij\in E$ the right side of \eqref{eq:cancel} is
+strictly positive by a strict witness of mass $>1$.
+For $ij\in L$ it is zero since the joint face is a
+singleton. Each such diagonal appears only in its
+large maximal simplex, so its chain-rule contribution
+to any edge derivative vanishes at the reference.
+Consequently $\partial_{g_{ij}}\mathcal F<0$ for $ij\in E$
+at the reference and throughout a sufficiently small box
+by continuity.
+
+For $ij\in H$ the derivative may vanish at the reference.
+However, the only nonzero term involving this variable is
+its unique independent maximal simplex $M$ with coefficient
+one. No large group uses this variable. Hence throughout
+the box
+\[
+ \partial_{g_{ij}}\mathcal F=-W^M_{ij}\le0\qquad(ij\in H).
+\]
+This includes the case where a wall appears from a
+shell-only contact.
+
+\subsection{Bringing both endpoints into the same formula}
+
+If the claimed neighborhood and bound did not exist, take
+a sequence of failures with $(P,a)\to(P^0,a^0)$ and
+increments on $E\cup H$ tending to zero. Place the first
+center of each $Q$ at $o$. Connectivity of $E\cup H$
+gives a convergent subsequence with limit $Q_*$. This
+limit is an expansion of $P^0$ with $E,H$ tight; by
+Lemma~\ref{lem:ties} all of $S$ is tight. By
+Lemma~\ref{lem:response} its closed nerve is exactly
+$\mathcal N$. In particular, Lemma~\ref{lem:common} applies
+in neighborhoods of both limit data with the same
+coefficients.
+
+For every simplex the two limit Gram matrices agree, so
+the corresponding groups are isometric. Indeed fixing a
+first center at rest reduces this to equality of spatial
+Gram matrices. In particular all large groups at both
+ends are in the same local coordinate branches after
+fixing the frames. Thus sufficiently far along the
+subsequence the two true volumes are precisely
+$\mathcal F(a,g^P)$ and $\mathcal F(a,g^Q)$, with $g$
+restricted to $E\cup H$. The straight segment in these
+coordinates lies in the box. Integrating the derivative
+signs yields nonincrease, strict if some reference $E$
+coordinate increases, and equality if all coordinates
+agree. This contradicts the choice of sequence and proves
+Theorem~\ref{thm:vary}.
+
+\begin{example}
+The neighborhood in Theorem~\ref{thm:vary} can contain
+expansions changing the set of walls. At $o$ take the
+five directions of a regular triangular bipyramid, and
+put the centers at equal distance $r>0$ along them with
+a common ball radius $R>r$. At the reference every
+center is necessary: on the ray opposite its direction
+at distance $R-r$ from $o$, only its constraint is tight.
+Every four directions are affinely independent, and the
+fivefold meeting occurs only at $o$ after normalization,
+inside the intersection. Thus the independence conditions
+hold.
+
+Keep the equatorial centers fixed and move both poles from
+distance $r-\alpha$ to $r+\alpha$, for small $\alpha>0$.
+Their mutual distance increases, as does each polar-equatorial
+distance, whose hyperbolic cosine is $\cosh r$ times the
+hyperbolic cosine of the polar distance. Initially the poles can tie
+only at zero axial coordinate, where the largest equatorial
+value is at least $\cosh r$ times the time coordinate
+before normalization, strictly larger than the polar value.
+Finally at $o$ only the two poles maximize. Thus a new
+wall appears, with all controlled increments tending to
+zero as $\alpha\downarrow0$.
+\end{example}
+
+\paragraph{Disclosure.}
+OpenAI Codex was used for AI-assisted research, proof
+development, checking and writing.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{AKP}
+S.~Alexander, V.~Kapovitch and A.~Petrunin,
+\emph{Alexandrov geometry: foundations},
+\href{https://anton-petrunin.github.io/book/arXiv.pdf}{online edition},
+Sections~9--10.
+
+\bibitem{BHP}
+J.~Bolte, A.~Hochart and E.~Pauwels,
+\emph{Qualification Conditions in Semi-algebraic Programming},
+\href{https://arxiv.org/abs/1705.08219v2}{arXiv:1705.08219v2}, 2018.
+
+\bibitem{Leap}
+Carptopus, \emph{A nine-point counterexample to the hyperbolic
+leapfrog conjecture}, version 0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25782819}{DOI: 10.5281/zenodo.25782819}.
+
+\bibitem{Six}
+Carptopus, \emph{A Kneser--Poulsen theorem for six balls in
+hyperbolic three-space}, version 0.1-beta, 2027.
+\href{https://doi.org/10.5281/zenodo.25862230}{DOI: 10.5281/zenodo.25862230}.
+
+\bibitem{Large}
+Carptopus, \emph{Large balls and intersection volume under
+expansions in hyperbolic three-space}, version 0.1-beta, 2027.
+\href{https://doi.org/10.5281/zenodo.25862939}{DOI: 10.5281/zenodo.25862939}.
+
+\bibitem{Coste}
+M.~Coste, \emph{Real Algebraic Sets},
+\href{https://indico.ictp.it/event/a04204/session/10/contribution/7/material/0/0.pdf}
+{lecture notes}, Section~1.
+
+\bibitem{Csikos}
+B.~Csik\'os, \emph{On the Volume of Flowers in Space Forms},
+\href{https://doi.org/10.1023/A:1011983123985}{DOI: 10.1023/A:1011983123985},
+2001, Sections~5--6.
+
+\bibitem{CsikosD}
+B.~Csik\'os, \href{https://real-d.mtak.hu/1544/7/csikos.balazs_18_22_doktori_mu.pdf}
+{\emph{On the Volume of Boolean Expressions of Balls}},
+dissertation for the degree of Doctor of the Hungarian Academy
+of Sciences, Budapest, 2022, Chapter~3, especially Theorem~3.5
+and (3.3), Lemma~3.4 and Theorems~3.6--3.7.
+
+\bibitem{CH}
+B.~Csik\'os and M.~Horv\'ath,
+\emph{Two Kneser--Poulsen-type inequalities in planes of constant
+curvature}, \href{https://arxiv.org/abs/1711.03352}{arXiv:1711.03352}.
+
+\bibitem{Izm}
+I.~Izmestiev, \emph{Infinitesimal rigidity of convex surfaces through the second
+derivative of the Hilbert--Einstein functional I: Polyhedral case}, \href{https://arxiv.org/abs/1105.5066}{arXiv:1105.5066}.
+
+\bibitem{KMH}
+S.~Kuriki, T.~Miwa and A.~J.~Hayter,
+\emph{Abstract tubes associated with perturbed polyhedra with applications
+to multidimensional normal probability computations},
+\href{https://arxiv.org/abs/1110.2824}{arXiv:1110.2824},
+Theorem~2.1.
+
+\bibitem{NW}
+D.~Q.~Naiman and H.~P.~Wynn,
+\emph{Abstract tubes, improved inclusion-exclusion identities
+and inequalities and importance sampling},
+\href{https://doi.org/10.1214/aos/1069362380}{DOI: 10.1214/aos/1069362380},
+Section~2.2.1.
+
+\bibitem{Sra}
+S.~Sra, \emph{Toward the Kneser--Poulsen conjecture for
+intersections of congruent balls},
+\href{https://hexagonmath.org/2612.04294v1}{Hexagon 2612.04294v1}.
+The cited \href{https://suvrit.github.io/papers/kp1/kp1-v1-supplement.pdf}
+{Supplement}, Section~S4, is to the author's version~1;
+Hexagon uses separate version numbering.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, \emph{The Kneser--Poulsen inequalities on the
+sphere and the hyperbolic plane},
+\href{https://hexagonmath.org/2612.00274v1}{Hexagon 2612.00274v1}.
+
+\end{thebibliography}
+\end{document}
