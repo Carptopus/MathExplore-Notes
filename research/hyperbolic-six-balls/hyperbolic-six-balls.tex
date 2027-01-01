@@ -1,0 +1,1053 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{A Kneser--Poulsen theorem for six balls in hyperbolic three-space}
+\author{Carptopus}
+\date{Version 0.1-beta \textperiodcentered\ January 1, 2027}
+\hypersetup{pdftitle={A Kneser--Poulsen theorem for six balls in hyperbolic three-space},
+  pdfauthor={Carptopus}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that an expansion of the centers of at most six balls in
+real hyperbolic three-space cannot decrease the volume of their union
+or increase the volume of their common intersection. The radii are
+fixed individually and may differ. For arbitrarily many balls the same
+conclusions hold if all distances within a subfamily omitting at most
+four labels are preserved. We also give a pairwise criterion using only
+the balls that meet a given initial lens in positive volume.
+The proof expresses the volume difference as a sum over pairs
+using a distribution that need not be positive. We obtain the
+required signs by changing a Gram matrix in the auxiliary variables.
+A seven-ball example shows that an individual summand can be strictly
+negative even when the volume comparison holds.
+\end{abstract}
+
+\section{Results}
+
+Let $P=(P_1,\ldots,P_n)$ and $Q=(Q_1,\ldots,Q_n)$ be labelled
+configurations in $\HH^3$ of curvature $-1$, with $n\ge1$.
+We say that $Q$ is an expansion of $P$ if
+\[
+ \dist(P_i,P_j)\le \dist(Q_i,Q_j)\qquad(i<j).
+\]
+A pair is \emph{growing} if its inequality is strict.
+For fixed finite radii $r_i\ge0$ let $B_i^P$ be the closed ball
+of radius $r_i$ about $P_i$, and define $B_i^Q$ likewise.
+Write $U_P$ and $I_P$ for the volumes of the union and the common
+intersection, respectively, and use the same notation at $Q$.
+
+\begin{theorem}\label{thm:main}
+For every expansion $P\to Q$ in $\HH^3$,
+\begin{equation}\label{eq:kp}
+ U_P\le U_Q,\qquad I_P\ge I_Q
+\end{equation}
+if either $n\le6$ or there is a set of at least $n-4$ labels
+on which all pairwise distances are preserved.
+The centers may coincide at either endpoint.
+\end{theorem}
+
+The second condition bounds the number of exceptional labels, not
+the number of growing pairs. For instance, when $n=6$ a single
+preserved distance suffices. The case of six labels with every
+distance growing will follow by moving the entire final configuration
+back to a first preserved distance.
+
+\subsection*{A local criterion}
+
+We use the hyperboloid model
+\[
+ [x,y]=x_0y_0-x'\cdot y',\qquad
+ \HH^3=\{x\in\R^4:[x,x]=1,\ x_0>0\},\qquad
+ [x,y]=\cosh\dist(x,y).
+\]
+A frame change is a linear isometry of this form preserving the
+future sheet. For each growing pair with
+$\vol(B_i^P\cap B_j^P)>0$ put
+\begin{equation}\label{eq:neighbors}
+ E_{ij}=\{i,j\}\cup
+ \{k\ne i,j:\vol(B_i^P\cap B_j^P\cap B_k^P)>0\}.
+\end{equation}
+Thus membership is tested separately for each third ball.
+
+\begin{theorem}\label{thm:local}
+Let $P\to Q$ be an expansion in $\HH^3$. Suppose that for each
+growing pair with positive initial intersection volume at least
+one of the following holds:
+\begin{enumerate}
+\item In suitable frames for the two endpoints,
+$\dim\operatorname{span}\{Q_k-P_k:k\in E_{ij}\}\le3$.
+\item Within $E_{ij}$ all but at most four labels form a subfamily
+on which all pairwise distances are preserved.
+\item There are at most three labels in $E_{ij}\setminus\{i,j\}$.
+\end{enumerate}
+Then \eqref{eq:kp} holds. Both the choice of condition and the
+frames or subfamily may depend on the pair.
+\end{theorem}
+
+Condition (3) follows from the scope of (2), since one can always
+align one label. We state it separately to make the counting
+consequence explicit. In particular, four neighbors suffice if
+there is any preserved pair among the six labels in $E_{ij}$.
+The count is useful mainly for unions: if $I_P>0$, then
+$E_{ij}$ is the full label set for every growing pair.
+The hypothesis is not a bound on the number of balls covering a
+single point.
+
+For $x\in\HH^3$ let $S_P(x)=\{i:x\in B_i^P\}$. A function $F$
+on subsets of $[n]=\{1,\ldots,n\}$ is supermodular if
+\[
+ \Delta^F_{ij}(S):=F(S\cup\{i,j\})-F(S\cup\{i\})
+             -F(S\cup\{j\})+F(S)\ge0
+ \quad(i,j\notin S,\ i\ne j).
+\]
+
+\begin{corollary}\label{cor:super}
+Under condition (1) of Theorem~\ref{thm:local} for every required
+pair, each supermodular $F$ with $F(\varnothing)=0$ satisfies
+\[
+ \int_{\HH^3}F(S_P(x))\,dx\ \ge\ \int_{\HH^3}F(S_Q(x))\,dx .
+\]
+\end{corollary}
+
+The indicator of the full set and the negative of the indicator of
+a nonempty set give the two comparisons. We use special properties
+of these two functions for the four-exception and six-ball results.
+
+\subsection*{Context and proof strategy}
+
+The Euclidean bound of $d+3$ balls of Bezdek and Connelly
+\cite[Corollary 4]{BC} does not by itself apply in hyperbolic
+space. Gorbovickis \cite[Theorem 1.3 and Corollary 1.4]{Gorb}
+uses initial triple intersections in the Euclidean problem.
+The Euclidean manuscript of Wu and Peng
+\cite[Theorem 2 and Section 5]{WPballs} also uses pairwise
+neighborhoods and a Kirszbraun argument to remove labels.
+For recent work on the Euclidean and spherical problems and on
+Euclidean intersections of equal balls see \cite{Ma,Sra}.
+
+In hyperbolic geometry, Belk \cite[Theorem 3, p.~3]{Belk} treats
+a continuous expansion of four centers in $\HH^3$; the following
+corollary concerns four unit balls in $\HH^2$ or $\HH^3$. See also
+Bezdek \cite[Theorem 2(iii)]{Bezdek} on intersections of equal-radius
+balls under uniform separation and additional restrictions on the
+radius and the number of balls, and Csik\'os and Horv\'ath
+\cite[Theorem 3.1]{CH} on plane intersections.
+Wu and Peng \cite[Proposition 4.2]{WPplane} obtain a positive
+kernel in the hyperbolic plane. For restrictions on positive
+kernels for independent vectors see also \cite{WPlift}. Our
+argument works in dimension three and does not assume any of the
+recent manuscripts cited here.
+
+A piecewise analytic monotone motion in two extra dimensions
+is sufficient for the volume comparisons \cite[Theorem 4]{BCmotion}
+\cite[Theorem 6]{Csikos}. However, the hyperbolic leapfrog
+question of Connelly \cite[Section 5]{Connelly} has a negative
+answer in general: a nine-point expansion in the plane need not
+admit even a continuous monotone motion in any finite dimension
+\cite{Leapfrog}. That example concerns motions, not a violation
+of a volume inequality.
+
+We instead work directly with the two endpoints. The key is that
+a single distribution in the formula for the volume difference is
+independent of the relative frame. This permits a separate choice
+for each growing pair. On three-dimensional projections the
+distribution is a positive spherical average. In four dimensions
+we lower selected inner products to reach such a projection.
+The derivative with respect to an inner product is itself a
+positive average of a mixed derivative. A common witness in the
+initial configuration lets us first remove irrelevant factors.
+We use a motion only for the last part of the six-ball comparison.
+The appendix gives a limitation
+of the pairwise argument, not an upper bound on the number of
+balls for which \eqref{eq:kp} might hold.
+
+\section{A distribution on the unit ball}
+
+Let $\Omega_d(r)$ be the mean of $e^{r\theta_1}$ on the unit
+sphere $S^{d-1}\subset\R^d$, with normalized surface measure.
+Thus $\Omega_3(r)=\sinh(r)/r$, with value $1$ at zero.
+Write $z=(\theta_1,\ldots,\theta_4)$ for $\theta$ uniform on $S^4$.
+On smooth functions of four variables define
+\begin{equation}\label{eq:D}
+ \D(\psi)=\E_{\theta\in S^4}
+ \left[\psi(z)+\tfrac13 z\cdot\nabla\psi(z)\right].
+\end{equation}
+This is an orthogonally invariant distribution of order at most one
+supported on the closed unit ball. In particular it only uses the
+values and first derivatives there.
+
+\begin{lemma}\label{lem:projection}
+For $\xi\in\R^4$,
+$\D(e^{\xi\cdot z})=\Omega_3(|\xi|)$.
+If $\psi$ depends only on the orthogonal projection onto a subspace
+of dimension at most three, $\D(\psi)$ is the mean of $\psi$ on the
+unit sphere of any three-dimensional subspace containing it.
+\end{lemma}
+
+\begin{proof}
+The first coordinate on $S^4$ has density
+$\tfrac34(1-t^2)$ on $[-1,1]$. Integration by parts gives
+\[
+ \Omega_5(r)+\tfrac r3\Omega_5'(r)=\Omega_3(r),
+ \qquad
+ \frac{d}{d(r^2)}\Omega_3(r)=\tfrac16\Omega_5(r).
+\]
+Indeed, in the first identity integrate the term with
+$rt e^{rt}$ using $(e^{rt})'$, and in the second integrate
+$t e^{rt}$ using $t=-\tfrac12(1-t^2)'$. The identities extend
+to zero by continuity. The first gives the exponential transform
+in the lemma. On the indicated projection this is also the transform
+of the projected spherical measure. Compactly supported distributions
+are determined by their exponential transforms on real frequencies:
+analytic continuation gives the Fourier transforms, to which
+uniqueness applies.
+\end{proof}
+\begin{lemma}\label{lem:gram}
+Fix $H\in\R^m$, $m\le4$. For a positive semidefinite $m\times m$
+matrix $K$ set
+\[
+ L_K(f)=\D_z\big(f(H+Uz)\big),\qquad UU^{\mathsf T}=K,
+ \quad U\in\R^{m\times4}.
+\]
+This is independent of the factorization. Suppose $K_0,K_1$ have
+the same diagonal and put $K(t)=(1-t)K_0+tK_1$. For smooth $f$,
+\begin{equation}\label{eq:gram}
+ \begin{split}
+ L_{K_1}(f)-L_{K_0}(f)
+  =\frac13\sum_{a<b}(K_1-K_0)_{ab}
+    \int_0^1 \E_{\theta\in S^4}
+       f_{ab}\big(H+U(t)z\big)\,dt ,
+ \end{split}
+\end{equation}
+where $f_{ab}=\partial_a\partial_b f$ and
+$U(t)U(t)^{\mathsf T}=K(t)$.
+\end{lemma}
+
+\begin{proof}
+Two row systems with the same Gram matrix differ by an orthogonal
+transformation. Take the continuous nonnegative square root of
+$K(t)$ padded with zero columns. On $f(y)=e^{\lambda\cdot y}$ the
+left-hand functional at $K(t)$ is
+\[
+ e^{\lambda\cdot H}\Omega_3\big(\sqrt{\lambda^{\mathsf T}K(t)\lambda}\big).
+\]
+Differentiate using the second identity in Lemma~\ref{lem:projection}
+and integrate in $t$. Each off-diagonal entry occurs twice, giving
+\eqref{eq:gram}. Both sides are compactly supported distributions,
+so the exponential test suffices. No invertibility is needed.
+\end{proof}
+
+Formula \eqref{eq:gram} is the version needed here for the
+distribution \eqref{eq:D}; compare the differentiation of elliptical
+probability laws with respect to their scatter matrix
+in \cite[Lemma 2.5]{Yin}. We use positivity on the right of
+\eqref{eq:gram} without assuming positivity of $L_K$.
+
+\section{The endpoint identity}
+
+Let $D=\{X\in\R^4:[X,X]\ge1,\ X_0>0\}$ and use Lebesgue measure
+$dX$ there. Define a linear map $L_X$ by
+\begin{equation}\label{eq:quadratic}
+ |L_X v|^2=[v,X]^2-([X,X]-1)[v,v].
+\end{equation}
+In a rest frame $X=(h,0)$ the right side is
+$v_0^2+(h^2-1)|v'|^2$. We can take the nonnegative square root
+in fixed Euclidean coordinates; it depends continuously on $X$
+and has norm $O(1+X_0)$.
+
+For future timelike $a,b$ put $m=(a+b)/2$, $v=(b-a)/2$ and
+$G(a)=\int_{\HH^3} e^{-[a,x]}\,dx$. We use the bound
+\begin{equation}\label{eq:coercive}
+ [m,X]-|L_Xv|\ge \kappa X_0
+\end{equation}
+with $\kappa>0$ uniform for $a,b$ in a compact subset of the
+future timelike cone. Indeed, write $[w,Y]=(L_Xw)\cdot z$ for
+$|z|\le1$. For every future null $w$ we have
+$|[w,Y]|\le [w,X]$, so $X\pm Y$ are in the closed future cone
+(test $w=(1,\omega)$ for every unit $\omega$).
+For any such cone vector $Z$, $[a,Z]\ge(a_0-|a'|)Z_0$.
+Now use
+\[
+ [m,X]+(L_Xv)\cdot z=\tfrac12\big([a,X-Y]+[b,X+Y]\big)
+\]
+and minimize over $z$.
+
+\begin{lemma}\label{lem:radial}
+For all such $a,b$,
+\begin{equation}\label{eq:radial}
+ G(a)-G(b)=2[m,v]\int_D e^{-[m,X]}\Omega_3(|L_Xv|)\,dX .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For spacelike $v=\kappa_1 e$ with $[e,e]=-1$ and $\kappa_1>0$,
+use a frame in which $e$ is a spatial coordinate vector. Write
+$X=Y+ue$ with $[Y,e]=0$, $Y$ future and
+$t=\sqrt{[Y,Y]-1}$, $-t\le u\le t$. Then $|L_Xv|=\kappa_1 t$.
+Writing $\alpha=[m,e]$, integration in $u$ on the right gives
+\[
+ 4e^{-[m,Y]}\sinh(\alpha t)\sinh(\kappa_1 t)\,\frac{dY}{t}.
+\]
+The two sheets $x=Y\pm te$ of the hyperboloid each have volume
+element $dY/t$, as follows from
+$dx=2\delta([x,x]-1)\,d^4x$ on the future cone.
+Summing the two differences gives the same expression.
+
+For timelike $v=(\kappa_1,0)$ in a rest frame, allowing either
+sign, put $t=\sqrt{1+|X'|^2}$. Here $|L_Xv|=|\kappa_1|t$.
+Integration over $X_0\ge t$ on the right yields
+\[
+ 2e^{m'\cdot X'-m_0t}\sinh(\kappa_1 t)\,\frac{d^3X'}{t},
+\]
+again the left side in these coordinates. The null case follows
+by continuity, since $\Omega_3(r)\le e^r$ for $r\ge0$ and
+\eqref{eq:coercive} gives an integrable bound. For $v=0$ both
+sides vanish.
+\end{proof}
+
+For a configuration $P$ write $s_P(X)=([P_i,X])_{i=1}^n$ and
+$V_P(f)=\int_{\HH^3} f(s_P(x))\,dx$. In arbitrary frames put
+\[
+ m_i=(P_i+Q_i)/2,\quad v_i=(Q_i-P_i)/2,\quad
+ H_i=[m_i,X],\quad u_i=L_Xv_i,\quad
+ y_i=H_i+u_i\cdot z.
+\]
+Each $y_i$ controls $X_0$ by \eqref{eq:coercive}. Define
+\begin{equation}\label{eq:T}
+ \T(\psi)=\int_D \D_z\big(\psi(y(X,z))\big)\,dX,\qquad
+ \Delta_{ij}=[Q_i,Q_j]-[P_i,P_j].
+\end{equation}
+For compactly supported smooth $\psi$ the integral uses a bounded
+set of $X$ and defines a distribution of order at most one.
+
+\begin{proposition}\label{prop:endpoint}
+For every smooth compactly supported $f$ on $\R^n$,
+\begin{equation}\label{eq:endpoint}
+ V_P(f)-V_Q(f)=\sum_{i<j}\Delta_{ij}\T(f_{ij}).
+\end{equation}
+The distribution $\T$ itself is independent of the two frames.
+\end{proposition}
+
+\begin{proof}
+Use $f(y)=e^{-\lambda\cdot y}$ with all $\lambda_i>0$ and put
+$a=\sum_i\lambda_iP_i$, $b=\sum_i\lambda_iQ_i$,
+$A=[a,a]$, $B=[b,b]$. With $m,v$ as in Lemma~\ref{lem:radial},
+\[
+ 2[m,v]=\tfrac12(B-A)=\sum_{i<j}\lambda_i\lambda_j\Delta_{ij}.
+\]
+By Lemma~\ref{lem:projection} the transform of $\T$ is
+$\int_D e^{-[m,X]}\Omega_3(|L_Xv|)\,dX$. This proves the
+identity on exponentials. Since $G$ depends only on squared
+Lorentz length, write $G(a)=g(A)$. By \eqref{eq:radial},
+\begin{equation}\label{eq:quotient}
+ \T(e^{-\lambda\cdot y})=2\,\frac{g(A)-g(B)}{B-A},
+\end{equation}
+with value $-2g'(A)$ at $B=A$. Indeed the integral is continuous
+in $a,b$ by \eqref{eq:coercive}, and we can vary the length of
+$b$ before specializing to the given configurations. The transform
+therefore depends only on the two separate Gram matrices.
+
+For clarity, the uniqueness argument here and below is as follows.
+On multiplying by $e^{-\lambda_0\cdot y}$ for any strictly positive
+$\lambda_0$, the distributions in question are tempered. In
+\eqref{eq:T} this follows from \eqref{eq:coercive} and the
+at-most-linear growth of $u_i$; the same bounds apply to
+derivatives of the distribution. The transforms are holomorphic
+for $\operatorname{Re}\lambda_i>0$, by the same exponential
+bounds on compact subsets of this tube. Equality for positive
+real $\lambda$ extends successively in each variable, giving
+equality of Fourier transforms after the exponential tilt.
+Fourier uniqueness and removal of the tilt prove both assertions.
+\end{proof}
+
+In particular, in \eqref{eq:endpoint} we may calculate each
+$\T(f_{ij})$ in a different relative frame. We next identify
+which labels can affect such a calculation.
+
+\section{Initial intersections and removal of factors}
+
+\begin{lemma}\label{lem:witness}
+For an expansion, at every $X\in D$ and $|z|\le1$ there is a
+single $x\in\HH^3$ with
+\begin{equation}\label{eq:witness}
+ [P_l,x]\le y_l(X,z)\qquad\text{for all }l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a rest frame $X=(h,0)$ we can use
+$L_X=\operatorname{diag}(1,\sqrt{h^2-1}\,I_3)$ after an
+orthogonal change of $z$, since the squared norms agree in
+\eqref{eq:quadratic}. Writing $z=(z_0,z')$ in these coordinates,
+we have $y_l=[P_l,U]+[Q_l,V]$ with
+\[
+ U=\tfrac12(h-z_0,\sqrt{h^2-1}\,z'),\qquad
+ V=\tfrac12(h+z_0,-\sqrt{h^2-1}\,z').
+\]
+Both vectors are in the closed future cone, since
+$4[U,U]\ge(hz_0-1)^2$ and $4[V,V]\ge(hz_0+1)^2$.
+Thus $\alpha=\sqrt{[U,U]}$ and $\beta=\sqrt{[V,V]}$ satisfy
+$\alpha+\beta\ge1$.
+
+The map $Q_l\mapsto P_l$ is well defined and nonexpanding.
+If $\beta>0$, the hyperbolic Kirszbraun theorem
+\cite[Theorem 10.14, p.~160]{AKP} extends it to $V/\beta$ with an image
+$w$ satisfying $[P_l,w]\le[Q_l,V/\beta]$ for every $l$.
+Set $Z=U+\beta w$; if $\beta=0$ set $Z=U$ and use
+$[Q_l,V]\ge0$. The reverse triangle inequality on the future
+cone gives $\sqrt{[Z,Z]}\ge\alpha+\beta\ge1$.
+Then $x=Z/\sqrt{[Z,Z]}$ satisfies \eqref{eq:witness}.
+\end{proof}
+
+In particular $y_l\ge1$. For $c_l=\cosh r_l$, simultaneous
+strict inequalities $y_l<c_l$ imply a common interior point
+of the corresponding initial balls. We need only this existence,
+not a measurable choice of $x$.
+
+\subsection*{Smoothing and cutoffs}
+
+For unions we can discard balls of radius zero, and if one radius
+is zero both intersection volumes vanish. For the supermodular
+comparison we restrict $F$ to the remaining labels, since points
+have volume zero. These deletions retain the applicable hypotheses;
+an empty remaining family gives the trivial comparison. Suppose
+henceforth that $c_l>1$ for all labels.
+
+Take smooth nonincreasing functions $h_l$ equal to $1$ below
+$c_l-2\epsilon$ and to $0$ above $c_l-\epsilon$, with
+$0<2\epsilon<\min_l(c_l-1)$. We use a fixed rescaled profile.
+For intersection and negative union use, respectively,
+\begin{equation}\label{eq:tests}
+ f^\cap(y)=\prod_l h_l(y_l),\qquad
+ f^\cup(y)=\prod_l(1-h_l(y_l))-1 .
+\end{equation}
+For general $F$ let $f^F(y)$ be the expectation of $F$ of the
+random subset formed by independent inclusion with probabilities
+$h_l(y_l)$. The two functions in \eqref{eq:tests} are special
+cases. Differentiating the multilinear expectation gives
+\begin{equation}\label{eq:super}
+ f^F_{ij}(y)=h_i'(y_i)h_j'(y_j)\,\E\Delta^F_{ij}(S),
+\end{equation}
+where $S$ uses the remaining labels only.
+
+These functions can be made compactly supported for
+\eqref{eq:endpoint}. On the original sets of values $s_P(x)$,
+$s_Q(x)$ and $y(X,z)$ with $|z|\le1$, if any coordinate is at
+most its $c_l$, the time coordinate of the corresponding point
+is bounded, by \eqref{eq:coercive} or its single-center version.
+All the values are then bounded. Take a smooth compactly supported
+cutoff equal to $1$ on a neighborhood of a box containing these
+bounded values. Elsewhere on the original sets, when all values
+exceed their thresholds, $f^F$ vanishes locally since
+$F(\varnothing)=0$. This retains the values and derivatives through
+order three there, as required for \eqref{eq:D} on $f^F_{ij}$.
+The cutoff can be chosen for any finite list of frames. We
+suppress it on these sets, and use the uncut smooth products
+when changing auxiliary vectors later. On the left of
+\eqref{eq:endpoint} dominated convergence applies as
+$\epsilon\downarrow0$, since the ball boundaries have volume zero
+and the tests are bounded and supported on the union in physical
+space.
+
+\begin{lemma}\label{lem:delete}
+For a growing pair with no positive-volume initial intersection,
+$\T(f^F_{ij})=0$. Otherwise, in evaluating this term we may
+replace $F$ by its restriction to subsets of $E_{ij}$ and use
+only the corresponding variables.
+\end{lemma}
+
+\begin{proof}
+Fix $X$. Off the common closed support of the two derivative
+factors in \eqref{eq:super} the product and all its first
+$z$-derivatives vanish. On that support $y_i<c_i$ and $y_j<c_j$,
+so Lemma~\ref{lem:witness} implies positive initial intersection
+volume. For every $k\notin E_{ij}$ the same lemma gives $y_k\ge c_k$,
+since otherwise the initial triple intersection has interior.
+Consequently $h_k(y_k)=0$ and $h_k'(y_k)=0$. These labels can be
+set absent in \eqref{eq:super} without changing its value or
+first $z$-derivatives anywhere on the closed unit ball.
+Equation \eqref{eq:D} now gives the result, including the case
+of empty common support.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:super}]
+For each relevant pair choose the frames of condition (1).
+After Lemma~\ref{lem:delete} the rows $u_l=L_Xv_l$ span at most
+three dimensions. By Lemma~\ref{lem:projection} the distribution
+on this term reduces to a positive average at each $X$.
+The restricted mixed derivative is nonnegative by
+\eqref{eq:super}. Hence \eqref{eq:endpoint} is nonnegative,
+and the limit gives the claim.
+\end{proof}
+
+\section{Four variable directions}
+
+The next lemma gives two ways to lower the rank of a Gram
+matrix. In both, we keep every inner product involving a
+distinguished row unchanged.
+
+\begin{lemma}\label{lem:lower}
+Let at most four vectors in $\R^4$ be indexed by $A\sqcup B$,
+where $1\le |A|\le2$. There are new vectors spanning at most
+three dimensions, with the same lengths, the same inner products
+involving $A$, and no larger inner products between distinct
+members of $B$.
+\end{lemma}
+
+\begin{proof}
+We need only consider four independent vectors. Keep the vectors
+of $A$ and the projections of all others onto their span. If
+$|A|=2$, replace the two perpendicular components by opposite
+directions on one line, preserving each length. Their inner
+product can only decrease.
+
+If $|A|=1$, there are three perpendicular components. For their
+unit directions let $a,b,c$ be the three angles. Their sum is at
+most $2\pi$: replacing the common vertex of the angles $a,b$
+by its antipode gives $c\le(\pi-a)+(\pi-b)$ by the spherical
+triangle inequality. Compare the spherical perimeter bound in
+\cite[Lemma 4.5]{Parkkonen}. Increase the angles weakly, keeping
+each at most $\pi$, until the sum is $2\pi$; the available
+increments suffice. Place the three directions on a unit circle
+in the perpendicular space with these successive arc lengths.
+The shorter arc for each pair has the desired length. Restoring
+the perpendicular lengths gives the required comparison of
+inner products and the span has dimension at most three.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+For the tests \eqref{eq:tests}, condition (1) is already covered
+by the proof of Corollary~\ref{cor:super}. For any other relevant
+pair $ij$ use condition (2). Under condition (3) we may take
+the preserved subfamily to consist of $i$ alone.
+
+We may align the preserved subfamily by a frame change. Indeed,
+for a nonempty subfamily its span contains a timelike vector and
+is nondegenerate, since the orthogonal complement of that vector
+is negative definite. Equality of Gram matrices now gives the
+same linear relations and a linear isometry of the spans.
+Extend on their negative definite orthogonal complements; the
+extension preserves the future sheet. For an empty subfamily no
+alignment is required.
+
+Apply Lemma~\ref{lem:delete}. For intersection, if $E_{ij}$
+omits any label the restricted set function is zero and the
+term vanishes. Otherwise, and for negative union in all cases,
+the mixed derivative on the retained variables is
+\begin{equation}\label{eq:product}
+ (-h_i'(y_i))(-h_j'(y_j))
+ \prod_{k\in E_{ij}\setminus\{i,j\}}p_k(y_k),
+ \qquad
+ p_k=\begin{cases}h_k&\text{intersection},\\
+                    1-h_k&\text{negative union}.
+       \end{cases}
+\end{equation}
+At fixed $X$ the aligned labels give constant values in $z$,
+hence nonnegative constant factors. Among the at most four
+remaining labels let $A$ consist of those in $\{i,j\}$ and
+$B$ of the others. Since $ij$ grows, $A$ is nonempty.
+The smooth product in these variables is
+\[
+ \varphi(y)=\prod_{l\in A}(-h_l'(y_l))\prod_{k\in B}p_k(y_k).
+\]
+It is nonnegative, and $\varphi_{kl}\ge0$ for distinct
+$k,l\in B$, since the $p_k'$ all have the same weak sign.
+We impose no sign condition on a derivative involving $A$.
+
+Let $K_1$ be the Gram matrix of the remaining rows $u_l$ and
+$K_0$ the matrix after Lemma~\ref{lem:lower}. By
+\eqref{eq:gram}, only pairs in $B$ can contribute to the
+difference, and
+\[
+ L_{K_1}(\varphi)\ \ge\ L_{K_0}(\varphi)\ \ge\ 0.
+\]
+The last inequality is Lemma~\ref{lem:projection}.
+Here we use the smooth product on all of $\R^{|A|+|B|}$;
+the changed arguments need not be values from any configuration
+of balls. The comparison is pointwise in $X$ and requires no
+regularity of the choice of new rows as $X$ varies.
+
+Multiplying by the constant factors proves the required sign
+for this pair. The pairwise choice of frames in
+Proposition~\ref{prop:endpoint} allows the three conditions
+to be mixed. Summation with $\Delta_{ij}\ge0$ and passage
+to the limit on the left prove \eqref{eq:kp}.
+\end{proof}
+
+\section{The six-ball comparison}
+
+We record the motion argument in the original dimension, where it
+follows directly from Proposition~\ref{prop:endpoint}.
+
+\begin{lemma}\label{lem:motion}
+Along a $C^1$ motion $R(t)$ in $\HH^3$ with nondecreasing
+pairwise distances, \eqref{eq:kp} holds between any two
+times in chronological order.
+\end{lemma}
+
+\begin{proof}
+For a smooth compactly supported test $f$ put
+$g_{ij}(t)=[R_i(t),R_j(t)]$. Apply \eqref{eq:endpoint}
+between $t$ and $t+\tau$ in the same frame and let
+$\tau\downarrow0$. The auxiliary rows tend to zero, and
+\eqref{eq:D} tends to evaluation at $s_{R(t)}(X)$.
+The compact support and \eqref{eq:coercive} bound $X$ uniformly
+for small $\tau$. Thus
+\begin{equation}\label{eq:motion}
+ \frac{d}{dt} V_{R(t)}(f)=
+ -\sum_{i<j}\dot g_{ij}(t)\int_D f_{ij}(s_{R(t)}(X))\,dX .
+\end{equation}
+Differentiability also follows directly under the integral in
+$V_{R(t)}$. The cutoffs for \eqref{eq:tests} work uniformly
+on a compact time interval, by compactness of the centers.
+Their mixed derivatives are nonnegative on the required values.
+Thus both smoothed integrals are nonincreasing, and taking
+the limit proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A preserved subfamily omitting at most four labels gives
+condition (2) of Theorem~\ref{thm:local} on each $E_{ij}$ by
+restriction. This covers $n\le5$ by taking one label and covers
+$n=6$ whenever a pair is preserved.
+
+Suppose then that $n=6$ and every pair grows. In the upper
+half-space model put $Q_i=(z_i,h_i)$ with $z_i\in\R^2$, $h_i>0$,
+arranging that a chosen pair has equal heights. This is possible
+by taking its midpoint to a point on the vertical axis and its
+geodesic tangent there to a horizontal direction; the two points
+are then symmetric on a semicircle. For $0\le t\le1$ set
+$Q_i(t)=(tz_i,h_i)$. We have
+\[
+ \cosh\dist(Q_i(t),Q_j(t))
+   =1+\frac{(h_i-h_j)^2+t^2|z_i-z_j|^2}{2h_i h_j}.
+\]
+Let $t_*$ be the least $t$ for which $Q(t)$ is an expansion of
+$P$. It exists by continuity and feasibility at $1$.
+If $t_*>0$ some inequality is an equality there, since otherwise
+we could decrease $t$. If $t_*=0$ the chosen pair coincides at
+$Q(0)$ and so must coincide at $P$.
+
+The preserved-pair case gives \eqref{eq:kp} from $P$ to
+$Q(t_*)$. Lemma~\ref{lem:motion} gives it from $Q(t_*)$ to
+$Q=Q(1)$. This proves the result, including coincident centers.
+The intermediate configuration is used for the whole volume
+comparison. We do not split individual terms of
+\eqref{eq:endpoint} at separate first contacts.
+\end{proof}
+
+\appendix
+\section{A negative pair contribution for seven balls}
+\label{sec:example}
+
+We exhibit a strict expansion for which a particular term of
+\eqref{eq:endpoint}, including its coefficient, has a strictly
+negative limit as $\epsilon\downarrow0$. We choose radii separately
+for intersection and negative union. In both cases the full
+comparison holds. To see the sign after integration in $X$, we
+first give another representation of $\T$.
+
+\subsection{A shell representation}
+
+For $m\ge0$ let $\mu_m$ on the future cone be given in spatial
+coordinates by
+\[
+ u=(\sqrt{m+|p|^2},p),\qquad
+ d\mu_m(u)=\frac{d^3p}{4\pi\sqrt{m+|p|^2}} .
+\]
+Equivalently this is $\delta([u,u]-m)\,d^4u/(2\pi)$ on the
+future side, with $m=0$ defined by a limit.
+Let $\Xi(m,n)$ denote the pushforward of $\mu_m\otimes\mu_n$
+under $(u,v)\mapsto s_P(u)+s_Q(v)$. Then
+\begin{equation}\label{eq:shell}
+ \T=4\int_{\R}\int_0^\infty
+ \frac{\Xi(t^2,(t-1)^2)-\Xi(t^2+h,(t-1)^2+h)}{h^{3/2}}
+ \,dh\,dt .
+\end{equation}
+The difference is integrated against smooth tests before the
+singular integral is taken.
+
+Here are convergence details. For a compactly supported smooth
+test, or a Schwartz test multiplied by a fixed strictly positive
+exponential tilt as in Proposition~\ref{prop:endpoint}, the test
+and its first derivatives on the image are bounded by
+$C e^{-c(u_0+v_0)}$ for some $c>0$. For compact support this uses
+the fact that each coordinate of the image controls $u_0+v_0$.
+Continuity at zero mass follows by domination using $1/|p|$
+near $p=0$. For $m>0$, differentiating the first shell on a
+test gives an absolute bound
+\[
+ C' e^{-c'(\sqrt m+\sqrt n)}(1+|\log m|)
+\]
+and similarly for the second shell. Indeed the differentiated
+factors are bounded by a constant times
+$(m+|p|^2)^{-3/2}+(m+|p|^2)^{-1}$ with exponential decay.
+On $|p|\le1$ the first radial integral grows at most
+logarithmically, by splitting at $\sqrt m$; the second is bounded.
+The remaining integrals are bounded after retaining part of the
+exponential decay in the masses. These estimates are uniform
+in the test up to the indicated seminorms.
+
+For $0<h<1$, integrate these derivative bounds along the
+simultaneous shift of the two masses. The logarithms of
+$t^2+s$ and $(t-1)^2+s$ are uniformly integrable on bounded
+$t$-intervals for $0<s<1$, with the exponential controlling the
+tails. Thus the integral in $t$ of the absolute tested difference
+is $O(h)$. For $h\ge1$ it is bounded by the undifferentiated
+estimates. This proves convergence and permits the same
+exponential-tilt uniqueness argument as before.
+
+For the transform, with $a,A$ as in Proposition~\ref{prop:endpoint},
+\begin{equation}\label{eq:mass}
+ G_m(A):=\int e^{-[a,u]}\,d\mu_m(u)
+   =\int_0^\infty e^{-\alpha A-m/(4\alpha)}\,d\alpha .
+\end{equation}
+Indeed in the rest frame of $a$, for $m>0$ the first integral is
+$m\int_1^\infty e^{-\sqrt{mA}\,s}\sqrt{s^2-1}\,ds$.
+Integration by parts and $s=\cosh r$ give
+$\sqrt{m/A}\int_0^\infty e^{-\sqrt{mA}\cosh r}\cosh r\,dr$.
+The right side of \eqref{eq:mass} gives the same expression by
+$\alpha=\tfrac12\sqrt{m/A}\,e^r$ and pairing $r$ and $-r$.
+Continuity gives the zero-mass case. In particular $g(A)=4\pi G_1(A)$.
+
+The transform of $\Xi(m,n)$ is $G_m(A)G_n(B)$.
+For the two parameters $\alpha,\beta$ of \eqref{eq:mass} put
+$x=1/(4\alpha)$, $y=1/(4\beta)$. In the difference of the
+transforms all factors are nonnegative, so we can integrate first
+in $t,h$. The factors are
+\[
+ \int_{\R} e^{-xt^2-y(t-1)^2}\,dt
+   =\sqrt{\frac{\pi}{x+y}}\,e^{-xy/(x+y)},\qquad
+ \int_0^\infty\frac{1-e^{-h(x+y)}}{h^{3/2}}\,dh
+   =2\sqrt{\pi(x+y)} .
+\]
+Hence the transform of the right side of \eqref{eq:shell} is
+\[
+ 8\pi\int_{\alpha,\beta>0}
+ e^{-\alpha A-\beta B-1/(4(\alpha+\beta))}\,d\alpha\,d\beta
+ =8\pi\,\frac{G_1(A)-G_1(B)}{B-A},
+\]
+by integrating along $\alpha+\beta=\text{constant}$, with
+continuous interpretation at equality. This agrees with
+\eqref{eq:quotient}, proving \eqref{eq:shell}.
+
+\subsection{A region of negative density}
+
+Suppose all $Q_l$ lie on the geodesic in the first two
+coordinates, and write $v\in\R^{1,1}$ for the projection onto
+these coordinates. Use the linear map
+\[
+ Y(u,v)=s_P(u)+s_Q(v),\qquad
+ (u,v)\in\R^{1,3}\times\R^{1,1},
+\]
+where $v$ is padded with zeros. Assume $Y$ is injective.
+Every shell in \eqref{eq:shell} uses only the restriction of
+the test to $\operatorname{im}Y$. The same is true of $\T$:
+there are no transverse derivatives, even if the image is a
+proper subspace.
+
+Write $M=[u,u]$, $N=[v,v]$, $a_0=(M+1-N)/2$.
+We compute the density in the coordinates $(u,v)$ on the
+open region of future timelike $u,v$ where
+\begin{equation}\label{eq:negative}
+ -\sqrt M<a_0<0 .
+\end{equation}
+Integrating the two omitted coordinates of the second shell
+gives $\tfrac12\mathbf 1_{\{N\ge n\}}\,d^2v$, since
+$\int_{\R^2}\delta(N-n-|w|^2)\,dw=\pi$ for $N>n$.
+With the first shell left as a delta function, integration
+over $t$ in the shifted term gives, apart from the common
+constant,
+\[
+ \begin{split}
+ A_h(M,N)
+ &=\int_{\R}\delta(M-t^2-h)\,
+       \mathbf 1_{\{N\ge(t-1)^2+h\}}\,dt\\
+ &=\frac{\mathbf 1_{\{h<M\}}}{2\sqrt{M-h}}\,
+       \big(1+\mathbf 1_{\{h\ge M-a_0^2\}}\big).
+ \end{split}
+\]
+Indeed at the roots the second condition is $t\ge a_0$.
+The expressions for densities are understood almost everywhere.
+
+On compact subsets of \eqref{eq:negative}, $M$ and $M-a_0^2$
+are bounded away from zero. Thus $A_0-A_h=O(h)$ uniformly
+at zero, the moving inverse square root is uniformly integrable
+in $h$ away from zero, and the tail has the integrable weight
+$h^{-3/2}$. This justifies integrating the difference in $h$
+against tests restricted to such subsets. The first root contributes
+\[
+ \int_0^\infty
+ \left(\frac1{2\sqrt M}-\frac{\mathbf 1_{\{h<M\}}}{2\sqrt{M-h}}\right)
+ \frac{dh}{h^{3/2}}=0,
+\]
+since the integral starting at $\eta\in(0,M)$ equals
+$(1-\sqrt{1-\eta/M})/\sqrt{M\eta}$.
+The second contributes
+\[
+ -\frac12\int_{M-a_0^2}^M\frac{dh}{h^{3/2}\sqrt{M-h}}
+   =\frac{a_0}{M\sqrt{M-a_0^2}} .
+\]
+Thus in the indicated coordinates $\T$ has smooth strictly
+negative density
+\begin{equation}\label{eq:density}
+ \rho(u,v)=\frac{a_0}{\pi M\sqrt{M-a_0^2}}
+\end{equation}
+on this region. The constant is $4\cdot(2\pi)^{-1}\cdot\tfrac12$
+from \eqref{eq:shell} and the two shells.
+
+\subsection{The seven centers and the tests}
+
+Use labels $i,j,1,\ldots,5$, put $o=(1,0,0,0)$ and
+$q(t)=(\cosh t,\sinh t,0,0)$. Set
+\[
+ P_i=P_j=o,\quad Q_i=q(-1),\quad Q_j=q(1),\qquad
+ P_k=(\cosh s,\sinh s\,w_k),\quad Q_k=q(t_k),
+\]
+where $s=1/10$, $(t_1,\ldots,t_5)=(-2,2,-1/2,0,1/2)$,
+$w_1=-w_2=e_1$, and $w_3,w_4,w_5$ are equilateral unit
+directions in the orthogonal plane. All initial distances are
+at most $1/5$ and all final ones are at least $1/2$.
+
+Write $y=Y(u,v)$. Fixing $y_i,y_j$ fixes $v_1$ and
+$u_0+\cosh(1)v_0$. In the remaining coordinates $p=(v_0,u')$
+the linear parts of the other five values are
+\[
+ b_k=(\cosh t_k-\cosh(1)\cosh s,\ -\sinh s\,w_k).
+\]
+They span $\R^4$ and have a strictly positive dependence.
+Indeed the time coordinate of the average of the first two vectors
+is positive, and that of the last three is negative,
+with all spatial components averaging to zero in each group.
+The spatial projections of differences within the groups span
+$\R^3$; together with the nonzero pure time direction given by
+the first group average, these differences span $\R^4$.
+Taking positive coefficients $\gamma_k$ constant within each
+group to cancel the two averages gives
+\begin{equation}\label{eq:relation}
+ \sum_{k=1}^5\gamma_k y_k=C(y_i+y_j),\qquad
+ C=\tfrac12\cosh s\sum_k\gamma_k>0 .
+\end{equation}
+Here the $v_1$ coefficients cancel by symmetry. In particular
+$Y$ is injective.
+
+Take $u_*=(1/2,0,0,0)$, $v_*=(\sqrt7/2,0)$ and
+$y^*=Y(u_*,v_*)$. Then $M=1/4$, $N=7/4$, $a_0=-1/4$,
+so \eqref{eq:negative} holds, and every $y_l^*>1$.
+Use thresholds
+\[
+ c_i=y_i^*,\quad c_j=y_j^*,\qquad
+ c_k=\begin{cases}
+ y_k^*+\delta &\text{intersection},\\
+ y_k^*-\delta &\text{negative union}
+ \end{cases}\qquad (1\le k\le5)
+\]
+for a sufficiently small fixed $\delta>0$.
+These give positive radii $\operatorname{arcosh} c_l$.
+
+On the support of the mixed derivative of the uncut test, the
+two specified values differ from their reference values by
+$O(\epsilon)$. For the intersection, $y_k-y_k^*\le\delta$;
+for negative union, $y_k-y_k^*\ge-\delta-2\epsilon$.
+By \eqref{eq:relation} all five differences are therefore
+$O(\delta+\epsilon)$ in absolute value. Injectivity gives the
+same bound for the displacement from $(u_*,v_*)$ on the image.
+For small $\delta$ and then small $\epsilon$ this confines the
+support on the image to a compact subset of \eqref{eq:negative}.
+
+This argument applies to the actual pair contribution as follows.
+By \eqref{eq:D} we may multiply the uncut mixed derivative by
+a compactly supported cutoff equal to one near this compact set
+and near all original values where that derivative or its first
+derivatives can act.
+We may thus use the mixed derivative of the uncut test with such
+a cutoff, rather than differentiate a cutoff on the image.
+Its restriction to the image is exactly the uncut mixed derivative,
+by the support bound just proved. This permits use of
+\eqref{eq:density} with no other terms.
+
+Now $(y_i,y_j,p)$ are linear coordinates with constant
+absolute inverse Jacobian $J>0$. The factors $-h_i',-h_j'$
+are nonnegative, each of integral one, supported on intervals
+shrinking to $c_i,c_j$. Write $p_*$ for the reference coordinate.
+For fixed $y_i=c_i,y_j=c_j$, the remaining factors in
+\eqref{eq:product} tend almost everywhere to the indicator of
+the region
+\[
+ \begin{cases}
+ b_k\cdot(p-p_*)\le\delta &\text{intersection},\\
+ b_k\cdot(p-p_*)\ge-\delta &\text{negative union}
+ \end{cases}
+ \qquad (1\le k\le5).
+\]
+Each region is bounded by the positive dependence and spanning,
+contains a neighborhood of $p_*$, and has null boundary.
+The same pointwise convergence off that boundary holds for
+$y_i=c_i-\epsilon t_i$, $y_j=c_j-\epsilon t_j$ with
+$1\le t_i,t_j\le2$. After this substitution the two derivative
+factors give fixed probability densities. Dominated convergence
+on the compact support therefore gives the limit of the term as
+$\Delta_{ij}J$ times the integral of \eqref{eq:density} over
+the indicated $p$-region at $y_i=c_i,y_j=c_j$. It is finite
+and strictly negative. Proposition~\ref{prop:endpoint} rules out
+a change of sign by changing frames.
+
+\subsection{The full comparison}
+
+For these centers there is a piecewise analytic monotone motion
+in $\HH^4$. Write $P_l=(\sqrt{1+|p_l|^2},p_l)$, and set
+$t_i=-1$, $t_j=1$. With $0\le\tau\le1$ put
+\[
+ a_l(\tau)=\sqrt{1+(1-\tau^2)|p_l|^2},\qquad
+ Z_l(\tau)=\big(a_l\cosh(t_l\tau),a_l\sinh(t_l\tau),
+                       \sqrt{1-\tau^2}\,p_l\big).
+\]
+These unit vectors give the two endpoints up to isometry.
+For a pair $l,k$ put $d=|t_l-t_k|\ge1/2$. Its inner product is
+$a_la_k\cosh(d\tau)-(1-\tau^2)p_l\cdot p_k$.
+Dividing the derivative by $a_la_k\cosh(d\tau)$ gives a lower
+bound
+\[
+ d\tanh(d\tau)-4\tau\sinh^2 s
+ \ \ge\ \tau\big(\tfrac12\tanh(1/2)-4\sinh^2(1/10)\big)>0
+ \qquad(0<\tau\le1).
+\]
+Here $a_l\ge1$, $|p_l|\le\sinh s$, and $\tanh$ is concave
+on the positive axis. The strict inequality follows, for example,
+from $\tanh(1/2)>0.46$ and $\sinh(1/10)<0.101$.
+The parameter $\tau=\sin\theta$ makes this part analytic up to
+the endpoints. Embed $\HH^4$ in $\HH^5$ and append a spatial
+rotation through $\pi/2$ in the first two spatial coordinates.
+This preserves all distances and moves the final geodesic into
+the initial copy of $\HH^3$, whose first spatial coordinate
+vanishes. Both endpoints now lie in that same copy, with the
+prescribed configurations up to isometry. The higher-dimensional
+motion theorem
+\cite[Theorem 6]{Csikos} thus gives \eqref{eq:kp} for the original
+three-dimensional volumes, for all radii. The obstruction here
+is only to proving the comparison by the sign of every term.
+
+\paragraph{Disclosure.}
+OpenAI Codex was used for AI-assisted research and writing,
+including mathematical exploration, drafting and checking.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKP}
+S.~Alexander, V.~Kapovitch and A.~Petrunin,
+\emph{Alexandrov geometry: foundations},
+\href{https://anton-petrunin.github.io/book/arXiv.pdf}{online edition},
+Section~10.
+
+\bibitem{Belk}
+M.~Belk, \emph{Monotonicity of the volume of four balls in hyperbolic space},
+\href{https://faculty.bard.edu/mbelk/HyperbolicMonotonicity.pdf}{manuscript},
+December 4, 2007.
+
+\bibitem{Bezdek}
+K.~Bezdek, \emph{From $r$-dual sets to uniform contractions},
+\href{https://arxiv.org/abs/1704.08290v1}{arXiv:1704.08290v1},
+Theorem~2(iii).
+
+\bibitem{BC}
+K.~Bezdek and R.~Connelly, \emph{Pushing disks apart---the
+Kneser--Poulsen conjecture in the plane},
+\href{https://arxiv.org/abs/math/0108098v1}{arXiv:math/0108098v1}.
+
+\bibitem{BCmotion}
+K.~Bezdek and R.~Connelly,
+\emph{The Kneser--Poulsen Conjecture for Spherical Polytopes},
+Discrete Comput. Geom. \textbf{32} (2004), 101--106.
+\href{https://doi.org/10.1007/s00454-004-0831-1}{DOI: 10.1007/s00454-004-0831-1}.
+
+\bibitem{Leapfrog}
+Carptopus, \emph{A nine-point counterexample to the hyperbolic
+leapfrog conjecture}, version 0.1-beta, 2026.
+\href{https://doi.org/10.5281/zenodo.25782819}{DOI: 10.5281/zenodo.25782819}.
+
+\bibitem{Connelly}
+R.~Connelly, \emph{Structures in Hyperbolic Space}, in
+\emph{Non-Euclidean Geometries}, pp.~189--196, 2006.
+\href{https://doi.org/10.1007/0-387-29555-0_9}{DOI: 10.1007/0-387-29555-0\_9}.
+
+\bibitem{Csikos}
+B.~Csik\'os, \emph{A Schl\"afli-Type Formula for Polytopes with
+Curved Faces and Its Application to the Kneser--Poulsen Conjecture},
+Monatsh. Math. \textbf{147} (2006), 273--292.
+\href{https://doi.org/10.1007/s00605-005-0363-7}{DOI: 10.1007/s00605-005-0363-7}.
+
+\bibitem{CH}
+B.~Csik\'os and M.~Horv\'ath,
+\emph{Two Kneser--Poulsen-type Inequalities in Planes of Constant
+Curvature},
+\href{https://arxiv.org/abs/1711.03352}{arXiv:1711.03352},
+Theorem~3.1.
+
+\bibitem{Gorb}
+I.~Gorbovickis, \emph{Kneser--Poulsen conjecture for a small number
+of intersections},
+\href{https://cdm.ucalgary.ca/article/download/62082/46716/177471}
+{Contrib. Discrete Math., published version},
+Theorem~1.3 and Corollary~1.4.
+
+\bibitem{Ma}
+H.~Ma, \emph{On the Kneser--Poulsen conjecture via spherical caps},
+\href{https://hexagonmath.org/2612.04790v1}{Hexagon 2612.04790v1}.
+
+\bibitem{Parkkonen}
+J.~Parkkonen, \emph{Geometry},
+\href{https://users.jyu.fi/~parkkone/GJ2014/GJ.pdf}
+{GJ2014 lecture notes}, Lemma~4.5.
+
+\bibitem{Sra}
+S.~Sra, \emph{Toward the Kneser--Poulsen conjecture for
+intersections of congruent balls},
+\href{https://hexagonmath.org/2612.04294v1}{Hexagon 2612.04294v1}.
+
+\bibitem{WPballs}
+P.~Wu and Q.~Peng, \emph{The Kneser--Poulsen volume inequalities
+for $d+4$ balls}, revised version,
+\href{https://doi.org/10.5281/zenodo.24788523}{DOI: 10.5281/zenodo.24788523}.
+
+\bibitem{WPplane}
+P.~Wu and Q.~Peng, \emph{The Kneser--Poulsen inequalities on the
+sphere and the hyperbolic plane},
+\href{https://hexagonmath.org/2612.00274v1}{Hexagon 2612.00274v1};
+version 2.0.0,
+\href{https://doi.org/10.5281/zenodo.24789090}{DOI: 10.5281/zenodo.24789090}.
+
+\bibitem{WPlift}
+P.~Wu and Q.~Peng, \emph{Lift Obstructions, Exact Rank Thresholds,
+and Arbitrary-Cardinality Regimes for the Kneser--Poulsen Conjecture},
+version 1.0.0, 2026.
+\href{https://doi.org/10.5281/zenodo.25174050}{DOI: 10.5281/zenodo.25174050}.
+
+\bibitem{Yin}
+C.~Yin, \emph{Stochastic Orderings of Multivariate Elliptical
+Distributions},
+\href{https://arxiv.org/abs/1910.07158}{arXiv:1910.07158},
+Lemma~2.5.
+
+\end{thebibliography}
+\end{document}
+
