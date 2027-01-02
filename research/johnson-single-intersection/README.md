@@ -2,6 +2,11 @@
 
 Carptopus · 2027-01-02 · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 2 January 2027:
+[Version DOI](https://doi.org/10.5281/zenodo.25891391) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25891390) ·
+[Public package](https://github.com/Carptopus/MathExplore-Notes/tree/ff882a2f3103eced8a19883793d30b522084ee54/research/johnson-single-intersection).
+
 [PDF](johnson-single-intersection.pdf) · [TeX source](johnson-single-intersection.tex) ·
 [BibTeX](CITATION.bib)
 
