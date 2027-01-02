@@ -1,0 +1,383 @@
+\section{The periodic cubic term}\label{sec:profiles}
+
+We work on the right of \(M\), where the capacity \(L\) is arbitrary.
+The two sides of each central interval will then follow by folding.
+In \eqref{eq:excess} write
+\[
+ t(\theta)=\frac{a r^\theta}{1-r^\theta},\qquad
+ D_L(\theta)=\frac{F_L(M+t(\theta))}{t(\theta)^3}
+ \quad(\theta\ge1).
+\]
+In particular \(D_L(1)=0\), since \(t(1)=x\) and \(F_L(1)=0\).
+
+\begin{theorem}\label{pr:theorem}
+For every \(L\in\{1,2,\ldots,\infty\}\) there is a unique continuous
+\(1\)-periodic function \(P_L\) with the following estimates. There are
+constants \(c_0,C_0,\tau>0\), independent of \(L\) and the phase, such that
+\begin{equation}\label{pr:estimate}
+ \begin{aligned}
+ c_0 b(\alpha)^2&\le P_L(\alpha)\le C_0 b(\alpha)^2
+       &&(\alpha\in\mathbb R),\\
+ 0&\le D_L(\theta)-P_L(\theta)
+       \le C_0 t(\theta)b(\theta)^2
+       &&(0<t(\theta)<\tau,\ \theta>1).
+ \end{aligned}
+\end{equation}
+The least positive period is \(1\). The functions are uniformly Lipschitz
+and uniformly semiconcave: for one constant \(A\),
+\(P_L(\alpha)-A\alpha^2/2\) is concave on \(\mathbb R\) for every \(L\).
+
+For some \(\delta>0\), all the profiles agree where \(b(\alpha)<\delta\).
+In this same phase range, \(Q_L(M+t)=Q_1(M+t)\) for all sufficiently
+small \(t>0\), uniformly in \(L\). On some nonempty open arc of
+\(\mathbb R/\mathbb Z\), however, \(P_1-P_\infty\) is bounded below by
+a positive constant, and \(Q_1(M+t)-Q_\infty(M+t)\) is comparable to
+\(t^3\) for all sufficiently small \(t\) with phase in that arc.
+Finally, \(P_L\downarrow P_\infty\) uniformly as the finite capacity
+\(L\) increases.
+\end{theorem}
+
+In the proof, implicit constants are independent of the capacity,
+phase and choices of optimal steps. We use the square-cost recursion
+\eqref{ct:peel} and Proposition~\ref{ct:contacts}. In particular,
+the steps called optimal below are taken in the restricted minimum
+\(p\le q\). We do not assume uniqueness of the steps or termination
+of a full optimal path.
+
+\subsection{A step with zero square cost}\label{pr:zero}
+
+For \(m=M+t\), set \(\bar p=(1-m)/M\) and \(\bar h=x/\bar p\). Then
+\(m=1-\bar p+\bar p^2\bar h\), and, writing \(z(y)=(y-M)/(y-x)\), we have
+\[
+ \bar p(\bar h-M)=t,\qquad z(\bar h)=z(m)/r.
+\]
+For \(\theta\ge2\) this gives \(M<\bar h\le1\) and \(\bar p\le r<q\).
+The square cost vanishes, so after division by \(t^3\) we obtain
+\begin{equation}\label{pr:monotone}
+ 0\le D_L(\theta)\le D_L(\theta-1)\qquad(\theta\ge2).
+\end{equation}
+In particular, the limit
+\begin{equation}\label{pr:limit}
+ P_L(\alpha)=\lim_{n\to\infty}D_L(\alpha+n)
+ \qquad(\alpha\in\mathbb R)
+\end{equation}
+exists, with \(n\) running through sufficiently large integers, and is
+\(1\)-periodic. Any function satisfying the second estimate in
+\eqref{pr:estimate} and having period \(1\) must be this limit.
+
+On \([2,3]\), the only zeros are the endpoints. The local quadratic
+upper bounds at \(u_2,u_3\) give \(D_1(\theta)\le C b(\theta)^2\)
+near them, since \(t\) is smooth and bounded away from zero there.
+On the rest of the interval this bound follows by compactness.
+Using \(Q_L\le Q_1\) and subtracting an integer from \(\theta\) in
+\eqref{pr:monotone} until it lies in \([2,3]\), we get
+\begin{equation}\label{pr:upper}
+ D_L(\theta)\le C b(\theta)^2\qquad(\theta\ge2).
+\end{equation}
+
+\subsection{Stopping at a fixed distance from \texorpdfstring{\(M\)}{M}}\label{pr:exit}
+
+Take an optimal step from \(m=M+t\) to \(h\), and put \(e=ph-x\).
+The step equation gives
+\begin{equation}\label{pr:step}
+ p=\frac{x-t}{M-e},\qquad p(h-M)=t+(1-p)e.
+\end{equation}
+Since \(x-t\le p\le q<1\), nonnegativity of the continuation and
+\eqref{pr:upper} imply \(|e|\le C t^{3/2}\) for small \(t\).
+Thus \(p=r+O(t)\) and \(t'=h-M=(t/r)(1+O(\sqrt t))\). In particular,
+\(t'>0\), and with \(\theta'=\log_r z(h)\) we have
+\begin{equation}\label{pr:drift}
+ |\theta'-\theta+1|\le C |e|/t.
+\end{equation}
+Indeed, at \(e=0\) the shift is exactly \(-1\). Along the segment
+from \(0\) to \(e\), \eqref{pr:step} gives \(t'\asymp t\) and a bounded
+derivative of \(t'\) with respect to \(e\). The derivative of
+\(\log_r(t'/(a+t'))\) with respect to \(t'\) is \(O(1/t)\).
+
+Choose \(1<\lambda<1/r<2\) and fix \(T>0\) small enough that
+\(2T<x\) and every optimal step from \(0<t<T\) satisfies
+\(\lambda\le t'/t\le2\). We may impose further smallness conditions
+on \(T\) below before fixing it. Starting at \(t_0=t<T\), take
+arbitrary optimal steps up to the first \(K\) with \(t_K\ge T\).
+Such a \(K\) is finite, \(T\le t_K\le2T\), and
+\(T/2\le t_{K-1}<T\). All the means are in \((M,1)\).
+Write \(t_i=t(\theta_i)\), \(\theta_0=\theta\), and use \(p_i,e_i\)
+for the step from \(t_i\) to \(t_{i+1}\). Put
+\(s_i=\prod_{j<i}p_j\), with \(s_0=1\).
+For \(\gamma=1/2,1\), geometric growth gives
+\(\sum_{i<K}t_i^\gamma\le C T^\gamma\). By \eqref{pr:step},
+\[
+ \frac{s_{i+1}t_{i+1}}{s_i t_i}
+ =1+(1-p_i)e_i/t_i=1+O(\sqrt{t_i}).
+\]
+Taking logarithms and summing shows \(s_i t_i\asymp t\) for
+\(0\le i\le K\), independently of \(K\).
+
+Set \(\eta=\sqrt{D_L(\theta)}\). Iteration of the exact cost identity
+gives
+\begin{equation}\label{pr:energy}
+ t^3\eta^2=
+ \sum_{i<K}s_i^3 Bp_i(1-p_i)e_i^2+s_K^3 F_L(M+t_K).
+\end{equation}
+Each summand is nonnegative. The product bounds and the uniform
+bounds on \(p_i\) and \(1-p_i\) from below therefore give
+\[
+ |e_i|\le C\eta t_i^{3/2},\qquad
+ D_L(\theta_K)\le C\eta^2,\qquad
+ |\theta_K-\theta+K|\le C\eta\sqrt T,
+\]
+where the last estimate follows by summing \eqref{pr:drift}.
+
+On the fixed interval \(T\le t_K\le2T\) we have
+\(D_L(\theta_K)\ge D_\infty(\theta_K)\ge c_T b(\theta_K)^2\).
+Indeed, the finitely many zeros have local quadratic lower bounds
+by Section~\ref{sec:contacts}, and the phase change has nonzero
+derivative there. Away from their neighborhoods, continuity and
+strict positivity suffice. Since \(b\) is periodic and
+\(1\)-Lipschitz, it follows that
+\[
+ b(\theta)\le b(\theta_K)+|\theta_K-\theta+K|\le C_T\eta.
+\]
+Together with \eqref{pr:upper}, this proves the two-sided bound for
+\(D_L\) at small \(t\), and hence for \(P_L\) by \eqref{pr:limit}.
+The zero set of \(P_L\) is exactly \(\mathbb Z\), so any positive
+period must be an integer.
+
+Moreover, \(b(\theta_K)\le C_T\eta\le C_T' b(\theta)\).
+On the exit interval, take the union of the one-row neighborhoods
+of its contact points from Section~\ref{sec:contacts}. On the compact
+complement, if nonempty, \(b(\theta_K)\) has a positive minimum.
+Consequently, when \(b(\theta)<\delta\) for a sufficiently small fixed
+\(\delta>0\), the exit value agrees with \(Q_1(M+t_K)\).
+Apply the one-row upper bound along the same steps in reverse order.
+Each successor mean is below \(1\), so every step is feasible at
+capacity \(1\). Equation~\eqref{pr:energy} then gives
+\(F_1(M+t)\le F_L(M+t)\), and the opposite inequality follows from
+capacity monotonicity. Taking the limit proves the asserted agreement
+of the profiles.
+
+\subsection{Moving the path in phase}\label{pr:move}
+
+To estimate the error in \eqref{pr:limit}, we need a phase increment
+bound uniform in the number of steps. We shift all phases before
+exit by the same \(w\), keeping the exit mean fixed:
+\[
+ t_i(w)=t(\theta_i+w)\quad(i<K),\qquad t_K(w)=t_K.
+\]
+For each \(i<K\) solve
+\[
+ M+t_i(w)=1-p_i(w)+p_i(w)^2(M+t_{i+1}(w))
+\]
+using the root near \(r\). At the origin in the two distance
+coordinates, the derivative of the right side with respect to \(p\)
+at \(r\) is \(-1+2x\ne0\). Thus this root is analytic on a fixed
+small square about the origin and takes values in a compact subinterval
+of \((0,q)\). By \(p_i=r+O(t_i)\) it recovers \(p_i\) at \(w=0\).
+For a fixed \(w_0>0\) and \(T\) sufficiently small, the whole path
+stays in this square for \(|w|\le w_0\), since
+\[
+ t_i(w)\asymp t_i,\qquad
+ |t_i'(w)|+|t_i''(w)|\le C t_i .
+\]
+These bounds follow by differentiating \(t(\theta_i+w)\), with
+\(r^{\theta_i+w}\) uniformly bounded away from \(1\).
+All means remain in \((M,1)\); the perturbed steps are feasible
+regardless of whether \(K\) is still the first exit time.
+
+Let \(s_i(w)=\prod_{j<i}p_j(w)\) and
+\(e_i(w)=p_i(w)(M+t_{i+1}(w))-x\).
+Since \(t_{i+1}\le2t_i\), the first two derivatives of \(p_i(w)\)
+are \(O(t_i)\). Summing the derivatives of \(\log p_j(w)\) and using
+\(\sum_{j<K}t_j\le CT\) shows that \(s_i(w)/s_i\) and its first two
+derivatives are uniformly bounded, also for \(i=K\).
+
+For steps with \(i<K-1\), there is a stronger bound on the variation
+of \(e_i\). In the coordinates \(z_i=r^{\theta_i}\) and
+\(z_{i+1}=r^{\theta_{i+1}}\), the error is an analytic function
+vanishing on \(z_{i+1}=z_i/r\) by Section~\ref{pr:zero}. Hence
+\begin{equation}\label{pr:factor}
+ e_i=(z_{i+1}-z_i/r)\,A_0(z_i,z_{i+1})
+\end{equation}
+with \(A_0\) smooth, as seen by integrating the partial derivative
+in the second coordinate from \(z_i/r\) to \(z_{i+1}\).
+At fixed starting mean, differentiation with respect to the
+successor \(h\) gives
+\[
+ \frac{\partial p}{\partial h}=\frac{p^2}{1-2ph},\qquad
+ \frac{\partial(ph)}{\partial h}=\frac{p(1-ph)}{1-2ph}.
+\]
+Since \(dh/dz_{i+1}=a/(1-z_{i+1})^2\), we obtain
+\(A_0(0,0)=ar(1-x)/(1-2x)>0\). Shrink the square and \(T\) if
+necessary so that this factor is bounded away from zero throughout.
+The common shift multiplies both coordinates in \eqref{pr:factor}
+by \(r^w\). Thus
+\[
+ |e_i(w)|+|e_i'(w)|+|e_i''(w)|\le C|e_i|
+ \qquad(i<K-1).
+\]
+In particular, the shift preserves a zero square cost at every
+such step. This is why we move the phases together.
+
+The perturbed path yields the upper bound
+\begin{equation}\label{pr:support}
+ \begin{aligned}
+ D_L(\theta+w)&\le U(w),\\
+ U(w)&=\frac{1}{t_0(w)^3}
+ \left(\sum_{i<K}s_i(w)^3 Bp_i(w)(1-p_i(w))e_i(w)^2
+     +s_K(w)^3 F_L(M+t_K)\right),
+ \end{aligned}
+\end{equation}
+with equality at \(w=0\). We claim that \(U\) and its first two
+derivatives are bounded uniformly for \(|w|\le w_0\).
+Indeed, the factor \((t/t_0(w))^3\) has these bounds. For \(i<K-1\)
+each normalized summand and its first two derivatives are then
+bounded in absolute value by \(C(s_i/t)^3 e_i^2\).
+Their sum is bounded by \eqref{pr:energy} and \eqref{pr:upper}.
+For the last step and the terminal value we use instead
+\[
+ s_K/t\le s_{K-1}/t\le C/t_{K-1}\le 2C/T.
+\]
+Here \(T\) is fixed, the last error and its first two derivatives
+are bounded by smoothness, and \(0\le F_L(M+t_K)\le1/4\).
+No regularity of the terminal value under perturbation is needed.
+
+The bound on \(U'\) in \eqref{pr:support}, applied in both
+directions, gives a uniform local Lipschitz bound for \(D_L\)
+on a half-line of large phases. Also,
+\[
+ D_L(\theta+w)+D_L(\theta-w)-2D_L(\theta)\le A w^2
+ \qquad(|w|\le w_0)
+\]
+for a common \(A\). After subtracting \(A\theta^2/2\), this is
+local midpoint concavity. By continuity it gives concavity on
+the half-line: on any compact subinterval one may take arbitrarily
+fine equal subdivisions, on which the successive secant slopes
+are nonincreasing. Passing to the limit in the Lipschitz and
+midpoint inequalities after integer translations gives the same
+bounds for \(P_L\) on \(\mathbb R\). Subdivision gives the stated
+global Lipschitz and semiconcavity properties.
+
+\subsection{The error at each phase}\label{pr:error}
+
+The upper support in \eqref{pr:support} is nonnegative and
+\(U(0)\le C b(\theta)^2\). In fact \(|U'(0)|\le C b(\theta)\).
+If \(b(\theta)=0\), then \(0\) is a minimum of \(U\).
+Otherwise take \(w\) of size \(w_0 b(\theta)\) with sign opposite
+to \(U'(0)\). Taylor's inequality gives
+\[
+ 0\le U(w)\le C b(\theta)^2-w_0 b(\theta)|U'(0)|
+                  +A w_0^2 b(\theta)^2/2.
+\]
+This proves the claim. Applying the support bound at both ends of
+an increment, and using \(b(\alpha+w)\le b(\alpha)+|w|\), yields
+\begin{equation}\label{pr:increment}
+ |D_L(\alpha+w)-D_L(\alpha)|
+ \le C\bigl(b(\alpha)+|w|\bigr)|w|
+ \qquad(\alpha\ \text{large},\ |w|\le w_0).
+\end{equation}
+The phase threshold is chosen so both ends admit the preceding
+construction.
+
+Return to an optimal first step at a sufficiently large \(\theta\).
+Put \(J=|e|/t=O(\sqrt t)\). By \eqref{pr:drift},
+\(|\theta'-(\theta-1)|\le C J\), so the two phases are close enough
+for \eqref{pr:increment}. Write \(b=b(\theta)\). Dividing the
+optimal cost by \(t^3\) and using \eqref{pr:step}, we obtain
+\begin{align*}
+ D_L(\theta)
+ &= Bp(1-p)J^2/t+\bigl(1+(1-p)e/t\bigr)^3 D_L(\theta')\\
+ &\ge D_L(\theta-1)+c_1 J^2/t-C(b+J)J .
+\end{align*}
+Indeed, the multiplier differs from \(1\) by \(O(J)\), while
+\eqref{pr:upper} gives \(D_L(\theta')\le C(b+J)^2\).
+The remaining change is bounded by \eqref{pr:increment} at
+\(\theta-1\), where the phase distance is \(b\).
+
+By \eqref{pr:monotone}, \(c_1 J^2/t\le C(b+J)J\).
+For small \(t\) we absorb \(CJ^2\) into the left side and get
+\(J\le Ct b\), also valid when \(J=0\). Substituting back gives
+\[
+ 0\le D_L(\theta-1)-D_L(\theta)\le Ct(\theta)b(\theta)^2 .
+\]
+Sum this inequality at \(\theta+n\), \(n\ge1\). Since
+\(t(\theta+n)\le r^n t(\theta)\) and \(b(\theta+n)=b(\theta)\),
+\eqref{pr:limit} gives the second estimate in \eqref{pr:estimate}.
+We make no claim of optimality for this error bound.
+
+\subsection{Separation and convergence in capacity}\label{pr:capacity}
+
+By Proposition~\ref{ct:gap}, there are \(\tau_j\downarrow0\) and
+\(\epsilon>0\) with
+\[
+ Q_1(M+\tau_j)-Q_\infty(M+\tau_j)\ge \epsilon \tau_j^3 .
+\]
+Pass to a subsequence on which the corresponding phases converge
+modulo \(1\) to \(\alpha_*\). Dividing by \(\tau_j^3\), the left side
+becomes a difference of normalized remainders. By
+\eqref{pr:estimate} and continuity,
+\(P_1(\alpha_*)-P_\infty(\alpha_*)\ge\epsilon\).
+On a fixed open arc about this point the difference is at least
+\(\epsilon/2\). The same estimate gives a lower bound
+\(\epsilon t^3/4\) for the difference of the two values at all
+sufficiently small \(t\) with phase in this arc, and
+\eqref{pr:upper} gives the matching order from above.
+
+For every fixed \(m\in[0,1]\), \(Q_L(m)\downarrow Q_\infty(m)\)
+by the definition of unrestricted capacity. For a fixed \(\alpha\)
+choose an integer \(n_0\) with \(\alpha+n_0\ge2\). By
+\eqref{pr:monotone} and \eqref{pr:limit},
+\[
+ \inf_{L<\infty}P_L(\alpha)
+ =\inf_{L<\infty}\inf_{n\ge n_0}D_L(\alpha+n)
+ =\inf_{n\ge n_0}D_\infty(\alpha+n)
+ =P_\infty(\alpha).
+\]
+The convergence is uniform: for any \(\epsilon>0\), the open sets
+where \(P_L-P_\infty<\epsilon\) increase to cover the compact phase
+circle. One of them already covers the circle. This completes the
+proof of Theorem~\ref{pr:theorem}.
+
+\begin{corollary}\label{pr:peano}
+At either endpoint of any central interval, with the capacity
+specified in Section~\ref{sec:intro},
+\[
+ \begin{aligned}
+ 2f(c)-\mathcal{H}_k(c)&=t^3 P_L(\theta)+O\bigl(t^4 b(\theta)^2\bigr),\\
+ 2f(c)-\mathcal{H}_k(c)&\asymp t\min_{j\ge1}|M+t-u_j|^2
+ \end{aligned}
+\]
+on the exterior side for small \(t>0\), with uniform constants.
+The cluster set of \((2f(c)-\mathcal{H}_k(c))/t^3\) from that side is
+\([0,\max P_L]\). At the endpoint \(f\) has a second-order Peano
+expansion but no third-order Peano expansion.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:fold} and \eqref{eq:excess}, the excess on
+the right is \(F_\infty(M+t)\); on the left it is \(F_{k+1}(M+t)\)
+since \(1-u=M+t\) and \(u(1-u)\) is invariant under reflection.
+The expansion follows from \eqref{pr:estimate}. To compare with
+the nearest contact, for \(j\le\theta\le j+1\) we have
+\[
+ |t'(\theta)|=\frac{|\log r|\,t(\theta)}{1-r^\theta}
+ \asymp t(\theta),\qquad
+ \frac{t(j)}{t(j+1)}=\frac{1-r^{j+1}}{r(1-r^j)}\le \frac1{r(1-r)}.
+\]
+Thus on this interval the derivative magnitude is comparable to
+\(t(\theta)\) throughout. By monotonicity the nearest contact is
+one of the two endpoints in distance coordinates. The mean value
+theorem gives \(\min_{i\ge1}|t(\theta)-t(i)|\asymp t(\theta)b(\theta)\),
+as required.
+
+By continuity and periodicity the range of \(P_L\) is
+\([0,\max P_L]\). The error tends uniformly to zero, and each value
+in the range is attained as a limit by taking \(\theta=\alpha+n\)
+for a suitable fixed \(\alpha\) and integers \(n\to\infty\).
+Finally, writing \(c_*\) for the endpoint, the exterior distance
+is \(t=2|c-c_*|\). The excess vanishes on the central side and is
+\(O(|c-c_*|^3)\) on the other, so \(\mathcal{H}_k/2\) gives the second-order
+Peano polynomial. Any third-order Peano polynomial must agree with
+\(\mathcal{H}_k/2\) by restriction to the central side. This is impossible
+since \(\max P_L>0\) gives exterior sequences on which the excess
+is not \(o(|c-c_*|^3)\).
+\end{proof}

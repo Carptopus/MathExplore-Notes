@@ -1,0 +1,392 @@
+\section{Contacts and a quantitative separation of capacities}
+\label{sec:contacts}
+
+The input from Section~\ref{sec:input} gives a recursion for the value.
+We first identify the zeros of its remainder and show that, at each
+interior zero, a one-row solution persists on a neighborhood. Later
+in this section we show that the advantage of unrestricted capacity
+between such neighborhoods can be of cubic order.
+
+\begin{proposition}\label{ct:contacts}
+For every capacity \(L\), \(F_L\ge0\) on its entire domain. In
+\((M,1]\) its zeros are precisely \(u_j\), \(j\ge1\). At \(u_j\)
+for \(j\ge2\), the unique minimizing step in the recursion restricted
+to \(p\le q\) is
+\[
+ p=(1-u_j)/M,\qquad h=u_{j-1}.
+\]
+For each such \(j\) there is a neighborhood of \(u_j\), independent
+of \(L\), on which \(Q_L=Q_1\) and
+\[
+ c_j |m-u_j|^2\le F_L(m)\le C_j^* |m-u_j|^2
+ \qquad (0<c_j\le C_j^*<\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(d=1-m\), \(m=1-p+p^2h\), \(v=ph\) and
+\(G=p(1-p)(1-2v+9v^2/4)\). Expanding gives
+\begin{equation}\label{ct:square}
+ \begin{aligned}
+ G+p^3Wh(1-h)-Wm(1-m)
+ &=p(1-p)\bigl[1-W-(2-W)v+(9/4-W)v^2\bigr]\\
+ &=Bp(1-p)(v-x)^2 .
+ \end{aligned}
+\end{equation}
+Consequently for \(M<m<1\),
+\begin{equation}\label{ct:peel}
+ F_L(m)=\min_{\substack{d\le p\le q\\ h=(p-d)/p^2\le L}}
+ \bigl\{Bp(1-p)(v-x)^2+p^3F_L(h)\bigr\}.
+\end{equation}
+Each feasible embedding with \(p\le1\) gives an upper bound by
+the same expression.
+
+For \(0<y<x\) the fold and complementation give \(Q_L(y)=Q_1(y)\);
+the one-row lower bound in Section~\ref{sec:input} applies there.
+On \([x,M]\) there is equality, and at \(0\) and on \(y\ge1\)
+nonnegativity of \(F_L\) is immediate. A negative global minimum
+would therefore be attained in \((M,1)\) by continuity. At such
+a point the right side of \eqref{ct:peel} is strictly larger than
+that minimum, since \(0<p\le q<1\).
+
+At a zero in \((M,1)\), every minimizing step must have
+\(v=x\), hence \(p=d/M\) and \(h=xM/d\), with \(F_L(h)=0\).
+Here
+\[
+ h-m=(m-M)(m-x)/(1-m)>0 .
+\]
+Continuing must reach \(1\) in finitely many steps: a strictly
+increasing sequence of zeros below \(1\) could neither converge to
+a fixed point above \(M\) nor tend to \(1\) with bounded successors.
+With \(z(y)=(y-M)/(y-x)\), the step sends \(z(m)\) to \(z(m)/r\).
+Since \(z(1)=r\), the only possibilities are \(z(m)=r^j\), i.e.\
+\(m=u_j\). Conversely the indicated steps at \(u_j\) are feasible
+(\(p<r<q\)) and have zero square cost, so induction from \(1\)
+gives all the zeros.
+
+For the local assertion it suffices to work at \(L=\infty\), since
+\(Q_\infty\le Q_L\le Q_1\) on \([0,1]\). As \(m\to u_j\),
+all minimizing pairs tend to the unique pair at \(u_j\): \(p\)
+stays bounded away from zero, \(h\) stays bounded, and every
+subsequential limit is minimizing by continuity. Near this pair we
+can use \(m,h\) as coordinates, since
+\(\partial_p h=(1-2v)/p^2>0\) at the pair with \(m\) fixed.
+Write \(S(m,h)=Bp(1-p)(v-x)^2\) in these coordinates.
+
+Near \(1\), \(F_\infty(m)\ge c|m-1|\) for some \(c>0\):
+on the left, in \eqref{ct:peel} either
+\(|v-x|\ge x/2\), giving a square cost \(\gtrsim d\), or
+\(x/2<v<3x/2\), giving \(p=d/(1-v)=O(d)\) and
+\(p^3 F_\infty(h)\ge Wpv(v-p)\gtrsim d\) for small \(d\).
+On the right use \(Q_\infty\ge0\).
+At \(u_2\) the pair is \((p,h)=(x,1)\).
+Since \(\partial_h S(u_2,1)=0\), in a sufficiently small rectangle
+\(|\partial_h S|<c p^3\). Replacing \(h\) by \(1\) at fixed \(m\)
+is feasible there and strictly improves the cost unless \(h=1\).
+Thus the inner flow can be a single full row and the embedding
+uses only one row. Moreover \(F_\infty(m)=S(m,1)\) is comparable
+to \(|m-u_2|^2\), since at fixed \(h\),
+\(\partial_m v=-h/(1-2v)\ne0\) at the contact.
+
+For \(j\ge3\) all minimizing successors lie in the preceding
+one-row neighborhood when \(m\) is sufficiently close to \(u_j\).
+Embedding a one-row minimizer there gives \(Q_\infty(m)=Q_1(m)\).
+The cost at a minimizing pair is bounded below by a positive
+constant times
+\((v-x)^2+(h-u_{j-1})^2\), by induction. This controls
+\((m-u_j)^2\) since \(m=1-v(1-v)/h\) is smooth there.
+For the upper bound fix \(h=u_{j-1}\) and use the nearby root
+\(p\); it stays strictly between \(d\) and \(q\), and
+\(S(m,u_{j-1})=O(|m-u_j|^2)\).
+\end{proof}
+
+We also record \(F_L(M+t)=O(t^3)\) uniformly in \(L\).
+Whenever \(z(m)\le r^2\), the choice \(p=d/M,\ h=xM/d\)
+has \(M<h\le1\) and \(p(h-M)=t\). Thus
+\(F_L(m)/t^3\le F_L(h)/(h-M)^3\). Iterate until \(u_2\le h\le1\),
+where the quotient is bounded by \(Q_L\le1/4\).
+
+\subsection{The stationary one-row lists}
+
+For \(0<\delta<x\) use the staircase formula at mean \(\delta\)
+and complement the chosen staircase to obtain a one-row flow
+of mean \(1-\delta\). We give two identities for the original
+width list \(w_1,\ldots,w_N\). The first will also be used in
+Section~\ref{sec:one}. Put
+\[
+ \tau=(x-\delta)/a,\qquad
+ \xi_0=1+\tau,\qquad \xi_i=\xi_{i-1}-w_i,\qquad \xi_N=\tau .
+\]
+For any such list of mean \(\delta\), the excess of its cost over
+\(W\delta(1-\delta)\) is
+\begin{equation}\label{ct:stairs}
+ E+\delta-9\delta^2/4-W\delta(1-\delta)
+ =\left(\frac12+\frac a{12}\right)
+   \sum_{i=1}^N w_i(\xi_i-r\xi_{i-1})^2 .
+\end{equation}
+Indeed, expanding the staircase energy \(E\) from Section~\ref{sec:input}
+and using
+\(\sum w_i^2=1-2\delta\) gives
+\[
+ E=\delta-\tfrac14+\tfrac{\tau}{4}(1-2\delta)
+     +\tfrac14\sum_i w_i^2(w_i-\xi_i).
+\]
+For \(w=\xi-\xi'\) one has
+\[
+ w^2(w-\xi')/4+(a/12)(\xi^3-\xi'^3)
+ = (1/2+a/12)w(\xi'-r\xi)^2 .
+\]
+The cubics telescope, and
+\[
+ \delta-1/4+\tau(1-2\delta)/4-\tfrac a{12}((1+\tau)^3-\tau^3)
+ =W\delta(1-\delta)-\delta+9\delta^2/4 .
+\]
+
+For the second identity, the minimizing positive lists have
+successive ratios at most \(q<1\), by Section~\ref{sec:input}.
+For consecutive widths \(b,c\) with preceding mass \(S\), vary
+them to \(b-\epsilon,c+\epsilon\). At zero, the mean derivative
+is \(b-c\) and the energy derivative is
+\[
+ (b-c)\bigl[3(1-b-c)/2-S/2\bigr]+(2bc-c^2)/4
+\]
+by differentiation of \(E\). The ratio of these derivatives,
+\[
+ \Lambda=\tfrac32(1-b-c)-S/2+c/4+bc/[4(b-c)],
+\]
+must be common to all consecutive pairs by the multiplier rule.
+Conversely this suffices for stationarity because the consecutive
+differences span the tangent space to the constraint of total width
+one. Equating the ratios for two successive pairs with width ratios
+\(y,s\), respectively, gives
+\begin{equation}\label{ct:ratios}
+ A(y)=B_0(s),\qquad
+ A(y)=4/y-1/(1-y)-1,\qquad B_0(s)=5s-s/(1-s).
+\end{equation}
+On \(0\le s\le q\), \(0\le B_0(s)\le 6-2\sqrt5\);
+\(A\) is strictly decreasing with \(A(q)=0\) and \(A(2/3)=2\).
+Thus there is a unique preceding ratio \(R(s)=A^{-1}(B_0(s))\)
+in \((2/3,q]\), explicitly
+\[
+ R(s)=\frac{8}{6+B_0(s)+\sqrt{(6+B_0(s))^2-16(1+B_0(s))}} .
+\]
+For a terminal ratio \(s\), define
+\begin{align*}
+ &r_2=s,\qquad r_j=R(r_{j-1})\quad(j\ge3),\qquad C_1=H_1=1,\\
+ &C_j=1+r_j C_{j-1},\qquad H_j=1+r_j^2 H_{j-1}\quad(j\ge2),\\
+ &M_j(s)=\tfrac12(1-H_j/C_j^2)\quad(j\ge2).
+\end{align*}
+The widths before normalization are
+\(1,r_N,r_Nr_{N-1},\ldots,r_N\cdots r_2\); their sum and
+sum of squares are \(C_N,H_N\). Every minimizing positive list
+therefore occurs at some \(0<s\le q\) with \(M_N(s)=\delta\).
+We allow \(s=0\) in the formulas by deleting the last zero width.
+At \(s=r\) all ratios equal \(r\), giving
+\(M_N(r)=1-u_N\) by summing the geometric series.
+
+\subsection{Uniform ratio estimates and separated intervals}
+
+Write \(C=1/(1-r)\), \(H=1/(1-r^2)=aC^2\). Uniformly on
+\([0,q]\) we have
+\begin{equation}\label{ct:contraction}
+ \begin{gathered}
+ r_j-r=O(.4^j),\qquad \prod_{i=3}^j r_i\asymp r^j,\\
+ C_j-C=O(r^j),\qquad H_j-H=O(r^{2j}).
+ \end{gathered}
+\end{equation}
+Here and below the finite decimals used for bounds are rational.
+The map \(R\) decreases up to \(s_0=1-1/\sqrt5\) and increases
+thereafter. It fixes \(r\), with \(R'(r)=r^3\), by
+\[
+ A(y)-B_0(y)=4/y-5y-2,\qquad
+ R'(s)=\frac{(1-s)^{-2}-5}{4/R(s)^2+(1-R(s))^{-2}} .
+\]
+Successive enclosures on \([0,q]\) are
+\[
+\begin{array}{c|cccc}
+ &r_3&r_4&r_5&r_6\\ \hline
+ & [.692,q]&[.708,.739]&[.713,.726]&[.715,.721]
+\end{array}
+\]
+Indeed \(.692<R(s_0)<.693\), \(R(0)=q\), and one may
+compare \(B_0\) at each successive pair of endpoints with \(A\)
+at the next pair, using \(R(q)<.739\). The final interval maps
+into itself (its endpoint images lie in \((.715,.719)\)).
+There \(0<R'<.40\) since the numerator is at most \(7.85\)
+and the denominator exceeds \(20\). This proves the first
+estimate, and the product estimate follows by summing
+\(\log(r_i/r)=O(.4^i)\) for \(i\ge3\). For the last estimates use
+\[
+ C_j-C=r_j(C_{j-1}-C)+(r_j-r)C,\qquad
+ H_j-H=r_j^2(H_{j-1}-H)+(r_j^2-r^2)H .
+\]
+The products over \(i=k+1,\ldots,j\), \(k\ge2\), are
+\(O(r^{j-k})\), so summation gives the claims since \(.4<r^2\).
+In particular \(M_j(s)=x+O(r^j)\).
+
+Set \(\ell=3/8,\ b_0=.739\). We claim that \(M_j\) is strictly
+increasing on \([\ell,b_0]\) for \(j\ge2\), and
+\begin{equation}\label{ct:intervals}
+ M_j(b_0)<M_{j+1}(\ell)<x .
+\end{equation}
+Recall that for decreasing positive widths normalized to sum one,
+a strict decrease in every proper prefix sum implies a strict
+decrease in the sum of squares: apply summation by parts to the
+difference of the lists times their sum. On \([s_0,b_0]\), as
+\(s\) increases all successive ratios increase, so each proper
+prefix loses relative mass (each later width grows relative to
+each earlier one). This gives the desired strict increase of \(M_j\).
+
+On \([\ell,s_0]\) we use \(C_j'\) to control the normalization.
+Here
+\[
+ \begin{gathered}
+ .692\le r_3\le.706,\quad -.13\le r_3'\le0,\qquad
+ .708\le r_i\le r\ (i\ge4),\\
+ 0\le R'\le.39\ \text{on }[.69,r].
+ \end{gathered}
+\]
+These follow from the endpoint comparisons above and the derivative
+formula: \(4/y^2+(1-y)^{-2}\) is increasing on \([.69,.74]\)
+and exceeds \(18.8,19.6\) at \(.692,.708\), respectively;
+\(R(.69)>.708\). Thus the first \(j-1\) unnormalized widths are
+nonincreasing in \(s\). Using
+\(C_j'=r_j C_{j-1}'+r_j'C_{j-1}\) with \(C_2'=1\) and
+\(C_2<1.56,\ C_3<2.11,\ C_4<2.6\) gives
+\[
+ C_3'>.487,\quad C_4'>.233,\quad C_5'>.111 .
+\]
+For \(j>5\), divide by the product of \(r_i\) from \(i=6\)
+to \(j\), use \(C_i\le C<3.54\), \(r_i>.70\) there and
+\(|r_i'|\le .13\cdot.39^{i-3}\), to get
+\[
+ \frac{C_j'}{\prod_{i=6}^j r_i}
+ \ge .111-.13\cdot.39^2\cdot3.54\,\frac{.39}{.70-.39}>0 .
+\]
+In particular \(C_j'/\prod_{i=2}^j r_i\) is bounded below by
+a positive constant throughout this interval for all \(j\ge2\).
+Thus the normalized proper prefixes strictly decrease here as well.
+
+To compare different lengths, \(r_{i+1}(\ell)<r<r_i(b_0)\)
+for \(i\ge2\) by monotonicity of \(R\) above \(s_0\). Put
+\(T_j=C_{j+1}(\ell)-C_j(b_0)\). The following bounds use
+only \eqref{ct:ratios}; for each entry \((d,e)\) with preceding
+ratio in \((f,g)\), check \(A(e)<B_0(g)\le B_0(f)<A(d)\)
+after the first column, which uses the exact initial \(s\).
+\[
+\begin{array}{c|ccc}
+ &r_3&r_4&r_5\\ \hline
+ \ell&(.70545,.70546)&(.71267,.71269)&(.71512,.71515)\\
+ b_0&(.72582,.72584)&(.72010,.72013)&
+\end{array}
+\]
+Substitution gives \(T_2>.23,\ T_3>.14,\ T_4>.09\).
+From \(j=4\) on, the two compared ratios lie in \([.715,.721]\),
+so their difference is at most \(.006\cdot.40^{j-4}\).
+Since \(C_j(b_0)<3.9\) (all ratios at most \(b_0\)), the recursion
+\[
+ T_j=r_{j+1}(\ell)T_{j-1}
+      -(r_j(b_0)-r_{j+1}(\ell))C_{j-1}(b_0)
+\]
+gives, for \(j>4\),
+\[
+ \frac{T_j}{\prod_{i=5}^j r_{i+1}(\ell)}
+ \ge .09-.006\cdot3.9\,\frac{.40}{.71-.40}>0 .
+\]
+The first \(j\) widths of the longer list are no larger before
+normalization, and the denominator is larger. Thus its normalized
+proper prefixes are strictly smaller than those of the shorter
+list padded by zero. This proves the first inequality in
+\eqref{ct:intervals}; the second follows by iteration and
+\eqref{ct:contraction}.
+
+\subsection{A strict gain on the last blocks}
+
+\begin{proposition}\label{ct:gap}
+For every \(j\ge2\) and \(M_j(b_0)<\delta<M_{j+1}(\ell)\),
+\[
+ Q_1(1-\delta)-Q_\infty(1-\delta)\asymp (x-\delta)^3
+\]
+with absolute comparison constants. These intervals lie between
+\(1-u_j\) and \(1-u_{j+1}\), so in particular there are
+\(t\downarrow0\) with \(Q_1(M+t)-Q_\infty(M+t)\gtrsim t^3\).
+\end{proposition}
+
+\begin{proof}
+The location follows from \(\ell<r<b_0\) and monotonicity,
+and the upper bound from \(0\le F_\infty\le F_1=O(t^3)\)
+with \(t=x-\delta\).
+
+Consider the complemented staircase, in which each block sends
+to itself and all later blocks. Replacing a terminal segment of
+mass \(D\) by any flow of the same normalized mean scales the
+change in cost by \(D^3\). Indeed outside the segment the entries
+are unchanged, while inside it the outgoing and incoming amounts
+are \(D R_i'\) and \(1-D+D B_i'\), where primes denote normalized
+amounts. The row lengths are scaled by \(D\). In the energy
+\(\mathbb E_i[Z_i^2-\sum_j w_{ij}^2]\), the constant and linear
+terms from \(Z_i=(1-D)/2+DZ_i'\) cancel in the difference because the mean
+is fixed. The remaining factor is \(D^2\) in the integrand and
+\(D\) in the mass. At fixed mean the same change holds for the
+cost. This argument also permits taking an infimum over replacements.
+
+For the last two positive blocks normalized to total mass one,
+let the last mass be \(\beta=s/(1+s)\), where \(s\) is their
+width ratio. Their mean is \(1-d\), \(d=\beta(1-\beta)\).
+The embedding with \(p=\beta,\ h=1\) is exactly this flow,
+of cost \(G(\beta)\), with \(G\) as in \eqref{ct:square} at fixed
+\(d\). Vary \(p\) about \(\beta\); then
+\[
+ G'(\beta)=-1+\tfrac92\beta-\tfrac{19}4\beta^2,\qquad
+ h'(\beta)=(1-2\beta)/\beta^2>0 .
+\]
+For \(\epsilon>0\) small, \(Q_\infty(1+\epsilon)\le\epsilon\)
+and
+\[
+ Q_\infty(1-\epsilon)\le\gamma\epsilon+O(\epsilon^2),
+ \qquad \gamma=(3\sqrt5-5)/2 .
+\]
+For the latter use the embedding with \(p=3\epsilon/\sqrt5\),
+\(v=1-\sqrt5/3\), and \(Q_\infty(h)\le1/4\).
+Consequently the change from \(G(\beta)\) in the upper bound
+\(G(p)+p^3Q_\infty(h)\) is at most
+\[
+ \begin{cases}
+ (-1+11\beta/2-27\beta^2/4)(p-\beta),&p>\beta,\\
+ (-1+(9/2-\gamma)\beta+(2\gamma-19/4)\beta^2)(p-\beta),&p<\beta
+ \end{cases}
+ \quad +O((p-\beta)^2).
+\]
+For \(0<s\le\ell\), the first coefficient is negative: it is
+increasing up to \(\beta=3/11\), where it equals \(-1/484\).
+For \(b_0\le s\le q\) the second is positive: it is increasing
+on \([739/1739,.434]\) and exceeds \(.00003\) at the left
+endpoint, as follows using \(2.236067<\sqrt5<2.236068\).
+Thus in both closed-end tests there is a strict improvement by
+an admissible perturbation.
+
+By \eqref{ct:intervals}, any minimizing one-row list for
+\(\delta\) has terminal ratio \(s\in(0,\ell)\cup(b_0,q]\).
+If its length \(N\) is at least three, normalize the last three
+blocks, whose widths are proportional to
+\[
+ (1,R(s),sR(s)).
+\]
+The difference between the cost of their complemented staircase
+and \(Q_\infty\) at its mean is continuous in \(s\) by the
+finite cost formula and Lipschitz continuity. It is positive
+on \((0,\ell]\cup[b_0,q]\) by the two-block improvement just
+proved. At \(s=0\) delete the zero block: the two remaining
+blocks have ratio \(R(0)=q\), which also gives strict improvement.
+The difference therefore has a positive lower bound on
+\([0,\ell]\cup[b_0,q]\).
+
+In the original list the mass of these three blocks is at least
+\(\prod_{i=4}^N r_i/C_N\gtrsim r^N\) by \eqref{ct:contraction},
+with an empty product equal to one. Also
+\(x-\delta=x-M_N(s)=O(r^N)\). The cubic scaling of the gain
+now gives the asserted lower bound. If \(N=2\), necessarily
+\(s>b_0\) since \(\delta>M_2(b_0)\) and \(M_2\) increases on
+\([0,q]\). The two-block gain itself has positive minimum on
+\([b_0,q]\) by continuity, which suffices since \(x-\delta<x\).
+\end{proof}

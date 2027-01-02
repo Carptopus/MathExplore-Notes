@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Corners and log-periodic asymptotics\\
+for single intersections among triples}
+\author{Carptopus}
+\date{v0.1-beta \(\cdot\) January 2, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(\ell\sim cn^2\) distinct triples on \(n\) points and fixed
+\(c>0\), the minimum number of unordered pairs meeting in exactly
+one point is asymptotic
+to \(n^3 f(c)\). The function \(f\) agrees with a quadratic on a
+central interval in each half-unit of density. We study its departure
+from that quadratic just outside either endpoint. After division by
+the cube of the distance to the endpoint, the excess has a nonconstant
+periodic profile in a logarithmic coordinate. We give an error bound
+uniform in the density layer and quadratic in the phase distance to
+the zeros of the profile. Each gap between successive contacts with
+the quadratic contains a strict downward corner, except that at the
+first left endpoint we require the gaps to be sufficiently near the
+endpoint. There we prove uniqueness, locate the limiting phase and
+estimate the jump in slope. The propagation argument uses
+the fact that an optimal step in the recursion cannot have a downward
+corner as an interior successor.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let \(\rho(n,\ell)\) be the minimum, over all \(\ell\)-element
+subfamilies of \(\binom{[n]}3\), of the number of unordered pairs
+of distinct members with intersection of size one. Equivalently,
+this is the minimum number of edges induced by \(\ell\) vertices
+in the generalized Johnson graph \(G(n,3,1)\). For every fixed
+\(c>0\) the limit
+\[
+ f(c)=\lim_{n\to\infty}\frac{\rho(n,\ell)}{n^3},
+ \qquad \ell\sim cn^2,
+\]
+exists and is independent of the sequence \(\ell\)
+\cite[Theorem~1.1]{First}. We use the variational formula of
+\cite{First} for this limit.
+
+At quadratic density the constructions of
+\cite[Theorems~9--11]{DNRS24} give upper bounds, and
+\cite[Theorem~1.3]{CS26} gives a spectral lower bound with
+equality in some regimes. A switch between two constructions
+need not be a corner of the minimum. The exact formulas involving
+integer parts in \cite[Theorems~2--5]{DNRS25} concern a different
+size regime. Likewise the matching upper estimate in
+\cite[\S 1.1, Claim~3]{KS26} uses \(\ell=o(n^2)\).
+Here the variable is \(c\) in the limiting function itself.
+
+Put
+\[
+ \begin{gathered}
+ x=5-\sqrt{21},\qquad M=1-x,\qquad a=M-x,\qquad r=\frac{x}{M},\\
+ q=3-\sqrt5,\qquad W=\frac{9-\sqrt{21}}6,\qquad B=\frac34+\frac{\sqrt{21}}6 .
+ \end{gathered}
+\]
+Write \(2c=k+u\), \(k\) a nonnegative integer, \(0\le u<1\).
+On the central interval \(x\le u\le M\), the folding formula
+of \cite[Theorem~4.4]{First} gives
+\[
+ 2f(c)=\mathcal{H}_k(c),\qquad \mathcal{H}_k(c)=9c^2-2c+Wu(1-u).
+\]
+Use the same polynomial throughout this layer. On the two sides
+of the central interval set
+\[
+ \begin{array}{c|c|c}
+ &t&L\\ \hline
+ 0<u<x & x-u & k+1\\
+ M<u<1 & u-M & \infty
+ \end{array}
+ \qquad
+ z=\frac{t}{a+t},\quad \theta=\log_r z,\quad
+ b(\theta)=\operatorname{dist}(\theta,\mathbb Z).
+\]
+Thus \(0<t<x\), \(0<z<r\) and \(\theta>1\). The coordinate
+\(t\) is twice the distance in \(c\) to the relevant endpoint.
+Write
+\[
+ u_j=M+\frac{ar^j}{1-r^j},\qquad
+ I_j=(u_{j+1},u_j),\qquad j\ge1 .
+\]
+Here \(u_1=1\), and \(M+t\in I_j\) corresponds to
+\(r^{j+1}<z<r^j\). A downward corner means that both one-sided
+derivatives are finite and the left derivative exceeds the right.
+
+\begin{theorem}\label{thm:main}
+With these conventions the following hold.
+
+\smallskip
+\noindent\textup{(i) Contacts and corners.}
+On either side of every central interval, \(2f(c)-\mathcal{H}_k(c)\)
+is nonnegative and vanishes exactly at \(z=r^j\), \(j\ge2\).
+The function \(f\) is locally semiconcave on each open side,
+so all its points of nondifferentiability there are downward
+corners. Each gap \(r^{j+1}<z<r^j\), \(j\ge1\), contains such
+a corner, except that on the left for \(k=0\) this is asserted
+only for all sufficiently large \(j\).
+
+\smallskip
+\noindent\textup{(ii) Profiles.}
+For each \(L\in\mathbb N\cup\{\infty\}\), with \(\mathbb N\)
+starting at one, there is a unique
+continuous, nonnegative, \(1\)-periodic profile \(P_L\) such that
+\[
+ P_L(\theta)\asymp b(\theta)^2,\qquad
+ 0\le \frac{2f(c)-\mathcal{H}_k(c)}{t^3}-P_L(\theta)
+ \le C t\,b(\theta)^2
+\]
+for all sufficiently small \(t>0\). The bounds and the threshold
+are uniform in \(L\) and phase. The profiles are uniformly Lipschitz
+and uniformly semiconcave: a common quadratic can be subtracted
+to make them concave on \(\mathbb R\). Their least positive period
+is \(1\). In particular, near the endpoint,
+\[
+ 2f(c)-\mathcal{H}_k(c)\asymp t\min_{j\ge1}|M+t-u_j|^2 .
+\]
+At each endpoint \(f\) has a second-order Peano expansion but
+no third-order Peano expansion. The set of subsequential limits
+of the normalized excess from outside the central interval is
+\([0,\max P_L]\).
+
+As the finite capacity \(L\) increases, \(P_L\downarrow P_\infty\)
+uniformly. All profiles coincide
+on a fixed neighborhood of phase zero modulo \(1\), and there
+the normalized excess itself is independent of \(L\) for all
+sufficiently small \(t\). On some open phase interval
+\(P_\infty<P_1\); on a smaller fixed interval the corresponding
+unnormalized excesses differ by order \(t^3\).
+
+\smallskip
+\noindent\textup{(iii) The first left endpoint.}
+For \(k=0\), \(u<x\), each sufficiently deep gap has exactly one
+corner. Its position is \(z=r^j T_j\), where
+\[
+ T_j\longrightarrow T_*\in(.888,.892).
+\]
+The jump in the slope of \(f\) there is of order \(r^{2j}\).
+Elsewhere on this side sufficiently near the endpoint \(f\)
+is real analytic, including at the contacts. The profile \(P_1\)
+has exactly one downward corner per period, at
+\(\log_r T_*\pmod 1\), and is real analytic elsewhere.
+\end{theorem}
+
+The profiles describe the size of the excess, but convergence of
+normalized values alone does not count corners. We use three
+additional facts. In Section~\ref{sec:contacts} we identify the
+contacts and compare the one-row and unrestricted values.
+Section~\ref{sec:profiles} controls changes of phase by moving
+a whole sequence of optimal steps while fixing its last mean.
+Section~\ref{sec:one} compares finite one-row staircases through
+their slopes, including at a turning point of the parametrization.
+Finally, Section~\ref{sec:propagation} recovers the first step
+from the value and derivative at a smooth point. This forces a
+continuous choice of successor across a gap without corners,
+which is incompatible with a corner in the preceding gap.
+
+\section{The variational formula and recursion}\label{sec:input}
+
+We recall the inputs from \cite{First}. Throughout,
+\(L\in\mathbb N\cup\{\infty\}\)
+and all means are finite. A finite flow uses a finite set of types
+of positive masses summing to one, with the same distribution for
+sources \(i\) and targets \(\nu\). Each source has at most \(L\)
+rows, finitely many even when \(L=\infty\). Row \(j\) at \(i\)
+has entries \(y_{ij}(\nu)\in[0,1]\). With expectations taken over
+the type masses, put
+\begin{align*}
+ w_{ij}&=\mathbb E_{\nu} y_{ij}(\nu),&
+ R_i&=\sum_j w_{ij},&
+ B_{\nu}&=\mathbb E_i\sum_j y_{ij}(\nu),\\
+ Z_i&=R_i+B_i/2,&
+ m&=\mathbb E_i R_i=\mathbb E_i B_i,&
+ J&=\mathbb E_i\sum_j w_{ij}(1-w_{ij}).
+\end{align*}
+The cost is \(K=J+\operatorname{Var}Z\), and \(Q_L(m)\) is its
+infimum over flows of mean \(m\), \(0\le m\le L\).
+For comparisons at fixed mean we use the energy
+\[
+ \mathcal E=\mathbb E_i\Bigl[Z_i^2-\sum_j w_{ij}^2\Bigr]
+ =K-m+\frac94m^2 .
+\]
+By definition the values decrease non-strictly with capacity and
+\(Q_\infty(m)=\inf_{L\in\mathbb N,\ L\ge m}Q_L(m)\).
+By \cite[\S 2, Proposition~2.1]{First},
+\[
+ \begin{gathered}
+ \tfrac12\{m\}(1-\{m\})\le Q_L(m)\le\{m\}(1-\{m\})\le\tfrac14,\\
+ |Q_L(m)-Q_L(m')|\le4|m-m'|,
+ \end{gathered}
+\]
+where braces denote fractional part. For finite \(L\),
+\(Q_L(L-m)=Q_L(m)\).
+
+\subsection{Folding and peeling}
+
+The connection to triples is
+\begin{equation}\label{eq:triples}
+ 2f(c)=9c^2-2c+Q_\infty(2c)
+\end{equation}
+by \cite[\S 7.2, Proposition~7.1 and Theorem~8.1]{First}.
+For \(y=k+u\in[0,L]\) with \(0\le u<1\) and \(k\) integral,
+\cite[Theorem~4.4]{First} gives, with \(\infty-k=\infty\),
+\begin{equation}\label{eq:fold}
+ Q_L(y)=
+ \begin{cases}
+ 0,&u=0,\\
+ Q_{k+1}(1-u),&0<u<x,\\
+ Wu(1-u),&x\le u\le M,\\
+ Q_{L-k}(u),&M<u<1 .
+ \end{cases}
+\end{equation}
+In this paper we write
+\[
+ F_L(y)=Q_L(y)-Wy(1-y),\qquad 0\le y\le L .
+\]
+This differs from the notation in \cite[\S 7.1]{First}, where
+\(F_L\) denotes the restriction of \(Q_L\) to \((M,1)\).
+For the \(t,L\) of Section~\ref{sec:intro}, the two outer cases
+of \eqref{eq:fold} and \(u(1-u)=(M+t)(x-t)\) give
+\begin{equation}\label{eq:excess}
+ 2f(c)-\mathcal{H}_k(c)=F_L(M+t),\qquad
+ D_L(\theta)=\frac{F_L(M+t)}{t^3},\qquad
+ t=\frac{ar^\theta}{1-r^\theta}.
+\end{equation}
+We include \(\theta=1\) in the definition of \(D_L\), with
+\(D_L(1)=0\) since \(Q_L(1)=0\). The profiles will be obtained
+as \(P_L(\theta)=\lim_{n\to\infty}D_L(\theta+n)\) for real \(\theta\).
+
+For \(M<m<1\) and a trial \(p\), set
+\[
+ d=1-m,\qquad h=\frac{p-d}{p^2},\qquad v=ph,\qquad
+ G=p(1-p)(1-2v+9v^2/4).
+\]
+For \emph{every} \(d\le p\le1\) with \(h\le L\), one has
+\begin{equation}\label{eq:embed}
+ Q_L(m)\le G+p^3Q_L(h).
+\end{equation}
+Indeed, add a block of mass \(1-p\) whose sources each send a
+single full row, and put the flow of mean \(h\) on the remainder
+of mass \(p\), with no entries to the new block. The mean is
+\(1-p+p^2h=m\). The conditional means of \(Z\) differ by
+\(1-3v/2\), so the variance is the scaled inner variance plus
+\(p(1-p)(1-3v/2)^2\). Scaling the rows on the remainder contributes
+\(p^2(1-p)h\) in addition to the scaled row penalty. This gives
+\eqref{eq:embed} by taking infima, as in \cite[\S 6.1]{First}.
+
+The peeling theorem \cite[Theorem~6.4]{First} gives
+\begin{equation}\label{eq:peel}
+ Q_L(m)=\min_{\substack{d\le p\le q\\ h=(p-d)/p^2\le L}}
+ \bigl\{G+p^3Q_L(h)\bigr\}.
+\end{equation}
+Moreover, for any equality in \eqref{eq:embed} with \(h>1\)
+one has \(2v\le1\): the larger of two distinct roots of
+\(hp^2-p+d=0\) is strictly worse. An \emph{optimal step}
+will always mean a minimizer in \eqref{eq:peel}; in particular
+it excludes the trivial embedding \(p=1\). We call \(h\)
+its successor.
+
+For clarity, the complete scalar recursion on \(M<m<1\)
+uses a bounded family \(V_L\) on these states. Define
+\((\mathcal R_L V)(y)\) by the right side of \eqref{eq:fold}
+with \(Q\) replaced by \(V\). Then
+\[
+ (\mathcal T V)_L(m)=
+ \inf_{\substack{d\le p\le q,\ h\le L\\ h>1\ \Rightarrow\ 2ph\le1}}
+ \bigl\{G+p^3(\mathcal R_L V)(h)\bigr\}.
+\]
+The restriction of \(Q\) is the unique bounded fixed point,
+since the admissible set contains \(p=d\) and the sup norm
+contraction factor is at most \(q^3\)
+\cite[\S 7.1]{First}. Only the minimum for the true value
+in \eqref{eq:peel} is needed below.
+
+\subsection{One-row staircases and adjacent blocks}
+
+For a list of positive widths \(p_1,\ldots,p_N\) summing to one,
+let each source in block \(i\) send one row to all earlier blocks
+and nowhere else. With
+\[
+ S_i=\sum_{h<i}p_h,\qquad R_i^{\rm tail}=1-S_i-p_i,
+\]
+the mean is \((1-\sum_i p_i^2)/2\) and the energy is
+\[
+ E(p)=\sum_i p_i\left(S_i R_i^{\rm tail}
+                         +(R_i^{\rm tail})^2/4\right).
+\]
+By \cite[Proposition~5.1]{First}, for \(0<\delta<x\),
+\begin{equation}\label{eq:stairs}
+ Q_1(\delta)=\delta-\frac94\delta^2+\min_p E(p),
+ \qquad \sum_i p_i=1,\quad \sum_i p_i^2=1-2\delta .
+\end{equation}
+The minimum is attained among finite lists of positive widths.
+Every minimizing list satisfies \(p_{i+1}\le q p_i\).
+The one-row lower bound in \cite[Lemma~5.2]{First} is
+\[
+ Q_1(\delta)\ge W\delta(1-\delta),\qquad 0<\delta<x .
+\]
+
+For two successive full blocks of masses \(\alpha,\beta\),
+fullness being relative to the remaining space, optimality
+requires \(\beta\le q\alpha\)
+\cite[Lemma~6.2]{First}. We use this also for two successive
+equality embeddings. Indeed, inside their union the complement
+of the one-row pattern is a strict staircase of mean
+\(\alpha\beta/(\alpha+\beta)^2\le1/4<x\).
+If the ratio bound fails, \eqref{eq:stairs} gives a strictly
+better pattern at this mean. Complement it back and extend each
+row to cover all later columns. The change in energy is the
+normalized change times \((\alpha+\beta)^3\): in the union
+the one-row contribution to \(\mathcal E\) is \(R_i B_i+B_i^2/4\),
+and the exterior adds only constants to the scaled outgoing
+and incoming sums. The linear terms in the change cancel
+because both normalized means are fixed. The strict gain is independent
+of the remaining flow, so even a sequence approaching its
+infimum would contradict equality in the embeddings.
+
+\input{contacts}
+\input{profiles}
+\input{one-row}
+
+\section{Propagation of corners}\label{sec:propagation}
+
+We now prove the corner assertion for every capacity. We use
+Proposition~\ref{ct:contacts} and the one-row result of
+Section~\ref{sec:one}, but do not require a description of all
+optimal flows.
+
+\begin{proposition}\label{prop:propagation}
+For each \(L\), \(Q_L\) is locally semiconcave on \((M,1)\).
+For \(2\le L\le\infty\), every \(I_j\), \(j\ge1\), contains a
+downward corner of \(Q_L\). For \(L=1\) this holds for every
+sufficiently large \(j\).
+\end{proposition}
+
+\subsection{Strict separation from a double root}
+
+Fix \(M<m<1\) and an optimal step \(p\) with successor \(h\).
+We claim that
+\begin{equation}\label{eq:strict}
+ v=ph<1/2 .
+\end{equation}
+Suppose first that \(v>1/2\). The root comparison in
+Section~\ref{sec:input} gives \(h\le1\), and
+\(h>1/(2q)>M\). If \(h=1\) we may take a single full block
+as the remainder. The successive masses \(1-p,p\) must satisfy
+\(p\le q(1-p)\), contrary to \(p=v>1/2\).
+
+Otherwise take any optimal step \(p'\) at \(h\), with successor
+\(h'\) and \(v'=p'h'\). The successive masses \(1-p\) and
+\(\beta=p(1-p')\) satisfy \(\beta\le q(1-p)\).
+Using \(h=1-p'+(p')^2h'\) gives
+\[
+ 2v-1=pp'(2v'-1)+\beta-(1-p),\qquad
+ 2v'-1\ge\frac{2v-1+(1-q)^2}{q}.
+\]
+Indeed, \(1-p-\beta\ge(1-q)^2\) and \(pp'\le q\).
+In particular \(v'>1/2\), so the same alternatives apply to
+the next step. The positive quantity \(2v-1\) would increase
+without bound, impossible since \(v=1-d/p<1\).
+
+To exclude equality, use the function
+\[
+ Y(d)=Q_L(1-d)-d+9d^2/4 .
+\]
+Keep \(h\) fixed and vary \(p\), allowing the mean to change.
+By \eqref{eq:embed}, with \(d=p-p^2h\) and \(e=1-h\),
+\begin{equation}\label{eq:upper}
+ Y(d)\le C(p,h)=p^3Y(e)+(1-p)p^2(1/4+e).
+\end{equation}
+This expression follows by expansion and applies also at
+\(e<0\). Equality holds at the selected step.
+At fixed \(h\), \(d_p=1-2v\), and
+\begin{align*}
+ C_p+(1-5p/2)(1-2v)
+ &=1-4v+27v^2/4-5pv/2+3p^2Q_L(h)\\
+ &\ge 1-(4+.292\cdot.764)v+(6.75-3\cdot.737)v^2>0 .
+\end{align*}
+Here \(Q_L(h)\ge Wh(1-h)\) by Proposition~\ref{ct:contacts},
+\(.736<W<.737\), \(q<.764\), and \(p\le q\). The final
+quadratic has negative discriminant. If \(v=1/2\), decreasing
+\(p\) by \(\epsilon>0\) lowers \(C\) to first order while
+\(d\) changes by \(-h\epsilon^2\). This violates
+\eqref{eq:upper} and local Lipschitz continuity of \(Y\),
+proving \eqref{eq:strict}.
+
+\subsection{Recovering the step and excluding corners as successors}
+
+On a compact subinterval of \((M,1)\), the graph of optimal
+pairs \((p,h)\) is compact: \(p\ge d\) stays bounded away from
+zero, \(h\le1/p\), and the equality and feasibility conditions
+are closed by continuity. Thus \(1-2v\) is bounded away from
+zero there. For each optimal pair, keep \(h\) fixed in
+\eqref{eq:upper} and solve for \(p\) as a function of \(d\).
+This gives a smooth upper support for \(Y\) through the given
+point. The radius of the support interval can be chosen
+uniformly positive on the compact subinterval: \(p\) stays
+in a compact subset of \((0,1)\), and \(d_p\) stays positive
+under sufficiently small changes. Feasibility follows from
+\(d=p-p^2h\) and \(0\le h\le L\); the perturbation need not
+preserve \(p\le q\).
+
+The second derivatives of these supports have a common upper
+bound \(A\), by the bounds on \(p,h,d_p\) and \(Q_L(h)\).
+For small \(w\) this gives
+\[
+ Y(d+w)+Y(d-w)-2Y(d)\le Aw^2 .
+\]
+By midpoint concavity and continuity, \(Y(d)-Ad^2/2\) is
+locally concave. Hence \(Q_L\) is locally semiconcave on
+\((M,1)\). Its one-sided derivatives there are finite, and
+a failure of differentiability is a downward corner.
+
+At a differentiability point put \(\Lambda=Y'(d)\). The support
+in \eqref{eq:upper} gives \(\Lambda=C_p/(1-2v)\).
+Since \(3C-pC_p=5p^2/4-p+d\) and \(p(1-2v)=2d-p\),
+we obtain
+\begin{equation}\label{eq:recover}
+ 5p^2/4-p+d+(2d-p)\Lambda-3Y(d)=0,\qquad
+ 1-5p/2+\Lambda>0 .
+\end{equation}
+The strict inequality follows from the preceding bound on
+\(C_p+(1-5p/2)(1-2v)\). Thus \(p\) is the smaller root,
+since the derivative of the quadratic in \(p\) is negative
+there. Both \(p\) and \(h\) are unique. By compactness of
+the graph, they vary continuously on any interval without
+corners, and extend continuously to any endpoint in \((M,1)\)
+with a unique optimal pair, in particular to each \(u_j\)
+with \(j\ge2\).
+
+Conversely fix \(m\) and vary \(p\) at an optimal step.
+Then
+\[
+ \frac{\partial h}{\partial p}=\frac{1-2v}{p^2}>0 .
+\]
+If \(0<h<L\), invert locally to write \(p=p(y)\) for
+successor \(y\) near \(h\). Again using the full embedding
+range, \eqref{eq:embed} gives
+\[
+ Q_L(y)\ge\frac{Q_L(m)-G(p(y),y)}{p(y)^3},
+ \qquad G(p,y)=p(1-p)(1-2py+9p^2y^2/4),
+\]
+with equality at \(y=h\). This smooth lower support rules out
+a downward corner: the left derivative would have to be at
+most the support slope and the right derivative at least that
+slope. Thus no interior successor can be a downward corner
+of \(Q_L\), even outside \((M,1)\).
+
+\subsection{Crossing the preceding gap}
+
+For \(L=1\), Section~\ref{sec:one} gives the assertion on
+sufficiently deep gaps by reflection. Let \(2\le L\le\infty\)
+and suppose \(I_1=(u_2,1)\) has no corner. The successor is
+continuous there and extends to \(h(u_2)=1\) by
+Proposition~\ref{ct:contacts}. We study the other end.
+
+For all capacities,
+\[
+ \frac59(1-q)p\le G\le Q_L(m)\le d ,
+\]
+since \(1-2v+9v^2/4\ge5/9\) and \(Q_L(h)\ge0\).
+Thus \(p=O(d)\) as \(d\downarrow0\). For bounded \(h\), the
+identity \(p=d+p^2h\) and the formula for \(G\) give
+\begin{equation}\label{eq:integer}
+ p=d+hd^2+O(d^3),\qquad G=d-(1+h)d^2+O(d^3),
+\end{equation}
+uniformly for \(h\) in any fixed bounded range.
+
+First take \(L<\infty\). Compare with the smaller root of
+\(Lp^2-p+d=0\) for small \(d>0\), which is feasible and
+has \(p=O(d)\). Since \(Q_L(L)=0\), \eqref{eq:integer}
+gives
+\[
+ d-(1+h)d^2-O_L(d^3)\le Q_L(m)
+ \le d-(1+L)d^2+O_L(d^3).
+\]
+Hence \(L-h=O_L(d)\) and \(h\to L\). By complementation
+and folding, \(Q_L(L-t)=Q_1(t)\) for \(0<t<x\).
+Section~\ref{sec:one} supplies a downward corner there,
+at some \(L-t\in(1,L)\). The continuous successor must
+attain that value, which is impossible by the lower support
+argument. This proves the assertion for \(I_1\) at every
+finite \(L\ge2\).
+
+For \(L=\infty\), we have \(h\to\infty\). Otherwise along
+a sequence with bounded \(h\), \eqref{eq:integer} gives
+\(\liminf Q_\infty(m)/d\ge1\) on that sequence. But the
+trial \(p=3d/\sqrt5\) is feasible for small \(d>0\), with
+\(v=1-\sqrt5/3\). Since \(Q_\infty(h)\le1/4\), it gives
+\[
+ \limsup_{d\downarrow0}\frac{Q_\infty(1-d)}d
+ \le \frac{3\sqrt5-5}{2}<1 .
+\]
+Now \(Q_\infty(1+t)=Q_2(1-t)\) for \(0<t<x\) by
+\eqref{eq:fold}. The case \(L=2\) just proved supplies a
+corner of \(Q_2\) in \(I_1\), and hence a corner of
+\(Q_\infty\) in \((1,1+x)\). Again the successor would
+have to attain this interior value.
+
+Finally, for \(j\ge2\), if \(I_j\) has no corner then the
+successor extends continuously to its endpoints with
+\[
+ h(u_{j+1})=u_j,\qquad h(u_j)=u_{j-1}.
+\]
+It must therefore take any corner value in \(I_{j-1}\),
+which is forbidden. Induction proves
+Proposition~\ref{prop:propagation}.
+
+\section{Conclusion}
+
+By \eqref{eq:excess}, on each side of the central interval
+\(2f(c)\) is \(Q_L(M+t)\) plus a smooth polynomial in \(c\).
+The change \(c\mapsto M+t\) is affine with slope \(2\) or
+\(-2\), so it preserves local semiconcavity and the direction
+of a corner. Proposition~\ref{ct:contacts} and
+Proposition~\ref{prop:propagation} give part~(i) of
+Theorem~\ref{thm:main}. Theorem~\ref{pr:theorem} and
+Corollary~\ref{pr:peano} give part~(ii), and
+Theorem~\ref{or:theorem} gives part~(iii).
+
+The argument does not count the corners in a gap for
+\(L\ge2\), or specify the first gap for which the one-row
+uniqueness result holds. The Peano statement concerns
+approximation by a polynomial at the endpoint. It is not a
+classification of ordinary third derivatives. The cubic
+term here measures departure from the central quadratic,
+whereas the cubic truncation estimate in
+\cite[Theorem~1.1]{First} concerns the remaining mass in
+an evaluation of the value.
+
+\section*{AI assistance}
+OpenAI Codex assisted with the research, derivation and checking
+of the arguments, preparation and checking of code, and drafting
+of the English manuscript.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{First}
+Carptopus,
+\emph{The minimum number of single intersections among
+quadratically many triples}, v0.1-beta (2027).
+\href{https://doi.org/10.5281/zenodo.25891391}{doi:10.5281/zenodo.25891391}.
+
+\bibitem{DNRS24}
+N.~A. Dubinin, E.~A. Neustroeva, A.~M. Raigorodskii and Ya.~K. Shubin,
+\emph{Lower and upper bounds for the minimum number of edges in
+some subgraphs of the Johnson graph},
+Sb. Math. \textbf{215} (2024), no.~5, 634--657.
+\href{https://doi.org/10.4213/sm10021e}{doi:10.4213/sm10021e}.
+
+\bibitem{DNRS25}
+N.~A. Dubinin, E.~A. Neustroeva, A.~M. Raigorodskii and Ya.~K. Shubin,
+\emph{The Minimum Number of Cliques in Induced Subgraphs of Johnson
+Graphs}, Math. Notes \textbf{118} (2025), no.~1, 80--94.
+Russian original: Mat. Zametki \textbf{118} (2025), no.~1, 60--76.
+\href{https://doi.org/10.4213/mzm14504}{doi:10.4213/mzm14504}.
+
+\bibitem{KS26}
+A. Kupavskii and Y. Shubin,
+\emph{On supersaturation in the Erd\H{o}s--S\'os problem},
+\href{https://arxiv.org/abs/2602.10292v1}{arXiv:2602.10292v1} (2026).
+
+\bibitem{CS26}
+D. Cherkashin and Y. Shubin,
+\emph{Short Proofs of Three Combinatorial Results in the Johnson Scheme},
+Discrete Math. Lett. \textbf{18} (2026), 16--20.
+\href{https://doi.org/10.47443/dml.2026.157}{doi:10.47443/dml.2026.157}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

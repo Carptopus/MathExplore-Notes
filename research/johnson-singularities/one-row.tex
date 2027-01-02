@@ -1,0 +1,528 @@
+\section{One corner per deep gap for one row}\label{sec:one}
+
+We work with \(Q_1(M+t)=Q_1(x-t)\). The equality reduces the
+comparison to finite staircases below the central interval.
+The main issue is to decide which of the stationary lists minimize
+the cost when several have the same mean. We compare their slopes
+before taking a limit.
+
+\begin{theorem}\label{or:theorem}
+For all sufficiently large \(n\), \(Q_1\) has exactly one
+downward corner in \(I_n\), at \(z=r^n T_n\), where
+\[
+ T_n\longrightarrow T_*\in(.888,.892).
+\]
+It is real analytic at all other points sufficiently close to
+\(M\) from the right, including the contacts. The same assertions
+hold for \(f\) in the corresponding \(z\)-intervals on the left
+of the first central interval, with the slope jump of \(f\) of
+order \(r^{2n}\). The profile \(P_1\)
+has exactly one downward corner modulo \(1\), at
+\(\log_r T_*\), and is real analytic elsewhere.
+\end{theorem}
+
+\subsection{A limiting coordinate for the stationary lists}
+
+Write \(m=x-t\). By Section~\ref{sec:input} and
+\eqref{ct:ratios}, each minimizing finite list at \(m\) has
+some length \(N\ge2\) and last ratio \(s\in(0,q]\). Starting
+with width \(1\), multiply successively by
+\(r_N,\ldots,r_2\), where \(r_2=s\) and \(r_j=R(r_{j-1})\).
+The sum and sum of squares before normalization are
+\[
+ C_1=H_1=1,\qquad C_j=1+r_j C_{j-1},\qquad
+ H_j=1+r_j^2 H_{j-1}.
+\]
+After division by \(C_N\) the mean is
+\(M_N(s)=(1-H_N/C_N^2)/2\). Every such list is feasible
+at its own mean. The ratio equations equate the slopes for
+successive adjacent-width transfers; these transfers span the
+space of variations preserving the total width. We do not
+assume that a stationary list is minimizing. We allow \(s=0\)
+by deleting the last zero width.
+
+Put
+\[
+ C=\frac1{1-r},\qquad H=\frac1{1-r^2}=aC^2,\qquad
+ G_N(s)=\frac{C-C_N}{Cr^N},\qquad
+ g_N(s)=r^{-N}\frac{x-M_N(s)}{M-M_N(s)} .
+\]
+These functions converge, with every fixed order of derivatives,
+to the same real analytic function \(g\) on \([0,q]\).
+Indeed, the uniform convergence \(r_j\to r\) from
+Section~\ref{sec:contacts} also gives a common complex
+neighborhood for the estimates below. The square root in
+\[
+ R(s)=\frac{8}{6+B_0(s)+\sqrt{20-4B_0(s)+B_0(s)^2}}
+\]
+has the positive branch on the real segment. Since
+\(R'(r)=r^3<.4\), a small complex disk about \(r\) is invariant
+with \(|R'|<.4\). A fixed finite number of iterates brings the
+whole real segment into its interior. By compactness the same
+holds on a neighborhood, shrinking it to accommodate all the
+initial iterates. There \(r_j-r=O(.4^j)\) uniformly, and
+\(\prod_{j=3}^N(r_j/r)\) converges to a nonvanishing analytic
+function: the deviations from \(1\) are summable and the
+initial factors are nonzero on a sufficiently small neighborhood.
+In particular every suffix product is bounded by a constant
+times the corresponding power of \(r\).
+
+The recursions give
+\begin{equation}\label{or:increments}
+ G_j-G_{j-1}=-\frac{(r_j-r)C_{j-1}}{Cr^j},\qquad
+ H_j-H=r_j^2(H_{j-1}-H)+(r_j^2-r^2)H.
+\end{equation}
+The suffix bound gives bounded \(C_j\) and
+\(H_j-H=O(r^{2j})\), since
+\(\sum_{i=2}^j r^{2(j-i)}.4^i=O(r^{2j})\).
+The increments of \(G_j\) are summable. Moreover,
+\[
+ r^N g_N=\frac{H_N-aC_N^2}{H_N+aC_N^2}
+        =r^N G_N+O(r^{2N}).
+\]
+This proves the convergence, with derivatives by Cauchy's
+estimates on a smaller neighborhood. The geometric list at
+\(s=r\) and the identity \(R(0)=q\) give
+\begin{equation}\label{or:ends}
+ g_N(r)=1,\qquad g_N(q)=r g_{N+1}(0),\qquad
+ g(r)=1,\quad g(q)=r g(0).
+\end{equation}
+
+\subsection{The unique maximum of the coordinate}
+
+We next show that \(g''<0\) on \([0,3/8]\) and \(g'<0\)
+on \([3/8,q]\). For the first interval we use the finite
+bounds
+\begin{align}
+ .716<r_6<.721,\qquad &-.019<r_6'<-.005,\qquad
+ .022<r_6''<.053,\notag\\
+ 2.91<C_6<2.96,\qquad &.009<C_6'<.121,\qquad
+ .058<C_6''<.485 .\label{or:cells}
+\end{align}
+We give the interval calculation below. On \([.715,.721]\),
+\(R\) maps the interval into itself and \(0<R'<.4,\ R''>0\).
+Indeed, use the endpoints for the increasing map and
+\[
+ R'=\frac{B_0'}{A'(R)},\qquad
+ R''=\frac{B_0''-A''(R)(R')^2}{A'(R)} .
+\]
+Here \(-A'\) is increasing on the interval,
+\(|A''(R)|<80\) and \(B_0''=-2/(1-s)^3<-80\).
+Consequently \(r_j'<0,\ r_j''>0\) for \(j\ge6\), with
+\(|r_{6+i}'|\le .019(.4)^i\). Write
+\(U_i=\prod_{j=7}^{6+i}r_j\), \(U_0=1\).
+The first derivative recurrence gives \(C_{6+i}'\le .121 U_i\).
+In the second derivative recurrence the term
+\(r_j'' C_{j-1}\) is positive. Dividing by \(U_i\) and
+summing the contributions of \(2r_j'C_{j-1}'\) gives
+\[
+ \frac{C_{6+i}''}{U_i}
+ \ge .058-\frac{2(.019)(.121)}{.715}\frac{.4}{.6}>0.
+\]
+As \(U_i/r^i\) has positive limit, \(G_{6+i}''=-C_{6+i}''/
+(Cr^{6+i})\) yields \(g''<0\).
+
+On \([3/8,1-1/\sqrt5]\) the estimates in
+Section~\ref{sec:contacts} give \(C_5'>.111\),
+\(r_j\ge.70\) for \(j\ge4\), \(|r_j'|\le.13(.39)^{j-3}\)
+for \(j\ge3\), and \(C_j<3.54\). Thus for \(N\ge5\)
+\[
+ \frac{C_N'}{\prod_{j=6}^N r_j}
+ \ge .111-.13(.39)^2(3.54)\frac{.39}{.70-.39}>0 .
+\]
+On \([1-1/\sqrt5,q]\) all ratio derivatives are nonnegative,
+so \(C_N'\ge\prod_{j=3}^N r_j\). The positive limiting
+product bounds give \(g'<0\) on both intervals.
+
+\paragraph{Finite enclosures.}
+All decimal endpoints here are rational. The accompanying
+\texttt{phase\_guard.py} uses the grid of mesh \(1/S\),
+\(S=10^{22}\). Start with the 15 closed intervals
+\([j/40,(j+1)/40]\), \(0\le j<15\), for \eqref{or:cells},
+and separately the five singleton inputs in the table below.
+For every input initialize
+\[
+ (u,v,w,c_0,d_0,e_0)=(s,1,0,1+s,1,0).
+\]
+These are \(r_2,C_2\) and their derivatives, ordered by
+function. At each step enclose \(y=R(u)\) by evaluating the
+displayed radical at the two endpoints, reversing their order
+for \(u\le3/8\). The other inputs to a step have lower endpoint
+above \(.553>1-1/\sqrt5\), checked at each iteration.
+This use of monotonicity follows from the sign of \(B_0'/A'(R)\).
+With interval operations set
+\begin{align*}
+ h&=\frac{5-1/(1-u)^2}{-4/y^2-1/(1-y)^2},\\
+ l&=\frac{-2/(1-u)^3-(8/y^3-2/(1-y)^3)h^2}
+          {-4/y^2-1/(1-y)^2},\\
+ (u,v,w)&\gets(y,hv,lv^2+hw),\\
+ (c_0,d_0,e_0)&\gets(1+uc_0,vc_0+ud_0,wc_0+2vd_0+ue_0),
+\end{align*}
+using the updated triple in the last line. Products use the
+extrema of the four endpoint products, powers use repeated
+multiplication and division uses a reciprocal interval.
+Round outwards to the grid after each operation. For a square
+root with input endpoints \(L/S,U/S\) use the integer endpoints
+\(\lfloor\sqrt{LS}\rfloor,\lfloor\sqrt{US}\rfloor+1\)
+in units of \(1/S\). Stop at index \(6\) for the closed
+intervals and \(22\) for the singletons. For the latter use
+\(r=4/(1+\sqrt{21})\) and the same arithmetic for
+\(G_{22}\) and \(G_{22}'=-C_{22}'/(Cr^{22})\).
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ s&G_{22}&G_{22}'\\
+\midrule
+ 0   &(1.2397,1.2398)&(.074,.075)\\
+ .11 &(1.24404,1.24406)&(.003,.004)\\
+ .12 &(1.24404,1.24407)&(-.003,-.002)\\
+ .25 &(1.2379,1.2381)&(-.094,-.093)\\
+ .76 &(.9000,.9002)&(-2.94,-2.93)\\
+\bottomrule
+\end{array}
+\]
+At all five inputs the same computation gives
+\[
+ 3<C_{22}<4,\quad |C_{22}'|<1,\qquad
+ \frac{|r_{22}-r|}{Cr^{22}}<3\cdot10^{-7},\qquad
+ \frac{|r_{22}'|}{Cr^{22}}<3\cdot10^{-6}.
+\]
+
+For the tail, \(r_j\in[.715,.721]\) for \(j\ge22\) by
+Section~\ref{sec:contacts}, so both \(|r_{22+i}-r|\)
+and \(|r_{22+i}'|\) are bounded by their respective initial
+values times \(.4^i\). The recursion keeps \(C_j<4\) and
+\(|C_j'|<1\), since \(1+.721\cdot4<4\) and
+\(.721+4\cdot3\cdot10^{-6}Cr^{22}<1\). By
+\eqref{or:increments} and its derivative,
+\[
+ \begin{aligned}
+ |g-G_{22}|&\le4\cdot3\cdot10^{-7}
+       \sum_{i\ge1}(.4/r)^i<.000002,\\
+ |g'-G_{22}'|&\le(4\cdot3\cdot10^{-6}+3\cdot10^{-7})
+       \sum_{i\ge1}(.4/r)^i<.00002 ,
+ \end{aligned}
+\]
+where the sum is less than \(1.27\).
+
+It follows that \(g\) has just one critical point, a maximum
+at \(\sigma\in(.11,.12)\). Using \(.7165<r<.7166\),
+\eqref{or:ends} and the table, we obtain
+\begin{equation}\label{or:separation}
+ \begin{gathered}
+ .888<\alpha:=g(q)=r g(0)<.889,\qquad
+ .891<\beta:=r g(\sigma)<.892,\\
+ g(.25)<g(0),\qquad g(.76)>.899,\qquad
+ .888<g(s)<1.25\quad(0\le s\le q).
+ \end{gathered}
+\end{equation}
+For the peak use \(g(.11)\) as a lower bound and
+\(g(.11)+.01g'(.11)\) as an upper bound by concavity.
+All the strict bounds persist for sufficiently large \(N\)
+with \(g_N\) in place of \(g\), and \(\sigma_N\) in place
+of \(\sigma\), by convergence through order two.
+The finite endpoint equality uses the adjacent indices
+in \eqref{or:ends}.
+
+\subsection{Which lists can minimize?}
+
+Set \(z=r^n T\), \(r\le T\le1\), so \(t=ar^n T/(1-r^n T)\).
+The length of any minimizing list tends to infinity uniformly
+over this phase interval as \(n\to\infty\). Otherwise take
+a subsequence with fixed \(N\) and converging last ratio.
+The limiting list has mean \(x\) and zero excess by continuity
+of \(Q_1\) and the central formula. The polynomial identity
+\eqref{ct:stairs} for a fixed list still holds at \(x\).
+After deleting a possible zero width it would require
+\(\xi_i=r\xi_{i-1}\) for every step, impossible from
+\(\xi_0=1\) to \(\xi_N=0\) in finitely many steps.
+
+For a minimizing list we must have \(r^{N-n}g_N(s)=T\).
+By \eqref{or:separation} only \(N=n,n+1\) are possible,
+since \(.888/r>1\) and \(1.25r^2<r\). Put
+\[
+ \alpha_n=g_n(q)=r g_{n+1}(0),\qquad
+ \beta_n=r g_{n+1}(\sigma_{n+1}).
+\]
+For \(N=n\) there is a unique short list at each
+\(T\in[\alpha_n,1]\), with last ratio on the decreasing part
+of \(g_n\). For \(N=n+1\) there is a long list with last
+ratio \(s_+\) on the decreasing part of \(g_{n+1}\) for
+\(T\in[r,\beta_n]\). In the overlap
+\([\alpha_n,\beta_n]\) there is also a root \(s_-\) on the
+increasing part, coinciding with \(s_+\) at \(\beta_n\).
+Here the short ratio exceeds \(.76\), while
+\[
+ 0\le s_-\le \sigma_{n+1}\le s_+<.25
+\]
+by \eqref{or:separation} and the adjacent-index relation.
+At \(\alpha_n\) the list with \(s_-=0\) is just the short
+list with a zero appended. The same description holds for the
+limiting equations \(T=r^k g(s)\), \(k=0,1\), with
+\(\alpha,\beta,\sigma\) in place of the indexed quantities.
+
+\subsection{The slope along a finite list}
+
+Scale the nodes in \eqref{ct:stairs} by \(Z_0-T\), where
+\(Z_0=r^{-n}\), so \(Z_i=(Z_0-T)\xi_i\) and \(Z_N=T\).
+Write \(h_i=Z_{i-1}-Z_i\). These widths satisfy
+\[
+ \sum_i h_i=Z_0-T,\qquad
+ \sum_i h_i^2=a(Z_0^2-T^2).
+\]
+The second equality follows from
+\(1-2m=a+2t=a(Z_0+T)/(Z_0-T)\). Conversely these
+constraints with positive widths suffice for feasibility.
+Define
+\[
+ c_0(u,v)=(u-v)(v-ru)^2,\qquad
+ V=\sum_{i=1}^N c_0(Z_{i-1},Z_i),\qquad \kappa=\tfrac12+a/12 .
+\]
+Let \(\mathcal V_n(T)\) be the minimum of \(V\) over all
+feasible finite lists. By \eqref{ct:stairs} and the one-row
+complement formula,
+\begin{equation}\label{or:scale}
+ F_1(M+t)=\frac{\kappa\mathcal V_n(T)}{(Z_0-T)^3},\qquad
+ D_1(n+\log_r T)=\frac{\kappa\mathcal V_n(T)}{a^3T^3}.
+\end{equation}
+The same factors convert individual costs, whether minimizing
+or not.
+
+On the stationary curve of length \(N=n+k\), \(k=0,1\), take
+\(T=r^k g_N(s)\) and \(h_1=(Z_0-T)/C_N\) with the prescribed
+ratios. Write \(V_{n,N}(s)\) for its value of \(V\). For
+\(s_i=h_{i+1}/h_i\), direct differentiation of the two
+adjacent terms gives
+\begin{align}
+ \partial_{Z_i}V&=2(1-r^2)(h_i-h_{i+1})(Z_i-Z_i^*),
+     \qquad 1\le i<N,\label{or:node}\\
+ 2Z_i^*&=h_i(4+B_0(s_i)).\notag
+\end{align}
+Indeed the constant term in the derivative as a polynomial
+in \(Z_i\) at fixed widths is
+\(-(r^2+2r)h_i^2+(1+2r)h_{i+1}^2\), and the two
+coefficients in magnitude are \(4(1-r^2),5(1-r^2)\).
+By \(A(s_i)=B_0(s_{i+1})\),
+\(Z_i^*-Z_{i+1}^*=h_{i+1}\). Extend the starred nodes
+by the first and last widths. Then \(Z_i-Z_i^*=\varepsilon\)
+is independent of \(i\), and the first node gives
+\[
+ \varepsilon=Z_0-h_1(3+B_0(r_N)/2)=O(r^n).
+\]
+In fact \(3+B_0(r)/2=C\) and
+\[
+ h_1=\frac{Z_0(1-r^N g_N)}{C(1-r^N G_N)}
+     =\frac{Z_0}{C}(1+O(r^{2N})).
+\]
+Use \(r_N-r=O(.4^N)\) and \(.4<r^2\).
+These estimates hold on a fixed complex neighborhood for both
+lengths, hence also for the first derivatives of the errors
+on a smaller neighborhood. At the other end, subtracting
+the last width from \(Z_{N-1}^*\) gives
+\[
+ h_N=\lambda(s)(T-\varepsilon),\qquad
+ \lambda(s)=\frac{2s(1-s)}{4-2s-3s^2}.
+\]
+The denominator is positive on \([0,q]\); the formula also
+holds at \(s=0\).
+
+The derivative of the sum of squares with respect to
+\(Z_i\) is \(2(h_{i+1}-h_i)\), so by \eqref{or:node} the interior
+gradients of \(V\) and the sum of squares are proportional
+with multiplier \(-(1-r^2)\varepsilon\).
+The partial derivative of the sum of squares in \(T\) at
+fixed interior nodes is \(-2h_N\), while its total differential
+is \(-2aT\,dT\). Thus along the entire stationary curve,
+including its turning point,
+\begin{align}
+ dV_{n,N}&=d_{n,N}(s)\,dT,\notag\\
+ d_{n,N}(s)&=\partial_2 c_0(T+h_N,T)
+             -2(1-r^2)\varepsilon(h_N-aT)
+          =T^2 D_*(s)+O(r^n),\label{or:slope}\\
+ D_*(s)&=[1-r(1+\lambda(s))][(2+r)(1+\lambda(s))-3].\notag
+\end{align}
+Here \(\partial_2 c_0(u,v)=(v-ru)(2(u-v)-(v-ru))\).
+The error in \eqref{or:slope} and its first derivative in
+\(s\) are uniform by the bounds on \(\varepsilon\).
+
+At \(s=r\) the nodes are geometric, so \(V_{n,N}(r)=0\).
+Integrating \eqref{or:slope} in \(s\) proves uniform
+convergence of \(V_{n,n+k}\) to the analytic function \(V_k\)
+specified by
+\begin{equation}\label{or:limit}
+ V_k(r)=0,\qquad dV_k=(r^k g)^2 D_*\,d(r^k g),
+ \qquad k=0,1 .
+\end{equation}
+Indeed \(g_N\to g\) with first derivatives, and the error
+term contributes \(O(r^n)\) to the integral. In particular,
+\(V_1=r^3 V_0\). This calculation requires no differentiation
+of an infinite list.
+
+\subsection{Comparing the branches}
+
+On \([0,.25]\) we have \(D_*'>0\) and \(D_*(.11)>-.04\);
+on \([.76,q]\) we have \(D_*<-.06\). To see this, the
+numerator of \(\lambda'\) is \(2(4-8s+5s^2)>0\).
+As a quadratic in \(\lambda\), \(D_*\) opens downwards and
+has its vertex at
+\[
+ \frac{(1-r)(2+r)-r(r-1)}{2r(2+r)}\in(.24,.26).
+\]
+Use \(\lambda(.25)<.114,\ \lambda(.76)>.488\) and
+substitute \(.11,.76\) in the formula with
+\(.7165<r<.7166\).
+
+Since \(T=r^k g_N(s)\) stays bounded away from zero,
+\eqref{or:slope} gives convergence of \(d_{n,N}/T^2\) to
+\(D_*\) through first derivatives. In particular, on the long
+curve this quotient is strictly increasing on \([0,.25]\)
+for large \(n\). On the overlap the slope at \(s_+\)
+exceeds the short slope by at least \(.01T^2\), since
+\(s_+\ge\sigma_{n+1}>.11\). The same comparisons hold
+for the limits in \eqref{or:limit}.
+
+Write \(V_{n,+}(T),V_{n,-}(T),V_{n,\mathrm{sh}}(T)\) for
+the finite costs at the two long roots and the short root,
+and omit \(n\) for the corresponding limiting costs. On
+the interior of the overlap the slope at \(s_+\) exceeds
+that at \(s_-\). The two costs agree at the peak, so
+integration to the left gives
+\[
+ V_{n,+}<V_{n,-}\quad\text{on }[\alpha_n,\beta_n),
+ \qquad V_{n,+}(\alpha_n)<V_{n,\mathrm{sh}}(\alpha_n).
+\]
+The second comparison uses the zero width at \(\alpha_n\).
+The limiting comparisons hold on \([\alpha,\beta)\) as well.
+It remains to check the other end of the overlap. In particular,
+the slope comparison alone does not exclude a crossing at the peak.
+
+\subsection{Excluding the peak}
+
+Fix \(T<\beta\) sufficiently close to \(\beta\), and use the
+finite list at \(s_-(T)\) for large \(n\). Here the ratio belongs
+to \((.1,.13)\). The formulas for \(h_N\) and
+\(h_{N-1}=h_N/s_-\) give uniform positive lower and upper bounds
+for both widths and a positive lower bound for their difference
+in absolute value. Move the last node to \(T+w\) and change only
+the preceding node by \(\eta\). The required equation for the
+sum of squares is
+\[
+ (h_{N-1}-\eta)^2+(h_N+\eta-w)^2-h_{N-1}^2-h_N^2
+     =-a(2Tw+w^2).
+\]
+At zero its derivative in \(\eta\) is \(2(h_N-h_{N-1})\),
+bounded away from zero. By the implicit function theorem and
+compactness of the parameter bounds, \(\eta(w)\) exists on a
+fixed neighborhood of zero with uniformly bounded first and
+second derivatives. Both widths remain positive upon shrinking
+this neighborhood. The list is then feasible without any
+stationarity or ordering requirement.
+
+Only the last two terms of \(V\) change, with all their nodes
+bounded. The gradient calculation giving \eqref{or:slope}
+applies to this variation at zero as well: only the constraint
+differential and the interior gradient at the original list
+are needed. Taylor's inequality therefore gives
+\begin{equation}\label{or:variation}
+ \mathcal V_n(T+w)\le V_{n,-}(T)+d_{n,n+1}(s_-(T))w+C_0 w^2,
+\end{equation}
+with \(C_0\) independent of \(n\) and the distance to the peak.
+Here and below each fixed \(T<\beta\) in the indicated range
+is in the finite overlap for all sufficiently large \(n\).
+
+By \eqref{or:scale} and \eqref{pr:estimate} the limiting minimum
+is
+\[
+ \mathcal V(T)=\frac{a^3T^3}{\kappa}P_1(\log_r T)
+ \qquad (r\le T\le1).
+\]
+For fixed \(T\) as above the finite lower root tends to the
+limiting lower root by uniform convergence and strict monotonicity
+on the increasing part. Passing to the limit in
+\eqref{or:variation} gives
+\[
+ \mathcal V(T+w)\le V_-(T)+d_-(T)w+C_0w^2,
+ \qquad d_-(T)=T^2D_*(s_-(T)),
+\]
+now using the limiting root. At the peak \(g''(\sigma)<0\),
+so Taylor expansion of \(T=r g(s_-)\) gives
+\[
+ s_-(T)=\sigma-\sqrt{\frac{2(\beta-T)}{-r g''(\sigma)}}
+                +O(\beta-T).
+\]
+Since \(D_*'(\sigma)>0\), this yields
+\[
+ d_-(T)=d_-(\beta)-c_1\sqrt{\beta-T}+O(\beta-T),\qquad
+ c_1=\beta^2 D_*'(\sigma)\sqrt{\frac{2}{-r g''(\sigma)}}>0 .
+\]
+For \(w=\beta-T>0\), integration of this expansion gives
+\[
+ V_-(\beta)-V_-(T)-d_-(T)w
+     =\tfrac{c_1}{3}w^{3/2}+O(w^2)>C_0 w^2
+\]
+for sufficiently small \(w\). Hence
+\(\mathcal V(\beta)<V_-(\beta)=V_+(\beta)\).
+
+At \(\beta\) the limiting minimum can only be the short
+cost or the peak cost: take a subsequence of finite minimizing
+lists with fixed \(N-n\) and convergent last ratio and apply
+\eqref{or:limit} and the limiting root description. Thus
+\(V_{\mathrm{sh}}(\beta)<V_+(\beta)\). This strict inequality
+also holds at \(\beta_n\) for the finite costs when \(n\) is
+large, since \(\sigma_{n+1}\to\sigma\) and the short root
+converges to the noncritical short root at \(\beta\).
+
+\subsection{The crossing and the change of variables}
+
+On each finite overlap \(V_{n,+}-V_{n,\mathrm{sh}}\) is
+strictly increasing and has opposite signs at its two ends.
+It has exactly one zero \(T_n\) in the interior, with the
+long list minimizing on the left and the short one on the
+right. The limiting costs likewise have a unique crossing
+\(T_*\in(\alpha,\beta)\). Every accumulation point of \(T_n\)
+is a limiting crossing: along a subsequence the two ratios
+converge to roots on their respective decreasing parts, where
+the limiting costs agree by uniform convergence. Hence
+\(T_n\to T_*\), with the bounds in \eqref{or:separation}.
+
+Outside the overlap only one branch can minimize. At either
+end of the overlap the minimizing branch is noncritical, as
+it is on each side of the crossing. Thus analytic inversion
+gives real analyticity there. At the shared contact
+\(z=r^{n+1}\) the long list for \(n\) and the short list for
+\(n+1\) are the same length-\((n+1)\) branch at \(s=r\).
+The equation \(z=r^{n+1}g_{n+1}(s)\) has a noncritical
+inverse there, and the original normalized widths are the
+same analytic functions on both sides. This proves analyticity
+through the contacts.
+
+For the limiting minimum the same branch selection holds:
+at every fixed \(T\) take finite minimizing subsequences as
+at \(\beta\); each available limiting branch in the open
+overlap is approached by its finite counterpart, and the
+strict comparisons at the ends select the same noncritical
+branches there. At the seam of the period, \(T=r\) on the
+long branch and \(T=1\) on the short branch correspond to
+\(s=r\). The formulas \(T=r g(s)\) and \(T=g(s)\) differ
+by a factor \(r\), while \(V_1=r^3V_0\), so division by
+\(T^3\) gives identical analytic continuations. The sole
+crossing has a strictly positive left-minus-right slope
+difference. Multiplication by a positive analytic factor
+and the change to \(\log_r T\) preserve a downward corner:
+a decreasing change of variable reverses the sides as well
+as the sign of each slope. This proves the assertion for
+\(P_1\), and \eqref{or:scale} gives the same corner direction
+for \(Q_1\).
+
+Finally, by \eqref{eq:excess}, for \(k=0,\ 2c=x-t\) the excess \(2f(c)-\mathcal{H}_0(c)\)
+is \(F_1(M+t)\). At \(T_n\) the slope jump of \(\mathcal V_n\)
+is bounded below by \(.01 T_n^2\) and above by a constant
+by \eqref{or:slope}. Since \(t=aT/(Z_0-T)\), the jump
+for \(f\) is the jump for \(\mathcal V_n\) multiplied by
+\[
+ \frac{\kappa}{(Z_0-T_n)^3}\frac{(Z_0-T_n)^2}{a Z_0}
+   =\frac{\kappa r^{2n}}{a(1-r^n T_n)} .
+\]
+This proves Theorem~\ref{or:theorem}. The argument does not
+give the first index for which uniqueness holds, nor does
+it classify optimizing triple systems.
