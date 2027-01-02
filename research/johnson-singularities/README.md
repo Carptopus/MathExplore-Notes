@@ -2,6 +2,11 @@
 
 Carptopus · 2027-01-02 · v0.1-beta · English preprint · Internally audited; external review pending
 
+Public preprint v0.1-beta, 2 January 2027:
+[Version DOI](https://doi.org/10.5281/zenodo.25893070) ·
+[Concept DOI](https://doi.org/10.5281/zenodo.25893069) ·
+[Public package](https://github.com/Carptopus/MathExplore-Notes/tree/413dcf2675ac97add6c22005c8de0075d4207cbc/research/johnson-singularities).
+
 [PDF](johnson-singularities.pdf) · [TeX source](johnson-singularities.tex) ·
 [BibTeX](CITATION.bib)
 
