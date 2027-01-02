@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The minimum number of single intersections\\
+among quadratically many triples}
+\author{Carptopus}
+\date{v0.1-beta \(\cdot\) January 2, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among \(\ell\) distinct triples on \(n\) points, let \(\rho(n,\ell)\)
+be the minimum number of unordered pairs meeting in exactly one point.
+We determine the leading coefficient \(f(c)\) in
+\(\rho(n,\ell)\sim n^3 f(c)\) whenever \(\ell\sim cn^2\), for every
+fixed \(c>0\). The formula is a convergent series obtained by successive
+one-variable optimizations. Its truncation error is uniform in \(c\).
+For rational \(c\) and integer \(N\ge32\) we also give a rational
+algorithm with absolute error at most \(25/N\) using
+\(O(N^3\log^2 N)\) arithmetic, comparison
+and integer-part operations. The proof reduces the problem to a
+variational problem on weighted tables. At each step, the remaining
+table occupies at most a fixed fraction of the preceding one, and
+its contribution is scaled by the cube of that fraction. We use this
+structure to show that \(\rho(n,\ell)=n^3 f(\ell/n^2)+O_C(n^{5/2})\)
+uniformly for \(0\le\ell\le Cn^2\) for every fixed \(C>0\).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let \([n]=\{1,\ldots,n\}\). For a family
+\(\mathcal F\subseteq\binom{[n]}3\), write
+\[
+ P(\mathcal F)=
+ \bigl|\{\{A,B\}\subseteq\mathcal F: |A\cap B|=1\}\bigr|,
+ \qquad
+ \rho(n,\ell)=\min_{|\mathcal F|=\ell}P(\mathcal F).
+\]
+Equivalently, \(\rho(n,\ell)\) is the minimum number of edges induced
+by \(\ell\) vertices in the generalized Johnson graph \(G(n,3,1)\).
+If \(d_i\)
+counts triples containing \(i\) and \(d_{ij}\) counts those containing
+both \(i\) and \(j\), then
+\begin{equation}\label{eq:degrees}
+ P(\mathcal F)=\sum_i\binom{d_i}{2}
+               -2\sum_{i<j}\binom{d_{ij}}{2}.
+\end{equation}
+The first sum counts a pair sharing two points twice, and the second
+removes both counts. When \(\ell\) is of order \(n^2\), even a matching
+of point pairs can contribute order \(n^3\) to the second sum: use
+each matched pair in order \(n\) triples. Thus balancing the point
+degrees alone does not settle the problem.
+
+Dubinin, Neustroeva, Raigorodskii and Shubin
+\cite[\S 1, after Theorem~2]{DNRS25} discuss the missing asymptotic
+at this scale. Kupavskii and Shubin \cite[end of \S 1]{KS26}
+identify the multiplicative constant as undetermined. When \(\ell/n\to\infty\)
+and \(\ell/n^2\to0\), the asymptotic
+\(\rho(n,\ell)\sim\ell^2/(2n)\) is known
+\cite[\S 1.1, Theorem~4 and Claim~3]{KS26}. At fixed positive
+quadratic density \(c\), the lower bound \(c^2/2\) for the normalized
+minimum still applies, but the matching estimate in Claim~3 requires
+\(\ell=o(n^2)\).
+
+This distinction also matters for the earlier asymptotic in
+Pushnyakov \cite[Theorem~2(2)]{Push16}: the construction in
+\cite[\S 2.2, p.~554]{Push16} has size asymptotic to
+\(n^2/(8\log n)\), so it does not reach fixed positive \(c\).
+Neustroeva and Raigorodskii \cite[Theorems~1 and 5]{NR24}
+distinguish the subquadratic regime and give a lower bound
+strictly above \(c^2/2\) for \(1/8<c\le1/4\).
+
+To see the gap at quadratic density, let \(\ell\sim cn^2\) and
+write \(u=\{2c\}\) for the fractional part of \(2c\). The cyclic
+construction of \cite[Theorem~9]{DNRS24} and the spectral bound of
+\cite[Theorem~1.3]{CS26} give, for \(c>2/9\),
+\begin{equation}\label{eq:previous}
+ \frac{9c^2-2c}{2}
+ \le \liminf_{n\to\infty}\frac{\rho(n,\ell)}{n^3}
+ \le \limsup_{n\to\infty}\frac{\rho(n,\ell)}{n^3}
+ \le \frac{9c^2-2c+u(1-u)}{2}.
+\end{equation}
+Here one can pass from \(\ell=\lfloor cn^2\rfloor\) to
+\(\ell\sim cn^2\) by monotonicity in \(\ell\) and continuity of
+the two bounding functions. These bounds agree at positive
+half-integers. The constructions
+using matched pairs and a choice of third points in
+\cite[Theorems~10--11]{DNRS24} also give upper bounds at lower
+densities. We use the same basic idea of assigning a pair to each
+triple, but allow several rows of third points at each source. The
+main difficulty is to compare these choices across all densities.
+
+\subsection{A formula with a prescribed error}
+
+Put
+\[
+ x_0=5-\sqrt{21},\qquad M=1-x_0,\qquad
+ q=3-\sqrt5,\qquad W=\frac{9-\sqrt{21}}6.
+\]
+For \(c\ge0\) and an integer \(a\ge1\), define \(A_a(c)\) by the
+following rule. The state consists of a capacity \(L\) (a positive
+integer or \(\infty\)), a finite mean \(h\in[0,L]\), and a scale
+\(s>0\). Start at \((L,h,s)=(\infty,2c,1)\) with total cost zero.
+
+\begin{enumerate}
+\item Write \(h=k+u\), where \(k=\lfloor h\rfloor\).
+If \(u=0\), stop. If \(x_0\le u\le M\), add
+\(s^3Wu(1-u)\) and stop.
+
+\item Otherwise determine the new capacity and the offset by
+\[
+ (L,\delta)\ \gets\
+ \begin{cases}
+ (k+1,u), & 0<u<x_0,\\
+ (L-k,1-u), & M<u<1,
+ \end{cases}
+ \qquad \infty-k=\infty .
+\]
+
+\item Choose one real number \(p\in[\delta,q]\). Set
+\[
+ h\gets\frac{p-\delta}{p^2},\qquad v=ph.
+\]
+Require \(h\le L\) and, if \(h>1\), require \(2v\le1\).
+Add the cost
+\[
+ s^3p(1-p)\bigl[v+(1-3v/2)^2\bigr]
+\]
+and replace \(s\) by \(sp\). Stop if the new \(s\le 2^{-a}\);
+otherwise return to step~1. The feasibility tests apply even
+on the last step.
+\end{enumerate}
+
+Take \(A_a(c)\) to be the infimum of the total cost over all such
+paths. The choice \(p=\delta\) is always feasible and gives \(h=0\).
+Since \(q<1\), a path makes at most
+\(\lceil -a\log 2/\log q\rceil\) choices of \(p\).
+If the path continues, \(p>2^{-a}\) and \(h\le1/p<2^a\).
+Thus, after the initial integer part is taken, only finitely many
+integer branches need be considered. At the cutoff no further
+integer part is needed. In particular, for algebraic input \(c\),
+each \(A_a(c)\) is specified by finitely many real algebraic
+optimizations, with infima allowed at open boundaries.
+
+\begin{theorem}\label{thm:main}
+For \(c\ge0\) the sequence \(A_a(c)\) is nondecreasing and the
+following series converges:
+\begin{equation}\label{eq:series}
+ f(c)=\frac12\left(9c^2-2c+A_1(c)
+          +\sum_{a=1}^{\infty}\bigl(A_{a+1}(c)-A_a(c)\bigr)\right).
+\end{equation}
+For every integer \(a\ge1\),
+\begin{equation}\label{eq:error}
+ 0\le f(c)-\frac{9c^2-2c+A_a(c)}2\le\frac{2^{-3a}}8.
+\end{equation}
+The function \(f\) is Lipschitz on bounded intervals, \(f(0)=0\),
+and \(f(c)\ge c^2/2\). For each fixed \(C>0\), uniformly over
+integers \(0\le\ell\le Cn^2\) as \(n\to\infty\),
+\begin{equation}\label{eq:main}
+ \rho(n,\ell)=n^3 f(\ell/n^2)+O_C(n^{5/2}).
+\end{equation}
+Consequently, if \(\ell\sim cn^2\) for fixed \(c>0\), then
+\(\rho(n,\ell)\sim n^3 f(c)\). For \(\ell=\lfloor cn^2\rfloor\)
+one has \(\rho(n,\ell)=n^3 f(c)+O_c(n^{5/2})\).
+
+For rational \(c\ge0\) and any integer \(N\ge32\), a rational
+approximation to \(f(c)\) with absolute error at most \(25/N\)
+can be computed using \(O(N^3\log^2 N)\) rational arithmetic,
+comparison and integer-part operations.
+\end{theorem}
+
+\paragraph{Examples.}
+At \(c=1/2\) the initial mean is an integer, so \(A_a(1/2)=0\)
+and \(f(1/2)=5/8\), as in \eqref{eq:previous}. At \(c=1/4\)
+the initial mean is \(1/2\), so \(A_a(1/4)=W/4\) and
+\[
+ f(1/4)=\frac1{32}+\frac W8 .
+\]
+Here the two bounds in \eqref{eq:previous} are \(1/32\) and
+\(5/32\). More generally, whenever \(x_0\le\{2c\}\le M\), the
+correction to \(9c^2-2c\) in \(2f(c)\) is \(Wu(1-u)\) with
+\(u=\{2c\}\). Outside these intervals, the approximation
+\((9c^2-2c+A_6(c))/2\) to \(f(c)\) has absolute error at most
+\(2^{-21}\), independently of \(c\).
+This is an error in the coefficient, separate from the finite-size
+error in \eqref{eq:main}.
+
+\subsection{Outline of the proof}
+
+Assign each triple to a pair of its points, called its core, and
+call the third point its leaf. At each end of a core put a row
+indicating the leaves used with it. The total row length at a
+point, plus half the incoming column sum, is its normalized
+degree. The factor \(1/2\) accounts for the two ends of each core.
+The mean total row length is \(2\ell/n^2\). On replacing points by
+weighted types, the cost separates into a fixed quadratic term,
+the variance of the normalized degrees, and a penalty for rows
+of intermediate length.
+
+Section~\ref{sec:flows} defines the infimum \(Q_L(m)\) of the
+last two terms at mean \(m\) with at most \(L\) rows per source.
+Section~\ref{sec:exist} establishes the properties of ordered
+minimizers used below. The link to the original problem is
+\begin{equation}\label{eq:flow}
+ 2f(c)=9c^2-2c+Q_\infty(2c).
+\end{equation}
+Theorem~\ref{thm:fold} reduces every nonintegral mean either to an
+explicit value or to a mean in \((M,1)\). The capacity must be
+tracked: complementing a table of \(k+1\) rows is different from
+discarding \(k\) full rows from a table of capacity \(L\).
+The explicit value uses a sharp lower bound and a geometric
+staircase construction in Appendix~\ref{app:central}.
+
+Section~\ref{sec:stairs} treats the one-row problem below \(x_0\).
+Its bound on successive block sizes enters the proof of
+Theorem~\ref{thm:peel}: at a mean in \((M,1)\) we can remove a
+block of full rows, leaving a fraction \(p\le q\) of the mass.
+The new mean may exceed one, but the remaining cost has weight
+\(p^3\). Section~\ref{sec:evaluation} combines these reductions
+to prove \eqref{eq:flow}, the series and its error bound, and
+the rational algorithm.
+
+Finally, Theorem~\ref{thm:finite} in Section~\ref{sec:realization}
+gives \eqref{eq:main} and the stated asymptotics.
+For the lower bound, assigning each triple to a pair of maximum
+codegree controls the loss in \eqref{eq:degrees}. For the upper bound,
+we realize rows by matchings. The table can vary with \(n\) and
+\(\ell\), so a rounding estimate for a fixed table would not suffice.
+We use the successive block sizes to control the total number of
+rows needed and the mass discarded before rounding.
+
+\input{flows}
+\input{folding}
+\input{stairs}
+\input{peeling}
+\input{evaluation}
+\input{realization}
+
+\section{Scope of the estimates}
+
+The cutoff in \eqref{eq:error} gives finite computations at any
+specified accuracy. It does not decide whether an optimal path
+without a cutoff always reaches an integer or the central interval
+in finitely many steps. Nor does the formula classify extremal
+families or determine the exact minimum for each finite \(n\).
+
+The uniformity of \eqref{eq:main} concerns absolute error. For
+\(\ell\sim cn^2\) the center of that estimate is \(n^3 f(\ell/n^2)\);
+replacing it by \(n^3 f(c)\) need not preserve the stated error.
+When \(\ell=O(n^{7/4})\), the estimate alone does not give a relative
+asymptotic. We do not claim that the exponent \(5/2\) is optimal.
+At positive half-integers the leading coefficient already follows
+from the coincident bounds in \eqref{eq:previous}.
+
+\appendix
+\input{central}
+
+\section*{AI assistance}
+OpenAI Codex assisted with the research, derivation and checking
+of the arguments, and drafting of the English manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{Push16}
+Ph. Pushnyakov,
+\emph{On the Number of Edges in Induced Subgraphs of a Special
+Distance Graph}, Mat. Zametki \textbf{99} (2016), 550--558.
+\href{https://doi.org/10.4213/mzm10745}{doi:10.4213/mzm10745}.
+
+\bibitem{NR24}
+E.~A. Neustroeva and A.~M. Raigorodskii,
+\emph{Estimates of the Number of Edges in Subgraphs of Johnson
+Graphs}, Mat. Zametki \textbf{115} (2024), 266--275.
+\href{https://doi.org/10.4213/mzm13720}{doi:10.4213/mzm13720}.
+
+\bibitem{DNRS24}
+N.~A. Dubinin, E.~A. Neustroeva, A.~M. Raigorodskii and Ya.~K. Shubin,
+\emph{Lower and upper bounds for the minimum number of edges in
+some subgraphs of the Johnson graph},
+Sb. Math. \textbf{215} (2024), no.~5, 634--657.
+\href{https://doi.org/10.4213/sm10021e}{doi:10.4213/sm10021e}.
+
+\bibitem{DNRS25}
+N.~A. Dubinin, E.~A. Neustroeva, A.~M. Raigorodskii and Ya.~K. Shubin,
+\emph{The Minimum Number of Cliques in Induced Subgraphs of Johnson
+Graphs}, Math. Notes \textbf{118} (2025), no.~1, 80--94.
+Russian original: Mat. Zametki \textbf{118} (2025), no.~1, 60--76.
+\href{https://doi.org/10.4213/mzm14504}{doi:10.4213/mzm14504}.
+
+\bibitem{KS26}
+A. Kupavskii and Y. Shubin,
+\emph{On supersaturation in the Erd\H{o}s--S\'os problem},
+\href{https://arxiv.org/abs/2602.10292v1}{arXiv:2602.10292v1} (2026).
+
+\bibitem{CS26}
+D. Cherkashin and Y. Shubin,
+\emph{Short Proofs of Three Combinatorial Results in the Johnson Scheme},
+Discrete Math. Lett. \textbf{18} (2026), 16--20.
+\href{https://doi.org/10.47443/dml.2026.157}{doi:10.47443/dml.2026.157}.
+
+\end{thebibliography}
+\end{document}

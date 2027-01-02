@@ -1,0 +1,299 @@
+\section{From flows to finite triple systems}\label{sec:realization}
+
+Let \(\rho(n,\ell)\) be the minimum number of unordered pairs
+intersecting in exactly one point among \(\ell\) distinct triples
+on \(n\) points. By \eqref{ev:identity} and \eqref{fl:energy},
+\(2f(c)\) is the infimum of \(\mathcal E\)
+at mean \(2c\). The issue in obtaining a uniform error is that the
+flow used to construct the triples must be allowed to vary with \(n\).
+
+\begin{theorem}\label{thm:finite}
+For each fixed \(C>0\), uniformly in integers \(0\le\ell\le Cn^2\),
+as \(n\to\infty\),
+\begin{equation}\label{re:estimate}
+ \rho(n,\ell)=n^3 f(\ell/n^2)+O_C(n^{5/2}).
+\end{equation}
+In particular, for every fixed \(c>0\), if \(\ell\sim cn^2\) then
+\(\rho(n,\ell)\sim n^3 f(c)\). For \(\ell=\lfloor cn^2\rfloor\)
+one has \(\rho(n,\ell)=n^3 f(c)+O_c(n^{5/2})\).
+\end{theorem}
+
+\subsection{Counting with assigned pairs}
+
+For a family of \(\ell\) distinct triples write \(d_i\) for the degree
+of point \(i\) and \(d_{ij}\) for the codegree of the pair \(ij\).
+Assign each triple to one of its three pairs, called its core, and
+call the remaining point its leaf. Write \(a_{ij}\) for the number
+assigned to \(ij\). Make each point a type of mass \(1/n\). At each
+end of a core put a row indicating the leaves assigned to it. Its
+length is \(a_{ij}/n\), and the incoming amount at a point is twice
+its leaf count divided by \(n\). Thus the mean is \(m=2\ell/n^2\),
+and \(Z_i=d_i/n\). In particular,
+\begin{equation}\label{re:assigned}
+ \frac{n^3}{2}\mathcal E=\frac12\sum_i d_i^2-\sum_{i<j}a_{ij}^2 .
+\end{equation}
+The number \(P\) of single-intersection pairs is
+\(\sum_i\binom{d_i}{2}-2\sum_{i<j}\binom{d_{ij}}{2}\):
+the second sum with its factor removes both counts of each pair
+intersecting in two points. Since both degree sums are \(3\ell\),
+\begin{equation}\label{re:count}
+ P=\frac{n^3}{2}\mathcal E+\frac{3\ell}{2}
+       -\sum_{i<j}(d_{ij}^2-a_{ij}^2).
+\end{equation}
+For the upper bound we can simply drop the last term. For the lower
+bound we choose the assignment to control it.
+
+Take a minimizing family. At least half the points have degree at
+most \(6Cn\), and for large \(n\) they contain a missing triple since
+\(\binom{\lfloor n/2\rfloor}{3}>Cn^2\). In deleting a triple through
+point \(i\) we lose at least \(d_i-1-2n\) single-intersection pairs:
+among the other triples through \(i\), at most \(2n\) contain either
+of its two partners. Inserting the missing triple adds at most
+\(18Cn\) pairs. Hence \(d_i\le Bn\) for \(B=20(C+1)\).
+
+Assign each triple to a pair of maximum codegree within it, breaking
+ties arbitrarily. Pairs with \(d_{ij}<\sqrt n\) contribute at most
+\(3\ell\sqrt n\) to the loss in \eqref{re:count}. There are at most
+\(3\ell/\sqrt n\) remaining pairs. For each such \(ij\), a triple
+\(ijk\) assigned elsewhere has \(d_{ik}\ge d_{ij}\) or
+\(d_{jk}\ge d_{ij}\). Since \(\sum_{k\ne i}d_{ik}=2d_i\), there
+are at most \(4Bn/d_{ij}\) choices of \(k\). Consequently
+\[
+ d_{ij}^2-a_{ij}^2\le 2d_{ij}(d_{ij}-a_{ij})\le 8Bn .
+\]
+The total loss is \(O_C(n^{5/2})\). Using
+\(\mathcal E\ge 2f(\ell/n^2)\) gives the lower bound in
+\eqref{re:estimate}.
+
+\subsection{A finite table with controlled row counts}
+
+\begin{lemma}\label{re:table}
+For \(0<\varepsilon<1/2\) and \(0\le m\le 2C\) there is a finite
+flow of mean \(m\) with \(O(1+\log(1/\varepsilon))\) types, of
+masses \(\alpha_i\), and \(a_i\) rows at source \(i\), such that
+\begin{equation}\label{re:bounds}
+ K=Q_\infty(m)+O(\varepsilon^3),\qquad
+ \max_i(r_i+b_i)+\sum_i\alpha_i a_i=O_C(1).
+\end{equation}
+Each row has at most one entry strictly between zero and one.
+For \(0<\tau\le (1-q)\varepsilon\) the types of mass below
+\(\tau\) have total mass \(O(\tau)\).
+\end{lemma}
+
+\begin{proof}
+Use intervals of the original probability space, starting with
+capacity \(L=\infty\), mean \(h=m\) and width \(s=1\). At each
+stage use normalized masses within the current interval. If
+\(s\le\varepsilon\), stop with one type, using \(\lfloor h\rfloor\)
+full rows and, if \(h\) is nonintegral, one constant row of length
+\(\{h\}\). This has exact mean and excess cost at most \(1/4\)
+by Proposition~\ref{fl:bounds}. At an integer mean the full rows
+alone give equality, so we may also stop there at any width.
+
+Otherwise write \(h=k+u\), \(0<u<1\). For \(x_0\le u\le M\)
+stop with \(k\) full rows and the single-row staircase of
+Section~\ref{ca:staircase}, truncated as described below.
+In the two remaining cases Theorem~\ref{thm:fold} gives a right-hand
+problem of capacity \(L'\) and mean \(1-\delta\):
+\[
+ (L',\delta)=
+ \begin{cases}
+ (k+1,u),&u<x_0,\\
+ (L-k,1-u),&u>M.
+ \end{cases}
+\]
+Use a minimizing \(p\) in Theorem~\ref{thm:peel}. The outer block
+of width \((1-p)s\) is one type with a single row covering the
+whole current interval. The inner block, of width \(ps\), sends
+only within itself and is treated recursively at capacity \(L'\)
+and mean \(h'=(p-\delta)/p^2\). This gives mean
+\(1-p+p^2h'=1-\delta\) before undoing the fold. For \(u>M\)
+add \(k\) full rows; for \(u<x_0\) pad to \(k+1\) rows with zero
+rows and complement these \(k+1\) rows on the current interval.
+All steps respect the capacity, including the case \(h'=L'\).
+Adding full rows and taking complements preserve \(K\)
+(Proposition~\ref{fl:bounds}), and the embedding multiplies any
+excess at fixed inner mean by \(p^3\).
+
+For the central staircase keep successive geometric blocks on
+each side, from the outside in, until the remaining width on that
+side is at most \(\varepsilon\) in the original scale. Omit empty
+remainders. Each remaining interval is made into one type.
+Indeed, the threshold of a target block is its endpoint nearer
+the center, and a source sends to it if its position exceeds
+that threshold. Between different blocks all later sources send
+to earlier targets and none in the reverse direction. Thus each
+remainder has constant interactions with every block outside it,
+including the opposite remainder. On its internal square replace
+the single row by the average entry on that square. This preserves
+the mean exactly.
+
+To bound the cost of this replacement, work in the normalized
+terminal interval and let \(d\) be the normalized width of a
+remainder. The averages of \(r\) and \(b\) there are preserved,
+and both become constant there. Their original oscillations are
+at most \(d\), since only the internal square can vary. In
+\eqref{fl:energy} the full rows contribute a constant to the
+sum of squared lengths, and the remaining length is \(r-k\).
+The change in \(\mathcal E\), hence in \(K\), has absolute value
+at most
+\[
+ d\bigl((3d/2)^2+d^2\bigr),
+\]
+by subtracting the two within-interval variances of \(Z\) and
+\(r-k\). After multiplication by \(s^3\) this is \(O(\varepsilon^3)\)
+per remainder. The same factor \(s^3\) bounds the error from
+stopping at small width. There is only one terminal interval,
+and all other steps are exact, proving the cost estimate.
+
+The resulting rows are binary except possibly on a single target
+type per row, since this holds at termination and is preserved by
+each embedding and fold. The number of stages is
+\(O(1+\log(1/\varepsilon))\) since \(p\le q<1\); the same bound
+holds for the geometric blocks with their fixed ratio. Every
+outer block has mass at least \((1-q)\varepsilon\). The other
+types are either a single terminal type or two geometric sequences
+of blocks with at most two merged remainders. On each side the
+sum of block masses below \(\tau\) is \(O(\tau)\) by geometric
+summation, giving the last claim.
+
+For the row bound let \(s_j,h_j\) be the widths and means along
+the chain, including the terminal stage. Since \(s_0=1\),
+\(h_0=m\), and
+\[
+ s_{j+1}\le q s_j,\qquad s_{j+1}h_{j+1}
+   =s_j(p-\delta)/p\le s_j,
+\]
+we have \(\sum_j s_j(h_j+2)=O_C(1)\). At stage \(j\) each source
+in the interval needs at most \(h_j+2\) additional rows: the full
+rows and the outer row, the terminal rows, or at most \(k+1\)
+rows in total for a complement. This counts any padding as well.
+Averaging the bound over sources gives
+\(\sum_i\alpha_i a_i\le\sum_j s_j(h_j+2)\).
+For either outgoing or incoming amount, each added row contributes
+at most \(s_j\) in original units, since both indices are confined
+to that interval. At a complement the entire amount within the
+interval is at most \(s_j(k+1)\) in either direction. Summing the
+same bounds gives the claimed uniform control of \(r,b\).
+\end{proof}
+
+\subsection{Realization by matchings}
+
+Set \(m=2\ell/n^2\) and use Lemma~\ref{re:table} with
+\(\varepsilon=n^{-1/4}\). Fix \(B_1\) depending only on \(C\)
+such that \(\sum_i\alpha_i a_i\le B_1\). Choose a constant \(T>0\)
+with \(T^2>4B_1+4\) and discard types of mass below
+\(\tau=T/\sqrt n\). This threshold satisfies the lemma for large
+\(n\). For each retained type take
+\[
+ n_i=2\lfloor n\alpha_i/2\rfloor
+\]
+points, setting \(n_i=0\) for discarded types and leaving all
+remaining points idle. In particular,
+\begin{equation}\label{re:rows}
+ \sum_{i:\,n_i>0}a_i\le B_1/\tau=O_C(\sqrt n),\qquad
+ \sum_i n_i a_i\le B_1 n .
+\end{equation}
+For a retained type \(a_i\le B_1/\alpha_i\) and
+\(n_i-1\ge n\alpha_i-3\ge a_i\) for large \(n\), since
+\(n\alpha_i^2\ge T^2\).
+
+First shrink the table to masses \(\beta_i=n_i/n\), keeping
+entries unchanged on surviving types and making the idle mass
+empty in both indices. Use primes for the resulting quantities.
+The mass lost is
+\[
+ \lambda=\sum_i(\alpha_i-\beta_i)
+      =O_C(n^{-1/2})+O(\log n/n)=O_C(n^{-1/2}).
+\]
+There is no renormalization. The mean lost by removing sources
+and targets is at most
+\(\sum_i(\alpha_i-\beta_i)(r_i+b_i)=O_C(\lambda)\).
+On the original space, with the removed parts set to zero,
+both \(r,b\) decrease pointwise and each loses this same amount
+in the integral. The row lengths also decrease, with total
+integrated loss equal to that of \(r\). Since \(Z\) is uniformly
+bounded and \(w_{ij}\le1\), the changes in the squared terms of
+\eqref{fl:energy} are \(O_C(\lambda)\) by the difference of squares.
+Thus
+\begin{equation}\label{re:shrink}
+ m'=m+O_C(n^{-1/2}),\qquad
+ \mathcal E'=2f(\ell/n^2)+O_C(n^{-1/2}).
+\end{equation}
+
+Within each retained type \(i\) choose one perfect matching per
+row, pairwise edge-disjoint. For an even number \(n_i\) of points,
+label them by a fixed point and the residues modulo \(n_i-1\).
+For each residue \(z\), match it to the fixed point and pair the
+remaining residues as \(z\pm a\), \(1\le a\le(n_i-2)/2\).
+These matchings partition the edges because two distinct residues
+have a unique midpoint modulo \(n_i-1\).
+
+For row \(j\) at type \(i\), give each edge of its matching
+\(\lfloor n_t y_{ij}(t)\rfloor\) leaves of each retained type \(t\).
+For each matching and target type separately, repeat a cyclic
+listing of the target points and give successive edges consecutive
+segments of the prescribed length, without gaps or overlaps in
+the listing. Each segment has length at most \(n_t\), so its leaves
+are distinct. Each target point occurs either the floor or the
+ceiling of the average number of times. At this stage
+we count records consisting of an edge and a leaf, allowing
+collisions.
+
+Each edge of row \(j\) at type \(i\) has \(nw'_{ij}+O(1)\)
+records, since only one target entry per row can require rounding.
+The number of records at each core endpoint of type \(i\) is
+therefore \(nr'_i+O(a_i)\). For a point of type \(t\) the leaf
+count differs from \(nb'_t/2\) by at most
+\[
+ \sum_{i:\,n_i>0}a_i+
+ \sum_{i:\,n_i>0}\frac{a_i n_i}{2n_t}=O_C(\sqrt n),
+\]
+by cyclic balancing and rounding, using \eqref{re:rows} and
+\(n_t\ge T\sqrt n-2\). Idle points have zero counts. The total
+number of records is \(n^2m'/2+O_C(n)=\ell+O_C(n^{3/2})\),
+by summing over edges.
+
+Write \(D_v\) for the total incidences at point \(v\), counting
+both roles even in a collision, and \(A_e\) for the record count
+of a matching edge \(e\). For \(v\) of type \(i\) we have
+\(D_v=nZ'_i+O_C(\sqrt n)=O_C(n)\). The matching for row \(j\)
+has \(n_i/2\) edges, each with \(A_e=nw'_{ij}+O(1)\le n\).
+Hence, using \eqref{re:shrink},
+\begin{equation}\label{re:records}
+ \frac12\sum_v D_v^2-\sum_e A_e^2
+ =\frac{n^3}{2}\mathcal E'+O_C(n^{5/2})
+ =n^3 f(\ell/n^2)+O_C(n^{5/2}).
+\end{equation}
+Here the error in the edge squares alone is \(O_C(n^2)\), since
+there are \(O_C(n)\) edges.
+
+Delete records whose leaf is an endpoint, at most two per edge.
+For each triple now represented more than once keep one record.
+Different representations must use distinct intersecting edges,
+and each such pair of edges determines just one triple. The union
+of matchings has maximum degree \(O_C(\sqrt n)\) by
+\eqref{re:rows}, so the number of intersecting edge pairs is at
+most its edge count times its maximum degree, \(O_C(n^{3/2})\).
+This bounds the number of duplicate deletions as well. Each
+deletion changes the left side of \eqref{re:records} by \(O_C(n)\).
+The remaining records are distinct triples with assigned cores,
+so \eqref{re:assigned} and \eqref{re:count} give at most
+\(n^3 f(\ell/n^2)+O_C(n^{5/2})\) single-intersection pairs.
+
+If there are too many triples, delete the excess. Otherwise add
+missing triples one at a time among points of degree at most
+\(6Cn\), which exist by the same half-set count used for the
+lower bound as long as the size is below \(\ell\). Each addition
+creates at most \(18Cn\) pairs and only \(O_C(n^{3/2})\) are
+needed. This proves the upper bound in \eqref{re:estimate}.
+
+Finally, Proposition~\ref{fl:bounds} and \eqref{ev:identity}
+make \(f\) Lipschitz on bounded intervals. Also \(T_i\ge0\)
+and \(r,b\ge0\), so
+\(\mathcal E\ge\mathbb E[b^2]/4\ge m^2/4\) and \(f(c)\ge c^2/2\).
+This gives the relative asymptotic in Theorem~\ref{thm:finite}.
+For \(\ell=\lfloor cn^2\rfloor\), replacing \(f(\ell/n^2)\) by
+\(f(c)\) costs only \(O_c(n)\) after multiplication by \(n^3\).
+For general \(\ell\sim cn^2\) the uniform error in
+\eqref{re:estimate} is centered at the actual density.

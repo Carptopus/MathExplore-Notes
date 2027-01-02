@@ -1,0 +1,276 @@
+\section{Finite staircases below the central interval}\label{sec:stairs}
+
+For positive widths \(p_1,\ldots,p_n\) summing to one, partition
+\([0,1]\) into successive blocks of these lengths. In a strict
+triangular staircase each source sends to every earlier block and
+nowhere else, using one row. Write
+\begin{equation}\label{st:cost}
+ S_i=\sum_{h<i}p_h,\qquad R_i=1-S_i-p_i,\qquad
+ E(p)=\sum_i p_i(S_iR_i+R_i^2/4).
+\end{equation}
+Thus \(r_i=S_i,\ b_i=R_i\), the energy is \(E(p)\), and the mean
+is \((1-\sum_i p_i^2)/2\).
+
+\begin{proposition}\label{prop:stairs}
+For \(0<\delta<x_0=5-\sqrt{21}\), the infimum \(Q_1(\delta)\)
+is attained by a finite strict triangular staircase. In particular,
+\begin{equation}\label{st:minimum}
+ Q_1(\delta)=\delta-\frac94\delta^2+\min_p E(p),
+ \qquad \sum_i p_i=1,\quad \sum_i p_i^2=1-2\delta ,
+\end{equation}
+where the minimum ranges over finite lists of positive widths.
+Every minimizing list satisfies
+\begin{equation}\label{st:ratio}
+ 0<p_{i+1}/p_i\le q=3-\sqrt5<1 .
+\end{equation}
+Interchanging consecutive widths \(x,y\), in that order, changes
+the cost by \(xy(x-y)/4\).
+\end{proposition}
+
+The proof uses a strict bound on the multiplier at fixed mean.
+We first obtain the energy estimate needed for that bound.
+The argument uses the one-sided integral estimates in
+Appendix~\ref{app:central} with a shift outside the range of
+Proposition~\ref{ca:support}.
+
+\begin{lemma}\label{st:lower}
+For \(0<m<x_0\),
+\[
+ Q_1(m)\ge Wm(1-m),\qquad W=(9-\sqrt{21})/6 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the constants of Proposition~\ref{ca:support} and
+\eqref{ca:constants}; in particular
+\(H=1/2-x_0=(1-\rho)/(2(1+\rho))\),
+\(c_0=g\rho=1-\rho/2\), \(A=4/3\),
+\(B=1-W\) and \(W=9/4-1/(8H)\). Put
+\[
+ u=m-1/2,\qquad \eta=u/(2H),\qquad
+ \tau=-1/2-\eta,\qquad a=1+\tau .
+\]
+Then \(0<\tau<\rho/(1-\rho)\), so \(\tau<\rho a\).
+Take any finite one-row flow, represented on the unit interval,
+and order its types so that \(x(t)=b(t)+\tau\) is nonincreasing.
+For a bounded price \(P(t)\), expansion of \eqref{fl:energy} gives
+\begin{align*}
+ K+\frac94u^2-\frac{\eta u}{2}
+ &=\frac14+\frac34\eta^2+
+ \int_0^1\bigl[x^2/4+Px+\eta(x+P)\bigr]\,dt\\
+ &\quad+\mathbb E_i\int_0^1
+ \bigl(y_{i1}(t)-1/2\bigr)\bigl(x_i-P(t)\bigr)\,dt .
+\end{align*}
+Indeed the terms in \(P\) cancel since \(x+\eta+1/2=b\).
+The last integral is bounded below by
+\(-\tfrac12\mathbb E_i\int_0^1|x_i-P(t)|\,dt\).
+For \(P\ge0\), expanding the absolute difference using the
+minimum thus gives
+\begin{equation}\label{st:price}
+ K+\frac94u^2-\frac{\eta u}{2}
+ \ge\frac14+\frac34\eta^2-F_a(x,P),
+\end{equation}
+where \(F_a\) is \eqref{ca:F} on the interval of length one.
+
+Choose
+\[
+ P(t)=\min\{c_0a,\max\{gx(t),c_0a-At\}\},\qquad
+ v(t)=\min\{\rho a,\max\{x(t),(c_0a-At)/g\}\}.
+\]
+First truncate \(x\) above \(\rho a\). There \(P=c_0a\), the
+double integral in \(F_a\) is unchanged since \(\rho>c_0\),
+and the quadratic in \(x\) peaks at \(2(a-c_0a)=\rho a\).
+Next raise the truncated function to \(v\) with \(P\) fixed.
+For Lemma~\ref{ca:raise}, dividing the interval, heights and prices
+by \(a\) gives length \(s=1/a\) and minimum height at least
+\(\tau/a\). The required condition holds because
+\[
+ c_0a-\tau=c_0-(1-c_0)\tau<A .
+\]
+There is no upper price constraint at the right endpoint here.
+The resulting price is \(gv\), and
+\(F_a(x,P)\le F_a(v,gv)\).
+
+The nonincreasing function \(v\) has values in \([\tau,\rho a]\).
+Round it down on increasingly fine finite grids of this interval
+including both endpoints. The resulting step functions converge
+uniformly to \(v\), so it suffices to bound \(F_a(v,gv)\) for
+such step functions. Apply the merging argument of Lemma~\ref{ca:merge}
+with no correction terms. This leaves consecutive distinct values
+with the smaller below \(g\) times the larger, without decreasing
+the functional. For a block of value \(V\), left
+endpoint \(a-\xi\) and length \(\ell\), its contribution after
+merging is
+\[
+ \ell\bigl[((1+g)\xi-g\ell)V-dV^2\bigr]
+ \le B\bigl[\xi^3-(\xi-\ell)^3\bigr]
+\]
+by \eqref{ca:block}, since \(\xi-\ell\ge\tau\).
+Indeed the two cross terms in the minimum with an earlier block
+sum to \((1+g)V\), and the within-block minimum is \(gV\).
+Summing yields \(F_a(x,P)\le B(a^3-\tau^3)\).
+Now \(a^3-\tau^3=1/4+3\eta^2\) and \(3B-3/4=H/2\).
+Substitution in \eqref{st:price} gives
+\[
+ K\ge W/4-H\eta^2/2+\eta u/2-9u^2/4
+   =W(1/4-u^2)=Wm(1-m).
+\]
+Taking the infimum proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{st:slope}
+For a generalized one-row minimizer at \(0<m<x_0\) with
+outgoing amount determined by position, the multiplier constructed
+in Proposition~\ref{fl:price} satisfies
+\begin{equation}\label{st:bound}
+ \begin{aligned}
+ \lambda&\le U(m):=\frac{3m/2-3E_0(m)}{1-2m}<1,\\
+ E_0(m)&=Wm(1-m)-m+9m^2/4 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take any negative direction from the proof of
+Proposition~\ref{fl:price}, with mean and energy changes
+\(\epsilon a\) and \(\epsilon e+O(\epsilon^2)\), respectively,
+where \(a<0\). To restore the mean, shrink the perturbed space
+to mass \(1-p\) and append a block of mass \(p\). Its sources
+send to the entire old space, and no source sends to the new
+block. If the perturbed mean and energy are \(m',\mathcal E'\),
+the resulting quantities are
+\[
+ (1-p)^2m'+p(1-p),\qquad
+ (1-p)^3\mathcal E'+\frac32m'p(1-p)^2+\frac14(1-p)p^2 .
+\]
+Indeed on the old space \(r\) is scaled by \(1-p\) and \(b\)
+becomes \((1-p)b+p\); the new block has \(b=0\).
+Since \(1-2m>0\), the mean equation has a solution
+\(p=-\epsilon a/(1-2m)+O(\epsilon^2)>0\) for small positive
+\(\epsilon\). Optimality gives
+\[
+ e-a\frac{3m/2-3\mathcal E}{1-2m}\ge0 .
+\]
+Divide by \(a<0\) and take the supremum of the slopes \(e/a\).
+Lemma~\ref{st:lower} gives \(\mathcal E\ge E_0(m)\), proving
+the first inequality. The numerator of \(1-U(m)\) is
+\[
+ 1+(3W-13/2)m+(27/4-3W)m^2 .
+\]
+It vanishes at \(x_0\), with derivative \(-1/2\) there, and
+is strictly decreasing up to that point.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stairs}]
+Set \(m=\delta\). Start with an ordered minimizer from
+Proposition~\ref{prop:flow}. In one row \(T=0\). For each
+target \(t\), replace the column by the indicator of the last
+\(b(t)\) units of source position. This preserves \(b\) and
+minimizes the column's contribution to
+\(\mathbb E(rb)=\mathbb E_i\int b_i y_{i1}(t)\,dt\):
+the weight \(b_i\) is nonincreasing in position, so moving mass
+to that final interval cannot increase the integral.
+By \eqref{fl:energy} the new flow is still minimizing.
+
+Write \(F=1-b\), with its nondecreasing right-continuous version
+on \([0,1)\). The entry from \(s\) to \(t\) is
+\(\mathbf 1_{\{s>F(t)\}}\), and
+\[
+ r(s)=|\{t:F(t)<s\}|
+\]
+is nondecreasing. Apply Proposition~\ref{fl:price} afresh to
+this flow, since the outgoing amount is determined by position.
+Its conclusion and Lemma~\ref{st:slope} give
+\begin{equation}\label{st:filled}
+ b(s)+Z(t)\le\lambda\le U(m)<1
+ \qquad\text{for almost every pair with }s>F(t).
+\end{equation}
+In fact deleting any positive-measure set of entries with
+strictly positive coefficient in \eqref{fl:source} would improve
+the source's cost.
+
+The new \(Z\) is also nondecreasing up to null sets.
+For almost every \(t<t'\), if \(b(t)>b(t')\) then
+\(Z(t)>Z(t')\) is excluded by Proposition~\ref{fl:price}.
+If \(b(t)=b(t')\), use \(r(t)\le r(t')\).
+Consequently on any open interval where \(r\) is constant,
+\(b\) is constant almost everywhere and \(F\) is constant
+throughout by right continuity.
+
+We claim that \(F(t)\ge t\) for \(t<1\). Otherwise, by right
+continuity the reverse strict inequality holds on a set of
+positive measure. Choose there a continuity point of \(b\)
+where \eqref{st:filled} holds for almost every \(s>F(t)\).
+Then \(r(t)\ge t\) by monotonicity of \(F\). Sending \(s\)
+down to \(t\) through such sources gives
+\[
+ \lambda\ge r(t)+3b(t)/2\ge 3/2-t/2\ge1,
+\]
+a contradiction.
+
+Starting at \(x=0\), suppose \([0,x)\) has been partitioned
+into blocks on which \(F\) equals the respective right endpoint.
+For \(x<1\) put \(h=F(x)\ge x\). Equality is impossible:
+choose columns \(t\downarrow x\) where \eqref{st:filled} holds
+for almost every \(s>F(t)\), with \(r(t)\ge x\)
+and \(b(t)\to1-x\), then sources \(s>F(t)\) tending to \(x\)
+for which \eqref{st:filled} holds. Right continuity gives
+\(\lambda\ge3/2-x/2\). Thus \(h>x\). On \((x,h)\) the
+formula for \(r\) gives \(r=x\), since all earlier thresholds
+are at most \(x\) and all subsequent ones at least \(h\).
+Hence \(F=h\) on \([x,h)\), and we continue from \(h\).
+
+If infinitely many blocks were produced, their endpoints would
+converge to some \(y\le1\). Each block sends to the preceding
+one. In \eqref{st:filled} for such pairs, \(b(s)\to1-y\),
+\(r(t)\to y\) and \(b(t)\to1-y\), again giving
+\(\lambda\ge3/2-y/2\). The partition therefore reaches one in
+finitely many steps. Its entries are precisely those of the
+strict triangular staircase. Conversely every list in
+\eqref{st:minimum} gives a legal finite table, so the asserted
+minimum follows from \eqref{fl:energy}.
+
+It remains to analyze any minimizing list. Expanding
+\eqref{st:cost} gives
+\begin{equation}\label{st:expand}
+ E(p)=\frac32\sum_{i<j<k}p_ip_jp_k+
+ \frac14\sum_{i<j}p_i p_j^2 .
+\end{equation}
+Only the pair \(x,y\) itself changes the second sum upon an
+adjacent interchange, so the change in cost is \(xy(x-y)/4\).
+This forces nonincreasing widths.
+
+For consecutive widths \(x\ge y\) with preceding mass \(S\),
+replace them by \(x-t,y+t\). At \(t=0\) the derivatives are
+\begin{align*}
+ m'&=x-y,\\
+ E'&=(x-y)\bigl[3(1-x-y)/2-S/2\bigr]+(2xy-y^2)/4 .
+\end{align*}
+If \(x=y\), then \(E'=y^2/4>0\), so small negative \(t\)
+decreases the energy to first order. The mean drops only by
+\(t^2\); mixing all entries towards one by the fraction
+\(t^2/(1-m+t^2)\) restores it and changes the energy by
+\(O(t^2)\), a contradiction. Thus \(x>y\).
+
+Now \(m'\ne0\), so any small admissible change in a cell can be
+compensated by varying \(t\) to keep the mean fixed. Indeed,
+the mean and energy are polynomials in the widths and the
+cell entries, and the implicit function theorem applies.
+The relevant slope for the compensation is
+\[
+ \Lambda=\frac{E'}{m'}
+ =\frac32(1-x-y)-\frac S2+\frac y4+\frac{xy}{4(x-y)} .
+\]
+Increase the entry of the diagonal cell of the second block
+from zero. At fixed widths its energy derivative divided by
+its mean derivative is \(b_i+Z_i\) for this block, since the
+mean derivative is \(y^2\) and both \(r_i\) and \(b_i\)
+increase at rate \(y\). Optimality along the compensated
+variation gives
+\[
+ \frac32-\frac S2-\frac x2-\frac{3y}{2}
+ = b_i+Z_i \ge \Lambda .
+\]
+Equivalently \(4-6(y/x)+(y/x)^2\ge0\), giving
+\eqref{st:ratio} since \(0<y/x<1\).
+\end{proof}

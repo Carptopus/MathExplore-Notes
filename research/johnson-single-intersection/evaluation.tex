@@ -1,0 +1,288 @@
+\section{Evaluation of the density function}\label{sec:evaluation}
+
+Theorems~\ref{thm:fold} and \ref{thm:peel} allow a jump from a mean
+below one to an arbitrarily high layer and then a return to a mean
+below one. We first justify the series by bounding the cost still
+to be paid at a given remaining width. We then give a rational
+algorithm that avoids continuous optimization.
+
+\subsection{The scalar recursion}
+
+Write \(F_L(m)=Q_L(m)\) for \(M<m<1\), with \(L\) a positive
+integer or \(\infty\). For a bounded family \(V\) on these states
+define, for \(0\le h\le L\) finite, \(k=\lfloor h\rfloor\) and
+\(u=h-k\),
+\[
+ (\mathcal R_L V)(h)=
+ \begin{cases}
+ 0,&u=0,\\
+ V_{k+1}(1-u),&0<u<x_0,\\
+ Wu(1-u),&x_0\le u\le M,\\
+ V_{L-k}(u),&M<u<1 .
+ \end{cases}
+\]
+Here \(\infty-k=\infty\). In particular \(\mathcal R_L F=Q_L\)
+by Theorem~\ref{thm:fold}. For \(\delta=1-m\) put
+\begin{equation}\label{ev:choices}
+ \mathcal P_L(\delta)=
+ \left\{p\in[\delta,q]: h=\frac{p-\delta}{p^2}\le L,\quad
+              h>1\ \Longrightarrow\ 2ph\le1\right\}.
+\end{equation}
+With \(G_\delta\) as in Section~\ref{sec:peel}, define
+\[
+ (\mathcal T V)_L(m)=
+ \inf_{p\in\mathcal P_L(\delta)}
+ \bigl\{G_\delta(p)+p^3(\mathcal R_L V)(h)\bigr\}.
+\]
+The choice \(p=\delta\) is always available, and \(0\le ph<1\)
+keeps the first term bounded. By Theorem~\ref{thm:peel},
+\(F=\mathcal T F\). This is the unique bounded solution: each
+choice uses at most one entry of \(V\), so comparison of infima gives
+\[
+ \|\mathcal T V-\mathcal T U\|_\infty
+ \le q^3\|V-U\|_\infty,\qquad q^3<0.446 .
+\]
+In particular iteration from zero converges uniformly. A bound on
+the number of iterations alone, however, does not bound the integers
+needed to evaluate the folds.
+
+\subsection{Truncation at a prescribed width}
+
+\begin{proposition}\label{ev:series}
+For \(c\ge0\) and any integer \(a\ge1\), the values \(A_a(c)\)
+defined in the introduction satisfy
+\begin{equation}\label{ev:tail}
+ 0\le Q_\infty(2c)-A_{a+1}(c)
+ \le Q_\infty(2c)-A_a(c)\le 2^{-3a}/4 .
+\end{equation}
+Consequently the series \eqref{eq:series} converges with
+nonnegative successive differences, satisfies \eqref{eq:error},
+and gives the flow identity \eqref{eq:flow}:
+\begin{equation}\label{ev:identity}
+ 2f(c)=9c^2-2c+Q_\infty(2c).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Start more generally at \(L,h\) with width \(s=1\) and use the
+same rule with threshold \(0<\eta<1\). Denote the infimum of
+the recorded costs by \(B_L^\eta(h)\). Each choice multiplies
+the width by at most \(q\), so there are at most
+\[
+ d=\left\lceil\frac{\log\eta}{\log q}\right\rceil
+\]
+choices on any path. At each fold the true remaining cost is
+\(s^3Q_L(h)\). In either nonterminal case the fold replaces this
+by \(s^3Q_D(1-\delta)\) with the indicated new capacity \(D\).
+By the scalar recursion this is at most
+\[
+ s^3G_\delta(p)+(sp)^3Q_D\bigl((p-\delta)/p^2\bigr)
+\]
+for any allowed choice, with equality for a minimizing one.
+At an integer or central fold the rule records the true cost.
+At a width cutoff the cost omitted is between zero and
+\(\eta^3/4\) by Proposition~\ref{fl:bounds}. Thus for every path
+the initial value is at most its recorded cost plus \(\eta^3/4\).
+Taking minimizing choices throughout gives a path whose recorded
+cost is at most the initial value. Hence
+\begin{equation}\label{ev:cut}
+ 0\le Q_L(h)-B_L^\eta(h)\le\eta^3/4 .
+\end{equation}
+This comparison does not require the infimum of the truncated
+costs to be attained.
+
+A path for a smaller threshold can be stopped at the first cutoff
+for the larger one. The discarded charges are nonnegative, so the
+infimum cannot decrease as the threshold decreases. Now
+\(A_a(c)=B_\infty^{2^{-a}}(2c)\), giving \eqref{ev:tail}.
+The partial sums in \eqref{eq:series} telescope to
+\((9c^2-2c+A_a(c))/2\); taking their limit and dividing the
+error bound by two proves the assertions. At \(c=0\) the initial
+fold already stops at zero.
+\end{proof}
+
+\begin{proposition}\label{ev:algebraic}
+For fixed algebraic \(0<\eta<1\), after the initial integer part
+has been taken, \(B_L^\eta(h)\) is given by finitely many real
+algebraic optimizations. In particular \(A_a(c)\) is a computable
+real algebraic number for algebraic \(c\).
+\end{proposition}
+
+\begin{proof}
+Write the initial mean as \(k_0+u_0\). For given \(k_0\) and
+capacity, the initial fold needs no search over integers. At any
+later fold, the preceding choice had \(sp>\eta\) with \(s\le1\).
+Consequently
+\[
+ 0\le h=\frac{p-\delta}{p^2}\le\frac1p<\frac1\eta .
+\]
+It suffices to enumerate \(0\le k\le H=\lceil1/\eta\rceil\)
+and impose \(k\le h<k+1\). If instead \(sp\le\eta\), there is
+no fold at all. Even if \(h\) is very large, the last choice
+requires only the tests in \eqref{ev:choices}, including the
+comparison with the actual capacity.
+
+The enumeration can be made uniform in the starting
+capacity. After the initial fold, a nonterminal capacity is either
+\(k_0+1\) or \(L-k_0\). Until the next reset it has the form
+\(D-j\), where \(D\) is that capacity and \(0\le j\le dH\).
+A reset to \(k+1\) starts the same bookkeeping with a known
+integer \(D\le H+1\). An infinite capacity is a separate flag,
+unchanged by subtraction. Thus even with unbounded integer
+parameters \(k_0,L\) there are only finitely many branch patterns.
+For finite \(L\) the formulas may treat \(k_0,L\) as real parameters
+and then restrict them to their admissible integer values; no
+quantifier over an unbounded integer is needed. This does not
+assert a single semialgebraic formula in the unsplit initial mean.
+
+On each pattern there are at most \(d\) real choices. All tests
+and the recorded cost are given by polynomial equalities and
+inequalities after clearing positive denominators. Take the finite
+union of the resulting sets of attainable costs. It is nonempty,
+bounded below, and its infimum is characterized by being a lower
+bound with an attainable cost below it plus every positive tolerance.
+This is a first-order formula over the reals, whether or not the
+infimum is attained. Quantifier elimination for real closed fields
+therefore gives a semialgebraic graph in the split parameters.
+For algebraic input, the initial integer part can be found by
+exact comparisons and the unique value isolated as a real
+algebraic number. This proves the claim for \(\eta=2^{-a}\)
+and \(h=2c\).
+\end{proof}
+
+\subsection{A rational grid algorithm}
+
+\begin{theorem}\label{ev:grid}
+For rational \(c\ge0\) and integer \(N\ge32\), one can compute
+a rational \(a_N\) with \(|a_N-f(c)|\le25/N\) using
+\(O(N^3\log^2 N)\) rational arithmetic, comparison and
+integer-part operations.
+\end{theorem}
+
+\begin{proof}
+Put \(K=\lceil\log_2 N\rceil\) and
+\([z]_N=\lfloor Nz\rfloor/N\). We construct tables
+\(T_i(L,\delta)\), \(0\le i\le2K\), approximating
+\(Q_L(1-\delta)\) for \(\delta=j/N\) with \(0\le\delta<x_0\).
+Set \(T_0=0\) and \(T_i(L,0)=0\) for every \(i\).
+
+Given a table, use the following approximation to \(Q_L(h)\)
+at any admissible rational \(h=k+u\), \(k=\lfloor h\rfloor\):
+\[
+ B_i(L,h)=
+ \begin{cases}
+ 0,&u=0,\\
+ T_i(k+1,[u]_N),&0<u<x_0,\\
+ [Wu(1-u)]_N,&x_0\le u\le M,\\
+ T_i(L-k,[1-u]_N),&M<u<1 .
+ \end{cases}
+\]
+Only the offset in a table lookup is rounded, after the exact
+fold has determined the capacity. For \(i\ge1\) and \(\delta>0\)
+use
+\begin{equation}\label{ev:table}
+ T_i(L,\delta)=
+ \left[\min_{\substack{p=b/N,\ \delta\le p\le4/5\\
+                       h=(p-\delta)/p^2\le L}}
+ \{G_\delta(p)+p^3B_{i-1}(L,h)\}\right]_N ,
+\end{equation}
+where \(b\) ranges over integers. We allow both roots here:
+every such choice is valid for the embedding \eqref{pe:embed}.
+The option \(p=\delta\) has \(h=0\) and cost
+\(\delta(1-\delta)\), so all table entries lie in \([0,1/4]\).
+
+\paragraph{Capacity range.}
+Only the columns \(1,\ldots,iN\) and \(\infty\) need be stored
+at stage \(i\). Indeed, the discrete values for \(L>iN\) equal
+those for \(\infty\). This holds at \(i=0\). For \(i\ge1\),
+every trial has \(h\le1/p\le N\), so these capacities impose
+no restriction. A lookup with capacity \(k+1\) is independent
+of \(L\), and a lookup with capacity \(L-k\) has
+\(L-k>(i-1)N\), hence agrees with the infinite column by induction.
+This argument concerns the discrete tables only.
+
+\paragraph{Loss from the grid.}
+For fixed \(\delta>0,L\) let
+\[
+ D(p)=G_\delta(p)+p^3Q_L(h),\qquad h=(p-\delta)/p^2.
+\]
+On each feasible interval in \([\delta,4/5]\) this function is
+\(16\)-Lipschitz. Indeed, writing \(v=1-\delta/p\) and
+\(g_0(v)=1-2v+9v^2/4\), we have \(0\le v<1\),
+\(|g_0(v)|\le5/4\), \(|g_0'(v)|\le5/2\) and \(pv'=1-v\).
+Thus \(|G_\delta'(p)|\le5/4+5/2<11\). By
+Proposition~\ref{fl:bounds} the other term is locally Lipschitz
+and its derivative almost everywhere has absolute value at most
+\[
+ 3p^2/4+4p^3|h'|\le3p^2/4+4p,
+ \qquad h'=(1-2ph)/p^2 .
+\]
+Integrating on the feasible interval gives the stated bound.
+
+Take a minimizer \(P\le q\) from Theorem~\ref{thm:peel}.
+The function \(h\) increases up to \(2\delta\) and decreases
+thereafter. If \(P\le2\delta\), round \(P\) down to the grid;
+otherwise round it up. The whole segment remains feasible because
+\(h\) cannot increase in the chosen direction, \(\delta\) is
+a grid point and \(q+1/N<4/5\). Thus the minimum of \(D\)
+over the trials in \eqref{ev:table} lies between \(Q_L(1-\delta)\)
+and \(Q_L(1-\delta)+16/N\). The lower bound is
+\eqref{pe:embed}. No regularity of the table is used.
+
+\paragraph{Propagation of errors.}
+Let \(E_i\) be the supremum of the absolute table errors over all
+grid offsets and capacities. We have \(E_0\le1/4\). The exact
+fold and the \(4\)-Lipschitz bound give
+\[
+ |B_i(L,h)-Q_L(h)|\le E_i+4/N
+\]
+even when the rounded offset is zero. In the central case the
+rounding error is less than \(1/N\). Comparing minima over the
+same trials and allowing for the final rounding in
+\eqref{ev:table}, we obtain
+\[
+ E_i\le (4/5)^3(E_{i-1}+4/N)+16/N+1/N
+      \le (4/5)^3 E_{i-1}+20/N .
+\]
+Since \((4/5)^6<1/2\) and \(2^{-K}\le1/N\),
+\[
+ E_{2K}\le\frac1{4N}+\frac{20}{(1-(4/5)^3)N}<\frac{42}{N}.
+\]
+Use the exact integer and fractional parts of \(2c\) in
+\[
+ a_N=\frac{9c^2-2c+B_{2K}(\infty,2c)}2 .
+\]
+By \eqref{ev:identity} the error is at most \(23/N\),
+in particular at most \(25/N\).
+
+\paragraph{Operation count.}
+The comparisons with \(x_0,M\) and the central rounding can
+be performed rationally: to test the sign of a rational linear
+expression in \(\sqrt{21}\), first check the signs of the two
+terms and, if opposed, compare their squares. For central rounding
+use binary search among the multiples of \(1/N\) in \([0,1]\).
+The trial \(h\) depends only on \(j,b\), so all central values
+for the tables can be precomputed in \(O(N^2\log N)\) operations.
+The final fold needs at most one additional such search.
+
+There are \(O(N^2K^2)\) entries in all, by summing
+\(O(N(iN+1))\) over the stages. Each entry requires at most \(N\)
+trials with a constant number of operations per trial after
+precomputation. This gives the claimed bound. Inside the tables
+the numerators and denominators are bounded by fixed powers of
+\(N\): each trial uses a fixed number of operations on grid
+values, and each stored value is rounded anew. The input and
+final reconstruction also depend on the size of \(c\). The count
+is of arithmetic operations, not bit operations, and is polynomial
+in the reciprocal error tolerance, not in the number of requested
+binary digits.
+\end{proof}
+
+For rational \(c\) this also gives an absolutely convergent
+series of rational numbers,
+\[
+ f(c)=a_{32}+\sum_{j=5}^\infty(a_{2^{j+1}}-a_{2^j}),
+\]
+since the absolute differences are bounded by
+\(25(2^{-j-1}+2^{-j})\). Neither evaluation method requires
+finite termination of an untruncated optimizing path.

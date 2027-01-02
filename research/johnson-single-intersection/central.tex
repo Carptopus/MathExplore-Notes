@@ -1,0 +1,552 @@
+\section{The central interval}\label{app:central}
+
+We prove a family of lower bounds valid even when the mean is outside
+the unit interval under consideration. The key is to price the columns
+in the original flow and then rearrange each source independently.
+The rearrangement need not preserve the column sums.
+
+\begin{proposition}\label{ca:support}
+Let \(L\ge 1\) be finite, \(0\le k<L\) an integer, and
+\(u=m-k-\tfrac12\). Put
+\[
+ H=\sqrt{21}-\tfrac92,\qquad W=(9-\sqrt{21})/6,\qquad C_*=W/4.
+\]
+For every finite flow of mean \(m\) and every \(|\eta|\le 1/2\),
+\begin{equation}\label{ca:bound}
+ D-\eta u/2\ge C_*-H\eta^2/2,\qquad D=K+9u^2/4.
+\end{equation}
+\end{proposition}
+
+\begin{corollary}\label{ca:central}
+For integers \(0\le k<L\) and \(|u|\le H\),
+\begin{equation}\label{ca:value}
+ Q_L(k+\tfrac12+u)=W(\tfrac14-u^2).
+\end{equation}
+The same holds for \(L=\infty\) by taking the infimum over finite
+capacities containing the mean.
+\end{corollary}
+
+The lower bound in \eqref{ca:value} follows by taking \(\eta=u/(2H)\)
+in \eqref{ca:bound}, since \(9/4-1/(8H)=W\). We first give the
+matching construction and then prove Proposition~\ref{ca:support}.
+Throughout this appendix the auxiliary constants are
+\begin{equation}\label{ca:constants}
+\begin{gathered}
+ g=(\sqrt{21}-1)/4,\quad \rho=(g+1/2)^{-1},\quad
+ c_0=g\rho=1-\rho/2,\quad A=4/3,\\
+ d=g+1/4,\qquad B=1-4C_*.
+\end{gathered}
+\end{equation}
+
+\subsection{The two geometric staircases}\label{ca:staircase}
+
+Use \(k\) full rows and one further row, leaving all others empty.
+Represent sources and columns by the same unit interval, and set
+\(t_0=1/2-\eta,\ b_\sigma=1/2+\sigma\eta\) for \(\sigma=\pm1\).
+On side \(\sigma\) of \(t_0\), partition the distances from \(t_0\)
+into the blocks
+\[
+ (x,x+\ell)=(b_\sigma\rho^{j+1},b_\sigma\rho^j),
+ \qquad j=0,1,\ldots .
+\]
+Ignore a side of length zero. For a column \(t\) in this block
+the additional row of source \(s\) takes the value
+\(\mathbf 1_{\{s>t_0+\sigma x\}}\). Thus between distinct blocks
+every later source sends to every earlier column and not conversely.
+Within a block the row is full on the right side of \(t_0\) and
+empty on the left. The additional outflow and inflow are respectively
+\(r'=t_0+\sigma(x+\ell)\) and \(b'=1-t_0-\sigma x\).
+Consequently
+\[
+ u=\tfrac12\sum_{\rm blocks}\sigma\ell^2
+   =H(b_+^2-b_-^2)=2H\eta,
+ \qquad H=\frac{1-\rho}{2(1+\rho)}.
+\]
+Here we integrated \(t-(t_0+\sigma x)\) to obtain \(u\).
+
+Expanding \(D\) and using \(\mathbb E r'=\mathbb E b'\) gives
+\[
+ D=\tfrac14+\mathbb E\big[(r'-\tfrac12)(b'-\tfrac12)
+                         +(b'-\tfrac12)^2/4\big].
+\]
+On the block the integrand is
+\(-3(x-\sigma\eta)^2/4-\ell(x-\sigma\eta)\).
+Subtracting the baseline \(-3(t-1/2)^2/4\) and integrating gives
+\(\ell^2(\ell-x+\sigma\eta)/4\). The geometric ratio yields
+\[
+ \frac{\ell^2(\ell-x)}4
+   =-\frac H6\big[(x+\ell)^3-x^3\big].
+\]
+Thus \(D=3/16-(H/6)(b_+^3+b_-^3)+\eta u/2
+=C_*+H\eta^2/2\), giving the required cost.
+
+For a finite flow, keep the first \(N\) blocks on each nonempty side
+and replace the remaining interval of length \(e=b_\sigma\rho^N\)
+by one type. Leave all external entries unchanged and use the mean
+of the additional row on the \(e\)-by-\(e\) square there. This preserves
+the averages of \(r'\) and \(b'\) on the interval and hence the mean
+exactly. Each varies by at most \(e\) there, so the change in the
+displayed expression for \(D\) is \(O(e^3)\), by centering both
+factors. In particular only the merged types can have a fractional
+entry, each in its own column. This proves the upper bound, including
+the two endpoints, and gives the block structure used for rounding.
+
+\subsection{Column prices and row consolidation}
+
+We now prove Proposition~\ref{ca:support}. Suppose to the contrary
+that \eqref{ca:bound} fails. Write \(e_i=\operatorname{dist}(r_i,[k,k+1])\).
+The remainder in Lemma~\ref{lem:cov} gives
+\[
+ D\ge 11/64+5u^2/4-|u|/32+15\mathbb E e_i/32.
+\]
+Completing the square in \(|u|\) therefore gives
+\begin{equation}\label{ca:excess}
+ \frac{15}{32}\mathbb E e_i
+ < C_*-11/64-H\eta^2/2+(1/32+|\eta|/2)^2/5,
+ \qquad \mathbb E e_i<.038.
+\end{equation}
+Indeed the right side increases with \(|\eta|\) up to \(1/2\).
+
+Put \(V=b-k-\tfrac12-\eta\). For a column price \(P\) define
+\[
+ z_i(t)=\sum_j y_{ij}(t)-k-\tfrac12,\qquad
+ T_i=J_i+(r_i-k-\tfrac12)^2-\tfrac14.
+\]
+Using \(\mathbb E_t z_i(t)=r_i-k-\tfrac12\) and
+\(\mathbb E_i z_i(t)=V_t+\eta\), we have
+\begin{equation}\label{ca:identity}
+\begin{aligned}
+ D-\eta u/2={}&\tfrac14+3\eta^2/4
+  +\mathbb E[V^2/4+PV+\eta(V+P)]\\
+ &+\mathbb E_i\big[T_i+\mathbb E_t z_i(t)(V_i-P_t)\big].
+\end{aligned}
+\end{equation}
+Indeed \(D=J+\mathbb E\big[((r-k-\tfrac12)+(V+\eta)/2)^2\big]\),
+and \(\mathbb E V=u-\eta\).
+
+Order the columns by decreasing price on \(0<t<1\), with essential
+extrema \(P_{\max},P_{\min}\). We will arrange that
+\begin{equation}\label{ca:cones}
+ P_{\max}-P(t)\le At,\qquad P(t)-P_{\min}\le A(1-t).
+\end{equation}
+For a fixed source the last bracket in \eqref{ca:identity} cannot
+increase if we replace each row by an initial interval of its mean
+length, since this maximizes its integral against \(P\). At fixed
+\(r_i\) the remaining row costs are
+\(f(w)=w(1-w)-\int_0^w P(t)\,dt\). For \(w\ge v\) and \(w+v\le1\),
+\[
+ f(w)+f(v)-f(w+v)
+ =2wv-\int_0^v[P(t)-P(w+t)]\,dt
+ \ge 2wv-A(wv+v^2/2)\ge0 .
+\]
+For \(w+v>1\) apply the same argument to the two deficits and
+the reversed price \(-P(1-t)\), which also satisfies \eqref{ca:cones}.
+Indeed, the cost at \(w\) is the reversed cost at \(1-w\)
+minus \(\int_0^1 P\).
+Thus we may consolidate to full rows and at most one fractional
+row, keeping the original \(V,P\) in \eqref{ca:identity}.
+
+On each side \(\sigma=\pm1\) of \(V=0\) let \(s\) be its mass,
+\(a=1/2-\sigma\eta\), and \(x=|V|\) ordered nonincreasingly
+on \(0<t<s\) from the outer end. Set \(P=\sigma q\) there and
+\(P=0\) on the zero set. With \(M=\max(a,s)\) use the nonincreasing price
+\begin{equation}\label{ca:price}
+ q(t)=
+ \begin{cases}
+ s,&s<c_0a/A,\\
+ \min\{c_0a,A(M-t),\max(gx(t),c_0a-At)\},
+     &s\ge c_0a/A.
+ \end{cases}
+\end{equation}
+Call the two cases short and long. The top price magnitude is
+at most \(\min(c_0a,As)\), and its drop is at most \(At\).
+The opposite top magnitude \(O'\) is at most \(O=c_0(1-a)\)
+and at most \(A(1-s)\). Thus on a long side
+\(O'\le A(1-M)\), giving \(q+O'\le A(1-t)\). On a short side
+\(q+O'\le c_0a/A+c_0(1-a)\le A(1-c_0a/A)\).
+These estimates, together with the top bounds across any zero
+interval, prove \eqref{ca:cones} when the positive side is placed
+first and the negative side last.
+
+For a consolidated source with \(r_i\in[k,k+1]\), we have \(T_i=0\)
+and \(|z_i|\le1/2\). Otherwise remove the excess or fill the deficit
+to reach the nearer endpoint. The change in the row sum has constant
+sign and integral in absolute value \(e_i\). Before this adjustment
+\(T_i\) is the linear interpolant of \((r_i-k)(r_i-k-1)\) at integers,
+so \(T_i\ge\max(2e_i,e_i(e_i+1))\). For \(V_i>0\) a deficit can
+cost at most \(e_i(x+O)\), and an excess at most \(e_i(c_0a-x)\);
+for \(V_i<0\) the roles reverse. For \(V_i=0\) both costs are
+at most \(e_i\). It follows that the last bracket in
+\eqref{ca:identity} is at least
+\[
+ -\tfrac12\mathbb E_t|V_i-P_t|-\Lambda_i,\qquad
+ \Lambda_i=\min\{e_i(x+O-2)_+,\, [e_i(x+O-1)-e_i^2]_+\}
+\]
+on each side, with \(\Lambda_i=0\) at zero.
+
+For like signs, the absolute difference is the sum of the magnitudes
+minus twice their minimum. Hence the contribution of each side to
+\(\tfrac12\mathbb E_{i,t}|V_i-P_t|-\mathbb E[V^2/4+PV+\eta(V+P)]\)
+is
+\begin{equation}\label{ca:F}
+ \begin{aligned}
+ F_a(x,q)={}&\int_0^s\big[a(x+q)-x^2/4-xq\big]\,dt\\
+ &-\int_0^s\int_0^s\min(x(v),q(t))\,dv\,dt .
+ \end{aligned}
+\end{equation}
+We will prove for each side that
+\begin{equation}\label{ca:goal}
+ F_a(x,q)+\int_0^s\Lambda_i\,dt\le Ba^3,
+\end{equation}
+using the source at coordinate \(t\) in the integral. This contradicts
+the assumed failure of \eqref{ca:bound}, since the sum of the two
+cubes is \(1/4+3\eta^2\) and \(3B-3/4=H/2\).
+
+\subsection{Accounting for excess outflow and large inflow}
+
+For \(a=0\) we have \(q=0\) and \(\Lambda_i\le x^2/4\) by
+completing the square in \(e_i\) and using \(O\le1\).
+Suppose henceforth \(a>0\). We use
+\[
+ .7165<\rho<.7166,\quad .6417<c_0<.64175,\quad
+ .2637<B<.2638,\quad C_*<.1841.
+\]
+
+\paragraph{Short side.}
+Here \(q=s<a/2\). The integrand after the double integral in
+\eqref{ca:F} is included equals
+\(a(x+s)-x^2/4-sx-s\min(x,s)\).
+For \(x\le s\) it is at most \(2s(a-s)\le a(a-s)\).
+For \(x\ge s\) it equals
+\(a(a-s)-(x-2(a-s))^2/4\). A positive \(\Lambda_i\) requires
+\(x>2-O>s\); completing the square in \(x\) bounds the combined
+integrand by \(a(a-s)+e_i[2(a-s)+O-1]_+\).
+By \eqref{ca:excess} it suffices to show
+\[
+ sa(a-s)+.038[2(a-s)+O-1]_+\le Ba^3.
+\]
+With \(t=1-2s/a\in[0,1]\), \(y=(1-a)/a\), division by \(a^3\)
+and \(1-c_0>.358\) reduce this to
+\[
+ .038(1+y)^2(t-.358y)_+\le B-1/4+t^2/4.
+\]
+For \(t\le.179\) the left side is maximized at \(y=0\) and is at
+most \(t^2/4+.038^2\). Otherwise differentiation in \(y\) gives
+the upper bound
+\[
+ \frac{.038\cdot4(t+.358)^3}{27\cdot .358^2}\le .214t^2 ,
+\]
+since \((t+.358)^3/t^2\) is maximized on \([.179,1]\) at an endpoint.
+
+\paragraph{Long side.}
+Each row satisfies \(\mathbb E_t|y_{ij}(t)-w_{ij}|\le
+2w_{ij}(1-w_{ij})\) by convexity in the entry. Hence
+\(\mathbb E|b-m|\le2J\), and
+\[
+ \int_0^s x(t)\,dt
+ =\mathbb E(\sigma V)_+\le(\sigma(u-\eta))_++J .
+\]
+By the assumed strict counterexample,
+\(J<.1841+\eta u/2-9u^2/4\). If \(\sigma(u-\eta)<0\) the last
+bound on the integral is less than \(.1841+.25^2/9<.192\).
+Otherwise, maximizing the quadratic in \(u\) with linear coefficient
+\(\sigma+\eta/2\), it is less than
+\[
+ a-.3159+(1.25-a/2)^2/9 < a-.142.
+\]
+In particular, when \(a\ge.26\),
+\begin{equation}\label{ca:tail}
+ |\{t:x(t)>2-O\}|<(1-c_0/A)a .
+\end{equation}
+Indeed \(.518a(1.358+.641a)>.192\) in this range and it exceeds
+\(a-.142\) by a quadratic of negative discriminant and positive
+leading coefficient.
+
+Cap \(x\) at \(\ell=2a\) for \(a\le.8\), and at \(\ell=1.76a\)
+otherwise. Neither the price nor the double integral changes since
+\(g\ell>c_0a\) and \(\ell>c_0a\). In the latter case \(x>\ell\)
+implies \(t<(1-c_0/A)a\), because
+\[
+ .518\cdot1.76a^2>\max\{.192,a-.3159+(1.25-a/2)^2/9\}
+\]
+at \(a=.8\) and the left side grows faster up to \(1\).
+Thus \(q=c_0a\) there. In either case \(m_t=2(a-q(t))\le\ell\)
+where the cap acts, so the pointwise gain
+\[
+ \big[(x-m_t)^2-(\ell-m_t)^2\big]/4
+\]
+is nonnegative.
+
+We check that the gain covers \(\Lambda_i\) where \(x>2-O\ge\ell\).
+For \(a<.26\), \(2a+O\le1\), so the gain is at least
+\((x-2a)^2/4\ge\Lambda_i\). Otherwise \eqref{ca:tail} gives
+\(q=c_0a\) and \(m_t=\rho a\). Now
+\[
+ (\ell-\rho a)^2/4\le1-O-\rho a,
+\]
+since the left side is at most \(.642^2\cdot.8^2\) or
+\(1.044^2/4\), respectively, and the right side is at least
+\(1-\rho\). For \(e=e_i\ge1\), subtracting \(e(x+O-1)-e^2\)
+from the gain gives
+\[
+ (x-\rho a-2e)^2/4+e(1-O-\rho a)-(\ell-\rho a)^2/4\ge0 .
+\]
+For \(e\le1\), \(\Lambda_i\le e(x+O-2)\) is bounded by the
+same loss at \(e=1\). This proves the claim about the cap.
+
+It remains to bound \(F_a\) alone. Divide \(t,s,x,q\) by \(a\)
+and the functional by \(a^3\), reusing the letters for the
+rescaled quantities. We need
+\begin{equation}\label{ca:long}
+ \begin{gathered}
+ F_1(x,q)\le B,\qquad s\ge c_0/A,\quad M=\max(1,s),\\
+ q(t)=\min\{c_0,A(M-t),\max(gx(t),c_0-At)\}.
+ \end{gathered}
+\end{equation}
+We prove this for every bounded nonnegative nonincreasing \(x\)
+on \((0,s)\), without any constraints from the flow.
+
+\subsection{The normalized long side}
+
+\begin{lemma}\label{ca:raise}
+In \eqref{ca:long} one can replace \(x\) by
+\(\max(x,(c_0-At)/g)\) without changing \(q\) or decreasing
+\(F_1(x,q)\). If the cap \(A(M-t)\) is omitted, the same conclusion
+holds under the weaker length condition
+\(s\ge(c_0-\operatorname{ess\,inf}x)/A\).
+\end{lemma}
+
+\begin{proof}
+Where the replacement raises \(x\), the price is \(q=c_0-At\).
+At height \(y\) the right derivative of the integrand for this
+change, keeping \(q\) fixed, is
+\[
+ 1-q(t)-y/2-|\{v:q(v)>y\}|.
+\]
+For \(q(t)\le y\le q(t)/g\) the last measure is at most \(t\).
+Since \(c_0(1+1/(2g))=1\), the derivative is at least
+\([A(1+1/(2g))-1]t\ge0\).
+
+For fixed \(y\), the points with \(x(t)<y<q(t)\) form, up to
+endpoints, an interval ending at \((c_0-y)/A\) if nonempty.
+Indeed \(gx(t)<y\) there and \(x\) is nonincreasing; the length
+condition ensures that this endpoint is within the domain since
+\(y>\operatorname{ess\,inf}x\). Beyond it \(q\le y\).
+The average of \(q(t)=c_0-At\) on this interval is at most
+\((c_0+y)/2\), so the average derivative is at least
+\[
+ 1-c_0/2-c_0/A+y(1/A-1)\ge 1-3c_0/2>0,
+\]
+using \(0<y<c_0\). Integrating in height and interchanging integrals
+proves the claim.
+\end{proof}
+
+After this change put \(v=\min(x,\rho)\), so that
+\(q=\min(A(M-t),gv)\). Define
+\[
+ \delta=M-1,\quad e(t)=(gv(t)-A(M-t))_+,\quad
+ l=|\{v=\rho\}|,\qquad E_l=\int_0^l e(t)\,dt.
+\]
+Then
+\begin{equation}\label{ca:correction}
+ \begin{aligned}
+ F_1(x,q)&\le F_1(v,q)+E_l^2/l\\
+ &\le F_1(v,gv)+\int_0^s(v+\delta)e\,dt+E_l^2/l,
+ \end{aligned}
+\end{equation}
+where the quotient is zero at \(l=0\). For the first inequality
+the double integral is unchanged since \(\rho>c_0\). On the first
+\(l\) units put \(z=x-\rho\); the difference of the single integrals
+is \(\int_0^l(ze-z^2/4)\). Here \(z\) decreases and \(e\) increases,
+so \(\int_0^l ze\le (E_l/l)\int_0^l z\) by integrating the product
+of their pairwise differences. Completing the square gives the bound.
+For the second inequality, lowering \(gv\) by \(e\) loses
+\((1-v)e\) in the single integral and recovers at most \(se\)
+in the double integral, with \(s\le1+\delta\).
+
+\begin{lemma}\label{ca:merge}
+For a nonnegative nonincreasing step function \(v\), moving the
+boundary between adjacent values \(v_1>v_2\ge gv_1\) with total
+length fixed makes \(F_1(v,gv)\) affine in the boundary position.
+If \(v\le\rho\), the final bound in \eqref{ca:correction}
+is convex in that position.
+\end{lemma}
+
+\begin{proof}
+The two ordered cross terms in the double integral have sum
+\(g(v_1+v_2)\), the sum of the two diagonal kernel values. Thus
+the quadratic coefficient vanishes. The derivative of the integral
+correction with respect to the boundary \(t\) is
+\[
+ (v_1+\delta)(gv_1-A(M-t))_+
+ -(v_2+\delta)(gv_2-A(M-t))_+ ,
+\]
+a nondecreasing function. The last correction varies only if
+\(v_1=\rho\), in which case \(E_l\) is nonnegative and convex in
+\(l\), and \(E_l^2/l=\sup_{z\ge0}(2zE_l-lz^2)\) is convex as well.
+\end{proof}
+
+It suffices to bound the last expression of \eqref{ca:correction}
+for finite step functions. For general \(v\), round up on successively
+finer grids and cap at \(\rho\); the lengths of the initial plateaus
+converge to \(l\), and bounded convergence applies, including at
+\(l=0\) since \(E_l^2/l\le c_0^2 l\).
+By Lemma~\ref{ca:merge} we can move each such boundary to an endpoint
+without decreasing the bound. After finitely many mergers each
+smaller positive value is less than \(g\) times its predecessor.
+
+\begin{lemma}\label{ca:plain}
+For \(x,\ell>0\) and \(V\ge0\),
+\begin{equation}\label{ca:block}
+ \ell\big[((1+g)x-g\ell)V-dV^2\big]
+ \le B\big[x^3-(x-\ell)_+^3\big].
+\end{equation}
+For \(V>0\) equality requires \(\ell=(1-\rho)x,\ V=\rho x\),
+and these choices suffice.
+\end{lemma}
+
+\begin{proof}
+Maximize the left side over \(V\) and divide by \(x^3\).
+Writing \(t=\ell/x\) gives \(t(1+g-gt)_+^2/(4d)\).
+For \(0<t\le1\), use the identity
+\[
+ 4dB(3-3t+t^2)-(1+g-gt)^2
+ =(4dB-g^2)(t-1+\rho)^2,\qquad 4dB>g^2.
+\]
+At equality the maximizing \(V\) is \(\rho x\).
+For \(t\ge1\) the maximum is nonincreasing, since \(g>1/2\),
+and the inequality is strict already at \(t=1\).
+\end{proof}
+
+\paragraph{Charging a separated block.}
+Consider a block of value \(V>0\), length \(\ell\) and left endpoint
+\(1-u\). In \(F_1(v,gv)\) its diagonal kernel is \(gV\); with any
+larger value the two cross terms sum to \((1+g)V\).
+Charging each pair to the smaller value gives the block contribution
+to the right side of \eqref{ca:correction} as
+\begin{equation}\label{ca:charge}
+ \begin{gathered}
+ \ell[(u+g(u-\ell))V-dV^2]+(V+\delta)I+\tau I^2/\ell,\\
+ I=\int_{u-\ell}^u(gV-A(y+\delta))_+\,dy ,
+ \end{gathered}
+\end{equation}
+where \(\tau=1\) only for an initial block of value \(\rho\) and
+is zero otherwise. A zero block contributes nothing.
+We show that \eqref{ca:charge} is at most
+\(B[u_+^3-(u-\ell)_+^3]\); summing then gives at most \(B\).
+
+Since \(\delta\ge(\ell-u)_+\), the largest charge occurs at
+\(\delta=(\ell-u)_+\). Indeed on the positive part the derivative
+of the integrand of \((V+\delta)I\) is
+\(gV-A(y+\delta)-A(V+\delta)\le0\), and \(I\) is nonincreasing.
+For \(u\le0\), take \(\delta=\ell-u\) and \(I\le\ell gV\).
+Since \(\tau=0\), the charge is at most
+\(\ell(uV-V^2/4)\le0\).
+
+For \(u>0\), divide by \(u^3\), and now write
+\(h=1-\ell/u,\ v=V/u,\ r=(-h)_+\). The desired inequality is
+\begin{equation}\label{ca:scaled}
+\begin{aligned}
+ &(1-h)[(1+gh)v-dv^2]+(v+r)I_0+\tau I_0^2/(1-h)
+       \le B(1-h_+^3),\\
+ &\hspace{30mm}I_0=\int_{h+r}^{1+r}(gv-Ay)_+\,dy .
+\end{aligned}
+\end{equation}
+Here \(I_0=I/u^2\) at the chosen \(\delta\), and \(\tau=1\) implies
+\(u=1,\ v=\rho\). We check the cases below, leaving three small
+polynomial inequalities for the final calculation.
+
+\paragraph{Blocks ending at or before \(1\): \(0\le h<1\).}
+If \(gv\le Ah\), then \(I_0=0\) and \eqref{ca:block} applies with
+\(x=1,\ \ell=1-h,\ V=v\). If \(gv\ge A\), then \(\tau=0\)
+and the left side of \eqref{ca:scaled} becomes
+\[
+ (1-h)v[1-A/2+(g-A/2)h-v/4].
+\]
+Its derivative in \(v\), divided by \(1-h\), is at most
+\(1+g-A-A/(2g)<0\). Thus it suffices to take \(v=A/g\),
+which falls in the next case.
+
+For \(Ah\le gv\le A\), we have \(I_0=(gv-Ah)^2/(2A)\).
+If \(\tau=0\), take \(z=gv/A,\ y=h/z\) in the polynomial
+\(P\) below. If \(\tau=1\), take \(z=Ah/c_0\) in \(T\).
+In the second case the difference of right and left sides
+is multiplied by \(1-h>0\) to obtain \(T\).
+
+\paragraph{Blocks extending past \(1\): \(h=-r<0\).}
+If \(gv\ge A(1+r)\), then \(\tau=0\) and the left side equals
+\[
+ (1+r)[v-v^2/4-A(v+r)(1+r)/2]\le0,
+\]
+since \(v\ge A/g>4/3\). Otherwise \(I_0=D_0v^2\),
+where \(D_0=g^2/(2A)\). The left side without the term
+\(\tau I_0^2/(1+r)\) is
+\begin{equation}\label{ca:cross}
+ v-dv^2+D_0v^3+rv[1-g-(d-D_0)v]-gr^2v.
+\end{equation}
+If \(v\ge A/g\), this expression decreases with \(r\) since
+\(1-g-(d-D_0)A/g<0\); here \(\tau=0\). Taking \(r=gv/A-1\)
+reduces to the preceding case. For \(\tau=1\) we have \(v=\rho\)
+and \(1-g-(d-D_0)\rho<0\), so the full expression decreases
+with \(r\) and is bounded by its value at \(h=0\).
+
+Finally suppose \(v\le A/g\) and \(\tau=0\). Since \(d-D_0>1/4\),
+the last two terms of \eqref{ca:cross} are at most
+\(v(1-g-v/4)^2/(4g)\) by completing the square. This gives the
+polynomial \(U\) below with \(z=gv/A\).
+
+\subsection{Polynomial verification}
+
+For \(0\le z,y\le1\), the three required polynomials are
+\begin{align*}
+ G(v,h)&=B(1-h^3)-(1-h)[(1+gh)v-dv^2]
+                 -v(gv-Ah)^2/(2A),\\
+ P(z,y)&=G(Az/g,zy),\\
+ T(z)&=(1-h)G(\rho,h)-(c_0-Ah)^4/(4A^2),
+                     \qquad h=c_0z/A,\\
+ U(z)&=B-v+dv^2-D_0v^3-v(1-g-v/4)^2/(4g),
+                     \qquad v=Az/g.
+\end{align*}
+Here \(G\) is just an auxiliary expression. We include the
+coefficient check of \(P,T,U\) for reproducibility. Use the
+Bernstein basis \(\binom nk w^k(1-w)^{n-k}\) on \([0,1]\).
+The coefficient of \(w^j\) in position \(k\) in this basis is
+\(\binom kj/\binom nj\), by the binomial theorem. The basis is
+nonnegative and sums to one. For \(P,U\) substitute
+\(z=(i+w)/4,\ i=0,1,2,3\), using degree three in each variable.
+For \(T\) use degree four without subdivision.
+
+The table gives lower bounds in units of \(10^{-4}\), in order
+of increasing \(w\)-index. For \(P\) each entry bounds the minimum
+over all four \(y\)-indices.
+\[
+\begin{array}{c|rrrr|rrrr}
+ i &\multicolumn{4}{c|}{P}&\multicolumn{4}{c}{U}\\ \hline
+ 0&2637&1396&684&347&2637&1393&684&347\\
+ 1&347&6&6&93&347&10&45&287\\
+ 2&93&179&367&428&287&529&978&1472\\
+ 3&428&489&423&0&1472&1965&2501&2917
+\end{array}
+\]
+The five bounds for \(T\) are \(9,153,143,97,39\).
+Explicitly, for \(P=\sum p_{ab}z^ay^b\) the entry in row \(k\),
+column \(m\) before taking minima and rescaling is
+\[
+ \sum_{a,b} p_{ab}4^{-a}\frac{\binom mb}{\binom3b}
+  \sum_{j=0}^a\binom aj i^{a-j}\frac{\binom kj}{\binom3j}.
+\]
+Use \(0^0=1\) and \(\binom kj=0\) for \(j>k\). For \(U\) use
+the same formula with \(b=0\); for \(T=\sum t_j z^j\) use
+\(\sum_j t_j\binom kj/\binom4j\). To check the bounds, reduce
+each coefficient to \(p+q\sqrt{21}\) with rational \(p,q\),
+using \(1/g=(1+\sqrt{21})/5\) and \(\rho=(\sqrt{21}-1)/5\).
+A lower bound is obtained by replacing the root by
+\(4.5825756949558\) for \(q\ge0\) and \(4.5825756949559\)
+otherwise, as verified by squaring. The zero entry is attained at
+the corner \(P(1,1)=0\).
+
+This proves \eqref{ca:scaled} and hence the block bound. Telescoping
+the charges proves \eqref{ca:long} by \eqref{ca:correction}.
+Together with the short-side and excess estimates this establishes
+\eqref{ca:goal}, completing the proof of Proposition~\ref{ca:support}
+and Corollary~\ref{ca:central}.

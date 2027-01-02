@@ -1,0 +1,450 @@
+\section{The flow problem}\label{sec:flows}
+
+Let \(L\) be a positive integer or \(\infty\). In a finite flow the
+types have positive masses summing to one. The same distribution serves
+for sources \(i\) and targets \(t\). Each source has \(L\) rows, with
+unused rows set to zero; for \(L=\infty\) we initially allow only
+finitely many rows in the entire table. The entries \(y_{ij}(t)\) lie
+in \([0,1]\). All integrals and expectations use the type masses unless
+otherwise specified. Put
+\begin{align*}
+ w_{ij}&=\int y_{ij}(t)\,dt, & r_i&=\sum_j w_{ij},
+ &Y_i(t)&=\sum_j y_{ij}(t), & b_t&=\mathbb E_i Y_i(t),\\
+ J_i&=\sum_j w_{ij}(1-w_{ij}), & J&=\mathbb E J_i,
+ &Z_i&=r_i+b_i/2, & K&=J+\operatorname{Var} Z .
+\end{align*}
+Thus the mean \(m=\mathbb E r=\mathbb E b\) fixes
+\(\mathbb E Z=3m/2\). Write \(Q_L(m)=\inf K\) over these flows of
+mean \(m\), for \(0\le m\le L\) (always \(m<\infty\)). In particular
+\[
+ Q_\infty(m)=\inf_{\substack{L\in\mathbb N\\L\ge m}}Q_L(m).
+\]
+For comparisons at fixed mean it is convenient to use
+\begin{equation}\label{fl:energy}
+ T_i=r_i^2-\sum_j w_{ij}^2,\qquad
+ \mathcal E=\mathbb E\bigl[Z^2-\textstyle\sum_j w_{ij}^2\bigr]
+ =\mathbb E[T+rb+b^2/4]=K-m+9m^2/4 .
+\end{equation}
+
+\begin{proposition}\label{fl:bounds}
+Let \(g(x)=\{x\}(1-\{x\})\), with \(\{x\}\) the fractional part.
+For every capacity, on its domain,
+\[
+ \tfrac12 g(m)\le Q_L(m)\le g(m)\le\tfrac14,\qquad
+ |Q_L(m)-Q_L(m')|\le4|m-m'|.
+\]
+For finite \(L\), \(Q_L(L-m)=Q_L(m)\). For every finite flow of
+mean \(m\) and capacity \(L\),
+\begin{equation}\label{fl:huber}
+ J+\mathbb E\rho(Z-3m/2)\ge Q_L(m),\qquad
+ \rho(x)=
+ \begin{cases}
+ x^2,& |x|\le1,\\
+ 2|x|-1,& |x|\ge1 .
+ \end{cases}
+\end{equation}
+For fixed type masses and finite \(L\), the minima of the left side
+and of \(K\) agree. Every minimizer of \(K\) on these types satisfies
+\(\max Z-\min Z\le1\).
+\end{proposition}
+
+\begin{proof}
+For finite \(L\), replacing each entry by its complement sends
+\((r,b,Z)\) to \((L-r,L-b,3L/2-Z)\) and preserves \(J\).
+For the upper bound use \(\lfloor m\rfloor\) full rows and, if needed,
+one constant row of length \(\{m\}\) at every source. For the lower
+bound, at fixed \(r_i\) the sum of squared lengths is maximized with
+at most one fractional length: transfer mass from the smaller of two
+fractional lengths to the larger until one reaches an endpoint. Hence
+\(J_i\ge g(r_i)\). Also \((w-y)_+\le w(1-y)\) for \(0\le w,y\le1\).
+As \(\int(y_{ij}-w_{ij})=0\), this gives
+\[
+ \mathbb E|b-m|
+ \le \mathbb E_i\sum_j\int |y_{ij}(t)-w_{ij}|\,dt\le 2J .
+\]
+The function \(x^2+g(x)\) is the convex linear interpolation of the
+integer squares, and \(g\) is \(1\)-Lipschitz. Applying Jensen's
+inequality to \(X=Z-m/2\), of mean \(m\), gives
+\[
+ g(m)\le\operatorname{Var} Z+\mathbb E g(X)
+ \le\operatorname{Var} Z+\mathbb E g(r)+\tfrac12\mathbb E|b-m|
+ \le\operatorname{Var} Z+2J .
+\]
+
+Fix the type masses and a finite \(L\). Compactness gives a minimizer
+of the left side of \eqref{fl:huber} at mean \(m\). Set
+\(\phi_i=\rho'(Z_i-3m/2)\). With \(m\) held fixed in the formula,
+the derivative in entry \(y_{ij}(t)\), divided by the product of the
+two type masses, is
+\[
+ 1-2w_{ij}+\phi_i+\phi_t/2 .
+\]
+This includes \(i=t\). In a transfer we subtract and add equal amounts
+after weighting by these products. If \(\phi_i>\phi_h\), then in
+every row a positive entry at target \(i\) forces the entry at \(h\)
+to be one: otherwise a transfer within the row strictly improves the
+objective. Thus \(b_i\le b_h\), and \(Z_i>Z_h\) implies \(r_i>r_h\).
+Some \(j,t\) therefore satisfy \(y_{ij}(t)>y_{hj}(t)\). Transferring
+from the former to the latter gives
+\[
+ \phi_i-\phi_h\le 2(w_{ij}-w_{hj})\le2 .
+\]
+Unless \(Z\) is constant, the extreme derivatives have opposite
+signs, so all lie strictly between \(-2\) and \(2\). The same is
+true for constant \(Z\). Thus \(\rho\) agrees with the square at the
+minimizer, and the two minima coincide since \(\rho(x)\le x^2\).
+Every square minimizer is then also a minimizer for \(\rho\), and
+the derivative bound gives the asserted range of \(Z\).
+
+To prove the Lipschitz estimate, start at a minimizer for \(\rho\)
+on the fixed types. Move every entry proportionally towards one or
+zero to reach \(m'\), writing \(\Delta\) for the changes. They have
+one sign, so \(|\Delta J|\le|\Delta m|\) and
+\(\mathbb E|\Delta Z|=3|\Delta m|/2\). At the starting point
+\(\mathbb E\phi=0\). Since \(|\phi|\le2\) and \(\rho'\) is
+\(2\)-Lipschitz, the increase in the minimum is at most
+\[
+ 4|\Delta m|+\mathbb E(\Delta Z-3\Delta m/2)^2 .
+\]
+On any compact subinterval of \((0,L)\) the mixing proportion is
+\(|\Delta m|/(L-m)\) or \(|\Delta m|/m\), so the last term is
+uniformly \(O((\Delta m)^2)\) there, independently of the types.
+Subdivide the interval between \(m\) and \(m'\) into equal steps
+and let their number tend to infinity, in either direction. The
+constant-row upper bound extends the estimate to the endpoints.
+Taking infima over types, then over finite capacities large enough
+for both means, proves the assertion. For \eqref{fl:huber} at
+infinite capacity simply use the finite capacity of the given flow.
+\end{proof}
+
+\section{Ordered minimizers and row variations}\label{sec:exist}
+
+\subsection{Generalized flows and approximation}
+
+We need minimizers, not just sequences of increasingly fine finite
+tables. Let \(I=[0,1]\) carry Lebesgue measure and let
+\[
+ \mathcal Y=\{f\in L^2(I):0\le f\le1\ \text{a.e.}\}
+\]
+have the weak topology. It is compact and metrizable by weak
+compactness of the closed ball in a Hilbert space, separability,
+and weak closedness of this convex set. A generalized flow is a
+probability \(\mu\) on \(I\times\mathcal Y^L\) with uniform first
+marginal, using the countable product for \(L=\infty\). A source
+\(i=(t_i,y_i)\) has position \(t_i\) and row table \(y_i\);
+several tables may occur at one position. The targets are positions,
+and \(b_i\) means \(b(t_i)\). The preceding formulas use \(dt\)
+for Lebesgue measure and \(d\mu\) for the source average.
+
+For a finite prefix of the rows the incoming function is defined
+by weak integration: for \(f\in L^2(I)\),
+\[
+ \int f(t)b^{(N)}(t)\,dt
+ =\mathbb E_i\sum_{j\le N}\int f(t)y_{ij}(t)\,dt .
+\]
+The right side is a bounded linear functional of \(f\), and
+\(0\le b^{(N)}\le N\). For countably many rows set
+\(b=\lim_N b^{(N)}\) by monotonicity, so that
+\(\int b=\mathbb E r\) by monotone convergence. We use countable
+flows with \(r,b\) essentially bounded. When pointwise entries are
+needed, jointly measurable representatives can be obtained by
+taking limits of dyadic interval averages in the target variable,
+setting the value to zero where the limit fails. The averages are
+weakly continuous in the row for each fixed interval, and
+differentiation recovers each row almost everywhere.
+
+We may also use a standard probability space as the common space of
+sources and targets, with a measurable table on its square. This
+allows a target to be a copy of a whole source, with the incoming
+entries reading only its position. Conversely, a common space can
+be realized on \(I\) by a map pushing Lebesgue measure to its law
+(use intervals for atoms and a uniform parametrization of the
+nonatomic part). Pulling both indices back by the same map preserves
+all the quantities above. The resulting table gives a generalized
+flow by recording the position and the rows; measurability follows
+by testing against a countable dense set in \(L^2(I)\).
+
+\begin{lemma}\label{fl:approx}
+Every generalized flow as above is approximable in \(K\) by finite
+flows of the same mean and capacity. For finite capacity the types
+may be taken to have equal masses \(1/N\) for every sufficiently
+large \(N\), with error tending to zero as \(N\to\infty\).
+\end{lemma}
+
+\begin{proof}
+For finite \(L\), partition sources by the dyadic interval of
+their position and the dyadic intervals of all their lengths, at
+the same mesh. Drop null classes. For a source class and a target
+class, average each row over the source class and over the entire
+position interval of the target class. The target classes in a
+given interval together have mass its length. Thus each new row
+length is the source-class average of the old length, and the new
+incoming function is the interval average of \(b\). In particular
+the mean is exact. The lengths converge uniformly up to null sets
+and the incoming functions converge in \(L^2\) by dyadic
+approximation, giving convergence in \eqref{fl:energy}.
+Conversely any finite table is realized by intervals of its type
+masses, with entries constant on the corresponding rectangles.
+
+Approximate the masses of any fixed finite table by multiples of
+\(1/N\) summing to one and split types into equal copies. For
+\(0<m<L\), correct the resulting mean by mixing towards the all-zero
+or all-one table, with mixing proportion tending to zero. The cost
+converges by continuity; at the endpoints the constant tables suffice.
+Applying this to successively finer approximations proves the claim.
+
+For countably many rows let \(r\le R,\ b\le B\). Retain the first
+\(N\) rows and denote the omitted outgoing and incoming amounts by
+\(h_i,d(t)\), respectively, with common integral \(u\). If \(u=0\)
+discard the tail. Otherwise replace it by \(M\) identical rows
+\begin{equation}\label{fl:restore}
+ y_{ij}(t)=\frac{h_i d(t)}{Mu},
+ \qquad M\in\mathbb N,\quad M\ge RB/u .
+\end{equation}
+These entries lie in \([0,1]\); summing over the new rows and
+integrating in either index restores \(r,b\) exactly. Both the old
+and new tail sums of squared lengths are bounded by \(h_i^2\),
+of expectation at most \(Ru\). Since \(u\to0\), the energy change
+vanishes. Apply the finite-capacity argument to each replacement.
+\end{proof}
+
+\subsection{Attainment}
+
+Call a generalized flow ordered if \(r_i=r(t_i)\) almost surely
+and \(r,Z\) are nondecreasing and \(b\) nonincreasing, up to null
+sets. Write
+\[
+ z=\operatorname*{ess\,inf} Z,\qquad
+ Z_*=\operatorname*{ess\,sup} Z,\qquad D=Z_*-z .
+\]
+
+\begin{proposition}\label{fl:exist}
+For every admissible \(L,m\) there is an ordered generalized flow
+attaining \(Q_L(m)\), with \(D\le1\). In particular one can take
+\(r\le 3m/2+1\) and \(b\le 3m+2\), also for \(L=\infty\).
+\end{proposition}
+
+\begin{proof}
+The endpoints at finite capacity and \(m=0\) are immediate.
+First fix finite \(L\) and minimize on \(N\) equal types.
+Interchanging two entire source tables leaves \(b\) and the
+averages of \(T\) and \(b^2\) unchanged. By \eqref{fl:energy},
+if \(r_i>r_h\) then \(b_i\le b_h\). By the within-row transfer
+in Proposition~\ref{fl:bounds}, \(Z_i>Z_h\) also implies
+\(b_i\le b_h\), hence \(r_i>r_h\). Sorting by increasing \(Z\)
+and, within ties, decreasing \(b\) therefore orders all three
+functions as claimed. Represent the types by consecutive equal
+intervals. The range bound and the mean give
+\[
+ 0\le r\le Z\le R:=3m/2+1,\qquad 0\le b\le 2R .
+\]
+
+For finite \(L\), take these minimizers as \(N\to\infty\); their
+cost tends to \(Q_L(m)\) by Lemma~\ref{fl:approx}. For infinite
+capacity, choose finite capacities tending to infinity, and at
+each capacity take \(N\) sufficiently large that the error from
+the corresponding infimum tends to zero. The costs then tend to
+\(Q_\infty(m)\) by monotonicity. In both cases rearrange rows
+within each source by decreasing length, padding with zeros as
+needed. This preserves the incoming function and the cost.
+
+By bounded monotonicity, a subsequence of the position functions
+converges almost everywhere and in \(L^2\) to ordered functions
+\(r,b,Z=r+b/2\), with \(D\le1\). By compact metrizability take a
+further subsequence along which the source laws converge weakly to
+\(\mu\) on \(I\times\mathcal Y^L\). The first marginal is still
+uniform. We must identify the outgoing and incoming amounts of
+this law with the position limits.
+
+For any finite prefix, its total length is continuous in the
+source table. Integrating it against a nonnegative continuous
+test function on the source space and passing to the limit shows
+that the prefix has length at most \(r(t_i)\) almost surely.
+Indeed, the upper bound in the approximants is their position
+function for the outgoing amount. It can first be replaced by
+\(r\) in \(L^1\), and then \(r\) approximated in \(L^1\) by
+continuous functions of position, using the common uniform
+marginal. This proves the inequality against all such tests and
+therefore almost surely. Similarly, against any nonnegative
+continuous target test the prefix incoming amount passes to the
+limit by weak continuity of each row integral. It is thus at
+most \(b\) almost everywhere.
+
+For finite \(L\) the full prefix gives equality in both
+comparisons, and the integrals of the squared lengths converge by
+continuity. This proves attainment by \eqref{fl:energy}.
+For infinite capacity take monotone limits of the prefixes, and
+let \(h_i,d(t)\) be the two deficits relative to \(r(t_i),b(t)\).
+They have the same integral \(u\) since both position limits have
+mean \(m\). The ordered lengths in the approximants satisfy
+\[
+ \sum_{j>N} w_{ij}^2\le w_{i,N+1}\sum_{j>N}w_{ij}
+ \le R^2/(N+1) .
+\]
+The same holds in the limit, since the ordering is closed and the
+visible total length is at most \(R\). Thus the integrated sum of
+squares converges to the sum for the visible rows of \(\mu\),
+even if some mass has escaped into arbitrarily short rows.
+
+If \(u>0\), adjoin the rows \eqref{fl:restore} to the visible
+ones, using these deficits and the bounds \(R,2R\). The resulting
+flow has the required \(r,b\) and mean. Its energy is strictly
+below the limiting energy by \(\mathbb E h_i^2/M>0\), the new
+contribution to the squared lengths. This contradicts
+Lemma~\ref{fl:approx} at the same mean. Hence \(u=0\) and both
+deficits vanish, giving the desired minimizer.
+\end{proof}
+
+\subsection{A multiplier at fixed mean}
+
+The next comparison does not require an ordered minimizer. In
+particular, it applies afresh after a rearrangement that preserves
+optimality, provided the outgoing amount is again a function of
+position. If needed, one may first take the entire source space
+as the common space of both indices and parametrize it on \(I\)
+as above. The new multiplier need not be identified with the old
+one.
+
+\begin{proposition}\label{fl:price}
+Let \(0<m<L\) and let a generalized flow attain \(Q_L(m)\), with
+\(r_i=r(t_i)\) almost surely. There is a real \(\lambda\) such that
+almost every source \(i\) minimizes, over all row tables of the
+given capacity and finite total length, the expression
+\begin{equation}\label{fl:source}
+ T_i+(b_i-\lambda)r_i+\int Z(t)Y_i(t)\,dt ,
+\end{equation}
+with \(b_i\) and the target prices \(Z(t)\) held fixed.
+In each row of such a source a positive entry at a target of
+strictly higher price forces a full entry at the lower price,
+for almost every target pair. Consequently \(b(t)\le b(s)\)
+for almost every pair with \(Z(t)>Z(s)\).
+\end{proposition}
+
+\begin{proof}
+On a measurable source set replace a proportion \(\epsilon\) of
+the law by a competing table at the same positions. For now take
+the competitor to have finitely many rows. Write primes for its
+quantities and integrate over the selected set only. Then
+\(\Delta m=\epsilon a\) and
+\(\Delta\mathcal E=\epsilon e+O(\epsilon^2)\), where
+\begin{align*}
+ a&=\int (r_i'-r_i)\,d\mu(i),\\
+ e&=\int\left[T_i'-T_i+b_i(r_i'-r_i)
+       +\int Z(t)(Y_i'(t)-Y_i(t))\,dt\right]d\mu(i).
+\end{align*}
+Indeed \(b\) changes by \(\epsilon\) times the integrated
+difference of the outgoing tables, a bounded function since
+the original \(b\) is bounded. In \eqref{fl:energy} its
+first-order coefficient is \(r+b/2=Z\) at each position.
+The change of source law at fixed \(b\) gives the remaining terms.
+The perturbed law need not have deterministic outgoing amounts at
+each position; it remains admissible by Lemma~\ref{fl:approx}.
+
+Any finite nonnegative linear combination of these directions is
+realized to first order, with the mean change still exact, by
+simultaneous mixing with sufficiently small \(\epsilon\). Hence
+\(e\ge0\) whenever \(a=0\). Clearing all rows and filling all
+rows (at infinite capacity, a fixed integer number greater than
+\(m\)) supply directions of opposite signs. Combining any two
+directions of opposite signs to cancel their mean changes shows
+that each \(e/a\) for \(a<0\) is at most every \(e/a\) for
+\(a>0\). Take \(\lambda\) to be the supremum of the former
+slopes. It is finite and \(e-\lambda a\ge0\) in every direction.
+This argument uses no supporting line for the value function at
+other means.
+
+For each fixed competitor, arbitrary selection of the source set
+now gives the pointwise inequality almost surely. Take a countable
+dense set of competitors in each finite product of \(\mathcal Y\)
+and intersect the full-measure sets. Weak continuity of the
+competitor's cost extends the comparison to every finite table.
+At infinite capacity, truncating any competitor of finite total
+length gives convergence of its cost, since \(Z\) is bounded.
+This proves \eqref{fl:source}.
+
+At fixed length a row minimizes its price integral. For a row \(y\)
+of length \(w>0\), choose a threshold \(c\) with
+\(\lvert\{Z<c\}\rvert\le w\le\lvert\{Z\le c\}\rvert\).
+A competitor \(y^0\) fills below \(c\), is zero above \(c\), and
+takes the required fraction on the level set. Since
+\((Z-c)(y-y^0)\ge0\) and its integral must vanish, the original
+row also fills below \(c\) and vanishes above it, almost everywhere.
+This gives the pairwise assertion, including the trivial case
+\(w=0\). Summing and integrating over sources gives the assertion
+for \(b\) by Fubini.
+\end{proof}
+
+\subsection{Row lengths}
+
+For an ordered minimizer put \(C(w)=\int_0^w Z(t)\,dt\), using
+a monotone representative of \(Z\). By Proposition~\ref{fl:price},
+each row of length \(w\) costs \(C(w)\): the initial interval of
+that length is a cheapest choice, though ties need not be resolved
+by position. Thus at almost every source the lengths minimize
+\begin{equation}\label{fl:cost}
+ T_i+(b_i-\lambda)r_i+\sum_j C(w_{ij})
+\end{equation}
+over all feasible length lists, since every such list can be
+realized by initial intervals. For an unordered price function
+the same formula uses its increasing quantile in the definition
+of \(C\), by the threshold comparison.
+
+\begin{lemma}\label{fl:row}
+For almost every source of an ordered minimizer with \(0<m<L\),
+each positive length \(w\) satisfies
+\begin{equation}\label{fl:shorten}
+ 2w\ge 2Z_i+Z(w-)-\lambda .
+\end{equation}
+If \(w<1\), also \(2w\le 2Z_i+Z(w+)-\lambda\). At infinite
+capacity,
+\begin{equation}\label{fl:lambda}
+ \lambda\le3z,\qquad w\ge Z_i-z\quad(w>0).
+\end{equation}
+At either capacity, if at least two lengths are strictly between
+zero and one, then either all such lengths are at most \(D/2\)
+or all are at least \(1-D/2\).
+\end{lemma}
+
+\begin{proof}
+Changing just one length by \(s\) changes \(T_i\) by
+\(2(r_i-w)s\). The left and right derivatives of \(C\) give
+the first two inequalities, using only feasible sides.
+At infinite capacity a list of finite total length admits an
+extra row by reindexing. Taking its length down to zero gives
+\(\lambda\le2Z_i+z\); taking the essential infimum proves the
+first part of \eqref{fl:lambda}. The second follows from
+\eqref{fl:shorten} and \(Z(w-)\ge z\). For finite capacity the
+extra-row comparison is available only at a source with a free
+row, and we do not infer \(\lambda\le3z\) in general.
+
+Take two fractional lengths \(w\ge v>0\). If \(w+v\le1\),
+replace them by \(w+v,0\). This saves \(2wv\) in \(T_i\) and
+costs at most \(Dv\) in price, since the mass \(v\) is moved
+between intervals of equal length. Thus \(w\le D/2\).
+If \(w+v>1\), replace them by \(1,w+v-1\). This saves
+\(2(1-w)(1-v)\) and costs at most \(D(1-w)\), so
+\(v\ge1-D/2\). A largest fractional length exists since the
+total is finite. If it exceeds \(D/2\), every pair containing
+it must be of the second kind; otherwise all fractional lengths
+are at most \(D/2\). This also handles the common boundary
+at \(D=1\).
+\end{proof}
+
+We collect the conclusions used below.
+
+\begin{proposition}\label{prop:flow}
+For every capacity and \(0<m<L\), the infimum \(Q_L(m)\) is
+attained by an ordered generalized flow with \(D\le1\).
+In any such minimizer there is a common multiplier \(\lambda\)
+for which almost every source minimizes \eqref{fl:cost}, with
+each row filled at the lowest available prices and with the
+length restrictions of Lemma~\ref{fl:row}. After any rearrangement
+giving a generalized minimizer with outgoing amount determined by
+position, the comparison \eqref{fl:source} and the price ordering
+of incoming amounts still hold, without requiring ordered positions.
+\end{proposition}
+
+\begin{proof}
+This combines Propositions~\ref{fl:exist} and \ref{fl:price}
+with the reduction to \eqref{fl:cost} and Lemma~\ref{fl:row}.
+\end{proof}

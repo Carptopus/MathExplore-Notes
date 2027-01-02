@@ -1,0 +1,511 @@
+\section{Folding at every integer}\label{sec:fold}
+
+We first localize the total outflow of an ordered minimizer. This does
+not yet bound the number of rows: even within one unit interval, a
+source can split its outflow over arbitrarily many rows. We will use
+the source prices from Proposition~\ref{fl:price} to control this
+splitting, and a covariance estimate to exclude it on the left of
+each layer.
+
+\subsection{Averaging sources and columns together}
+
+Write \(Y_i(t)=\sum_j y_{ij}(t)\), and use \(i\) for a source, with
+position \(t_i\). Thus \(b_i=b(t_i)\) and \(Z_i=r_i+b_i/2\).
+In an ordered minimizer \(r_i=r(t_i)\) and \(Z_i=Z(t_i)\) almost
+surely. All ranges and extrema of measurable functions below are
+essential.
+
+\begin{lemma}[No crossing of integers]\label{lem:integer}
+For finite or countable capacity, in any ordered minimizer with
+\(D\le1\) as in Proposition~\ref{fl:exist}, if \(k<m<k+1\) for an
+integer \(k\ge0\), then \(k\le r\le k+1\) almost surely.
+At an admissible integer
+\(m\), one has \(Q_L(m)=0\) and every minimizer has \(r=b=m\)
+almost surely.
+\end{lemma}
+
+\begin{proof}
+At an integer, \(m\) full rows and all remaining rows empty give zero
+cost. Conversely, \(J=0\) forces each row to be full or empty almost
+everywhere, so \(b=m\); then \(\operatorname{Var} Z=0\) gives \(r=m\).
+
+For noninteger \(m\), let \(\mu\) be the source distribution and
+identify the column space with a copy of this probability space by
+reading a column's position only. Write \(Y_i(t_\ell)\) for the
+outflow to column \(\ell\). Take a probability \(\nu\) with bounded
+density relative to \(\mu\) and suppose \(\mathbb E_\nu r=n\) is an
+integer. For small \(p>0\), replace the mass \(p\nu\) by one new
+type of mass \(p\), both as sources and as columns. Between retained
+types leave all entries unchanged. From a retained source to the
+new type use the \(\nu\)-average of each row over the old columns.
+This preserves every retained row length. The new source sends \(n\)
+full rows and nothing else, so the mean remains \(m\).
+
+On a retained column \(\ell\) the new inflow is \(b_\ell+p g_\ell\),
+where
+\[
+ g_\ell=n-\mathbb E_{i\sim\nu}Y_i(t_\ell),\qquad
+ \mathbb E_\mu g=0 .
+\]
+The new column receives \(\mathbb E_\nu(b+p g)\), by the averaging
+rule and the \(n\) full rows. The function \(g\) is bounded since
+\(\mathbb E_{i\sim\nu}Y_i(t_\ell)\le
+\|d\nu/d\mu\|_\infty b_\ell\). These changes give an admissible
+competitor: one can realize the new probability space on the unit
+interval, assigning the new type an interval of length \(p\), and
+use the approximation in Section~\ref{sec:exist}. In particular
+both outflow and inflow remain bounded in the countable case.
+
+The new value of \(Z\) at the new type is
+\(\mathbb E_\nu(Z+p g/2)\). Thus we first shift \(Z\) by \(p g/2\)
+and then average the shifted values on the removed mass. The mean
+is unchanged, and the exact cost difference is
+\[
+ \Delta K
+ =p\bigl(\mathbb E_\mu Zg-\mathbb E_\nu J_i
+             -\operatorname{Var}_\nu(Z+p g/2)\bigr)
+   +\tfrac14 p^2\mathbb E_\mu g^2 .
+\]
+Recall that \(z=\inf Z\), \(Z_*=\sup Z\), \(D=Z_*-z\le1\).
+For a row of length \(w\) and profile \(y\), the integral of
+\(w-y\) is zero, and \((w-y)_+\le w(1-y)\). Hence
+\begin{equation}\label{fo:osc}
+ \left|\int_0^1 Z(t)(w-y(t))\,dt\right|
+ \le D w(1-w).
+\end{equation}
+Indeed, after subtracting \(z\) from \(Z\), the positive and negative
+parts of \(w-y\) have equal integral. Summing the upper bound gives
+\[
+ \mathbb E_\mu Zg
+ =\mathbb E_{i\sim\nu}\sum_j\int_0^1
+ Z(t)(w_{ij}-y_{ij}(t))\,dt
+ \le D\mathbb E_\nu J_i .
+\]
+The series is absolutely integrable since the row lengths sum to
+\(r_i\). Dividing \(\Delta K\ge0\) by \(p\) and letting \(p\downarrow0\)
+gives
+\[
+ 0\le -(1-D)\mathbb E_\nu J_i-\operatorname{Var}_\nu Z .
+\]
+
+If \(r<n\) and \(r>n\) both have positive probability, we may take
+\(\nu\) equivalent to \(\mu\): weight the two sets by positive
+constants in the ratio
+\(\mathbb E_\mu(r-n)_+:\mathbb E_\mu(n-r)_+\), give \(r=n\)
+weight one, and normalize. The inequality forces \(Z\) constant
+and hence \(D=0\), so \(J_i=0\) almost surely. As in the integer
+case this forces \(r\) constant, a contradiction. Applying the
+result to \(n=k,k+1\) and using \(\mathbb E r=m\) proves the claim.
+\end{proof}
+
+\subsection{A covariance bound with two remainders}
+
+\begin{lemma}\label{lem:cov}
+Let \(k\ge0\) be an integer and \(m=k+1/2+u\). For any admissible
+flow with bounded \(r,b\), put
+\[
+ X=r-k-\tfrac12,\qquad Y=\max(-\tfrac12,\min(X,\tfrac12)),
+ \qquad v=\mathbb E Y^2,\qquad j=\tfrac14-v .
+\]
+Set \(d=|\mathbb E Y|\), \(V=v-d^2\), \(N=1/2+d\),
+\(C=N+V/N\), and \(\tau=\mathbb E\operatorname{dist}(r,[k,k+1])\).
+Then \(C\le1\), \(J\ge j\), and
+\begin{equation}\label{fo:cov}
+ K+u^2\ge \frac{11}{64}-\frac{|u|}{32}
+     +\frac{15}{32}\tau+(1-C/2)(J-j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The variable \(Y\) is on the source space; when testing a row on
+columns we use a copy of the same space, as above. In particular
+this also works when \(r\) is not determined by position.
+We have \(\tau=\mathbb E|X-Y|\) and \(d\le |u|+\tau\).
+For fixed total length, pushing two fractional lengths to the
+endpoints of their feasible segment increases their sum of squares.
+For finitely many rows this gives
+\(J_i\ge\{r_i\}(1-\{r_i\})\), with \(\{\cdot\}\) denoting
+fractional part. For countably many rows apply this to prefixes
+and pass to the limit, using continuity of the periodic function
+on the right. On \([k,k+1]\) that function is \(1/4-Y^2\);
+outside, \(1/4-Y^2=0\). Thus \(J\ge j\).
+
+For one row \(y\) with mean \(w\), let
+\(e=-\mathbb E[(Y-\mathbb E Y)y]\), with expectation over columns.
+Write \(a=1/2+\mathbb E Y\), \(a'=1-a\). Since \(0\le y\le1\),
+\[
+ e\le\min\bigl\{aw,\ a'(1-w),\ \sqrt{Vw(1-w)}\bigr\}
+     \le Cw(1-w).
+\]
+The first two bounds use \(y\) and \(1-y\), respectively, and the
+third follows from Cauchy--Schwarz and
+\(\operatorname{Var}y\le w(1-w)\). To check the last inequality,
+\(V=0\) or \(w\in\{0,1\}\) is immediate. Otherwise
+\(0<V\le aa'\). After division by \(w(1-w)\), use the first
+bound for \(w\le V/(a^2+V)\) and the second for
+\(w\ge (a')^2/((a')^2+V)\). The cutoffs are ordered by \(V\le aa'\).
+Between them the third bound after division is maximal at an
+endpoint. The two endpoint values are \(a+V/a\) and \(a'+V/a'\);
+the larger is \(N+V/N\) since \(N=\max(a,a')\) and \(V\le aa'\).
+In particular \(C\le1\).
+
+Put \(H=(b-m)/2\). Summing over rows and averaging over sources
+gives
+\[
+ 2\mathbb E(YH)=-\mathbb E_i\sum_j e_{ij}\ge-CJ;
+\]
+absolute integrability follows from \(|e_{ij}|\le w_{ij}\).
+Since \(XY=Y^2+|X-Y|/2\) and
+\((X+H)^2\ge Y(X+H)-Y^2/4\), we obtain
+\[
+ K+u^2=J+\mathbb E(X+H)^2
+ \ge (1-C/2)J+3v/4+\tau/2.
+\]
+Use \(C=1/2+2v+4jd/(1+2d)\) and \(v=1/4-j\) to write
+\[
+ (1-C/2)j+3v/4
+ =\frac{11}{64}+\frac{(j-(1+2d)/8)^2}{1+2d}-\frac{d}{32}.
+\]
+Dropping the square and using \(d\le |u|+\tau\) proves
+\eqref{fo:cov}.
+\end{proof}
+
+\subsection{Fractional rows at countable capacity}
+
+Fix \(m=k+u\), \(0<u<1\), and take the ordered minimizer at
+\(L=\infty\) from Proposition~\ref{fl:exist}. All source
+comparisons below are on a common set of full measure where the
+price inequality of Proposition~\ref{fl:price} holds for every
+competing table. Write
+\[
+ R=r-k,\qquad A=\mathbb E Z-z,\qquad
+ \alpha=(3z-\lambda)/2,\qquad
+ \beta=\lambda-b-z-2k=2R-2(Z-z+\alpha).
+\]
+Here \(0\le R\le1\) by Lemma~\ref{lem:integer}, \(\alpha\ge0\)
+by Lemma~\ref{fl:row}, and \(\beta\) is nondecreasing.
+Call a row fractional if its length is strictly between zero and
+one. We refer to fractional rows of length at most \(D/2\) as
+short, and to those of length at least \(1-D/2\) as long.
+
+\begin{proposition}\label{fo:width}
+Almost every source has at most \(k+1\) positive rows, or has
+\(k\) full rows and at least two short rows as its only other
+positive rows. In the latter case their total length is
+\(x=R_i\le D\). If such sources have positive probability, then
+\begin{equation}\label{fo:threshold}
+ \lambda-z-3k\ge1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\noindent\textit{Price bounds.}
+The source price is
+\(T_i+(b_i-\lambda)r_i+\int_0^1 Z(t)Y_i(t)\,dt\).
+Subtracting the price of \(k\) full rows and using
+\(T_i=J_i+r_i^2-r_i\), the difference is
+\begin{equation}\label{fo:price}
+ J_i+R_i^2-R_i-\beta_i R_i+
+ \int_0^1 (Z(t)-z)(Y_i(t)-k)\,dt\le0.
+\end{equation}
+By \eqref{fo:osc} the integral is at least \(A R_i-DJ_i\), so
+\begin{equation}\label{fo:pricebound}
+ (1-D)J_i+R_i^2-R_i+(A-\beta_i)R_i\le0 .
+\end{equation}
+Let \(s=\sup R>0\). Taking positions tending to the right endpoint,
+where \(R\to s\), \(Z\to Z_*\) and \(\beta\to\sup\beta\), gives
+\[
+ A\le1-s+\sup\beta\le1+s-2D\le 2(1-D),
+ \qquad \sup\beta\le2(1-D).
+\]
+In particular \(D<1\), since \(D=1\) would imply \(A=0\) and
+therefore \(D=0\). At fixed \(r_i\) compare with \(k\) full rows
+and one constant row of length \(R_i\). Its integral in
+\eqref{fo:price} is \(A R_i\), so
+\begin{equation}\label{fo:smallJ}
+ (1-D)J_i\le R_i(1-R_i).
+\end{equation}
+
+\medskip
+\noindent\textit{Total width.}
+If there are at least two fractional rows, the pair comparisons of
+Lemma~\ref{fl:row} apply just to these rows: all full rows
+can be left unchanged. Thus the fractional rows are all short or
+all long. In the first case take their profiles as they stand; in
+the second take their deficits \(1-y_{ij}\). Denote the resulting
+widths by \(v_1\ge v_2\ge\cdots>0\), each at most \(D/2\).
+They are summable (there are only finitely many long rows).
+For comparisons preserving their sum, the change in source price
+is the change in the sum of \(v_j(1-v_j)\) plus the change in
+column price, with price function \(Z-z\) for short rows and
+\(Z_*-Z\) for deficits. Both functions range in \([0,D]\).
+We can take the short profiles to be initial intervals and the
+deficits to be terminal intervals: any ties in the lowest-price
+filling rule leave the source price unchanged.
+
+For any finite group of at least two widths with sum \(x\le1\)
+and largest width \(w\), compress the group into one row of width
+\(x\). Keep the profile of width \(w\) and add the necessary
+\(x-w\) within its unused space, deleting the other profiles.
+The column price increases by at most \(D(x-w)\), while the
+decrease in row cost is
+\[
+ x^2-\sum_j v_j^2\ge x(x-w).
+\]
+Optimality therefore gives \(x\le D\).
+
+Suppose the total width exceeds \(D\). The first prefix exceeding
+\(D\) has \(n\ge3\) terms since \(2w\le D\) for \(w=v_1\).
+By the preceding comparison its sum is \(1+q>1\). With
+\(\epsilon=1-D\), we have \(v_n\ge q+\epsilon\) since the
+preceding prefix has sum at most \(D\). Compress to widths
+\(1,q\), retaining the first profile and a part of mass \(q\)
+from a second one. Only \(1-w\) needs to be transferred. Thus
+\begin{equation}\label{fo:prefix}
+ 1+q^2-\sum_{j=1}^n v_j^2\le D(1-w).
+\end{equation}
+Using \eqref{fo:prefix} and writing
+\(\sum v_j^2=w(1+q)-\sum v_j(w-v_j)\) gives
+\[
+ (q+\epsilon)(nw-1-q)
+ \le\sum_{j=1}^n v_j(w-v_j)
+ \le q(w-q)-\epsilon(1-w).
+\]
+Consequently \(\epsilon\le w^2/[4(1-w)]\); also \(nw\le1+w\)
+by bounding the last expression by \((q+\epsilon)(w-q)\).
+If \(D\le0.9\), then \(w\le0.45\) and the upper bound for
+\(\epsilon\) is less than \(0.1\), a contradiction.
+
+Now \(D>0.9\). For short rows, the total width exceeds one, so it
+is \(h+R_i\) with \(k-h\) full rows and an integer \(h\ge1\).
+The integral in \eqref{fo:price} is at least \(-hA\), and
+\(J_i\ge(h+R_i)(1-D/2)\). The left side of \eqref{fo:price}
+is therefore at least
+\[
+ (h+R_i)(1-D/2)+R_i^2-R_i-\beta_i R_i-hA
+ \ \ge\ 0.3h+R_i^2-0.7R_i>0 ,
+\]
+using \(A,\beta_i\le2\epsilon<0.2\), a contradiction.
+
+For long rows the compression to \(1,q\) increases the original
+column price by at most \((n-1)A\): each old deficit has integral
+against \(Z-z\) at most \(A\), and the new full deficit alone
+has integral \(A\). Therefore
+\[
+ 1-w-w^2/4\le1+q^2-\sum_{j=1}^n v_j^2
+ \le(n-1)A\le 2\epsilon/w.
+\]
+Here the first bound uses \(q^2-wq\ge-w^2/4\). If \(w\le0.46\),
+the right side is at most \(w/[2(1-w)]<0.427\), whereas the left
+side is at least \(0.487\). If \(w>0.46\), then
+\(\epsilon\le1-2w\) gives \(2\epsilon/w<0.348\), while
+\(w\le1/2\) gives a lower bound \(0.4375\). This proves the
+total width bound in both cases, including infinite groups since
+any strict excess is visible in a finite prefix.
+
+For short rows the total width is now strictly between zero and
+one, forcing \(k\) full rows and total short length \(x=R_i\).
+For long rows their total deficit \(y\) is strictly between zero
+and one, forcing \(k+1\) positive rows and \(y=1-R_i\).
+With at most one fractional row the count follows immediately
+from \(k\le r_i\le k+1\).
+
+\medskip
+\noindent\textit{Comparing the two ends.}
+Take a source \(i\) with multiple short rows of total length \(x\).
+Delete any such row of width \(0<v\le x/2\), which exists since
+at least two widths are positive. The change of \(T_i\) is
+\(-2(r_i-v)v\); the removed column price is at least \(zv\).
+Optimality gives \(\beta_i\ge2(x-v)\ge x\).
+For a source \(\ell\) with multiple long rows of total deficit
+\(y\), fill a deficit \(0<v\le y/2\). The change of \(T_\ell\)
+is \(2(r_\ell-1+v)v\) and the added column price is at most
+\(Z_*v\). Hence
+\(\beta_\ell\le D-2(y-v)\le D-y\). It follows that
+\[
+ s_0:=x+y\le D+b_\ell-b_i .
+\]
+We claim \(s_0\le1\). Otherwise \(R_i>R_\ell\), so the ordering
+implies \(Z_i\ge Z_\ell\), and
+\[
+ b_\ell-b_i\le 2(s_0-1),\qquad
+ b_\ell-b_i\le\sup b-\inf b
+ =2(s-\inf R-D)\le 2(1-D).
+\]
+The identity uses \(Z=k+R+b/2\) at both endpoints. These bounds
+force \(s_0=2-D\) and equality throughout. In particular
+\(\inf R=0\), \(s=1\), \(b_i=\inf b\), \(b_\ell=\sup b\)
+and \(Z_i=Z_\ell\).
+
+By \eqref{fo:smallJ}, \(J_i\) tends to zero as the position
+approaches either endpoint. By \eqref{fo:osc} the difference
+between the column price and \(r_i\mathbb E Z\) tends to zero
+there as well. Thus the source prices tend to those of the
+\(k\) and \(k+1\) full-row tables, respectively, evaluated at the
+limiting values of \(b\). Each limiting table is optimal at its
+endpoint price: compare with any fixed table along a sequence
+approaching the endpoint and pass to the limit. Adding a row
+of length \(v\) on \((0,v)\) to the \(k\)-row table yields
+\[
+ 0\le (2k+\sup b-\lambda)v+\int_0^v Z(t)\,dt.
+\]
+Shortening one row of the \((k+1)\)-row table by removing
+\((1-v,1)\) yields
+\[
+ 0\le (\lambda-\inf b-2k)v-\int_{1-v}^1 Z(t)\,dt.
+\]
+Dividing by \(v\) and letting \(v\downarrow0\) gives
+\(\inf\beta\le0\) and \(\sup\beta\ge D\). Hence \(D\le2(1-D)\).
+On the other hand \(2-D=s_0\le2D\), so \(D=2/3\) and \(x=y=D\).
+
+At this equality the compression to one profile must attain the
+full price increase \(D(D-w)\), where \(w\) is the largest width:
+the row cost decreases by at least that much. This comparison
+also holds for countably many short rows by summability. The
+profiles may be taken as initial intervals for short rows and
+terminal intervals for deficits, since each row fills the lowest
+prices and ties leave the price unchanged. Thus the added part
+\((w,D)\) for short rows must have \(Z=Z_*\) almost everywhere.
+For long rows the added deficit \((1-D,1-w')\), with \(w'\)
+the largest deficit, must have \(Z=z\) almost everywhere. Both
+intervals contain \((1/3,2/3)\) since \(w,w'\le D/2\), a
+contradiction. This proves \(x+y\le1\).
+
+\medskip
+\noindent\textit{Coverage of the low-price columns.}
+Suppose the sources with multiple short rows have positive
+probability. Let \(d\) be the essential supremum of their total
+short length \(x\), so \(0<d\le D\). For any such source,
+compress all its short rows to one initial interval of length
+\(x\). Keeping the largest profile of width \(w\) as an initial
+interval, the extra price is at most
+\((Z(x-)-z)(x-w)\), while the row cost decreases by at least
+\(x(x-w)\). Thus \(Z(x-)-z\ge x\). By the shortening inequality
+in Lemma~\ref{fl:row}, each positive short width is
+at least \(Z_i-z\). In particular
+\[
+ Z(d-)-z\ge d,\qquad Z_i-z\le x/2\le d/2
+\]
+for these sources, taking \(x\) arbitrarily close to \(d\) for
+the first bound. All of them therefore lie strictly below the
+price \(Z(d-)\).
+
+For \(t>d\), one has \(R(t)\ge Z(t)-z\ge d\) almost everywhere,
+because \(Z(t)-z=R(t)-\inf R+(b(t)-\sup b)/2\).
+No such source has multiple short rows. If it has at most one
+fractional row it has \(k+1\) rows of length at least \(d\).
+If it has multiple long rows, the comparison \(x+y\le1\)
+gives \(d+y\le1\), so each of its \(k+1\) positive rows has
+length at least \(d\). This last bound holds at every position
+with multiple long rows.
+
+A row of length at least \(d\) fills every column of price
+strictly below \(Z(d-)\) up to null sets: otherwise some mass
+could be moved from price at least \(Z(d-)\) to lower price.
+Thus sources in the interval \(t>d\) supply \(k+1\) units
+to each such column, and all remaining sources supply at least
+\(k\), either by their full rows or by the long-row bound.
+By integration over the sources, almost every low-price column
+receives at least \(k+1-d\). At a source with multiple short
+rows we consequently have
+\[
+ \lambda-z-3k=\beta_i+b_i-k\ge x+1-d .
+\]
+Taking \(x\) arbitrarily close to \(d\) proves
+\eqref{fo:threshold}.
+\end{proof}
+
+\subsection{The folding identity}
+
+\begin{theorem}\label{thm:fold}
+Let \(h=k+u\) with \(k\ge0\) an integer and \(0<u<1\), and
+let \(L\ge k+1\) be an integer or infinity. Put
+\[
+ x_0=5-\sqrt{21},\qquad M=1-x_0,\qquad W=(9-\sqrt{21})/6 .
+\]
+With \(\infty-k=\infty\),
+\begin{equation}\label{fo:fold}
+ Q_L(h)=
+ \begin{cases}
+ Q_{k+1}(1-u), & 0<u<x_0,\\
+ Wu(1-u), & x_0\le u\le M,\\
+ Q_{L-k}(u), & M<u<1 .
+ \end{cases}
+\end{equation}
+At every admissible integer \(h\), \(Q_L(h)=0\).
+\end{theorem}
+
+\begin{proof}
+The integer case is Lemma~\ref{lem:integer}. For the central
+formula, apply Corollary~\ref{ca:central} in
+Appendix~\ref{app:central} with offset \(u-1/2\):
+the condition \(|u-1/2|\le\sqrt{21}-9/2\) is precisely
+\(x_0\le u\le M\).
+
+Suppose \(0<u<x_0\). Work first with the countable minimizer
+of mean \(m=h\) used in Proposition~\ref{fo:width}. Write
+\[
+ B=b-k,\qquad P=Z-3k/2=R+B/2,\qquad
+ z'=z-3k/2,\qquad \lambda'=\lambda-9k/2.
+\]
+Both \(R\) and \(B\) have mean \(u\). Set
+\[
+ j=\mathbb E[R(1-R)],\qquad U_i=J_i+R_i^2-R_i,\qquad
+ E'=\mathbb E[U_i+R_iB_i+B_i^2/4]=K-u+9u^2/4 .
+\]
+Here \(\mathbb E U_i=J-j\), and the last identity follows by
+expanding \(\mathbb E P^2\). With \(d=1/2-u>0\),
+Lemma~\ref{lem:cov} applies with centered offset \(-d\),
+\(X=Y=R-1/2\) and \(\tau=0\). Since \(1-C/2\ge1/2\),
+\begin{equation}\label{fo:slack}
+ (J-j)/2\le K+d^2-11/64+d/32 .
+\end{equation}
+
+Subtracting the price of \(k\) full rows as in \eqref{fo:price},
+but now using \(P\) for the column price, gives
+\[
+ U_i+(B_i-\lambda')R_i+\int_0^1 P(t)(Y_i(t)-k)\,dt .
+\]
+Its expectation is \(2E'-(J-j)-\lambda'u\), since the last term
+averages to \(\mathbb E(PB)\). Compare at each source with
+\(k+1\) full rows. The competing expression averages to
+\(u-\lambda'+\mathbb E P=5u/2-\lambda'\). Thus
+\begin{align*}
+ \lambda'(1-u)
+ &\le \tfrac92 u(1-u)-2K+J-j\\
+ &\le \tfrac92 u(1-u)+2d^2-11/32+d/16
+\end{align*}
+by \eqref{fo:slack}. If \(\lambda-z-3k=\lambda'-z'\ge1\),
+then \(\lambda'\le3z'\) implies \(z'\ge1/2\) and
+\(\lambda'\ge3/2\). Substitution gives
+\[
+ 0\ge\frac{21}{16}-\frac{63}{16}u+\frac52u^2 .
+\]
+The polynomial decreases on \([0,0.418]\) and is greater than
+\(0.103\) at \(0.418\), whereas \(x_0<0.418\). This contradiction
+rules out \eqref{fo:threshold}.
+
+By Proposition~\ref{fo:width} almost every source has at most
+\(k+1\) positive rows. Listing them in their original order and
+padding with empty rows gives a measurable table of capacity
+\(k+1\), preserving \(r,b,J\). By the approximation of
+Section~\ref{sec:exist} and monotonicity in capacity,
+\[
+ Q_\infty(k+u)=Q_L(k+u)=Q_{k+1}(k+u)=Q_{k+1}(1-u).
+\]
+Only the last equality uses finite-capacity complementation
+from Proposition~\ref{fl:bounds} in Section~\ref{sec:flows}.
+
+Finally suppose \(M<u<1\). For finite \(L\) put
+\(\ell=L-k-1\). Since \(0<1-u<x_0\), complementation followed
+by the left branch gives
+\[
+ Q_L(k+u)=Q_L(\ell+1-u)=Q_{\ell+1}(u)=Q_{L-k}(u).
+\]
+Taking the infimum over finite \(L\ge k+1\) now gives
+\(Q_\infty(k+u)=Q_\infty(u)\).
+\end{proof}
+
+In the left branch the capacity after folding depends on \(k\)
+even when the original capacity is infinite. Thus folding reduces
+the argument to the first layer but does not assert unit periodicity.

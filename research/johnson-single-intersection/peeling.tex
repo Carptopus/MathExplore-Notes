@@ -1,0 +1,331 @@
+\section{Peeling off a full block}\label{sec:peel}
+
+Fix \(L\in\mathbb N\cup\{\infty\}\), \(M<m<1\), and put
+\[
+ \delta=1-m,\qquad q=3-\sqrt5,\qquad
+ h=\frac{p-\delta}{p^2},\qquad v=ph,\qquad
+ G_\delta(p)=p(1-p)\bigl[v+(1-3v/2)^2\bigr].
+\]
+Here \(h\) and \(v\) are functions of \(p\). We call a block full if
+each of its sources sends one full row and no other flow, and the
+remaining sources send only to the remaining columns. In successive
+applications, fullness is relative to the space still under consideration.
+
+\subsection{The cost of an embedding}
+
+For \(\delta\le p\le1\) with \(h\le L\), place a full block of mass
+\(1-p\) outside a flow of mean \(h\) and mass \(p\). The latter flow,
+normalized to mass one, has quantities denoted by primes. The mean is
+\(1-p+p^2h=m\). On the full block \(r=1\), \(b=1-p\), and on the
+remainder
+\[
+ w_{ij}=p w'_{ij},\qquad r=pr',\qquad b=1-p+pb',\qquad
+ Z=(1-p)/2+pZ'.
+\]
+Thus \(J=p^3J'+p^2(1-p)h\), and the conditional means of \(Z\)
+differ by \(1-3v/2\). The variance within the remainder contributes
+\(p^3\operatorname{Var}Z'\), so
+\begin{equation}\label{pe:embed}
+ K=G_\delta(p)+p^3K',
+ \qquad Q_L(m)\le G_\delta(p)+p^3Q_L(h).
+\end{equation}
+The inequality uses only the capacity \(L\) on both sides. If a minimizer
+has this form, the remainder must itself minimize at \(h\), by
+replacement at fixed mean.
+
+More generally, after a prefix of full blocks, let the remaining mass
+be \(s\), with normalized mean \(H\) and energy \(\mathcal E'\).
+On that remainder \(Z=(1-s)/2+sZ'\) and each row length is scaled
+by \(s\). Its contribution to \(\mathcal E\) is therefore
+\begin{equation}\label{pe:prefix}
+ s^3\mathcal E'+\frac32s^2(1-s)H+\frac14s(1-s)^2 .
+\end{equation}
+The prefix is unaffected by the choice of the remainder. In particular,
+at fixed \(H\) the change in \(K\) is \(s^3\) times the change in \(K'\).
+
+\subsection{Existence of a positive full block}
+
+\begin{lemma}\label{pe:positive}
+At every \(M<m<1\) there is a minimizer with a full block of
+positive mass.
+\end{lemma}
+
+\begin{proof}
+Take an ordered minimizer from Proposition~\ref{fl:exist}.
+Lemma~\ref{lem:integer} gives \(0\le r\le1\).
+If almost every source has at most one positive row, then
+\(Q_L(m)=Q_1(m)=Q_1(\delta)\), using the one-row complement from
+Section~\ref{sec:flows}. Complementing a minimizing staircase at
+\(\delta\) from Proposition~\ref{prop:stairs} gives a staircase in
+which each block sends to itself and all later blocks. Its first block
+is full.
+
+Suppose now that sources with at least two positive rows, called
+multirow sources below, have positive mass. Write \(B=\operatorname{ess\,sup}b\),
+\(b_0=\operatorname{ess\,inf}b\), and \(C(w)=\int_0^w Z(t)\,dt\).
+By Proposition~\ref{fl:price}, almost every source minimizes
+\[
+ T_i+(b_i-\lambda)r_i+\sum_j C(w_{ij})
+\]
+over its allowed row lengths, and each row buys the cheapest columns
+first. All source and column comparisons below are up to null sets.
+Deleting any positive row of length \(a\le r_i/2\) at a multirow
+source gives
+\begin{equation}\label{pe:delete}
+ \lambda\ge b_i+2(r_i-a)+C(a)/a\ge b_i+z+r_i .
+\end{equation}
+Such a row always exists, including for countably many rows.
+
+If \(\operatorname{ess\,inf}r=0\), take sources with \(r_i\to0\)
+and \(b_i\to B\), using the opposite orderings of \(r\) and \(b\).
+Their costs tend to zero, so the empty table minimizes at \(b_i=B\)
+by comparison with any fixed table. Testing one short row gives
+\(\lambda\le B+z\). In particular \(D=1\) is impossible: since
+\(r\le1\) and \(b\) is nonincreasing, this would force
+\(\operatorname{ess\,inf}r=0\) and \(b=B\) almost everywhere,
+contrary to \eqref{pe:delete}. Also \(Z_i-z\le r_i\), with strict
+inequality at multirow sources: equality would require both
+\(\operatorname{ess\,inf}r=0\) and \(b_i=B\), again contradicting
+\eqref{pe:delete}.
+
+At a multirow source take a longest row of length \(w\) and set
+\(u=r_i-w>0\). Comparing with a single row of length \(r_i\) yields
+\begin{equation}\label{pe:merge}
+ u[Z(r_i-)-z]\ge T_i\ge r_i u .
+\end{equation}
+Indeed, the extra columns cost at most \(u Z(r_i-)\), the discarded
+rows cost at least \(uz\), and \(\sum_j w_{ij}^2\le wr_i\).
+Let \(d\) be the essential supremum of \(r_i\) over multirow sources.
+Then \(0<d\le D<1\). For \(t>d\), monotonicity and
+\eqref{pe:merge} give \(r(t)\ge Z(t)-z\ge d\). Such sources have
+one row: a multirow source would have \(r(t)\le d\) and
+\(Z(t)-z<r(t)\). These rows must cover every column of price strictly
+below \(Z(d-)\), since the set of such columns has mass at most \(d\).
+This includes the positions of the multirow sources, where
+\[
+ Z_i<z+r_i\le Z(r_i-)\le Z(d-).
+\]
+Consequently \(b_i\ge1-d\) there. Taking \(r_i\to d\) in
+\eqref{pe:delete} gives \(\lambda\ge1+z\).
+If \(b_0=0\), then \(Z_*\le1\) and \(z\ge m/2>0\). On a positive
+terminal interval the one-row sources would have
+\(\lambda-b_i>Z_*\), forcing their rows to be full. This would give
+every column a uniform positive lower bound on its input. Hence
+\(b_0>0\).
+
+We next isolate a positive terminal set of columns receiving no
+multirow input. The longest row at a multirow source satisfies
+\(w\le D/2\): merging it with any other positive row of length \(a\)
+is feasible since \(r_i<1\), saves \(2wa\) in \(T_i\), and costs at
+most \(Da\) in column prices. Comparing with one full row gives
+\[
+ (\lambda-b_i)(1-r_i)
+ \le C(1)-\sum_j C(w_{ij})-T_i
+ \le (1-r_i)Z_*+(D-r_i)u .
+\]
+Here we used \(C(1)-C(w)\le(1-w)Z_*\), the lower bound \(uz\)
+for the other rows, and \eqref{pe:merge}. Shortening the longest
+row gives
+\[
+ Z(w-)\le\lambda-b_i-2u\le Z_*-u<Z_* ,
+\]
+since \(D\le1\). If \(\{Z=Z_*\}\) has positive measure, take it
+as the terminal set. Otherwise take \(\{Z>Z(1/2-)\}\), which has
+positive measure since \(Z(1/2-)<Z_*\). In either case every
+multirow row avoids this set by cheapest-column filling, using
+\(w\le1/2\) in the second case.
+
+Let \(S\) consist of the sources with at most one positive row,
+including empty sources, and let \(b_S\) be their contribution to
+the column input. Then \(b_S\ge b_0\) almost everywhere. This holds
+on the terminal set since \(b_S=b\) there. For almost every other
+column there is a positive measure of strictly more expensive columns
+in the terminal set: this is immediate for a top plateau, and otherwise
+follows from the definition of the set. By cheapest-column filling
+and Fubini, \(b_S\) at the cheaper column is at least \(b_S\) at
+almost every such more expensive column.
+
+Preserve \(b_S\) column by column, but fill from \(S\) in order of
+increasing source \(b_i\), breaking ties by decreasing position.
+The position marginal restricted to \(S\) is nonatomic. Each column
+now takes an initial segment of this same ordering of mass \(b_S(t)\).
+This minimizes the contribution of \(S\) to \(\mathbb E[rb]\)
+at the prescribed column inputs. Since \(T_i=0\) on \(S\) and
+\(\mathcal E=\mathbb E[T_i+rb+b^2/4]\), the rearrangement is
+still minimizing. The initial segment of mass \(b_0\) now sends
+one full row throughout.
+
+To reuse Proposition~\ref{fl:price}, split positions according to
+membership in \(S\), copying each column on both parts. This leaves
+all row lengths and column inputs unchanged and makes \(r\) a
+function of position again: on \(S\) it is determined by the
+ordering just used, and elsewhere it was already determined.
+The two position measures may be represented by intervals via their
+quantiles. In this representation the new \(Z\) need not be ordered,
+but the source comparison still applies. In particular, for almost
+every pair of columns the one with strictly lower \(Z\) must receive
+at least as much input.
+
+The sources in the initial segment must have \(b_i=b_0\) almost
+everywhere. Otherwise a positive mass of them would have strictly
+larger \(b_i\) than a positive mass of other positions. Since the
+initial segment has \(r=1\) and all other sources have \(r\le1\),
+the latter positions would have strictly smaller \(Z\) and strictly
+smaller \(b\), a contradiction. Thus the columns of the initial
+segment receive exactly the input of that segment, leaving no input
+from outside. This proves fullness, with mass \(b_0>0\).
+\end{proof}
+
+\subsection{Successive blocks and the first-block bound}
+
+\begin{lemma}\label{pe:ratio}
+In a minimizer with successive full blocks, any two consecutive
+blocks of actual masses \(x,y\), in that order, satisfy \(y\le qx\).
+\end{lemma}
+
+\begin{proof}
+We may change the flow inside the union of the two blocks to any
+one-row flow of the same normalized mean. Keep the earlier blocks
+unchanged, send nothing from the union to them, and extend each
+row in the union to cover all later columns. The exterior quantities
+are unchanged. Writing \(a=x+y\), the new \(r,b\) inside the union
+are \(ar',ab'\) plus the masses of the later and earlier parts,
+respectively. Thus \(Z=aZ'+\mathrm{const}\), and \(T_i=0\)
+throughout the union. Since the mean of \(Z'\) is fixed, the change
+in \(\mathcal E\) is exactly \(a^3\) times the normalized change.
+The original two-block pattern must therefore minimize among
+one-row flows. Its one-row complement is the strict staircase of
+mean \(xy/a^2\le1/4<x_0\). Proposition~\ref{prop:stairs} gives
+the claimed ratio.
+\end{proof}
+
+\begin{lemma}\label{pe:bound}
+The first block in Lemma~\ref{pe:positive} can be chosen with
+mass at least \((1-q)\delta\).
+\end{lemma}
+
+\begin{proof}
+Suppose a minimizing first block has mass \(x_1<(1-q)\delta\).
+Whenever the normalized remainder has mean in \((M,1)\), replace
+it by a minimizer from Lemma~\ref{pe:positive} and continue.
+For a prefix of \(k\) blocks let
+\[
+ S_k=\sum_{i=1}^k x_i,\qquad V_k=\sum_{i=1}^k x_i^2,\qquad
+ s_k=1-S_k ,
+\]
+and denote the normalized remainder mean by \(H_k\).
+By Lemma~\ref{pe:ratio}, \(S_k\le x_1/(1-q)<\delta\) and
+\(V_k\le x_1 S_k< S_k/10\). Summing the outputs of the prefix gives
+\begin{align*}
+ m&=S_k-S_k^2/2+V_k/2+s_k^2H_k,\\
+ s_k^2(H_k-m)&=(2m-1)S_k(1-S_k/2)-V_k/2>0 .
+\end{align*}
+For the last inequality use \(2m-1>0.16\) and \(S_k<0.418\).
+If \(H_k\ge1\), the first identity gives
+\(m\ge1-S_k+S_k^2/2>m\). Thus \(M<H_k<1\) at every step,
+and the process continues indefinitely.
+
+The limits \(S,V,s,H\) satisfy the same strict bounds, since
+\(S\le x_1/(1-q)<\delta\), \(V\le x_1 S\), and \(s>0\).
+Place a minimizer of mean \(H\) on the remaining mass \(s\), using
+Lemma~\ref{pe:positive} to give it a first block of actual mass
+\(y>0\). The resulting flow has mean \(m\) and still minimizes.
+Indeed the contribution of block \(i\) to \(\mathcal E\) is
+\(x_i(r_i b_i+b_i^2/4)\), where \(r_i=1-S_{i-1}\) and
+\(b_i=S_i\), with \(S_0=0\). This series converges absolutely.
+The remainder contributions in \eqref{pe:prefix} converge to
+the corresponding expression for \(s,H\), since
+\(\mathcal E'=Q_L(H_k)-H_k+9H_k^2/4\) at step \(k\) and
+\(Q_L\) is continuous by Section~\ref{sec:flows}.
+
+Choose \(j\) so that \(x_i<y\) for all \(i\ge j\). Move the block
+of mass \(y\) before the entire tail \(x_j,x_{j+1},\ldots\),
+leaving the order of the tail unchanged. On the union of these
+blocks use the same exterior connections as in
+Lemma~\ref{pe:ratio}. Its internal mean is unchanged, since it
+depends only on the sum of the squared widths and their total.
+For the internal comparison take the one-row complement. The
+change in \(K\) at fixed mean is preserved by this complement,
+and the factor from Lemma~\ref{pe:ratio} permits using actual
+widths. In the strict staircase energy only the term
+\(\frac14\sum_{a<b}u_a u_b^2\), for widths \(u_a\) in block
+order, depends on the order. The formula extends to this countable
+order by absolute convergence: expanding each block's energy in
+the sums of preceding and following widths gives the same pair
+term and the symmetric triple sum. Hence the energy decreases by
+\[
+ \frac14\sum_{i\ge j} x_i y(y-x_i)>0 .
+\]
+This contradicts minimality and proves the bound.
+\end{proof}
+
+\subsection{A uniform restriction on the remaining mass}
+
+\begin{theorem}\label{thm:peel}
+For \(L\in\mathbb N\cup\{\infty\}\) and \(M<m<1\),
+\begin{equation}\label{pe:recurrence}
+ Q_L(m)=
+ \min_{\substack{\delta\le p\le q\\ h=(p-\delta)/p^2\le L}}
+ \bigl\{G_\delta(p)+p^3Q_L(h)\bigr\}.
+\end{equation}
+Moreover, every \(p\in[\delta,1]\) giving equality in
+\eqref{pe:embed} with \(1<h\le L\) satisfies \(p\le1/(2h)\).
+Thus in this case only the smaller root of \(hp^2-p+\delta=0\)
+need be considered, counting a double root once.
+\end{theorem}
+
+\begin{proof}
+First fix \(1<h\le L\). If there are two distinct roots \(a<b\),
+then \(a,b>0\), \(a+b=1/h<1\), and both belong to \([\delta,1]\)
+since each satisfies \(p=\delta+hp^2\). Direct subtraction gives
+\[
+ G_\delta(a)-G_\delta(b)
+ =\frac{b-a}{4(a+b)^2}
+ \bigl[5(a+b-1)(a^2+b^2)-ab\bigr]<0 .
+\]
+Both embeddings use the same \(Q_L(h)\ge0\), so the larger root
+cannot give equality in \eqref{pe:embed}. The double root already
+equals \(1/(2h)\).
+
+We must find an equality case with \(p\le q\).
+If \(Q_L(m)=Q_1(m)\), use the complemented staircase at \(\delta\)
+as in Lemma~\ref{pe:positive}. Its successive masses satisfy
+\(x_{i+1}\le qx_i\) by Proposition~\ref{prop:stairs}, so
+\(1\le x_1/(1-q)\) and \(p=1-x_1\le q\).
+
+Otherwise put \(\Delta=Q_1(m)-Q_L(m)>0\). Start with a full block
+from Lemma~\ref{pe:bound}. As long as the normalized remainder
+mean is in \((M,1)\), choose its next block in the same way.
+For each prefix, with \(s_k,H_k\) as in Lemma~\ref{pe:bound},
+replacing the remainder by a one-row flow of the same mean gives
+a one-row competitor for the original problem whenever \(H_k\le1\).
+By \eqref{pe:prefix}, taking the infimum over these competitors gives
+\begin{equation}\label{pe:gap}
+ 0<\Delta\le s_k^3\bigl(Q_1(H_k)-Q_L(H_k)\bigr)
+ \le s_k^3\min\{1/4,1-H_k\}.
+\end{equation}
+The last bound follows from Section~\ref{sec:flows}.
+Hence \(H_k\) cannot lie in \([0,M]\), by Theorem~\ref{thm:fold},
+or equal \(1\), where both costs vanish.
+
+If the process stayed in \((M,1)\) forever, \eqref{pe:gap} would
+force \(\lim_k s_k>0\). But then
+\[
+ (1-q)(1-H_k)\le x_{k+1}/s_k=1-s_{k+1}/s_k\longrightarrow0
+\]
+by Lemma~\ref{pe:bound}. This contradicts \eqref{pe:gap} again.
+Thus after some finite number \(k\) of blocks we have \(H_k>1\).
+This argument concerns only the first exit from \((M,1)\).
+
+At the last step the smaller-root restriction gives
+\(s_k/s_{k-1}\le1/(2H_k)<1/2\), so \(s_k\le x_k\).
+By Lemma~\ref{pe:ratio} and \(q>1/2\),
+\[
+ 1=\sum_{i=1}^k x_i+s_k
+ \le x_1\left(\frac{1-q^k}{1-q}+q^{k-1}\right)
+ \le\frac{x_1}{1-q}.
+\]
+The first embedding therefore has \(p=1-x_1\le q\) and gives
+equality in \eqref{pe:embed}. Since every admissible embedding
+gives an upper bound there, this proves \eqref{pe:recurrence}.
+\end{proof}
